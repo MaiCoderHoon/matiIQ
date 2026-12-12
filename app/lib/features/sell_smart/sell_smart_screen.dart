@@ -12,6 +12,7 @@ import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/hero_banner.dart';
 import '../../shared/widgets/title_band.dart';
 
 /// Sell Smart: should the farmer sell or hold, how the price has moved, and
@@ -114,9 +115,28 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     final verdict = advice.verdict;
     final mandiName = market.referenceMandi.name(language);
 
+    final best = advice.ranked.firstOrNull;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (best != null) ...[
+          HeroBanner(
+            icon: Icons.storefront_outlined,
+            title: l10n.sellBestNetTitle,
+            amount: formatRupees(l10n, best.netPrice),
+            caption: l10n.sellBestNetCaption(
+              best.mandi.name(language),
+              best.mandi.distanceKm,
+            ),
+            semanticsLabel: l10n.sellBestNetSemantics(
+              formatRupees(l10n, best.netPrice, symbol: false),
+              best.mandi.name(language),
+              best.mandi.distanceKm,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
         if (verdict != null) ...[
           VerdictCard(
             crop: market.crop,
@@ -278,10 +298,17 @@ class _MandiRow extends StatelessWidget {
       ),
       child: ExcludeSemantics(
         child: Material(
-          color: AppColors.surface,
-          elevation: AppElevation.low,
+          // The best mandi sits on sage with a green edge; the tick and words
+          // below still say it, so colour is never the only signal.
+          color: rank == 1 ? AppColors.sageSoft : AppColors.surface,
+          elevation: rank == 1 ? AppElevation.none : AppElevation.low,
           shadowColor: AppColors.shadow,
-          borderRadius: BorderRadius.circular(AppRadius.card),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            side: rank == 1
+                ? const BorderSide(color: AppColors.primary, width: 1.5)
+                : BorderSide.none,
+          ),
           // Rank beside a column, never name and price side by side: at 200%
           // text on a small phone there is no room for both on one line.
           child: Padding(

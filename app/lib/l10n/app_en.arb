@@ -371,5 +371,11 @@
   "cropDoctorSubtitle": "Identify crop problems and get solutions",
   "@cropDoctorSubtitle": { "description": "Line under the Crop Doctor title." },
   "soilAdvisorSubtitle": "Crops that suit your soil this season",
-  "@soilAdvisorSubtitle": { "description": "Line under the Soil and Crop Advisor title." }
+  "@soilAdvisorSubtitle": { "description": "Line under the Soil and Crop Advisor title." },
+  "sellBestNetTitle": "Best price after transport",
+  "@sellBestNetTitle": { "description": "Title of the green banner at the top of Sell Smart." },
+  "sellBestNetCaption": "At {mandi} mandi, {km} km away",
+  "@sellBestNetCaption": { "description": "Caption under the best net price.","placeholders": {"mandi": {"type": "String"},"km": {"type": "int"}} },
+  "sellBestNetSemantics": "Best price after transport: {price} rupees per quintal at {mandi} mandi, {km} km away.",
+  "@sellBestNetSemantics": { "description": "Screen reader sentence for the Sell Smart banner.","placeholders": {"price": {"type": "String"},"mandi": {"type": "String"},"km": {"type": "int"}} }
 }

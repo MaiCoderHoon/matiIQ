@@ -597,4 +597,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get soilAdvisorSubtitle => 'Crops that suit your soil this season';
+
+  @override
+  String get sellBestNetTitle => 'Best price after transport';
+
+  @override
+  String sellBestNetCaption(String mandi, int km) {
+    return 'At $mandi mandi, $km km away';
+  }
+
+  @override
+  String sellBestNetSemantics(String price, String mandi, int km) {
+    return 'Best price after transport: $price rupees per quintal at $mandi mandi, $km km away.';
+  }
 }

@@ -184,5 +184,8 @@
   "sellSmartSubtitle": "अपनी फ़सल का सबसे अच्छा दाम पाएँ",
   "poolSubtitle": "पास के किसानों के साथ पूल बनाएँ या जुड़ें",
   "cropDoctorSubtitle": "फ़सल की समस्या पहचानें, उपाय पाएँ",
-  "soilAdvisorSubtitle": "इस मौसम आपकी मिट्टी के लिए सही फ़सलें"
+  "soilAdvisorSubtitle": "इस मौसम आपकी मिट्टी के लिए सही फ़सलें",
+  "sellBestNetTitle": "ढुलाई के बाद सबसे अच्छा दाम",
+  "sellBestNetCaption": "{mandi} मंडी में, {km} किमी दूर",
+  "sellBestNetSemantics": "ढुलाई के बाद सबसे अच्छा दाम: {mandi} मंडी में {price} रुपये प्रति क्विंटल, {km} किमी दूर।"
 }

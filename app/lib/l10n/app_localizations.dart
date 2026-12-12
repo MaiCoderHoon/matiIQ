@@ -1038,6 +1038,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crops that suit your soil this season'**
   String get soilAdvisorSubtitle;
+
+  /// Title of the green banner at the top of Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price after transport'**
+  String get sellBestNetTitle;
+
+  /// Caption under the best net price.
+  ///
+  /// In en, this message translates to:
+  /// **'At {mandi} mandi, {km} km away'**
+  String sellBestNetCaption(String mandi, int km);
+
+  /// Screen reader sentence for the Sell Smart banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price after transport: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
+  String sellBestNetSemantics(String price, String mandi, int km);
 }
 
 class _AppLocalizationsDelegate

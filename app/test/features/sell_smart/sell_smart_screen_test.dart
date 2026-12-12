@@ -130,7 +130,10 @@ void main() {
           ],
         );
         // Net price after transport, and how it was worked out.
-        expect(find.text('₹2,048'), findsOneWidget, reason: 'Bargarh 2,090 - 42');
+        // The banner on top repeats the best one, with its mandi.
+        expect(find.text(l10n.sellBestNetTitle), findsOneWidget);
+        expect(find.text(l10n.sellBestNetCaption(name, 42)), findsOneWidget);
+        expect(find.text('₹2,048'), findsNWidgets(2), reason: 'Bargarh 2,090 - 42');
         expect(find.text('₹1,956'), findsOneWidget, reason: 'Jharsuguda 2,100 - 144');
         expect(
           find.text(l10n.mandiBreakdown('₹2,090', '₹42', 42)),
