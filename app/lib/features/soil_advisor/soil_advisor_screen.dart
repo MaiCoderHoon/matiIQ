@@ -7,6 +7,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import 'crop_requirements.dart';
 import 'soil_advisor_controller.dart';
+import 'soil_crop_name.dart';
 import 'soil_repository.dart';
 import 'suitability.dart';
 import '../../shared/widgets/brand_app_bar.dart';
@@ -109,16 +110,6 @@ String _seasonName(AppLocalizations l10n, Season season) => switch (season) {
   Season.zaid => l10n.seasonZaid,
 };
 
-String _cropName(AppLocalizations l10n, SoilCrop crop) => switch (crop) {
-  SoilCrop.paddy => l10n.cropPaddy,
-  SoilCrop.maize => l10n.cropMaize,
-  SoilCrop.groundnut => l10n.cropGroundnut,
-  SoilCrop.wheat => l10n.cropWheat,
-  SoilCrop.mustard => l10n.cropMustard,
-  SoilCrop.chickpea => l10n.cropChickpea,
-  SoilCrop.moong => l10n.cropMoong,
-};
-
 /// The name of a soil value in a "low" or "high" reason. Texture is never low
 /// or high, so it has no name here: [_reasonText] words it on its own.
 String _factorName(AppLocalizations l10n, SoilFactor factor) =>
@@ -182,7 +173,7 @@ class _Result extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: () => context.push(
             AppRoutes.chatWith(
-              l10n.soilAdvisorAskTopCrop(_cropName(l10n, top)),
+              l10n.soilAdvisorAskTopCrop(soilCropName(l10n, top)),
             ),
           ),
           icon: const Icon(Icons.mic),
@@ -242,7 +233,10 @@ class _CropCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_cropName(l10n, match.crop), style: text.titleLarge),
+                    Text(
+                      soilCropName(l10n, match.crop),
+                      style: text.titleLarge,
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     DecoratedBox(
                       decoration: BoxDecoration(
