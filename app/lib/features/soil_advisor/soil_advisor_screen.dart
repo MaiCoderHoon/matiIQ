@@ -194,6 +194,7 @@ class _Result extends StatelessWidget {
 }
 
 /// One suggested crop: its rank, name, how well it suits the soil, and why.
+/// Styled like the price panel on Sell Smart: a surface card with a sage edge.
 class _CropCard extends StatelessWidget {
   const _CropCard({required this.rank, required this.match});
 
@@ -208,18 +209,26 @@ class _CropCard extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: AppColors.line),
+          borderRadius: BorderRadius.circular(AppRadius.hero),
+          border: Border.all(color: AppColors.sage, width: 1.5),
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Grows with the text, like the rank on Sell Smart's mandi rows.
               ExcludeSemantics(
-                child: CircleAvatar(
-                  radius: 14,
-                  backgroundColor: AppColors.secondary,
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minWidth: AppSizes.tapTarget - AppSpacing.sm,
+                    minHeight: AppSizes.tapTarget - AppSpacing.sm,
+                  ),
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
                   child: Text(
                     '$rank',
                     style: text.labelLarge?.copyWith(

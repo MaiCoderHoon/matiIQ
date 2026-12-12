@@ -1,5 +1,6 @@
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/core/theme/tokens.dart';
 import 'package:bhoomiiq/features/soil_advisor/crop_requirements.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_advisor_screen.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_repository.dart';
@@ -93,6 +94,14 @@ bool _selected(String label) => find
     .evaluate()
     .isNotEmpty;
 
+/// The crop cards: a surface panel with a sage edge, as on Sell Smart.
+Finder _cards() => find.byWidgetPredicate((widget) {
+  if (widget is! DecoratedBox) return false;
+  final decoration = widget.decoration;
+  return decoration is BoxDecoration &&
+      decoration.border == Border.all(color: AppColors.sage, width: 1.5);
+});
+
 void main() {
   for (final language in AppLanguage.values) {
     group(language.englishName, () {
@@ -178,7 +187,7 @@ void main() {
           await _choose(tester, l10n.seasonZaid);
           expect(find.text(l10n.cropMoong), findsOneWidget);
           expect(find.text(l10n.cropWheat), findsNothing);
-          expect(find.byType(CircleAvatar), findsOneWidget);
+          expect(_cards(), findsOneWidget);
         },
       );
 
