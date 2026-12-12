@@ -73,9 +73,10 @@ flutter:
   # Generates lib/l10n/app_localizations*.dart from the ARB files (l10n.yaml).
   generate: true
 
-  # Pre-recorded answer clips for the scripted voice chat.
+  # Pre-recorded answer clips and brand assets.
   assets:
     - assets/audio/
+    - assets/images/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

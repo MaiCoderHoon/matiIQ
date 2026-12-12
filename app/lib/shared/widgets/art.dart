@@ -6,7 +6,7 @@ import '../../core/theme/tokens.dart';
 /// assets and no extra package. None of it carries meaning: every piece is
 /// excluded from the semantics tree.
 
-/// The brand leaf.
+/// The BhoomiIQ logo mark.
 class BrandLeaf extends StatelessWidget {
   const BrandLeaf({super.key, this.size = 28});
 
@@ -14,7 +14,12 @@ class BrandLeaf extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(size: Size.square(size), painter: const _LeafPainter()),
+    child: Image.asset(
+      'assets/images/logo.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+    ),
   );
 }
 
@@ -62,28 +67,6 @@ Paint _stroke(Color c, double w) => Paint()
   ..style = PaintingStyle.stroke
   ..strokeWidth = w
   ..strokeCap = StrokeCap.round;
-
-class _LeafPainter extends CustomPainter {
-  const _LeafPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 32);
-    final leaf = Path()
-      ..moveTo(4, 28)
-      ..cubicTo(4, 14, 13, 5, 29, 3)
-      ..cubicTo(29, 19, 20, 28, 4, 28)
-      ..close();
-    canvas.drawPath(leaf, _fill(AppColors.primary));
-    final vein = Path()
-      ..moveTo(4, 28)
-      ..quadraticBezierTo(14, 17, 24, 9);
-    canvas.drawPath(vein, _stroke(AppColors.sage, 2));
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
 
 class _PaddyPainter extends CustomPainter {
   const _PaddyPainter();
