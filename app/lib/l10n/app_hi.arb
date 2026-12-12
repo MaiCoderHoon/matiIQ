@@ -286,5 +286,7 @@
   "poolCreateStart": "पूल शुरू करें",
   "poolCreatedSnack": "आपका {crop} पूल शुरू हो गया।",
   "poolCreateFailed": "पूल शुरू नहीं हो सका। कृपया फिर से कोशिश करें।",
-  "poolDemoNote": "डेमो मोड: पूल, खरीदार और दाम नमूना डेटा हैं।"
+  "poolDemoNote": "डेमो मोड: पूल, खरीदार और दाम नमूना डेटा हैं।",
+  "cropDoctorResultLabel": "संभावित समस्या",
+  "cropDoctorDemoNote": "डेमो मोड: हर फ़ोटो पर यही नमूना नतीजा आता है।"
 }

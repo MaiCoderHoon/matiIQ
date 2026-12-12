@@ -1650,6 +1650,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo mode: the pools, buyers and prices are sample data.'**
   String get poolDemoNote;
+
+  /// Label above the disease name on the Crop Doctor result.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely problem'**
+  String get cropDoctorResultLabel;
+
+  /// Says the Crop Doctor result is a scripted sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: every photo gets this sample result.'**
+  String get cropDoctorDemoNote;
 }
 
 class _AppLocalizationsDelegate

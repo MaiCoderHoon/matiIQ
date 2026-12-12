@@ -575,5 +575,9 @@
   "poolCreateFailed": "Could not start the pool. Please try again.",
   "@poolCreateFailed": { "description": "Shown when creating a pool fails." },
   "poolDemoNote": "Demo mode: the pools, buyers and prices are sample data.",
-  "@poolDemoNote": { "description": "Says the Village Pool data is not real." }
+  "@poolDemoNote": { "description": "Says the Village Pool data is not real." },
+  "cropDoctorResultLabel": "Likely problem",
+  "@cropDoctorResultLabel": { "description": "Label above the disease name on the Crop Doctor result." },
+  "cropDoctorDemoNote": "Demo mode: every photo gets this sample result.",
+  "@cropDoctorDemoNote": { "description": "Says the Crop Doctor result is a scripted sample." }
 }

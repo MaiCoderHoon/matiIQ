@@ -968,4 +968,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get poolDemoNote => 'डेमो मोड: पूल, खरीदार और दाम नमूना डेटा हैं।';
+
+  @override
+  String get cropDoctorResultLabel => 'संभावित समस्या';
+
+  @override
+  String get cropDoctorDemoNote =>
+      'डेमो मोड: हर फ़ोटो पर यही नमूना नतीजा आता है।';
 }

@@ -170,6 +170,8 @@ void main() {
 
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
           expect(find.text(l10n.cropDoctorConfidence(87)), findsOneWidget);
+          expect(find.text(l10n.cropDoctorResultLabel), findsOneWidget);
+          expect(find.text(l10n.cropDoctorDemoNote), findsOneWidget);
           expect(find.text(l10n.cropDoctorWhatToDo), findsOneWidget);
           expect(
             find.text(

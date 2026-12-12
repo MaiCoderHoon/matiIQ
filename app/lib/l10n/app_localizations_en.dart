@@ -969,4 +969,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get poolDemoNote =>
       'Demo mode: the pools, buyers and prices are sample data.';
+
+  @override
+  String get cropDoctorResultLabel => 'Likely problem';
+
+  @override
+  String get cropDoctorDemoNote =>
+      'Demo mode: every photo gets this sample result.';
 }
