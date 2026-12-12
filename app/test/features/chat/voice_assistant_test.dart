@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
+import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,6 +19,10 @@ void main() {
       'wait or sell?': 'sell_or_wait',
       'Why are my paddy leaves turning yellow?': 'yellow_leaves',
       'my crop has spots': 'yellow_leaves',
+      // The hand-off answer needs a spray or medicine word; "blast" alone stays
+      // with the first entry that knows it.
+      'which medicine should I spray for blast': 'blast_spray',
+      'my crop has blast': 'yellow_leaves',
       // Hindi
       'आज धान का भाव क्या है?': 'paddy_price',
       'धान का भाव?': 'paddy_price',
@@ -27,6 +32,7 @@ void main() {
       'अभी धान बेचूँ': 'sell_or_wait',
       'अभी धान बेचूं': 'sell_or_wait',
       // Casing, punctuation, extra spaces.
+      'ब्लास्ट के लिए कौन सी दवा छिड़कूं': 'blast_spray',
       '  PADDY   PRICE!!!  ': 'paddy_price',
       'paddy,price;today': 'paddy_price',
       // A word must match whole: "rice" is a keyword, "price" is not "rice".
@@ -123,6 +129,38 @@ void main() {
       expect(done, isTrue);
     });
 
+    test('the question Crop Doctor types gets the blast spray answer', () async {
+      // The ARB text and the scripted keywords are kept in two files, so this
+      // reads the real strings: a copy edit that stops matching fails here.
+      for (final language in AppLanguage.values) {
+        final question =
+            lookupAppLocalizations(language.locale).cropDoctorAskRiceBlast;
+        final answer = await assistant.ask(question, language);
+
+        expect(
+          answer.clipAsset,
+          'assets/audio/blast_spray_${language.code}.wav',
+          reason: language.code,
+        );
+        expect(answer.text, contains('1.5'), reason: language.code);
+        expect(answer.suggestions, isEmpty, reason: language.code);
+      }
+    });
+
+    test('the hand-off answer is not an example question', () {
+      for (final language in AppLanguage.values) {
+        final questions = assistant.exampleQuestions(language);
+        expect(questions, hasLength(3), reason: language.code);
+        for (final question in questions) {
+          expect(
+            matchScriptedQuestion(question),
+            isNot('blast_spray'),
+            reason: question,
+          );
+        }
+      }
+    });
+
     test('has an answer, a clip and a reply for every language', () async {
       // Adding an AppLanguage without its scripted text must fail here, not
       // as a null-check crash when that language is picked.
@@ -139,7 +177,7 @@ void main() {
 
   test('every clip a scripted answer can play is bundled', () async {
     final clips = ScriptedVoiceAssistant.clipAssets;
-    expect(clips, hasLength(6)); // 3 questions x 2 languages
+    expect(clips, hasLength(8)); // 4 answers x 2 languages
     expect(clips.toSet(), hasLength(clips.length), reason: 'no duplicates');
     for (final clip in clips) {
       final data = await rootBundle.load(clip);

@@ -56,6 +56,11 @@ class _Entry {
   /// anywhere in the text, so Hindi stems like `बेच` cover `बेचूं` and `बेचना`.
   /// Written in normalised form (see [_normalise]).
   final List<String> keywords;
+
+  /// The question shown as a chip and "heard" by the mic. Empty for an answer
+  /// that is only reached by hand-off, such as Crop Doctor's "Ask by voice":
+  /// the keywords find it, but it is never offered, so the demo's example
+  /// questions stay as they are.
   final Map<AppLanguage, String> questions;
   final Map<AppLanguage, String> answers;
 
@@ -128,6 +133,27 @@ const _entries = <_Entry>[
           'अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) से बात करें।',
     },
   ),
+  // The answer to the question Crop Doctor types for a rice blast result. Its
+  // dosage is the one on the Crop Doctor result; a test keeps them equal.
+  _Entry(
+    id: 'blast_spray',
+    keywords: [
+      'spray', 'sprays', 'spraying', 'medicine', 'medicines', 'fungicide',
+      'dose', 'dosage', 'blast', //
+      'ब्लास्ट', 'दवा', 'दवाई', 'स्प्रे', 'छिडक', 'खुराक',
+    ],
+    questions: {},
+    answers: {
+      AppLanguage.english:
+          'For rice blast, spray Isoprothiolane 40% EC, 1.5 ml in every litre '
+          'of water. Spray in the evening or early morning, and not before '
+          'rain. Check with your nearest KVK before you spray.',
+      AppLanguage.hindi:
+          'ब्लास्ट रोग के लिए आइसोप्रोथियोलेन 40% EC दवा हर लीटर पानी में 1.5 '
+          'मिली मिलाकर छिड़कें। शाम को या सुबह जल्दी छिड़काव करें, बारिश से '
+          'पहले नहीं। छिड़काव से पहले अपने नज़दीकी KVK से पूछ लें।',
+    },
+  ),
 ];
 
 const _tryOneOfThese = <AppLanguage, String>{
@@ -191,7 +217,8 @@ class ScriptedVoiceAssistant implements VoiceAssistant {
 
   @override
   List<String> exampleQuestions(AppLanguage language) => [
-    for (final entry in _entries) entry.questions[language]!,
+    for (final entry in _entries)
+      if (entry.questions.isNotEmpty) entry.questions[language]!,
   ];
 
   @override
