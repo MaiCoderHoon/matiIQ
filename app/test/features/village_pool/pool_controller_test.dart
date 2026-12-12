@@ -49,6 +49,10 @@ class _FilledByAnotherFarmer implements PoolRepository {
     );
     return Future.error(const PoolJoinException(PoolJoinFailure.full));
   }
+
+  @override
+  Future<Pool> create(Crop crop, {required int quantityKg}) =>
+      throw UnimplementedError();
 }
 
 /// A repository that fails the way a network does, not the way a pool does.
