@@ -181,6 +181,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speaking'**
   String get micSpeaking;
+
+  /// App bar title of the Sell Smart screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell Smart'**
+  String get sellSmartTitle;
+
+  /// Heading above the crop buttons on Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a crop'**
+  String get cropPickerLabel;
+
+  /// Crop name: unhusked rice.
+  ///
+  /// In en, this message translates to:
+  /// **'Paddy'**
+  String get cropPaddy;
+
+  /// Crop name.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get cropWheat;
+
+  /// Crop name: corn.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize'**
+  String get cropMaize;
+
+  /// Verdict: the farmer should sell today.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell now'**
+  String get verdictSellNow;
+
+  /// Verdict: the farmer should keep the crop and wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get verdictHold;
+
+  /// One-line reason for Hold.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is up {percent}% this week and still climbing. Wait a few days.'**
+  String reasonRising(int percent);
+
+  /// One-line reason for Sell now when the price has not moved much.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is steady this week. A good time to sell.'**
+  String get reasonSteady;
+
+  /// One-line reason for Sell now when the price is falling.
+  ///
+  /// In en, this message translates to:
+  /// **'Price fell {percent}% this week. Sell before it drops more.'**
+  String reasonFalling(int percent);
+
+  /// Unit shown under a price. A quintal is 100 kg.
+  ///
+  /// In en, this message translates to:
+  /// **'per quintal'**
+  String get perQuintal;
+
+  /// Which market the price on the verdict card is from.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi: {mandi}'**
+  String mandiLine(String mandi);
+
+  /// Button on the chat verdict card that opens Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'See mandi list'**
+  String get seeMandiList;
+
+  /// Screen-reader sentence for the whole verdict card.
+  ///
+  /// In en, this message translates to:
+  /// **'{verdict}. {crop}, {price} rupees per quintal, {mandi} mandi. {reason}'**
+  String verdictSummary(
+    String verdict,
+    String crop,
+    String price,
+    String mandi,
+    String reason,
+  );
+
+  /// Heading of the price chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Price trend'**
+  String get chartTitle;
+
+  /// Chart range button.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get chartRange7;
+
+  /// Chart range button.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get chartRange30;
+
+  /// Under the chart: whose prices it shows and the unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi} mandi, rupees per quintal'**
+  String chartCaption(String mandi);
+
+  /// Screen-reader description of the price chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Price over the last {days} days: from {from} rupees to {to} rupees'**
+  String chartSemantics(int days, String from, String to);
+
+  /// Left end label of the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days ago'**
+  String chartStart(int days);
+
+  /// Right end label of the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chartToday;
+
+  /// Heading of the ranked mandi list.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandis ranked by net price'**
+  String get mandiListTitle;
+
+  /// One line explaining net price under the mandi list heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Net price is the mandi price minus your cost to carry the crop there.'**
+  String get mandiListHint;
+
+  /// Label on the first mandi in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Best net price'**
+  String get mandiBestBadge;
+
+  /// How a mandi's net price was worked out. Price and transport are formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price {price} minus transport {transport}, {km} km away'**
+  String mandiBreakdown(String price, String transport, int km);
+
+  /// Screen-reader sentence for one mandi row.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}: {mandi} mandi, net price {net} rupees, {km} km away'**
+  String mandiRowSummary(int rank, String mandi, String net, int km);
+
+  /// Shown on Sell Smart when the prices could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong loading prices.'**
+  String get sellSmartError;
+
+  /// Button that tries loading again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// Shown when a crop has no prices.
+  ///
+  /// In en, this message translates to:
+  /// **'No price yet for {crop}.'**
+  String noPriceYet(String crop);
+
+  /// Hint under the no-price message.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another crop above.'**
+  String get pickAnotherCrop;
+
+  /// Shown instead of the verdict and chart when there is too little price history.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend unavailable'**
+  String get trendUnavailable;
 }
 
 class _AppLocalizationsDelegate
