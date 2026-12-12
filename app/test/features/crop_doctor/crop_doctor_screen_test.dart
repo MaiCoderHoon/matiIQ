@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
 import '../../helpers/screen.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -52,6 +53,7 @@ Future<_Env> _pump(
         locale: locale ?? language.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: resolveAppLocale,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -78,7 +80,7 @@ Finder _photo() => find.byWidgetPredicate(
 
 void main() {
   group('before a photo', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: the framing guide and two ways to add a photo',
         (tester) async {
@@ -136,7 +138,7 @@ void main() {
   });
 
   group('analysing', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: the photo is dimmed with "Analysing" and no buttons',
         (tester) async {
@@ -164,7 +166,7 @@ void main() {
   });
 
   group('the result', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: diagnosis, advice, KVK and the three actions',
         (tester) async {
@@ -235,7 +237,7 @@ void main() {
     testWidgets('a language the app has no strings for shows English', (
       tester,
     ) async {
-      await _pump(tester, locale: const Locale('or'));
+      await _pump(tester, locale: const Locale('ta'));
       final en = _l10n(AppLanguage.english);
 
       expect(find.text(en.cropDoctorGuideTitle), findsOneWidget);
@@ -271,7 +273,7 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: a phone that cannot open shows the number',
         (tester) async {
@@ -293,7 +295,7 @@ void main() {
   });
 
   group('when something goes wrong', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: a camera that will not open shows the error and both buttons',
         (tester) async {
@@ -360,7 +362,7 @@ void main() {
   });
 
   group('large text and touch targets', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: at 200% on a small phone nothing overflows and every button is reachable',
         (tester) async {

@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
 import '../../helpers/screen.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -66,6 +67,7 @@ Future<void> _pump(
         locale: locale ?? language.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: resolveAppLocale,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -103,7 +105,7 @@ Finder _cards() => find.byWidgetPredicate((widget) {
 });
 
 void main() {
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       testWidgets('opens on Bargarh in kharif with the three best crops', (
         tester,
@@ -316,7 +318,7 @@ void main() {
     testWidgets('a language the app has no strings for shows English', (
       tester,
     ) async {
-      await _pump(tester, locale: const Locale('or'));
+      await _pump(tester, locale: const Locale('ta'));
       final en = _l10n(AppLanguage.english);
 
       expect(find.text(en.soilAdvisorTitle), findsOneWidget);
@@ -329,7 +331,7 @@ void main() {
   group('large text and touch targets', () {
     const phone = Size(360, 640);
 
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       for (final scale in [1.3, 2.0]) {
         testWidgets(
           '${language.englishName}: at $scale x text nothing overflows and the voice button is reachable',

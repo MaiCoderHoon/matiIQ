@@ -9,6 +9,7 @@ import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/languages.dart';
 
 const _scripted = ScriptedMandiRepository();
 
@@ -53,6 +54,7 @@ Future<void> _pump(
         locale: locale ?? language.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: resolveAppLocale,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -87,7 +89,7 @@ List<String> _rowOrder(WidgetTester tester, Iterable<String> names) {
 }
 
 void main() {
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       final l10n = _l10n(language);
 
@@ -418,7 +420,7 @@ void main() {
   group('languages with no translation yet', () {
     // Value: protects=the draft languages show English rather than keys or a crash; fails_when=an unsupported locale throws or shows blanks; why_new=no test pins the fallback; seam=none; no_claim=how the four draft languages will read once translated
     testWidgets('an unsupported locale shows English', (tester) async {
-      await _pump(tester, locale: const Locale('or'));
+      await _pump(tester, locale: const Locale('ta'));
       final en = _l10n(AppLanguage.english);
 
       expect(find.text(en.sellSmartTitle), findsOneWidget);

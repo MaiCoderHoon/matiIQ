@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -65,6 +66,7 @@ Future<void> _pumpApp(
           locale: locale ?? language.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          localeResolutionCallback: resolveAppLocale,
           builder: (context, child) => ValueListenableBuilder<double>(
             valueListenable: _textScale,
             builder: (context, scale, _) => MediaQuery(
@@ -131,7 +133,7 @@ const _villages = {
 };
 
 void main() {
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       final l10n = _l10n(language);
       final village = _villages[language]!;
@@ -446,7 +448,7 @@ void main() {
 
   // Value: protects=the draft languages show English rather than keys or a crash; fails_when=an unsupported locale throws or shows blanks; why_new=Village Pool strings have their own ARB entries; seam=none; no_claim=how the four draft languages will read once translated
   testWidgets('an unsupported locale shows English', (tester) async {
-    await _pumpApp(tester, locale: const Locale('or'));
+    await _pumpApp(tester, locale: const Locale('ta'));
     await _openPools(tester);
 
     expect(find.text('Paddy in Bheden'), findsOneWidget);
@@ -455,7 +457,7 @@ void main() {
     expect(find.text('Pool full'), findsOneWidget);
   });
 
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group('${language.englishName} my village', () {
       final l10n = _l10n(language);
       final home = _villages[language]!['bheden']!;

@@ -2,6 +2,7 @@ import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/languages.dart';
 
 Future<void> _expectRefused(
   Future<Pool> attempt,
@@ -44,9 +45,9 @@ void main() {
 
     test('name every village and farmer in Hindi and English', () {
       for (final pool in pools) {
-        expect(pool.villageNames.keys, containsAll(AppLanguage.values));
+        expect(pool.villageNames.keys, containsAll(reviewedLanguages));
         for (final member in pool.members) {
-          expect(member.names.keys, containsAll(AppLanguage.values));
+          expect(member.names.keys, containsAll(reviewedLanguages));
         }
       }
     });

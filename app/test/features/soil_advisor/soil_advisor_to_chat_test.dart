@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
 import '../../helpers/screen.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -86,7 +87,7 @@ void main() {
     );
   });
 
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       testWidgets('Ask by voice opens the chat with the top crop typed in', (
         tester,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_language.dart';
 import '../../core/theme/tokens.dart';
+import '../../l10n/app_localizations.dart';
 
 /// One language in a pick list: the native name, the English name under it
 /// and a radio mark. Used by the language screen and the language sheet.
@@ -61,6 +62,17 @@ class LanguageOption extends StatelessWidget {
                           Text(
                             language.englishName,
                             style: theme.textTheme.bodySmall,
+                          ),
+                        // A language no native speaker has reviewed yet.
+                        if (language.isDraft)
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xs),
+                            child: Text(
+                              AppLocalizations.of(context).languageDraftLabel,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: AppColors.soil,
+                              ),
+                            ),
                           ),
                       ],
                     ),

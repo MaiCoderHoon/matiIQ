@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screen.dart';
 import 'fakes.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -49,6 +50,7 @@ Future<void> _pump(
         locale: locale ?? language.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: resolveAppLocale,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -88,6 +90,7 @@ Future<void> _pumpApp(
           locale: language.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          localeResolutionCallback: resolveAppLocale,
         ),
       ),
     ),
@@ -115,7 +118,7 @@ Future<void> _pick(WidgetTester tester, String label) async {
 }
 
 void main() {
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       final l10n = _l10n(language);
 
@@ -433,7 +436,7 @@ void main() {
   testWidgets('a language the app has no strings for shows English', (
     tester,
   ) async {
-    await _pump(tester, locale: const Locale('or'));
+    await _pump(tester, locale: const Locale('ta'));
     final en = _l10n(AppLanguage.english);
 
     expect(find.text(en.schemesTitle), findsOneWidget);
