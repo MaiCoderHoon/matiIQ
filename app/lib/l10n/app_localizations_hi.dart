@@ -612,4 +612,72 @@ class AppLocalizationsHi extends AppLocalizations {
   String sellBestNetSemantics(String price, String mandi, int km) {
     return 'ढुलाई के बाद सबसे अच्छा दाम: $mandi मंडी में $price रुपये प्रति क्विंटल, $km किमी दूर।';
   }
+
+  @override
+  String get alertsSubtitle => 'आपके खेत के लिए मौसम और दाम की खबर';
+
+  @override
+  String get alertsFilterAll => 'सभी';
+
+  @override
+  String get alertsFilterWeather => 'मौसम';
+
+  @override
+  String get alertsFilterPrice => 'दाम';
+
+  @override
+  String alertsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count घंटे पहले',
+      one: '1 घंटा पहले',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन पहले',
+      one: 'कल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertsOpenSellSmart => 'दाम देखें';
+
+  @override
+  String get alertRainTitle => 'कल भारी बारिश की संभावना';
+
+  @override
+  String get alertRainBody => 'कटा हुआ धान ढककर रखें और छिड़काव टाल दें।';
+
+  @override
+  String get alertPaddyTitle => 'धान का दाम स्थिर है';
+
+  @override
+  String get alertPaddyBody =>
+      'बेचने के लिए अच्छा हफ़्ता। देखें ढुलाई के बाद कौन-सी मंडी ज़्यादा देती है।';
+
+  @override
+  String get alertHeatTitle => 'इस हफ़्ते दोपहर में तेज़ गर्मी';
+
+  @override
+  String get alertHeatBody => 'फ़सल को सुबह जल्दी या शाम को पानी दें।';
+
+  @override
+  String get alertWheatTitle => 'गेहूँ का दाम गिर रहा है';
+
+  @override
+  String get alertWheatBody =>
+      'अगर रख सकते हैं, तो रुकना फ़ायदेमंद हो सकता है। पहले रुझान देखें।';
+
+  @override
+  String alertSemantics(String kind, String time, String title, String body) {
+    return '$kind सूचना, $time। $title। $body';
+  }
 }

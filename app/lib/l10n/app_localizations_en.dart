@@ -610,4 +610,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String sellBestNetSemantics(String price, String mandi, int km) {
     return 'Best price after transport: $price rupees per quintal at $mandi mandi, $km km away.';
   }
+
+  @override
+  String get alertsSubtitle => 'Weather and price news for your farm';
+
+  @override
+  String get alertsFilterAll => 'All';
+
+  @override
+  String get alertsFilterWeather => 'Weather';
+
+  @override
+  String get alertsFilterPrice => 'Price';
+
+  @override
+  String alertsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'Yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertsOpenSellSmart => 'See prices';
+
+  @override
+  String get alertRainTitle => 'Heavy rain likely tomorrow';
+
+  @override
+  String get alertRainBody =>
+      'Keep harvested paddy covered and put off spraying.';
+
+  @override
+  String get alertPaddyTitle => 'Paddy price is steady';
+
+  @override
+  String get alertPaddyBody =>
+      'A good week to sell. See which mandi pays most after transport.';
+
+  @override
+  String get alertHeatTitle => 'Hot afternoons this week';
+
+  @override
+  String get alertHeatBody =>
+      'Water your crops early in the morning or in the evening.';
+
+  @override
+  String get alertWheatTitle => 'Wheat price is falling';
+
+  @override
+  String get alertWheatBody =>
+      'If you can store it, waiting may pay more. Check the trend first.';
+
+  @override
+  String alertSemantics(String kind, String time, String title, String body) {
+    return '$kind alert, $time. $title. $body';
+  }
 }

@@ -1056,6 +1056,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Best price after transport: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
   String sellBestNetSemantics(String price, String mandi, int km);
+
+  /// Line under the Alerts title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather and price news for your farm'**
+  String get alertsSubtitle;
+
+  /// Alerts filter: show every alert.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get alertsFilterAll;
+
+  /// Alerts filter and label: weather alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get alertsFilterWeather;
+
+  /// Alerts filter and label: price alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get alertsFilterPrice;
+
+  /// When an alert came, in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String alertsHoursAgo(int count);
+
+  /// When an alert came, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Yesterday} other{{count} days ago}}'**
+  String alertsDaysAgo(int count);
+
+  /// Button on a price alert that opens Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'See prices'**
+  String get alertsOpenSellSmart;
+
+  /// Demo weather alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy rain likely tomorrow'**
+  String get alertRainTitle;
+
+  /// Demo weather alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep harvested paddy covered and put off spraying.'**
+  String get alertRainBody;
+
+  /// Demo price alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Paddy price is steady'**
+  String get alertPaddyTitle;
+
+  /// Demo price alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'A good week to sell. See which mandi pays most after transport.'**
+  String get alertPaddyBody;
+
+  /// Demo weather alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot afternoons this week'**
+  String get alertHeatTitle;
+
+  /// Demo weather alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'Water your crops early in the morning or in the evening.'**
+  String get alertHeatBody;
+
+  /// Demo price alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat price is falling'**
+  String get alertWheatTitle;
+
+  /// Demo price alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can store it, waiting may pay more. Check the trend first.'**
+  String get alertWheatBody;
+
+  /// Screen reader sentence for one alert.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} alert, {time}. {title}. {body}'**
+  String alertSemantics(String kind, String time, String title, String body);
 }
 
 class _AppLocalizationsDelegate

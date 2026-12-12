@@ -187,5 +187,21 @@
   "soilAdvisorSubtitle": "इस मौसम आपकी मिट्टी के लिए सही फ़सलें",
   "sellBestNetTitle": "ढुलाई के बाद सबसे अच्छा दाम",
   "sellBestNetCaption": "{mandi} मंडी में, {km} किमी दूर",
-  "sellBestNetSemantics": "ढुलाई के बाद सबसे अच्छा दाम: {mandi} मंडी में {price} रुपये प्रति क्विंटल, {km} किमी दूर।"
+  "sellBestNetSemantics": "ढुलाई के बाद सबसे अच्छा दाम: {mandi} मंडी में {price} रुपये प्रति क्विंटल, {km} किमी दूर।",
+  "alertsSubtitle": "आपके खेत के लिए मौसम और दाम की खबर",
+  "alertsFilterAll": "सभी",
+  "alertsFilterWeather": "मौसम",
+  "alertsFilterPrice": "दाम",
+  "alertsHoursAgo": "{count, plural, =1{1 घंटा पहले} other{{count} घंटे पहले}}",
+  "alertsDaysAgo": "{count, plural, =1{कल} other{{count} दिन पहले}}",
+  "alertsOpenSellSmart": "दाम देखें",
+  "alertRainTitle": "कल भारी बारिश की संभावना",
+  "alertRainBody": "कटा हुआ धान ढककर रखें और छिड़काव टाल दें।",
+  "alertPaddyTitle": "धान का दाम स्थिर है",
+  "alertPaddyBody": "बेचने के लिए अच्छा हफ़्ता। देखें ढुलाई के बाद कौन-सी मंडी ज़्यादा देती है।",
+  "alertHeatTitle": "इस हफ़्ते दोपहर में तेज़ गर्मी",
+  "alertHeatBody": "फ़सल को सुबह जल्दी या शाम को पानी दें।",
+  "alertWheatTitle": "गेहूँ का दाम गिर रहा है",
+  "alertWheatBody": "अगर रख सकते हैं, तो रुकना फ़ायदेमंद हो सकता है। पहले रुझान देखें।",
+  "alertSemantics": "{kind} सूचना, {time}। {title}। {body}"
 }
