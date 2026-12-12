@@ -1152,6 +1152,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} alert, {time}. {title}. {body}'**
   String alertSemantics(String kind, String time, String title, String body);
+
+  /// Line under the Scheme Finder title.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer three questions to see schemes for you'**
+  String get schemesSubtitle;
+
+  /// Progress through the questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {step} of {total}'**
+  String schemesStep(int step, int total);
+
+  /// Scheme Finder question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Is farmland registered in your name?'**
+  String get schemesQuestionLand;
+
+  /// Scheme Finder question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you growing a crop this season?'**
+  String get schemesQuestionCrop;
+
+  /// Scheme Finder question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you already have a Kisan Credit Card?'**
+  String get schemesQuestionKcc;
+
+  /// Answer button.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get schemesYes;
+
+  /// Answer button.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get schemesNo;
+
+  /// Button to go back one question.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous question'**
+  String get schemesBack;
+
+  /// Heading over the matched schemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Schemes you may get'**
+  String get schemesResultTitle;
+
+  /// Note under the results.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.'**
+  String get schemesResultHint;
+
+  /// Button to answer the questions again.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get schemesStartAgain;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'PM-KISAN'**
+  String get schemePmKisanName;
+
+  /// PM-KISAN benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'₹6,000 a year, paid in three parts to your bank account.'**
+  String get schemePmKisanBenefit;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop insurance (PMFBY)'**
+  String get schemePmfbyName;
+
+  /// PMFBY benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers crop loss from drought, flood, pests and disease. Low premium.'**
+  String get schemePmfbyBenefit;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Kisan Credit Card'**
+  String get schemeKccName;
+
+  /// KCC benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm loans at low interest. Apply at your bank.'**
+  String get schemeKccBenefit;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Health Card'**
+  String get schemeSoilCardName;
+
+  /// Soil Health Card benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free soil test with advice on fertiliser for your field.'**
+  String get schemeSoilCardBenefit;
 }
 
 class _AppLocalizationsDelegate

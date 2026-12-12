@@ -680,4 +680,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String alertSemantics(String kind, String time, String title, String body) {
     return '$kind alert, $time. $title. $body';
   }
+
+  @override
+  String get schemesSubtitle => 'Answer three questions to see schemes for you';
+
+  @override
+  String schemesStep(int step, int total) {
+    return 'Question $step of $total';
+  }
+
+  @override
+  String get schemesQuestionLand => 'Is farmland registered in your name?';
+
+  @override
+  String get schemesQuestionCrop => 'Are you growing a crop this season?';
+
+  @override
+  String get schemesQuestionKcc => 'Do you already have a Kisan Credit Card?';
+
+  @override
+  String get schemesYes => 'Yes';
+
+  @override
+  String get schemesNo => 'No';
+
+  @override
+  String get schemesBack => 'Previous question';
+
+  @override
+  String get schemesResultTitle => 'Schemes you may get';
+
+  @override
+  String get schemesResultHint =>
+      'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.';
+
+  @override
+  String get schemesStartAgain => 'Start again';
+
+  @override
+  String get schemePmKisanName => 'PM-KISAN';
+
+  @override
+  String get schemePmKisanBenefit =>
+      '₹6,000 a year, paid in three parts to your bank account.';
+
+  @override
+  String get schemePmfbyName => 'Crop insurance (PMFBY)';
+
+  @override
+  String get schemePmfbyBenefit =>
+      'Covers crop loss from drought, flood, pests and disease. Low premium.';
+
+  @override
+  String get schemeKccName => 'Kisan Credit Card';
+
+  @override
+  String get schemeKccBenefit =>
+      'Farm loans at low interest. Apply at your bank.';
+
+  @override
+  String get schemeSoilCardName => 'Soil Health Card';
+
+  @override
+  String get schemeSoilCardBenefit =>
+      'Free soil test with advice on fertiliser for your field.';
 }

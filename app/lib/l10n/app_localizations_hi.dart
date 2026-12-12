@@ -680,4 +680,69 @@ class AppLocalizationsHi extends AppLocalizations {
   String alertSemantics(String kind, String time, String title, String body) {
     return '$kind सूचना, $time। $title। $body';
   }
+
+  @override
+  String get schemesSubtitle => 'तीन सवालों के जवाब दें, अपनी योजनाएँ देखें';
+
+  @override
+  String schemesStep(int step, int total) {
+    return 'सवाल $step / $total';
+  }
+
+  @override
+  String get schemesQuestionLand => 'क्या खेती की ज़मीन आपके नाम पर दर्ज है?';
+
+  @override
+  String get schemesQuestionCrop => 'क्या आप इस मौसम में फ़सल उगा रहे हैं?';
+
+  @override
+  String get schemesQuestionKcc =>
+      'क्या आपके पास पहले से किसान क्रेडिट कार्ड है?';
+
+  @override
+  String get schemesYes => 'हाँ';
+
+  @override
+  String get schemesNo => 'नहीं';
+
+  @override
+  String get schemesBack => 'पिछला सवाल';
+
+  @override
+  String get schemesResultTitle => 'ये योजनाएँ आपको मिल सकती हैं';
+
+  @override
+  String get schemesResultHint =>
+      'डेमो मोड। पास के जन सेवा केंद्र या कृषि कार्यालय में पक्का करें।';
+
+  @override
+  String get schemesStartAgain => 'फिर से शुरू करें';
+
+  @override
+  String get schemePmKisanName => 'पीएम-किसान';
+
+  @override
+  String get schemePmKisanBenefit =>
+      'साल में ₹6,000, तीन किस्तों में आपके बैंक खाते में।';
+
+  @override
+  String get schemePmfbyName => 'फ़सल बीमा (पीएमएफ़बीवाई)';
+
+  @override
+  String get schemePmfbyBenefit =>
+      'सूखा, बाढ़, कीट और रोग से फ़सल नुकसान पर बीमा। कम प्रीमियम।';
+
+  @override
+  String get schemeKccName => 'किसान क्रेडिट कार्ड';
+
+  @override
+  String get schemeKccBenefit =>
+      'कम ब्याज पर खेती का कर्ज़। अपने बैंक में आवेदन करें।';
+
+  @override
+  String get schemeSoilCardName => 'मृदा स्वास्थ्य कार्ड';
+
+  @override
+  String get schemeSoilCardBenefit =>
+      'मुफ़्त मिट्टी जाँच और आपके खेत के लिए खाद की सलाह।';
 }
