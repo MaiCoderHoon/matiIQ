@@ -138,5 +138,66 @@
   "pickAnotherCrop": "Pick another crop above.",
   "@pickAnotherCrop": { "description": "Hint under the no-price message." },
   "trendUnavailable": "Trend unavailable",
-  "@trendUnavailable": { "description": "Shown instead of the verdict and chart when there is too little price history." }
+  "@trendUnavailable": { "description": "Shown instead of the verdict and chart when there is too little price history." },
+  "cropDoctorTitle": "Crop Doctor",
+  "@cropDoctorTitle": { "description": "App bar title of the Crop Doctor screen." },
+  "cropDoctorGuideTitle": "Take a clear photo of the leaf",
+  "@cropDoctorGuideTitle": { "description": "Heading of the framing guide shown before a photo is taken." },
+  "cropDoctorGuideHint": "Hold the camera close. Put one sick leaf inside the frame, in daylight.",
+  "@cropDoctorGuideHint": { "description": "Hint under the framing guide." },
+  "cropDoctorGuideSemantics": "Framing guide: place one leaf inside the frame",
+  "@cropDoctorGuideSemantics": { "description": "Screen-reader label of the framing guide picture." },
+  "cropDoctorTakePhoto": "Take photo",
+  "@cropDoctorTakePhoto": { "description": "Button that opens the camera." },
+  "cropDoctorChooseGallery": "Choose from gallery",
+  "@cropDoctorChooseGallery": { "description": "Button that opens the photo gallery." },
+  "cropDoctorPhotoSemantics": "Your leaf photo",
+  "@cropDoctorPhotoSemantics": { "description": "Screen-reader label of the photo being checked or diagnosed." },
+  "cropDoctorAnalysing": "Analysing",
+  "@cropDoctorAnalysing": { "description": "Shown over the dimmed photo while the diagnosis is worked out." },
+  "cropDoctorError": "We could not check this photo. Please try again.",
+  "@cropDoctorError": { "description": "Shown when the camera, the gallery or the diagnosis fails." },
+  "cropDoctorDiseaseRiceBlast": "Rice blast",
+  "@cropDoctorDiseaseRiceBlast": { "description": "Disease name: blast of paddy, a fungus that makes brown diamond-shaped spots." },
+  "cropDoctorConfidence": "{percent}% sure",
+  "@cropDoctorConfidence": {
+    "description": "How sure the diagnosis is, in whole percent.",
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "cropDoctorWhatToDo": "What to do",
+  "@cropDoctorWhatToDo": { "description": "Heading of the advice list on the result." },
+  "cropDoctorProductIsoprothiolane": "Isoprothiolane 40% EC",
+  "@cropDoctorProductIsoprothiolane": { "description": "Name of the spray product, as written on the bottle." },
+  "cropDoctorSprayStep": "Spray {product}: {ml} ml in every litre of water.",
+  "@cropDoctorSprayStep": {
+    "description": "Dosage step. ml is millilitres of the product per litre of water.",
+    "placeholders": {
+      "product": { "type": "String" },
+      "ml": { "type": "double", "format": "decimalPattern" }
+    }
+  },
+  "cropDoctorSprayTiming": "Spray in the evening or early morning, when there is no wind or rain.",
+  "@cropDoctorSprayTiming": { "description": "Advice step on when to spray." },
+  "cropDoctorConfirmKvk": "Check with your KVK before you spray.",
+  "@cropDoctorConfirmKvk": { "description": "Advice step. KVK is Krishi Vigyan Kendra, the district farm advice centre." },
+  "cropDoctorKvkTitle": "Nearest KVK",
+  "@cropDoctorKvkTitle": { "description": "Heading of the card with the nearest farm advice centre." },
+  "cropDoctorKvkDistance": "{km} km away",
+  "@cropDoctorKvkDistance": {
+    "description": "Road distance to the KVK.",
+    "placeholders": { "km": { "type": "int" } }
+  },
+  "cropDoctorCallKvk": "Call KVK",
+  "@cropDoctorCallKvk": { "description": "Button that opens the phone dialer with the KVK number." },
+  "cropDoctorCallFailed": "The phone could not be opened. Please dial {phone}.",
+  "@cropDoctorCallFailed": {
+    "description": "Shown when the dialer cannot be opened.",
+    "placeholders": { "phone": { "type": "String" } }
+  },
+  "cropDoctorAskByVoice": "Ask by voice",
+  "@cropDoctorAskByVoice": { "description": "Button that opens the voice chat with the diagnosis as the question." },
+  "cropDoctorAskRiceBlast": "My crop has rice blast. Which medicine should I spray?",
+  "@cropDoctorAskRiceBlast": { "description": "Question typed into the voice chat from a rice blast result. The scripted assistant matches it on the words medicine and spray, so keep them." },
+  "cropDoctorCheckAnother": "Check another photo",
+  "@cropDoctorCheckAnother": { "description": "Button that goes back to the framing guide to take or choose a new photo." }
 }

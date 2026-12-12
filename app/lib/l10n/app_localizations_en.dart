@@ -171,4 +171,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trendUnavailable => 'Trend unavailable';
+
+  @override
+  String get cropDoctorTitle => 'Crop Doctor';
+
+  @override
+  String get cropDoctorGuideTitle => 'Take a clear photo of the leaf';
+
+  @override
+  String get cropDoctorGuideHint =>
+      'Hold the camera close. Put one sick leaf inside the frame, in daylight.';
+
+  @override
+  String get cropDoctorGuideSemantics =>
+      'Framing guide: place one leaf inside the frame';
+
+  @override
+  String get cropDoctorTakePhoto => 'Take photo';
+
+  @override
+  String get cropDoctorChooseGallery => 'Choose from gallery';
+
+  @override
+  String get cropDoctorPhotoSemantics => 'Your leaf photo';
+
+  @override
+  String get cropDoctorAnalysing => 'Analysing';
+
+  @override
+  String get cropDoctorError =>
+      'We could not check this photo. Please try again.';
+
+  @override
+  String get cropDoctorDiseaseRiceBlast => 'Rice blast';
+
+  @override
+  String cropDoctorConfidence(int percent) {
+    return '$percent% sure';
+  }
+
+  @override
+  String get cropDoctorWhatToDo => 'What to do';
+
+  @override
+  String get cropDoctorProductIsoprothiolane => 'Isoprothiolane 40% EC';
+
+  @override
+  String cropDoctorSprayStep(String product, double ml) {
+    final intl.NumberFormat mlNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String mlString = mlNumberFormat.format(ml);
+
+    return 'Spray $product: $mlString ml in every litre of water.';
+  }
+
+  @override
+  String get cropDoctorSprayTiming =>
+      'Spray in the evening or early morning, when there is no wind or rain.';
+
+  @override
+  String get cropDoctorConfirmKvk => 'Check with your KVK before you spray.';
+
+  @override
+  String get cropDoctorKvkTitle => 'Nearest KVK';
+
+  @override
+  String cropDoctorKvkDistance(int km) {
+    return '$km km away';
+  }
+
+  @override
+  String get cropDoctorCallKvk => 'Call KVK';
+
+  @override
+  String cropDoctorCallFailed(String phone) {
+    return 'The phone could not be opened. Please dial $phone.';
+  }
+
+  @override
+  String get cropDoctorAskByVoice => 'Ask by voice';
+
+  @override
+  String get cropDoctorAskRiceBlast =>
+      'My crop has rice blast. Which medicine should I spray?';
+
+  @override
+  String get cropDoctorCheckAnother => 'Check another photo';
 }

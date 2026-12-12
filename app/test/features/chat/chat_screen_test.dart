@@ -27,6 +27,7 @@ Future<void> _pumpChat(
   bool reduceMotion = false,
   Duration listening = const Duration(hours: 1),
   Size size = const Size(400, 800),
+  String? initialQuestion,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -53,7 +54,7 @@ Future<void> _pumpChat(
           ),
           child: child!,
         ),
-        home: const ChatScreen(),
+        home: ChatScreen(initialQuestion: initialQuestion),
       ),
     ),
   );
@@ -97,6 +98,37 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    for (final language in AppLanguage.values) {
+      testWidgets('${language.englishName}: a handed-over question waits in the field',
+          (tester) async {
+        final question = _instant.exampleQuestions(language).first;
+        await _pumpChat(tester, language: language, initialQuestion: question);
+
+        final field = tester.widget<TextField>(find.byType(TextField));
+        expect(field.controller!.text, question);
+        // The chips only show before the first message, so nothing was sent.
+        expect(find.byType(SuggestionChip), findsNWidgets(3));
+
+        await tester.tap(find.byTooltip(_l10n(language).chatSend));
+        await tester.pump();
+        await tester.pump();
+        await _settle(tester);
+        expect(field.controller!.text, isEmpty, reason: 'sent, so cleared');
+      });
+    }
+
+    testWidgets('a blank handed-over question leaves the field empty',
+        (tester) async {
+      await _pumpChat(
+        tester,
+        language: AppLanguage.english,
+        initialQuestion: '   ',
+      );
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.controller!.text, isEmpty);
+    });
 
     // Regression: ISSUE-001 — example chips were single-line and clipped
     // Found by /qa on 2026-12-12 (screenshots/p004-chat-first-open.png)

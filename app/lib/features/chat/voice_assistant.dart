@@ -44,6 +44,7 @@ class _Entry {
     required this.questions,
     required this.answers,
     this.verdictCrop,
+    this.mustMatchOneOf = const [],
   });
 
   /// Also the clip file stem: `assets/audio/<id>_<language code>.wav`.
@@ -56,6 +57,17 @@ class _Entry {
   /// anywhere in the text, so Hindi stems like `बेच` cover `बेचूं` and `बेचना`.
   /// Written in normalised form (see [_normalise]).
   final List<String> keywords;
+
+  /// When not empty, the text must contain at least one of these keywords or
+  /// the entry is skipped, however many of its other keywords match. Keeps an
+  /// answer about one disease from catching a loose question about spraying
+  /// another crop.
+  final List<String> mustMatchOneOf;
+
+  /// The question shown as a chip and "heard" by the mic. Empty for an answer
+  /// that is only reached by hand-off, such as Crop Doctor's "Ask by voice":
+  /// the keywords find it, but it is never offered, so the demo's example
+  /// questions stay as they are.
   final Map<AppLanguage, String> questions;
   final Map<AppLanguage, String> answers;
 
@@ -128,6 +140,28 @@ const _entries = <_Entry>[
           'अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) से बात करें।',
     },
   ),
+  // The answer to the question Crop Doctor types for a rice blast result. Its
+  // dosage is the one on the Crop Doctor result; a test keeps them equal.
+  _Entry(
+    id: 'blast_spray',
+    mustMatchOneOf: ['blast', 'ब्लास्ट'],
+    keywords: [
+      'spray', 'sprays', 'spraying', 'medicine', 'medicines', 'fungicide',
+      'dose', 'dosage', 'blast', //
+      'ब्लास्ट', 'दवा', 'स्प्रे', 'छिडक', 'खुराक',
+    ],
+    questions: {},
+    answers: {
+      AppLanguage.english:
+          'For rice blast, spray Isoprothiolane 40% EC, 1.5 ml in every litre '
+          'of water. Spray in the evening or early morning, and not before '
+          'rain. Check with your nearest KVK before you spray.',
+      AppLanguage.hindi:
+          'ब्लास्ट रोग के लिए आइसोप्रोथियोलेन 40% EC दवा हर लीटर पानी में 1.5 '
+          'मिली मिलाकर छिड़कें। शाम को या सुबह जल्दी छिड़काव करें, बारिश से '
+          'पहले नहीं। छिड़काव से पहले अपने नज़दीकी KVK से पूछ लें।',
+    },
+  ),
 ];
 
 const _tryOneOfThese = <AppLanguage, String>{
@@ -157,13 +191,17 @@ String? matchScriptedQuestion(String text) {
 
   String? bestId;
   var bestScore = 0;
+  bool matches(String keyword) =>
+      _isLatin(keyword) ? words.contains(keyword) : normal.contains(keyword);
+
   for (final entry in _entries) {
+    if (entry.mustMatchOneOf.isNotEmpty &&
+        !entry.mustMatchOneOf.any(matches)) {
+      continue;
+    }
     var score = 0;
     for (final keyword in entry.keywords) {
-      final hit = _isLatin(keyword)
-          ? words.contains(keyword)
-          : normal.contains(keyword);
-      if (hit) score++;
+      if (matches(keyword)) score++;
     }
     if (score > bestScore) {
       bestScore = score;
@@ -191,7 +229,8 @@ class ScriptedVoiceAssistant implements VoiceAssistant {
 
   @override
   List<String> exampleQuestions(AppLanguage language) => [
-    for (final entry in _entries) entry.questions[language]!,
+    for (final entry in _entries)
+      if (entry.questions.isNotEmpty) entry.questions[language]!,
   ];
 
   @override
