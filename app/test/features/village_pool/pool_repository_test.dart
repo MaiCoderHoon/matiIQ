@@ -1,4 +1,5 @@
 import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -143,6 +144,83 @@ void main() {
       expect(
         fresh.firstWhere((p) => p.id == 'paddy-bheden').hasJoined,
         isFalse,
+      );
+    });
+  });
+
+  group('the demo facts', () {
+    test('put one pool in the farmer village and the rest nearby', () async {
+      final pools = await ScriptedPoolRepository().pools();
+      expect(pools.where((p) => p.isLocal).map((p) => p.id), ['paddy-bheden']);
+      expect(
+        pools.where((p) => !p.isLocal),
+        everyElement(
+          isA<Pool>().having((p) => p.distanceKm, 'distanceKm', greaterThan(0)),
+        ),
+      );
+    });
+
+    test('give the sale, the gain over the mandi and the buyers', () async {
+      final bheden = (await ScriptedPoolRepository().pools()).first;
+      // 6,400 kg at 2,150 paise.
+      expect(bheden.expectedSaleRupees, 137600);
+      expect(bheden.extraPaisePerKg, 140);
+      expect(bheden.buyerCount, 3);
+    });
+
+    Pool priced({int? offer, int? mandi}) => Pool(
+      id: 'p',
+      crop: Crop.paddy,
+      villageNames: const {},
+      targetKg: 100,
+      offerPaisePerKg: offer,
+      mandiPaisePerKg: mandi,
+      members: const [PoolMember(id: 'a', quantityKg: 10)],
+    );
+
+    test('leave out a gain that is not known or not a gain', () {
+      expect(priced(offer: 2000).extraPaisePerKg, isNull);
+      expect(priced(mandi: 2000).extraPaisePerKg, isNull);
+      expect(priced(offer: 2000, mandi: 2000).extraPaisePerKg, isNull);
+      expect(priced(offer: 1900, mandi: 2000).extraPaisePerKg, isNull);
+      expect(priced().expectedSaleRupees, isNull);
+    });
+
+    test('survive a join', () async {
+      final repository = ScriptedPoolRepository();
+      final joined = await repository.join('maize-sohela', quantityKg: 200);
+      expect(joined.distanceKm, 12);
+      expect(joined.mandiPaisePerKg, 1820);
+      expect(joined.buyerCount, 2);
+    });
+  });
+
+  group('create', () {
+    test('starts a pool in the farmer village with their lot', () async {
+      final repository = ScriptedPoolRepository();
+      final pool = await repository.create(Crop.wheat, quantityKg: 200);
+
+      expect(pool.crop, Crop.wheat);
+      expect(pool.isLocal, isTrue);
+      expect(pool.villageName(AppLanguage.hindi), 'भेडेन');
+      expect(pool.members.single.isYou, isTrue);
+      expect(pool.totalKg, 200);
+      expect(pool.offerPaisePerKg, isNull);
+      expect(pool.hasJoined, isTrue);
+      expect((await repository.pools()).first.id, pool.id);
+    });
+
+    test('gives every new pool its own id', () async {
+      final repository = ScriptedPoolRepository();
+      final a = await repository.create(Crop.wheat, quantityKg: 200);
+      final b = await repository.create(Crop.wheat, quantityKg: 200);
+      expect(a.id, isNot(b.id));
+    });
+
+    test('refuses a quantity of zero or less', () async {
+      await _expectRefused(
+        ScriptedPoolRepository().create(Crop.maize, quantityKg: 0),
+        PoolJoinFailure.invalidQuantity,
       );
     });
   });

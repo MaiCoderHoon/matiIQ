@@ -1,113 +1,211 @@
+import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/core/profile.dart';
+import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/features/chat/chat_controller.dart';
+import 'package:bhoomiiq/features/chat/chat_screen.dart';
+import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart';
+import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/feature_tile.dart';
 import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../features/chat/fakes.dart';
+
+/// The five original English tile labels (eng review D10) plus Alerts.
 const _labels = [
   'Sell Smart',
   'Village Pool',
   'Crop Doctor',
   'Soil Advisor',
   'Govt Schemes',
+  'Alerts',
 ];
 
-/// A small phone, so large text has little room.
-Future<void> _pump(WidgetTester tester, {required double textScale}) async {
-  tester.view.physicalSize = const Size(360, 640);
+const _hindiLabels = [
+  'सही दाम',
+  'गाँव पूल',
+  'फ़सल डॉक्टर',
+  'मिट्टी सलाह',
+  'सरकारी योजनाएँ',
+  'सूचनाएँ',
+];
+
+/// The real app router on Home. A small phone, so large text has little room.
+Future<void> _pump(
+  WidgetTester tester, {
+  AppLanguage language = AppLanguage.english,
+  double textScale = 1,
+  FarmerProfile? profile,
+}) async {
+  tester.view.physicalSize = const Size(360, 720);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
 
   await tester.pumpWidget(
-    MaterialApp(
-      theme: AppTheme.light,
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale)),
-        child: child!,
+    ProviderScope(
+      overrides: [
+        selectedLanguageProvider.overrideWith((ref) => language),
+        farmerProfileProvider.overrideWith((ref) => profile),
+        // The real player needs a platform plugin that tests do not have.
+        answerPlayerProvider.overrideWithValue(FakeAnswerPlayer()),
+      ],
+      child: Consumer(
+        builder: (context, ref, _) => MaterialApp.router(
+          theme: AppTheme.light,
+          routerConfig: ref.watch(routerProvider),
+          locale: language.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+        ),
       ),
-      home: const HomeScreen(),
     ),
   );
   await tester.pumpAndSettle();
 }
 
-/// Scrolls the lazy list until [finder] is built and on screen.
+/// Scrolls Home until [finder] is on screen.
 Future<void> _reveal(WidgetTester tester, Finder finder) async {
   await tester.scrollUntilVisible(
     finder,
     200,
-    scrollable: find.byType(Scrollable).first,
+    scrollable: find
+        .descendant(
+          of: find.byType(HomeScreen),
+          matching: find.byType(Scrollable),
+        )
+        .first,
   );
   await tester.pumpAndSettle();
 }
 
 void main() {
-  // Value: protects=every Home tile fits its label at the text sizes CLAUDE.md requires; fails_when=a tile has a fixed height and the label or icon overflows; why_new=no test pinned Home at large text; seam=none; no_claim=real device fonts (test font)
-  for (final scale in [1.0, 1.3, 2.0]) {
-    testWidgets('the tiles fit at ${scale}x text', (tester) async {
-      await _pump(tester, textScale: scale);
+  // Value: protects=the five original labels appear once each and Alerts is added (eng review D10); fails_when=a label is renamed, duplicated or dropped; why_new=Home rebuilt in the sage style; seam=none; no_claim=nav bar labels (they differ on purpose)
+  testWidgets('shows each service tile once, in English', (tester) async {
+    await _pump(tester);
+    for (final label in _labels) {
+      await _reveal(tester, find.widgetWithText(FeatureTile, label));
+      expect(find.widgetWithText(FeatureTile, label), findsOneWidget);
+    }
+  });
 
-      // An overflow is reported as an exception, so this fails on one. The
-      // list is lazy: scroll to the end so every tile is laid out.
-      for (final label in _labels) {
-        await _reveal(tester, find.widgetWithText(FeatureTile, label));
-      }
-      expect(tester.takeException(), isNull);
-    });
-  }
+  testWidgets('shows the tiles in Hindi', (tester) async {
+    await _pump(tester, language: AppLanguage.hindi);
+    for (final label in _hindiLabels) {
+      await _reveal(tester, find.widgetWithText(FeatureTile, label));
+      expect(find.widgetWithText(FeatureTile, label), findsOneWidget);
+    }
+  });
 
-  // Value: protects=the last tile can be scrolled clear of the Ask button; fails_when=the grid cannot scroll past the floating button at large text; why_new=the tiles were a fixed grid; seam=none; no_claim=none beyond protects
-  testWidgets('at 2.0x text every tile can be reached and tapped', (
+  testWidgets('greets the farmer by name once a profile exists', (
     tester,
   ) async {
-    await _pump(tester, textScale: 2.0);
+    await _pump(
+      tester,
+      profile: const FarmerProfile(
+        name: 'Ram Prasad',
+        village: 'Kendupali',
+        district: 'Bargarh',
+        landAcres: 3.5,
+        crops: {'paddy'},
+      ),
+    );
+    expect(find.text('Namaste, Ram Prasad'), findsOneWidget);
+  });
 
-    final button = find.byType(FloatingActionButton);
-    for (final label in _labels) {
-      final tile = find.widgetWithText(FeatureTile, label);
-      await _reveal(tester, tile);
+  // Value: protects=today's price shows on Home with no tap and opens Sell Smart (decision 1A); fails_when=the banner drifts from the scripted Bargarh price or loses its link; why_new=the banner is new; seam=ScriptedMandiRepository; no_claim=live prices
+  testWidgets('today\'s paddy price shows without a tap and opens Sell Smart', (
+    tester,
+  ) async {
+    await _pump(tester);
+    expect(find.text('₹2,090 / qtl'), findsOneWidget);
+    expect(find.text('Bargarh mandi · Sell now'), findsOneWidget);
 
-      final rect = tester.getRect(tile);
-      expect(
-        rect.height,
-        greaterThanOrEqualTo(56),
-        reason: '$label is a 56 dp touch target',
-      );
-      expect(
-        rect.overlaps(tester.getRect(button)),
-        isFalse,
-        reason: '$label is not under the Ask button',
-      );
-    }
-
-    // At the end of the list the last row clears the Ask button for good.
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+    await tester.tap(find.byKey(const Key('home-price')));
     await tester.pumpAndSettle();
+    expect(find.byType(SellSmartScreen), findsOneWidget);
+  });
+
+  testWidgets('the mic opens the voice chat', (tester) async {
+    await _pump(tester);
+    await tester.ensureVisible(find.byKey(const Key('home-mic')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('home-mic')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatScreen), findsOneWidget);
+  });
+
+  testWidgets('an example question opens the voice chat with it typed', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final chip = find.byType(ActionChip).first;
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    final question = tester.widget<ActionChip>(chip).label as Text;
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(find.byType(ChatScreen), findsOneWidget);
     expect(
-      tester
-          .getRect(find.widgetWithText(FeatureTile, _labels.last))
-          .overlaps(tester.getRect(button)),
-      isFalse,
+      find.descendant(
+        of: find.byType(TextField),
+        matching: find.text(question.data!),
+      ),
+      findsOneWidget,
     );
   });
 
-  testWidgets('at 2.0x text the labels are not clipped', (tester) async {
-    await _pump(tester, textScale: 2.0);
-
-    for (final label in _labels) {
-      final tile = find.widgetWithText(FeatureTile, label);
-      await _reveal(tester, tile);
-      final text = find.text(label);
-
-      expect(
-        tester.getRect(tile).contains(tester.getRect(text).topLeft) &&
-            tester.getRect(tile).contains(tester.getRect(text).bottomRight),
-        isTrue,
-        reason: '$label stays inside its tile',
+  // Value: protects=Home reflows at the text sizes CLAUDE.md requires, in both reviewed languages; fails_when=a fixed height clips a tile, the banner or the voice card; why_new=Home rebuilt; seam=none; no_claim=real device fonts (test font)
+  for (final language in AppLanguage.values) {
+    for (final scale in [1.0, 1.3, 2.0]) {
+      testWidgets(
+        'Home lays out at ${scale}x text in ${language.englishName}',
+        (tester) async {
+          await _pump(tester, language: language, textScale: scale);
+          final labels = language == AppLanguage.english
+              ? _labels
+              : _hindiLabels;
+          for (final label in labels) {
+            final tile = find.widgetWithText(FeatureTile, label);
+            await _reveal(tester, tile);
+            expect(
+              tester.getSize(tile).height,
+              greaterThanOrEqualTo(56),
+              reason: '$label is a 56 dp target',
+            );
+          }
+          expect(tester.takeException(), isNull);
+        },
       );
     }
+  }
+
+  testWidgets('above 1.3x text the grid drops to two columns', (tester) async {
+    await _pump(tester, textScale: 2.0);
+    await _reveal(tester, find.widgetWithText(FeatureTile, 'Village Pool'));
+    final first = tester.getRect(
+      find.widgetWithText(FeatureTile, 'Sell Smart'),
+    );
+    final second = tester.getRect(
+      find.widgetWithText(FeatureTile, 'Village Pool'),
+    );
+    expect(second.top, closeTo(first.top, 1), reason: 'same row');
+    await _reveal(tester, find.widgetWithText(FeatureTile, 'Crop Doctor'));
+    expect(
+      tester.getRect(find.widgetWithText(FeatureTile, 'Crop Doctor')).top,
+      greaterThan(
+        tester.getRect(find.widgetWithText(FeatureTile, 'Village Pool')).top,
+      ),
+      reason: 'third tile starts a new row',
+    );
   });
 }

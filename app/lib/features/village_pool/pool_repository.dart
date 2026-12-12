@@ -38,8 +38,14 @@ class Pool {
     required this.targetKg,
     required this.members,
     this.offerPaisePerKg,
+    this.mandiPaisePerKg,
+    this.buyerCount = 0,
+    this.distanceKm = 0,
   }) : assert(targetKg > 0),
-       assert(offerPaisePerKg == null || offerPaisePerKg > 0);
+       assert(offerPaisePerKg == null || offerPaisePerKg > 0),
+       assert(mandiPaisePerKg == null || mandiPaisePerKg > 0),
+       assert(buyerCount >= 0),
+       assert(distanceKm >= 0);
 
   final String id;
   final Crop crop;
@@ -55,7 +61,38 @@ class Pool {
   /// floating-point fraction.
   final int? offerPaisePerKg;
 
+  /// What one farmer would get selling alone at the nearest mandi, in paise
+  /// per kilogram, or null when not known. The pool's offer is compared with
+  /// it.
+  final int? mandiPaisePerKg;
+
+  /// How many buyers have shown interest in the pool.
+  final int buyerCount;
+
+  /// How far the pool's village is from the farmer's, in kilometres. Zero is
+  /// the farmer's own village.
+  final int distanceKm;
+
   final List<PoolMember> members;
+
+  /// True when the pool is in the farmer's own village.
+  bool get isLocal => distanceKm == 0;
+
+  /// The whole truck's sale at the buyer's offer, in whole rupees, or null
+  /// while there is no offer.
+  int? get expectedSaleRupees {
+    final offer = offerPaisePerKg;
+    return offer == null ? null : memberShareRupees(totalKg, offer);
+  }
+
+  /// How much more a kilogram fetches in the pool than at the mandi, in
+  /// paise, or null when the pool pays no more or either price is unknown.
+  int? get extraPaisePerKg {
+    final offer = offerPaisePerKg;
+    final mandi = mandiPaisePerKg;
+    if (offer == null || mandi == null || offer <= mandi) return null;
+    return offer - mandi;
+  }
 
   String villageName(AppLanguage language) =>
       villageNames[language] ?? villageNames[AppLanguage.english] ?? id;
@@ -79,6 +116,9 @@ class Pool {
     villageNames: villageNames,
     targetKg: targetKg,
     offerPaisePerKg: offerPaisePerKg,
+    mandiPaisePerKg: mandiPaisePerKg,
+    buyerCount: buyerCount,
+    distanceKm: distanceKm,
     members: members ?? this.members,
   );
 }
@@ -133,6 +173,11 @@ abstract interface class PoolRepository {
   /// fits. Throws [PoolJoinException] when the pool is unknown, already full,
   /// already has the farmer, or [quantityKg] is not positive.
   Future<Pool> join(String poolId, {required int quantityKg});
+
+  /// Starts a pool of [crop] in the farmer's own village with the farmer's
+  /// [quantityKg] as its first lot, and returns it. Throws
+  /// [PoolJoinException] when [quantityKg] is not positive.
+  Future<Pool> create(Crop crop, {required int quantityKg});
 }
 
 // Sample data for the demo. The names, villages and offers are not real.
@@ -145,7 +190,8 @@ PoolMember _member(String id, int kg, String en, String hi) => PoolMember(
 );
 
 /// Five pools: three still filling, one that a single lot of 200 kg fills, and
-/// one already full.
+/// one already full. Bheden is the farmer's own village; the others are
+/// nearby.
 List<Pool> _seedPools() => [
   Pool(
     id: 'paddy-bheden',
@@ -156,6 +202,8 @@ List<Pool> _seedPools() => [
     },
     targetKg: 10000,
     offerPaisePerKg: 2150,
+    mandiPaisePerKg: 2010,
+    buyerCount: 3,
     members: [
       _member('ramesh', 1800, 'Ramesh Sahu', 'रमेश साहू'),
       _member('sunita', 1200, 'Sunita Bhoi', 'सुनीता भोई'),
@@ -173,6 +221,9 @@ List<Pool> _seedPools() => [
     },
     targetKg: 8000,
     offerPaisePerKg: 1900,
+    mandiPaisePerKg: 1820,
+    buyerCount: 2,
+    distanceKm: 12,
     members: [
       _member('pramod', 1400, 'Pramod Behera', 'प्रमोद बेहरा'),
       _member('gita', 900, 'Gita Naik', 'गीता नाइक'),
@@ -189,6 +240,7 @@ List<Pool> _seedPools() => [
       AppLanguage.hindi: 'बिजेपुर',
     },
     targetKg: 6000,
+    distanceKm: 9,
     members: [
       _member('harihar', 800, 'Harihar Panda', 'हरिहर पंडा'),
       _member('rina', 600, 'Rina Meher', 'रीना मेहर'),
@@ -205,6 +257,9 @@ List<Pool> _seedPools() => [
     },
     targetKg: 10000,
     offerPaisePerKg: 2140,
+    mandiPaisePerKg: 2010,
+    buyerCount: 2,
+    distanceKm: 6,
     members: [
       _member('surendra', 3200, 'Surendra Barik', 'सुरेंद्र बारिक'),
       _member('kamala', 2600, 'Kamala Dash', 'कमला दास'),
@@ -221,6 +276,9 @@ List<Pool> _seedPools() => [
     },
     targetKg: 5000,
     offerPaisePerKg: 1920,
+    mandiPaisePerKg: 1850,
+    buyerCount: 1,
+    distanceKm: 15,
     members: [
       _member('pitambar', 1500, 'Pitambar Das', 'पीतांबर दास'),
       _member('basanti', 1200, 'Basanti Nag', 'बसंती नाग'),
@@ -235,6 +293,16 @@ class ScriptedPoolRepository implements PoolRepository {
   ScriptedPoolRepository({List<Pool>? pools}) : _pools = pools ?? _seedPools();
 
   final List<Pool> _pools;
+  int _created = 0;
+
+  /// The farmer's own village, where a new pool starts.
+  static const _home = {
+    AppLanguage.english: 'Bheden',
+    AppLanguage.hindi: 'भेडेन',
+  };
+
+  /// A new pool fills one truck, the same as the seeded paddy pools.
+  static const newPoolTargetKg = 10000;
 
   @override
   Future<List<Pool>> pools() => Future.value(List.unmodifiable(_pools));
@@ -257,6 +325,27 @@ class ScriptedPoolRepository implements PoolRepository {
     );
     _pools[index] = updated;
     return Future.value(updated);
+  }
+
+  @override
+  Future<Pool> create(Crop crop, {required int quantityKg}) {
+    if (quantityKg <= 0) return _refuse(PoolJoinFailure.invalidQuantity);
+    _created++;
+    final pool = Pool(
+      id: 'new-${crop.name}-$_created',
+      crop: crop,
+      villageNames: _home,
+      targetKg: newPoolTargetKg,
+      members: [
+        PoolMember(
+          id: _you,
+          quantityKg: quantityKg.clamp(1, newPoolTargetKg),
+          isYou: true,
+        ),
+      ],
+    );
+    _pools.insert(0, pool);
+    return Future.value(pool);
   }
 
   Future<Pool> _refuse(PoolJoinFailure failure) =>

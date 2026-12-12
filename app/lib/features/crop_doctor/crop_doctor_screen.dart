@@ -10,6 +10,9 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import 'crop_doctor_controller.dart';
 import 'diagnosis_repository.dart';
+import '../../shared/widgets/app_nav_bar.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// Crop Doctor: take or choose a photo of a sick leaf and get a diagnosis with
 /// what to spray. Demo mode: every photo gets the same sample result.
@@ -75,8 +78,13 @@ class CropDoctorScreen extends ConsumerWidget {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.cropDoctorTitle)),
-      body: ListView(
+      appBar: const BrandAppBar(),
+      bottomNavigationBar: const AppNavBar(current: AppTab.doctor),
+      body: BandedList(
+        band: TitleBand(
+          title: l10n.cropDoctorTitle,
+          subtitle: l10n.cropDoctorSubtitle,
+        ),
         // The list sets its own padding, so it adds the navigation bar's height
         // itself, or the last button ends up under the bar.
         padding: EdgeInsets.fromLTRB(
@@ -143,8 +151,8 @@ class _FramingGuide extends StatelessWidget {
               aspectRatio: 4 / 3,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  color: AppColors.sageSoft,
+                  borderRadius: BorderRadius.circular(AppRadius.hero),
                   border: Border.all(color: AppColors.primary, width: 3),
                 ),
                 child: const Center(
@@ -283,33 +291,72 @@ class _Result extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            _diseaseName(l10n, diagnosis.disease),
-            style: text.headlineSmall,
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.sage,
+            borderRadius: BorderRadius.circular(AppRadius.hero),
+            border: Border.all(color: AppColors.primary, width: 1.5),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ExcludeSemantics(
+                  child: CircleAvatar(
+                    radius: 24,
+                    backgroundColor: AppColors.surface,
+                    child: Icon(Icons.eco, color: AppColors.primary),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.cropDoctorResultLabel,
+                        style: text.bodySmall?.copyWith(
+                          color: AppColors.inkSecondary,
+                        ),
+                      ),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          _diseaseName(l10n, diagnosis.disease),
+                          style: text.headlineSmall,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                            vertical: AppSpacing.sm,
+                          ),
+                          child: Text(
+                            l10n.cropDoctorConfidence(
+                              diagnosis.confidencePercent,
+                            ),
+                            style: text.labelLarge?.copyWith(
+                              color: AppColors.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Text(
-                l10n.cropDoctorConfidence(diagnosis.confidencePercent),
-                style: text.labelLarge?.copyWith(color: AppColors.onPrimary),
-              ),
-            ),
-          ),
-        ),
+        Text(l10n.cropDoctorDemoNote, style: text.bodySmall),
         const SizedBox(height: AppSpacing.lg),
         Semantics(
           header: true,
@@ -317,14 +364,17 @@ class _Result extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         _Step(
-          number: 1,
+          icon: Icons.water_drop_outlined,
           text: l10n.cropDoctorSprayStep(
             _productName(l10n, treatment.product),
             treatment.mlPerLitre,
           ),
         ),
-        _Step(number: 2, text: l10n.cropDoctorSprayTiming),
-        _Step(number: 3, text: l10n.cropDoctorConfirmKvk),
+        _Step(icon: Icons.schedule, text: l10n.cropDoctorSprayTiming),
+        _Step(
+          icon: Icons.verified_user_outlined,
+          text: l10n.cropDoctorConfirmKvk,
+        ),
         const SizedBox(height: AppSpacing.md),
         _Card(
           children: [
@@ -365,11 +415,12 @@ class _Result extends ConsumerWidget {
   }
 }
 
-/// One numbered line of the advice list.
+/// One recommended action: an icon in a white circle beside the advice, on a
+/// soft sage tile.
 class _Step extends StatelessWidget {
-  const _Step({required this.number, required this.text});
+  const _Step({required this.icon, required this.text});
 
-  final int number;
+  final IconData icon;
   final String text;
 
   @override
@@ -377,22 +428,28 @@ class _Step extends StatelessWidget {
     final style = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ExcludeSemantics(
-            child: CircleAvatar(
-              radius: 14,
-              backgroundColor: AppColors.secondary,
-              child: Text(
-                '$number',
-                style: style.labelLarge?.copyWith(color: AppColors.onPrimary),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.sageSoft,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ExcludeSemantics(
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundColor: AppColors.surface,
+                  child: Icon(icon, color: AppColors.primary),
+                ),
               ),
-            ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(child: Text(text, style: style.bodyLarge)),
+            ],
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(text, style: style.bodyLarge)),
-        ],
+        ),
       ),
     );
   }
@@ -408,8 +465,8 @@ class _Card extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(AppRadius.hero),
+        border: Border.all(color: AppColors.sage, width: 1.5),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),

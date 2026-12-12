@@ -865,6 +865,827 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which crop should I grow in my soil? My soil suits {crop}.'**
   String soilAdvisorAskTopCrop(String crop);
+
+  /// Bottom navigation: Home tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Bottom navigation: Sell Smart tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get navSell;
+
+  /// Bottom navigation: Village Pool tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Village'**
+  String get navVillage;
+
+  /// Bottom navigation: Crop Doctor tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get navDoctor;
+
+  /// Tooltip and screen-reader label of the language button in the app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get languageChange;
+
+  /// Alerts screen title and the bell button's label.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alertsTitle;
+
+  /// Govt schemes screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheme Finder'**
+  String get schemesTitle;
+
+  /// Home title when no name is known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste'**
+  String get homeGreeting;
+
+  /// Home title with the farmer's name from the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste, {name}'**
+  String homeGreetingName(String name);
+
+  /// Home subtitle: today's weather. Sample value in demo mode.
+  ///
+  /// In en, this message translates to:
+  /// **'28°C, sunny · Bargarh'**
+  String get homeWeather;
+
+  /// Title of the price banner on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s price · {crop}'**
+  String homeBestPrice(String crop);
+
+  /// Price per quintal in the Home banner.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / qtl'**
+  String homePriceAmount(String price);
+
+  /// Caption under the Home price: where, and the verdict.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi} mandi · {verdict}'**
+  String homePriceCaption(String mandi, String verdict);
+
+  /// Screen-reader sentence for the Home price banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s price for {crop}: {price} rupees per quintal at {mandi} mandi. {verdict}. Opens Sell Smart.'**
+  String homePriceSemantics(
+    String crop,
+    String price,
+    String mandi,
+    String verdict,
+  );
+
+  /// Title of the voice card on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything by voice'**
+  String get homeAskTitle;
+
+  /// Line under the voice card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic and speak in your language'**
+  String get homeAskSubtitle;
+
+  /// Screen-reader label of the big mic on Home; opens the voice chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get homeAskButton;
+
+  /// Heading above the tile grid on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get homeServices;
+
+  /// Home tile: Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell Smart'**
+  String get tileSellSmart;
+
+  /// Home tile: Village Pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Village Pool'**
+  String get tileVillagePool;
+
+  /// Home tile: Crop Doctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Doctor'**
+  String get tileCropDoctor;
+
+  /// Home tile: Soil and Crop Advisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Advisor'**
+  String get tileSoilAdvisor;
+
+  /// Home tile: government scheme finder.
+  ///
+  /// In en, this message translates to:
+  /// **'Govt Schemes'**
+  String get tileSchemes;
+
+  /// Line under the voice chat title.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or type your question'**
+  String get chatSubtitle;
+
+  /// Line under the Sell Smart title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the best price for your crop'**
+  String get sellSmartSubtitle;
+
+  /// Line under the Village Pool title.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a pool with nearby farmers'**
+  String get poolSubtitle;
+
+  /// Line under the Crop Doctor title.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify crop problems and get solutions'**
+  String get cropDoctorSubtitle;
+
+  /// Line under the Soil and Crop Advisor title.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops that suit your soil this season'**
+  String get soilAdvisorSubtitle;
+
+  /// Title of the green banner at the top of Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price after transport'**
+  String get sellBestNetTitle;
+
+  /// Caption under the best net price.
+  ///
+  /// In en, this message translates to:
+  /// **'At {mandi} mandi, {km} km away'**
+  String sellBestNetCaption(String mandi, int km);
+
+  /// Screen reader sentence for the Sell Smart banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price after transport: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
+  String sellBestNetSemantics(String price, String mandi, int km);
+
+  /// Line under the Alerts title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather and price news for your farm'**
+  String get alertsSubtitle;
+
+  /// Alerts filter: show every alert.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get alertsFilterAll;
+
+  /// Alerts filter and label: weather alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get alertsFilterWeather;
+
+  /// Alerts filter and label: price alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get alertsFilterPrice;
+
+  /// When an alert came, in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String alertsHoursAgo(int count);
+
+  /// When an alert came, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Yesterday} other{{count} days ago}}'**
+  String alertsDaysAgo(int count);
+
+  /// Button on a price alert that opens Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'See prices'**
+  String get alertsOpenSellSmart;
+
+  /// Demo weather alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy rain likely tomorrow'**
+  String get alertRainTitle;
+
+  /// Demo weather alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep harvested paddy covered and put off spraying.'**
+  String get alertRainBody;
+
+  /// Demo price alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Paddy price is steady'**
+  String get alertPaddyTitle;
+
+  /// Demo price alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'A good week to sell. See which mandi pays most after transport.'**
+  String get alertPaddyBody;
+
+  /// Demo weather alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot afternoons this week'**
+  String get alertHeatTitle;
+
+  /// Demo weather alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'Water your crops early in the morning or in the evening.'**
+  String get alertHeatBody;
+
+  /// Demo price alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat price is falling'**
+  String get alertWheatTitle;
+
+  /// Demo price alert text.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can store it, waiting may pay more. Check the trend first.'**
+  String get alertWheatBody;
+
+  /// Screen reader sentence for one alert.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} alert, {time}. {title}. {body}'**
+  String alertSemantics(String kind, String time, String title, String body);
+
+  /// Line under the Scheme Finder title.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer three questions to see schemes for you'**
+  String get schemesSubtitle;
+
+  /// Progress through the questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {step} of {total}'**
+  String schemesStep(int step, int total);
+
+  /// Scheme Finder question 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Is farmland registered in your name?'**
+  String get schemesQuestionLand;
+
+  /// Scheme Finder question 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you growing a crop this season?'**
+  String get schemesQuestionCrop;
+
+  /// Scheme Finder question 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you already have a Kisan Credit Card?'**
+  String get schemesQuestionKcc;
+
+  /// Answer button.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get schemesYes;
+
+  /// Answer button.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get schemesNo;
+
+  /// Button to go back one question.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous question'**
+  String get schemesBack;
+
+  /// Heading over the matched schemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Schemes you may get'**
+  String get schemesResultTitle;
+
+  /// Note under the results.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.'**
+  String get schemesResultHint;
+
+  /// Button to answer the questions again.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get schemesStartAgain;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'PM-KISAN'**
+  String get schemePmKisanName;
+
+  /// PM-KISAN benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'₹6,000 a year, paid in three parts to your bank account.'**
+  String get schemePmKisanBenefit;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop insurance (PMFBY)'**
+  String get schemePmfbyName;
+
+  /// PMFBY benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers crop loss from drought, flood, pests and disease. Low premium.'**
+  String get schemePmfbyBenefit;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Kisan Credit Card'**
+  String get schemeKccName;
+
+  /// KCC benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm loans at low interest. Apply at your bank.'**
+  String get schemeKccBenefit;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Health Card'**
+  String get schemeSoilCardName;
+
+  /// Soil Health Card benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free soil test with advice on fertiliser for your field.'**
+  String get schemeSoilCardBenefit;
+
+  /// Onboarding page 1 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Just speak'**
+  String get welcomeSpeakTitle;
+
+  /// Onboarding page 1 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about prices, crops and schemes in your own language.'**
+  String get welcomeSpeakBody;
+
+  /// Onboarding page 2 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell at the best price'**
+  String get welcomeSellTitle;
+
+  /// Onboarding page 2 text.
+  ///
+  /// In en, this message translates to:
+  /// **'See which mandi pays you most after transport.'**
+  String get welcomeSellBody;
+
+  /// Onboarding page 3 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow together'**
+  String get welcomePoolTitle;
+
+  /// Onboarding page 3 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool your harvest with neighbours to get a better price.'**
+  String get welcomePoolBody;
+
+  /// Screen reader text for the onboarding dots.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String welcomePage(int page, int total);
+
+  /// Onboarding next button.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get welcomeNext;
+
+  /// Onboarding skip button.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// Last onboarding page button.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeStart;
+
+  /// Sign in screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// Line under the sign in title.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a code to your phone'**
+  String get signInSubtitle;
+
+  /// Phone number field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get signInPhoneLabel;
+
+  /// Shown when the phone number is not 10 digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number'**
+  String get signInPhoneError;
+
+  /// Button that sends the one-time code.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get signInSendCode;
+
+  /// Code field label.
+  ///
+  /// In en, this message translates to:
+  /// **'4-digit code'**
+  String get signInCodeLabel;
+
+  /// Shown after the code is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to +91 {phone}'**
+  String signInCodeSent(String phone);
+
+  /// Tells the demo user the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: no message is sent. Enter 1234.'**
+  String get signInDemoHint;
+
+  /// Button that checks the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get signInVerify;
+
+  /// Shown when the code is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong. Enter 1234.'**
+  String get signInCodeError;
+
+  /// Button to go back to the phone field.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get signInChangeNumber;
+
+  /// Skips sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as guest'**
+  String get signInGuest;
+
+  /// Profile setup title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm'**
+  String get profileTitle;
+
+  /// Line under the profile title.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps us give advice for your farm'**
+  String get profileSubtitle;
+
+  /// Name field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get profileName;
+
+  /// Shown when the name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get profileNameError;
+
+  /// Village field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Village'**
+  String get profileVillage;
+
+  /// District field label.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get profileDistrict;
+
+  /// Land size field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Land in acres'**
+  String get profileLand;
+
+  /// Heading over the crop choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Main crops'**
+  String get profileCrops;
+
+  /// Saves the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// Skips the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get profileSkip;
+
+  /// Settings screen title and the Home button's tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Line under the Settings title.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, profile and app details'**
+  String get settingsSubtitle;
+
+  /// Settings row that changes the language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Settings row that opens the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm profile'**
+  String get settingsProfile;
+
+  /// Shown when there is no profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled in yet'**
+  String get settingsProfileEmpty;
+
+  /// Settings row for the sign-in state.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// Shown when the user did not sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get settingsGuest;
+
+  /// Settings button that opens sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get settingsSignIn;
+
+  /// Settings button that signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// Settings row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode'**
+  String get settingsDemoTitle;
+
+  /// Explains demo mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices, answers and voice clips are sample data for this demo.'**
+  String get settingsDemoBody;
+
+  /// Settings row title.
+  ///
+  /// In en, this message translates to:
+  /// **'About BhoomiIQ'**
+  String get settingsAboutTitle;
+
+  /// One line about the app.
+  ///
+  /// In en, this message translates to:
+  /// **'A voice-first helper for small farmers.'**
+  String get settingsAboutBody;
+
+  /// Village Pool tab: pools in the farmer's own village.
+  ///
+  /// In en, this message translates to:
+  /// **'My village'**
+  String get poolTabMine;
+
+  /// Village Pool tab: pools in nearby villages.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get poolTabNearby;
+
+  /// Shown on the My village tab when it has no pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No pool in your village yet. Start one below.'**
+  String get poolMineEmpty;
+
+  /// Shown on the Nearby tab when it has no pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No pools nearby right now.'**
+  String get poolNearbyEmpty;
+
+  /// How far a nearby pool's village is.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String poolDistance(int km);
+
+  /// How many farmers are in a pool.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 farmer} other{{count} farmers}}'**
+  String poolFarmerCount(int count);
+
+  /// Label: the whole truck's sale at the buyer's offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected sale'**
+  String get poolExpectedSale;
+
+  /// Label: how much more the pool pays than the mandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Better price'**
+  String get poolBetterPrice;
+
+  /// How much more a kilogram fetches in the pool. amount is like ₹1.40.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per kg more than the mandi'**
+  String poolBetterPriceValue(String amount);
+
+  /// Label: how many buyers are interested.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers'**
+  String get poolBuyers;
+
+  /// How many buyers have shown interest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 buyer interested} other{{count} buyers interested}}'**
+  String poolBuyerCount(int count);
+
+  /// Button: opens the pool detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'View pool details'**
+  String get poolViewDetails;
+
+  /// Button: starts a new pool in the farmer's village.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new lot'**
+  String get poolCreate;
+
+  /// Title of the sheet that starts a new pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a pool in your village'**
+  String get poolCreateTitle;
+
+  /// Explains what starting a pool does.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a crop. Your {kg} kg is the first lot, and neighbours can join it.'**
+  String poolCreateHint(int kg);
+
+  /// Button: creates the pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Start pool'**
+  String get poolCreateStart;
+
+  /// Shown after a pool is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} pool has started.'**
+  String poolCreatedSnack(String crop);
+
+  /// Shown when creating a pool fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the pool. Please try again.'**
+  String get poolCreateFailed;
+
+  /// Says the Village Pool data is not real.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: the pools, buyers and prices are sample data.'**
+  String get poolDemoNote;
+
+  /// Label above the disease name on the Crop Doctor result.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely problem'**
+  String get cropDoctorResultLabel;
+
+  /// Says the Crop Doctor result is a scripted sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: every photo gets this sample result.'**
+  String get cropDoctorDemoNote;
+
+  /// Subtitle under the language screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language you want to speak and read in'**
+  String get languageSubtitle;
+
+  /// How much the price rose over the chart range. amount is like ₹54, percent like 2.7.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {amount} ({percent}%) in {days} days'**
+  String chartChangeUp(String amount, String percent, int days);
+
+  /// How much the price fell over the chart range. amount is like ₹134, percent like 6.7.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {amount} ({percent}%) in {days} days'**
+  String chartChangeDown(String amount, String percent, int days);
+
+  /// The price is the same as at the start of the chart range.
+  ///
+  /// In en, this message translates to:
+  /// **'No change in {days} days'**
+  String chartChangeFlat(int days);
 }
 
 class _AppLocalizationsDelegate

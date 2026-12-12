@@ -5,12 +5,16 @@ import '../../features/alerts/alerts_screen.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/crop_doctor/crop_doctor_screen.dart';
 import '../../features/language/language_screen.dart';
+import '../../features/profile/profile_screen.dart';
 import '../../features/schemes/schemes_screen.dart';
+import '../../features/settings/settings_screen.dart';
+import '../../features/sign_in/sign_in_screen.dart';
 import '../../features/sell_smart/mandi_repository.dart' show Crop;
 import '../../features/sell_smart/sell_smart_screen.dart';
 import '../../features/soil_advisor/soil_advisor_screen.dart';
 import '../../features/village_pool/pool_detail_screen.dart';
 import '../../features/village_pool/village_pool_screen.dart';
+import '../../features/welcome/welcome_screen.dart';
 import '../../shared/widgets/home_screen.dart';
 import '../app_language.dart';
 
@@ -40,6 +44,10 @@ class AppRoutes {
   static const soilAdvisor = '/soil-advisor';
   static const schemes = '/schemes';
   static const alerts = '/alerts';
+  static const welcome = '/welcome';
+  static const signIn = '/sign-in';
+  static const profile = '/profile';
+  static const settings = '/settings';
 }
 
 /// The app router. A provider rather than a global so every test and every
@@ -105,6 +113,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.alerts,
         builder: (context, state) => const AlertsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.signIn,
+        builder: (context, state) => const SignInScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );

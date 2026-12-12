@@ -1,106 +1,287 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/app_language.dart';
+import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
+import '../../core/theme/tokens.dart';
+import '../../features/chat/chat_controller.dart';
+import '../../features/sell_smart/mandi_repository.dart';
+import '../../l10n/app_localizations.dart';
+import 'app_nav_bar.dart';
+import 'brand_app_bar.dart';
 import 'feature_tile.dart';
+import 'hero_banner.dart';
+import 'title_band.dart';
+import 'verdict_card.dart';
 
-const double _padding = 16;
-const double _gap = 16;
+/// Keys for Home's controls, so tests reach them in any language.
+abstract final class HomeKeys {
+  static const mic = Key('home-mic');
+  static const price = Key('home-price');
+  static const sellSmart = Key('tile-sell-smart');
+  static const villagePool = Key('tile-village-pool');
+  static const cropDoctor = Key('tile-crop-doctor');
+  static const soilAdvisor = Key('tile-soil-advisor');
+  static const schemes = Key('tile-schemes');
+  static const alerts = Key('tile-alerts');
+}
 
-/// Height of the Ask button and the space around it.
-const double _askButtonClearance = 72;
+/// Above this text scale the tile grid drops from three columns to two.
+const double _twoColumnScale = 1.3;
 
-/// App home: entry point for the voice chat assistant plus the five
-/// core farmer-facing tools, laid out as tiles.
-class HomeScreen extends StatelessWidget {
+/// App home, top to bottom: greeting and weather, today's price (shown with
+/// no tap, design decision 1A), the voice card with the mic and three example
+/// questions, then the six service tiles.
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final name = ref.watch(farmerProfileProvider)?.name;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('BhoomiIQ'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_outlined),
-            tooltip: 'Alerts',
-            onPressed: () => context.push(AppRoutes.alerts),
+      appBar: const BrandAppBar(showSettings: true),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        children: [
+          TitleBand(
+            title: name == null || name.isEmpty
+                ? l10n.homeGreeting
+                : l10n.homeGreetingName(name),
+            subtitle: l10n.homeWeather,
+          ),
+          const _PriceBanner(),
+          const _VoiceCard(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.lg,
+              AppSpacing.md,
+              AppSpacing.sm,
+            ),
+            child: Semantics(
+              header: true,
+              child: Text(
+                l10n.homeServices,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          ),
+          const _ServiceGrid(),
+        ],
+      ),
+      bottomNavigationBar: const AppNavBar(current: AppTab.home),
+    );
+  }
+}
+
+/// Today's paddy price at the district mandi, with the verdict. Hidden while
+/// loading (the data is local) and if it fails; Sell Smart shows the details.
+class _PriceBanner extends ConsumerWidget {
+  const _PriceBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final market = ref.watch(cropMarketProvider(Crop.paddy)).valueOrNull;
+    if (market == null || market.history.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final l10n = AppLocalizations.of(context);
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    final crop = market.crop.label(l10n);
+    final price = market.history.last;
+    final mandi = market.referenceMandi.name(language);
+    final verdict = sellVerdict(market.history);
+    final word = verdict == null
+        ? ''
+        : verdict.action == VerdictAction.sellNow
+        ? l10n.verdictSellNow
+        : l10n.verdictHold;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        0,
+      ),
+      child: HeroBanner(
+        key: HomeKeys.price,
+        icon: Icons.grass,
+        title: l10n.homeBestPrice(crop),
+        amount: l10n.homePriceAmount(formatRupees(l10n, price)),
+        caption: word.isEmpty ? null : l10n.homePriceCaption(mandi, word),
+        semanticsLabel: l10n.homePriceSemantics(
+          crop,
+          formatRupees(l10n, price, symbol: false),
+          mandi,
+          word,
+        ),
+        onTap: () => context.push(AppRoutes.sellSmartFor(market.crop)),
+      ),
+    );
+  }
+}
+
+class _VoiceCard extends ConsumerWidget {
+  const _VoiceCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    final examples = ref
+        .read(voiceAssistantProvider)
+        .exampleQuestions(language)
+        .take(3);
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        0,
+      ),
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.sageSoft,
+        borderRadius: BorderRadius.circular(AppRadius.hero),
+        border: Border.all(color: AppColors.sage),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.homeAskTitle, style: text.titleLarge),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(l10n.homeAskSubtitle, style: text.bodySmall),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Semantics(
+                button: true,
+                label: l10n.homeAskButton,
+                excludeSemantics: true,
+                child: SizedBox.square(
+                  dimension: 72,
+                  child: FilledButton(
+                    key: HomeKeys.mic,
+                    onPressed: () => context.push(AppRoutes.chat),
+                    style: FilledButton.styleFrom(
+                      shape: const CircleBorder(),
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size.square(72),
+                      elevation: AppElevation.high,
+                      shadowColor: AppColors.shadow,
+                    ),
+                    child: const Icon(Icons.mic, size: 32),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final question in examples)
+                ActionChip(
+                  label: Text(question),
+                  onPressed: () => context.push(AppRoutes.chatWith(question)),
+                ),
+            ],
           ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final tiles = [
-            FeatureTile(
-              icon: Icons.sell_outlined,
-              label: 'Sell Smart',
-              onTap: () => context.push(AppRoutes.sellSmart),
-            ),
-            FeatureTile(
-              icon: Icons.groups_outlined,
-              label: 'Village Pool',
-              onTap: () => context.push(AppRoutes.villagePool),
-            ),
-            FeatureTile(
-              icon: Icons.local_hospital_outlined,
-              label: 'Crop Doctor',
-              onTap: () => context.push(AppRoutes.cropDoctor),
-            ),
-            FeatureTile(
-              icon: Icons.terrain_outlined,
-              label: 'Soil Advisor',
-              onTap: () => context.push(AppRoutes.soilAdvisor),
-            ),
-            FeatureTile(
-              icon: Icons.policy_outlined,
-              label: 'Govt Schemes',
-              onTap: () => context.push(AppRoutes.schemes),
-            ),
-          ];
-          // A tile is square at normal text size. Each row is as tall as its
-          // tallest tile, so larger text makes the row taller instead of
-          // overflowing a fixed cell.
-          final side = (constraints.maxWidth - _padding * 2 - _gap) / 2;
-          return ListView(
-            // Room under the last row for the Ask button, so it can be
-            // scrolled clear of it.
-            padding: EdgeInsets.fromLTRB(
-              _padding,
-              _padding,
-              _padding,
-              _padding +
-                  _askButtonClearance +
-                  MediaQuery.paddingOf(context).bottom,
-            ),
-            children: [
-              for (var i = 0; i < tiles.length; i += 2) ...[
-                if (i > 0) const SizedBox(height: _gap),
-                ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: side),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(child: tiles[i]),
-                        const SizedBox(width: _gap),
-                        Expanded(
-                          child: i + 1 < tiles.length
-                              ? tiles[i + 1]
-                              : const SizedBox.shrink(),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          );
-        },
+    );
+  }
+}
+
+class _ServiceGrid extends StatelessWidget {
+  const _ServiceGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tiles = [
+      FeatureTile(
+        key: HomeKeys.sellSmart,
+        icon: Icons.sell_outlined,
+        label: l10n.tileSellSmart,
+        onTap: () => context.push(AppRoutes.sellSmart),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push(AppRoutes.chat),
-        icon: const Icon(Icons.mic),
-        label: const Text('Ask BhoomiIQ'),
+      FeatureTile(
+        key: HomeKeys.villagePool,
+        icon: Icons.groups_outlined,
+        label: l10n.tileVillagePool,
+        onTap: () => context.push(AppRoutes.villagePool),
+      ),
+      FeatureTile(
+        key: HomeKeys.cropDoctor,
+        icon: Icons.eco_outlined,
+        label: l10n.tileCropDoctor,
+        onTap: () => context.push(AppRoutes.cropDoctor),
+      ),
+      FeatureTile(
+        key: HomeKeys.soilAdvisor,
+        icon: Icons.terrain_outlined,
+        label: l10n.tileSoilAdvisor,
+        onTap: () => context.push(AppRoutes.soilAdvisor),
+      ),
+      FeatureTile(
+        key: HomeKeys.schemes,
+        icon: Icons.account_balance_outlined,
+        label: l10n.tileSchemes,
+        onTap: () => context.push(AppRoutes.schemes),
+      ),
+      FeatureTile(
+        key: HomeKeys.alerts,
+        icon: Icons.notifications_outlined,
+        label: l10n.alertsTitle,
+        onTap: () => context.push(AppRoutes.alerts),
+      ),
+    ];
+    final columns = MediaQuery.textScalerOf(context).scale(1) > _twoColumnScale
+        ? 2
+        : 3;
+
+    // Each row is as tall as its tallest tile, so a long label makes the row
+    // taller instead of overflowing a fixed cell.
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Column(
+        children: [
+          for (var i = 0; i < tiles.length; i += columns) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.sm),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var c = 0; c < columns; c++) ...[
+                    if (c > 0) const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: i + c < tiles.length
+                          ? tiles[i + c]
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

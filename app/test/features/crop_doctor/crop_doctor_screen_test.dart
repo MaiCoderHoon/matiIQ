@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
+import '../../helpers/screen.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -66,7 +67,7 @@ Future<_Env> _pump(
 }
 
 Future<void> _takePhoto(WidgetTester tester, AppLanguage language) async {
-  await tester.tap(find.text(_l10n(language).cropDoctorTakePhoto));
+  await tapVisible(tester, find.text(_l10n(language).cropDoctorTakePhoto));
   await tester.pumpAndSettle();
 }
 
@@ -119,7 +120,8 @@ void main() {
     testWidgets('the gallery button asks for the gallery', (tester) async {
       final env = await _pump(tester);
 
-      await tester.tap(
+      await tapVisible(
+        tester,
         find.text(_l10n(AppLanguage.english).cropDoctorChooseGallery),
       );
       await tester.pumpAndSettle();
@@ -137,15 +139,15 @@ void main() {
           env.repository.hold = true;
           final l10n = _l10n(language);
 
-          await tester.tap(find.text(l10n.cropDoctorTakePhoto));
+          await tapVisible(tester, find.text(l10n.cropDoctorTakePhoto));
           await tester.pump();
           await tester.pump();
 
           expect(find.text(l10n.cropDoctorAnalysing), findsOneWidget);
           expect(find.byType(Image), findsOneWidget);
           expect(find.byType(CircularProgressIndicator), findsOneWidget);
-          expect(find.byType(FilledButton), findsNothing);
-          expect(find.byType(OutlinedButton), findsNothing);
+          expect(inBody(find.byType(FilledButton)), findsNothing);
+          expect(inBody(find.byType(OutlinedButton)), findsNothing);
 
           env.repository.release();
           await tester.pumpAndSettle();
@@ -168,6 +170,8 @@ void main() {
 
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
           expect(find.text(l10n.cropDoctorConfidence(87)), findsOneWidget);
+          expect(find.text(l10n.cropDoctorResultLabel), findsOneWidget);
+          expect(find.text(l10n.cropDoctorDemoNote), findsOneWidget);
           expect(find.text(l10n.cropDoctorWhatToDo), findsOneWidget);
           expect(
             find.text(
@@ -239,7 +243,7 @@ void main() {
       final l10n = _l10n(AppLanguage.english);
       await _takePhoto(tester, AppLanguage.english);
 
-      await tester.tap(find.text(l10n.cropDoctorCheckAnother));
+      await tapVisible(tester, find.text(l10n.cropDoctorCheckAnother));
       await tester.pumpAndSettle();
 
       expect(find.text(l10n.cropDoctorGuideTitle), findsOneWidget);
@@ -255,7 +259,7 @@ void main() {
       final l10n = _l10n(AppLanguage.english);
       await _takePhoto(tester, AppLanguage.english);
 
-      await tester.tap(find.text(l10n.cropDoctorCallKvk));
+      await tapVisible(tester, find.text(l10n.cropDoctorCallKvk));
       await tester.pumpAndSettle();
 
       expect(env.launcher.dialed, ['01234-567890']);
@@ -271,7 +275,7 @@ void main() {
           final l10n = _l10n(language);
           await _takePhoto(tester, language);
 
-          await tester.tap(find.text(l10n.cropDoctorCallKvk));
+          await tapVisible(tester, find.text(l10n.cropDoctorCallKvk));
           await tester.pumpAndSettle();
 
           expect(
@@ -300,7 +304,7 @@ void main() {
 
           // The gallery still works after the camera failed.
           env.picker.fail = false;
-          await tester.tap(find.text(l10n.cropDoctorChooseGallery));
+          await tapVisible(tester, find.text(l10n.cropDoctorChooseGallery));
           await tester.pumpAndSettle();
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
           expect(find.text(l10n.cropDoctorError), findsNothing);
@@ -323,7 +327,7 @@ void main() {
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsNothing);
 
           env.repository.fail = false;
-          await tester.tap(find.text(l10n.retry));
+          await tapVisible(tester, find.text(l10n.retry));
           await tester.pumpAndSettle();
 
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
@@ -341,7 +345,7 @@ void main() {
         final l10n = _l10n(AppLanguage.english);
         await _takePhoto(tester, AppLanguage.english);
 
-        await tester.tap(find.text(l10n.cropDoctorCheckAnother));
+        await tapVisible(tester, find.text(l10n.cropDoctorCheckAnother));
         await tester.pumpAndSettle();
 
         expect(find.text(l10n.cropDoctorGuideTitle), findsOneWidget);
@@ -376,7 +380,7 @@ void main() {
             );
             expect(find.text(label), findsOneWidget, reason: label);
           }
-          await tester.tap(find.text(l10n.cropDoctorTakePhoto));
+          await tapVisible(tester, find.text(l10n.cropDoctorTakePhoto));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull, reason: 'the result');
 
@@ -399,8 +403,8 @@ void main() {
 
     testWidgets('every button is at least 56 dp tall', (tester) async {
       await _pump(tester);
-      final guideButtons = find.byWidgetPredicate(
-        (w) => w is ButtonStyleButton,
+      final guideButtons = inBody(
+        find.byWidgetPredicate((w) => w is ButtonStyleButton),
       );
       expect(guideButtons, findsNWidgets(2));
       for (final button in guideButtons.evaluate()) {
@@ -411,8 +415,8 @@ void main() {
       }
 
       await _takePhoto(tester, AppLanguage.english);
-      final resultButtons = find.byWidgetPredicate(
-        (w) => w is ButtonStyleButton,
+      final resultButtons = inBody(
+        find.byWidgetPredicate((w) => w is ButtonStyleButton),
       );
       expect(resultButtons, findsNWidgets(3));
       for (final button in resultButtons.evaluate()) {
@@ -428,41 +432,46 @@ void main() {
     const bar = 48.0;
     const phone = Size(360, 640);
 
-    testWidgets('the guide scrolls its last button clear of the navigation bar', (
-      tester,
-    ) async {
-      await _pump(tester, size: phone, bottomInset: bar);
-      final list = find.byType(Scrollable).first;
+    testWidgets(
+      'the guide scrolls its last button clear of the navigation bar',
+      (tester) async {
+        await _pump(tester, size: phone, bottomInset: bar);
+        final list = find.byType(Scrollable).first;
 
-      await tester.drag(list, const Offset(0, -2000));
-      await tester.pumpAndSettle();
+        await tester.drag(list, const Offset(0, -2000));
+        await tester.pumpAndSettle();
 
-      expect(
-        tester.getBottomLeft(find.byType(OutlinedButton)).dy,
-        lessThanOrEqualTo(phone.height - bar),
-      );
-    });
+        expect(
+          tester.getBottomLeft(inBody(find.byType(OutlinedButton))).dy,
+          lessThanOrEqualTo(phone.height - bar),
+        );
+      },
+    );
 
-    testWidgets('the result scrolls its last button clear of the navigation bar', (
-      tester,
-    ) async {
-      await _pump(tester, size: phone, bottomInset: bar);
-      final list = find.byType(Scrollable).first;
-      await tester.dragUntilVisible(
-        find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto),
-        list,
-        const Offset(0, -200),
-      );
-      await tester.tap(find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'the result scrolls its last button clear of the navigation bar',
+      (tester) async {
+        await _pump(tester, size: phone, bottomInset: bar);
+        final list = find.byType(Scrollable).first;
+        await tester.dragUntilVisible(
+          find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto),
+          list,
+          const Offset(0, -200),
+        );
+        await tapVisible(
+          tester,
+          find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.drag(list, const Offset(0, -3000));
-      await tester.pumpAndSettle();
+        await tester.drag(list, const Offset(0, -3000));
+        await tester.pumpAndSettle();
 
-      expect(
-        tester.getBottomLeft(find.byType(TextButton)).dy,
-        lessThanOrEqualTo(phone.height - bar),
-      );
-    });
+        expect(
+          tester.getBottomLeft(find.byType(TextButton)).dy,
+          lessThanOrEqualTo(phone.height - bar),
+        );
+      },
+    );
   });
 }

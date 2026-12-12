@@ -8,6 +8,8 @@ import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
 import 'pool_controller.dart';
 import 'pool_repository.dart';
 import 'village_pool_screen.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// One pool: how full the truck is, the buyer's offer and who is in it, with
 /// each farmer's share of the offer.
@@ -22,7 +24,7 @@ class PoolDetailScreen extends ConsumerWidget {
     final pools = ref.watch(poolsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.poolDetailTitle)),
+      appBar: const BrandAppBar(),
       body: pools.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => PoolMessage(
@@ -56,7 +58,8 @@ class _PoolDetail extends ConsumerWidget {
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final offer = pool.offerPaisePerKg;
 
-    return ListView(
+    return BandedList(
+      band: TitleBand(title: l10n.poolDetailTitle, art: BandArt.village),
       padding: EdgeInsets.fromLTRB(
         AppSpacing.md,
         AppSpacing.md,
@@ -90,6 +93,8 @@ class _PoolDetail extends ConsumerWidget {
             l10n.poolOfferPerKg(formatOfferPerKg(l10n, offer)),
             style: text.titleMedium,
           ),
+        const SizedBox(height: AppSpacing.sm),
+        PoolFacts(pool: pool),
         const SizedBox(height: AppSpacing.lg),
         Text(l10n.poolMembersHeading, style: text.titleMedium),
         const SizedBox(height: AppSpacing.sm),

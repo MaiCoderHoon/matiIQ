@@ -1,12 +1,17 @@
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
+import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
@@ -82,7 +87,12 @@ GoRouter _router(WidgetTester tester) => ProviderScope.containerOf(
 
 /// Opens Village Pool from the Home tile, as a farmer does.
 Future<void> _openPools(WidgetTester tester) async {
-  await tester.tap(find.text('Village Pool'));
+  await tapOnHome(tester, HomeKeys.villagePool);
+}
+
+/// Switches the list to the pools in nearby villages.
+Future<void> _showNearby(WidgetTester tester) async {
+  await tester.tap(find.byKey(PoolKeys.nearbyTab));
   await tester.pumpAndSettle();
 }
 
@@ -139,9 +149,9 @@ void main() {
 
         expect(find.text(l10n.poolTitle), findsWidgets);
         expect(find.text(l10n.poolIntro), findsOneWidget);
-        for (final title in [bheden, bijepur, attabira, bhatli]) {
-          expect(find.text(title), findsOneWidget);
-        }
+        // My village opens first, with only the farmer's own village.
+        expect(find.text(bheden), findsOneWidget);
+        expect(find.text(bijepur), findsNothing);
 
         final card = _card(bheden);
         expect(
@@ -165,11 +175,19 @@ void main() {
           ),
           findsOneWidget,
         );
+
+        await _showNearby(tester);
+        for (final title in [bijepur, attabira, bhatli]) {
+          expect(find.text(title), findsOneWidget);
+        }
+        expect(find.text(bheden), findsNothing);
+        expect(find.text(l10n.poolDistance(6)), findsOneWidget);
       });
 
       testWidgets('says so when no buyer has made an offer', (tester) async {
         await _pumpApp(tester, language: language);
         await _openPools(tester);
+        await _showNearby(tester);
 
         expect(
           find.descendant(
@@ -223,6 +241,7 @@ void main() {
       ) async {
         await _pumpApp(tester, language: language);
         await _openPools(tester);
+        await _showNearby(tester);
 
         await tester.tap(_joinButton(_card(attabira)));
         await tester.pumpAndSettle();
@@ -246,6 +265,7 @@ void main() {
       testWidgets('a full pool says so and cannot be joined', (tester) async {
         await _pumpApp(tester, language: language);
         await _openPools(tester);
+        await _showNearby(tester);
 
         final card = _card(bhatli);
         expect(
@@ -360,6 +380,7 @@ void main() {
         testWidgets('a pool with no offer shows no shares', (tester) async {
           await _pumpApp(tester, language: language);
           await _openPools(tester);
+          await _showNearby(tester);
 
           await tester.tap(find.text(bijepur));
           await tester.pumpAndSettle();
@@ -372,6 +393,7 @@ void main() {
         testWidgets('a full pool says the truck is full', (tester) async {
           await _pumpApp(tester, language: language);
           await _openPools(tester);
+          await _showNearby(tester);
 
           await tester.tap(find.text(bhatli));
           await tester.pumpAndSettle();
@@ -429,6 +451,194 @@ void main() {
 
     expect(find.text('Paddy in Bheden'), findsOneWidget);
     expect(find.text('Join pool'), findsWidgets);
+    await _showNearby(tester);
     expect(find.text('Pool full'), findsOneWidget);
+  });
+
+  for (final language in AppLanguage.values) {
+    group('${language.englishName} my village', () {
+      final l10n = _l10n(language);
+      final home = _villages[language]!['bheden']!;
+      final bheden = _title(l10n, l10n.cropPaddy, home);
+
+      // Value: protects=the hero card's sale, price gain and buyer lines; fails_when=a figure is missing, wrong or in the other language; why_new=the hero card is new; seam=none; no_claim=real buyer bids (sample data)
+      testWidgets('the hero card shows the sale, the gain and the buyers', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        await _openPools(tester);
+
+        final card = _card(bheden);
+        Finder inCard(String text) =>
+            find.descendant(of: card, matching: find.text(text));
+        // 6,400 kg at Rs 21.50 a kg.
+        expect(inCard(formatRupees(l10n, 137600)), findsOneWidget);
+        // Rs 21.50 against the mandi's Rs 20.10.
+        expect(inCard(l10n.poolBetterPriceValue('₹1.40')), findsOneWidget);
+        expect(inCard(l10n.poolBuyerCount(3)), findsOneWidget);
+        expect(inCard(l10n.poolFarmerCount(5)), findsOneWidget);
+        expect(inCard(l10n.poolViewDetails), findsOneWidget);
+        expect(find.text(l10n.poolDemoNote), findsOneWidget);
+      });
+
+      testWidgets('View pool details opens the detail', (tester) async {
+        await _pumpApp(tester, language: language);
+        await _openPools(tester);
+
+        await tester.tap(find.text(l10n.poolViewDetails));
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.poolMembersHeading), findsOneWidget);
+        expect(find.text(l10n.poolBuyerCount(3)), findsOneWidget);
+      });
+
+      // Value: protects=a farmer can start a pool for a crop with no open pool in the village; fails_when=the sheet offers a crop already pooled, the pool is not added or the farmer is not in it; why_new=create is new; seam=none; no_claim=a real backend write (in-memory)
+      testWidgets('Create a new lot starts a pool with the farmer in it', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        await _openPools(tester);
+
+        await tester.tap(find.byKey(PoolKeys.create));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.poolCreateTitle), findsOneWidget);
+        expect(find.text(l10n.poolCreateHint(200)), findsOneWidget);
+        // Bheden already has an open paddy pool, so paddy is not offered.
+        final sheet = find.byType(BottomSheet);
+        expect(
+          find.descendant(of: sheet, matching: find.text(l10n.cropPaddy)),
+          findsNothing,
+        );
+        await tester.tap(
+          find.descendant(of: sheet, matching: find.text(l10n.cropMaize)),
+        );
+        await tester.pump();
+        await tester.tap(find.byKey(PoolKeys.createStart));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(
+          find.text(l10n.poolCreatedSnack(l10n.cropMaize)),
+          findsOneWidget,
+        );
+        final card = _card(_title(l10n, l10n.cropMaize, home));
+        expect(
+          find.descendant(
+            of: card,
+            matching: find.text(l10n.poolProgress(200, 10000)),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: card, matching: find.text(l10n.poolJoinedLabel)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: card, matching: find.text(l10n.poolNoOffer)),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('the create button goes once every crop has a pool', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        await _openPools(tester);
+
+        for (var i = 0; i < 2; i++) {
+          await tester.tap(find.byKey(PoolKeys.create));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(PoolKeys.createStart));
+          await tester.pumpAndSettle();
+        }
+
+        expect(find.byKey(PoolKeys.create), findsNothing);
+      });
+
+      testWidgets('My village says so when it is empty', (tester) async {
+        await _pumpApp(
+          tester,
+          language: language,
+          repository: ScriptedPoolRepository(
+            pools: [
+              Pool(
+                id: 'far',
+                crop: Crop.wheat,
+                villageNames: const {AppLanguage.english: 'Far'},
+                targetKg: 1000,
+                distanceKm: 20,
+                members: const [PoolMember(id: 'a', quantityKg: 100)],
+              ),
+            ],
+          ),
+        );
+        await _openPools(tester);
+        expect(find.text(l10n.poolMineEmpty), findsOneWidget);
+        expect(find.byKey(PoolKeys.create), findsOneWidget);
+      });
+
+      testWidgets('Nearby says so when it is empty', (tester) async {
+        await _pumpApp(
+          tester,
+          language: language,
+          repository: ScriptedPoolRepository(
+            pools: [
+              Pool(
+                id: 'home',
+                crop: Crop.wheat,
+                villageNames: const {AppLanguage.english: 'Home'},
+                targetKg: 1000,
+                members: const [PoolMember(id: 'a', quantityKg: 100)],
+              ),
+            ],
+          ),
+        );
+        await _openPools(tester);
+        await _showNearby(tester);
+        expect(find.text(l10n.poolNearbyEmpty), findsOneWidget);
+      });
+
+      for (final scale in [1.3, 2.0]) {
+        testWidgets('the tabs and create sheet fit at ${scale}x text', (
+          tester,
+        ) async {
+          await _pumpApp(
+            tester,
+            language: language,
+            size: const Size(400, 4000),
+          );
+          await _openPools(tester);
+          _textScale.value = scale;
+          await tester.pumpAndSettle();
+          await _showNearby(tester);
+          expect(tester.takeException(), isNull);
+          await tester.tap(find.byKey(PoolKeys.mineTab));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(PoolKeys.create));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.byKey(PoolKeys.createStart), findsOneWidget);
+        });
+      }
+    });
+  }
+
+  test('initials take whole letters from the first and last words', () {
+    expect(memberInitials('Ramesh Sahu'), 'RS');
+    expect(memberInitials('Laxmi'), 'L');
+    expect(memberInitials('  Kishore  Kumar Nayak '), 'KN');
+    expect(memberInitials('रमेश साहू'), 'रसा');
+    expect(memberInitials(''), '');
+  });
+
+  testWidgets('the tabs and create button are at least 56 dp tall', (
+    tester,
+  ) async {
+    await _pumpApp(tester);
+    await _openPools(tester);
+
+    for (final key in [PoolKeys.mineTab, PoolKeys.nearbyTab, PoolKeys.create]) {
+      expect(tester.getSize(find.byKey(key)).height, greaterThanOrEqualTo(56));
+    }
   });
 }

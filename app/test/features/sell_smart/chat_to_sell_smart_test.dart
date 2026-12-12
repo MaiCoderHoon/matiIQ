@@ -8,9 +8,12 @@ import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart';
 import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
@@ -63,8 +66,7 @@ Future<void> _pumpApp(
 }
 
 Future<void> _openChat(WidgetTester tester) async {
-  await tester.tap(find.text('Ask BhoomiIQ'));
-  await tester.pumpAndSettle();
+  await tapOnHome(tester, HomeKeys.mic);
 }
 
 /// Types a question and lets the answer, its card and the scroll finish.
@@ -263,8 +265,7 @@ void main() {
 
     testWidgets('the home tile opens paddy', (tester) async {
       await _pumpApp(tester);
-      await tester.tap(find.text('Sell Smart'));
-      await tester.pumpAndSettle();
+      await tapOnHome(tester, HomeKeys.sellSmart);
 
       expect(find.byType(SellSmartScreen), findsOneWidget);
       expect(find.text(l10n.reasonSteady), findsOneWidget);

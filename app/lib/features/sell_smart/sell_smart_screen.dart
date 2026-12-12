@@ -4,12 +4,18 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../core/app_language.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
+import '../../shared/widgets/app_nav_bar.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/choice_pill.dart';
+import '../../shared/widgets/hero_banner.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// Sell Smart: should the farmer sell or hold, how the price has moved, and
 /// which nearby mandi pays the most once the cost of getting there is taken
@@ -59,9 +65,13 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     final market = ref.watch(cropMarketProvider(_crop));
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.sellSmartTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+      appBar: const BrandAppBar(),
+      bottomNavigationBar: const AppNavBar(current: AppTab.sell),
+      body: BandedList(
+        band: TitleBand(
+          title: l10n.sellSmartTitle,
+          subtitle: l10n.sellSmartSubtitle,
+        ),
         children: [
           Semantics(
             header: true,
@@ -73,7 +83,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             runSpacing: AppSpacing.sm,
             children: [
               for (final crop in Crop.values)
-                _ChoiceButton(
+                ChoicePill(
                   label: crop.label(l10n),
                   selected: crop == _crop,
                   onTap: () => setState(() => _crop = crop),
@@ -107,9 +117,28 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     final verdict = advice.verdict;
     final mandiName = market.referenceMandi.name(language);
 
+    final best = advice.ranked.firstOrNull;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (best != null) ...[
+          HeroBanner(
+            icon: Icons.storefront_outlined,
+            title: l10n.sellBestNetTitle,
+            amount: formatRupees(l10n, best.netPrice),
+            caption: l10n.sellBestNetCaption(
+              best.mandi.name(language),
+              best.mandi.distanceKm,
+            ),
+            semanticsLabel: l10n.sellBestNetSemantics(
+              formatRupees(l10n, best.netPrice, symbol: false),
+              best.mandi.name(language),
+              best.mandi.distanceKm,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
         if (verdict != null) ...[
           VerdictCard(
             crop: market.crop,
@@ -118,31 +147,37 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             verdict: verdict,
           ),
           const SizedBox(height: AppSpacing.lg),
-          Semantics(
-            header: true,
-            child: Text(l10n.chartTitle, style: text.titleLarge),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
+          _ChartCard(
             children: [
-              for (final (days, label) in [
-                (7, l10n.chartRange7),
-                (30, l10n.chartRange30),
-              ])
-                _ChoiceButton(
-                  label: label,
-                  selected: days == _days,
-                  minHeight: AppSizes.tapTarget,
-                  onTap: () => setState(() => _days = days),
-                ),
+              Semantics(
+                header: true,
+                child: Text(l10n.chartTitle, style: text.titleLarge),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final (days, label) in [
+                    (7, l10n.chartRange7),
+                    (30, l10n.chartRange30),
+                  ])
+                    ChoicePill(
+                      label: label,
+                      selected: days == _days,
+                      minHeight: AppSizes.tapTarget,
+                      onTap: () => setState(() => _days = days),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              _PriceChange(prices: _window(market.history, _days)),
+              const SizedBox(height: AppSpacing.md),
+              _PriceChart(prices: _window(market.history, _days)),
+              const SizedBox(height: AppSpacing.xs),
+              Text(l10n.chartCaption(mandiName), style: text.bodySmall),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
-          _PriceChart(prices: _window(market.history, _days)),
-          const SizedBox(height: AppSpacing.xs),
-          Text(l10n.chartCaption(mandiName), style: text.bodySmall),
         ] else
           Text(l10n.trendUnavailable, style: text.bodyLarge),
         if (advice.ranked.isNotEmpty) ...[
@@ -169,78 +204,9 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
   }
 
   /// The last [days] days plus today: `days + 1` points, or all there are.
-  static List<int> _window(List<int> history, int days) =>
-      history.length > days
+  static List<int> _window(List<int> history, int days) => history.length > days
       ? history.sublist(history.length - 1 - days)
       : history;
-}
-
-/// A crop or range button: at least [minHeight] tall, and the chosen one is
-/// filled and carries a tick, so the choice never rests on colour alone.
-class _ChoiceButton extends StatelessWidget {
-  const _ChoiceButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.minHeight = AppSizes.primaryControl,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final double minHeight;
-
-  @override
-  Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      side: BorderSide(color: selected ? AppColors.primary : AppColors.line),
-    );
-    final color = selected ? AppColors.onPrimary : AppColors.ink;
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      child: Material(
-        color: selected ? AppColors.primary : AppColors.surface,
-        shape: shape,
-        child: InkWell(
-          customBorder: shape,
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: minHeight,
-              minWidth: AppSizes.tapTarget,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (selected) ...[
-                    Icon(Icons.check, size: 20, color: color),
-                    const SizedBox(width: AppSpacing.xs),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(color: color),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// One mandi in the ranked list: rank, name, net price, and how it was worked
@@ -272,10 +238,17 @@ class _MandiRow extends StatelessWidget {
       ),
       child: ExcludeSemantics(
         child: Material(
-          color: AppColors.surface,
-          elevation: AppElevation.low,
+          // The best mandi sits on sage with a green edge; the tick and words
+          // below still say it, so colour is never the only signal.
+          color: rank == 1 ? AppColors.sageSoft : AppColors.surface,
+          elevation: rank == 1 ? AppElevation.none : AppElevation.low,
           shadowColor: AppColors.shadow,
-          borderRadius: BorderRadius.circular(AppRadius.card),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            side: rank == 1
+                ? const BorderSide(color: AppColors.primary, width: 1.5)
+                : BorderSide.none,
+          ),
           // Rank beside a column, never name and price side by side: at 200%
           // text on a small phone there is no room for both on one line.
           child: Padding(
@@ -358,6 +331,86 @@ class _MandiRow extends StatelessWidget {
 /// A line chart of daily prices. Drawn by hand so the screen needs no chart
 /// package; the min and max sit beside it as text so they scale with the
 /// user's text size.
+/// The price trend's panel: white with a sage edge and round corners.
+class _ChartCard extends StatelessWidget {
+  const _ChartCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.hero),
+        border: Border.all(color: AppColors.sage, width: 1.5),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      ),
+    );
+  }
+}
+
+/// How the price moved over the chart's range, in words with an arrow:
+/// "Up ₹54 (2.7%) in 30 days". The arrow and colour repeat what the words
+/// say, so neither is needed to read it.
+class _PriceChange extends StatelessWidget {
+  const _PriceChange({required this.prices});
+
+  final List<int> prices;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final days = prices.length - 1;
+    final change = prices.last - prices.first;
+    final percent = prices.first == 0
+        ? ''
+        : (NumberFormat.decimalPattern(l10n.localeName)
+                ..minimumFractionDigits = 0
+                ..maximumFractionDigits = 1)
+              .format(change.abs() * 100 / prices.first);
+    final amount = formatRupees(l10n, change.abs());
+    final (icon, color, label) = change > 0
+        ? (
+            Icons.trending_up,
+            AppColors.primary,
+            l10n.chartChangeUp(amount, percent, days),
+          )
+        : change < 0
+        ? (
+            Icons.trending_down,
+            AppColors.alert,
+            l10n.chartChangeDown(amount, percent, days),
+          )
+        : (
+            Icons.trending_flat,
+            AppColors.inkSecondary,
+            l10n.chartChangeFlat(days),
+          );
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ExcludeSemantics(child: Icon(icon, color: color)),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Text(
+            label,
+            style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _PriceChart extends StatelessWidget {
   const _PriceChart({required this.prices});
 
@@ -464,6 +517,23 @@ class _ChartPainter extends CustomPainter {
       final p = point(i);
       path.lineTo(p.dx, p.dy);
     }
+    // A soft green wash under the line, fading to nothing at the bottom.
+    final area = Path.from(path)
+      ..lineTo(point(prices.length - 1).dx, size.height)
+      ..lineTo(point(0).dx, size.height)
+      ..close();
+    canvas.drawPath(
+      area,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.primary.withValues(alpha: 0.22),
+            AppColors.primary.withValues(alpha: 0),
+          ],
+        ).createShader(Offset.zero & size),
+    );
     canvas.drawPath(
       path,
       Paint()

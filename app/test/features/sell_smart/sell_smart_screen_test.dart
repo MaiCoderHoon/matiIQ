@@ -130,7 +130,10 @@ void main() {
           ],
         );
         // Net price after transport, and how it was worked out.
-        expect(find.text('₹2,048'), findsOneWidget, reason: 'Bargarh 2,090 - 42');
+        // The banner on top repeats the best one, with its mandi.
+        expect(find.text(l10n.sellBestNetTitle), findsOneWidget);
+        expect(find.text(l10n.sellBestNetCaption(name, 42)), findsOneWidget);
+        expect(find.text('₹2,048'), findsNWidgets(2), reason: 'Bargarh 2,090 - 42');
         expect(find.text('₹1,956'), findsOneWidget, reason: 'Jharsuguda 2,100 - 144');
         expect(
           find.text(l10n.mandiBreakdown('₹2,090', '₹42', 42)),
@@ -182,6 +185,11 @@ void main() {
           findsOneWidget,
         );
         expect(find.text(l10n.chartStart(7)), findsOneWidget);
+        // 2,080 to 2,090: up Rs 10, about half a percent.
+        expect(
+          find.text(l10n.chartChangeUp(formatRupees(l10n, 10), '0.5', 7)),
+          findsOneWidget,
+        );
 
         await tester.tap(find.text(l10n.chartRange30));
         await tester.pumpAndSettle();
@@ -193,6 +201,11 @@ void main() {
         );
         expect(find.text(l10n.chartStart(30)), findsOneWidget);
         expect(find.text(l10n.chartStart(7)), findsNothing);
+        // 2,036 to 2,090: up Rs 54, 2.65% shown to one place.
+        expect(
+          find.text(l10n.chartChangeUp(formatRupees(l10n, 54), '2.7', 30)),
+          findsOneWidget,
+        );
         handle.dispose();
       });
 
@@ -340,6 +353,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(VerdictCard), findsOneWidget);
       expect(find.text(l10n.noPriceYet(Crop.paddy.label(l10n))), findsNothing);
+    });
+
+    // Value: protects=the trend summary says which way the price went in words; fails_when=a fall reads as a rise, or a flat price shows a change; why_new=the summary line is new; seam=none; no_claim=real market data (sample prices)
+    testWidgets('the trend line says when the price fell', (tester) async {
+      await _pump(tester);
+      await tester.tap(find.text(Crop.maize.label(l10n)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.chartRange30));
+      await tester.pumpAndSettle();
+
+      // Maize went from 1,994 to 1,860 over 30 days.
+      expect(
+        find.text(l10n.chartChangeDown(formatRupees(l10n, 134), '6.7', 30)),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.trending_down), findsOneWidget);
+    });
+
+    testWidgets('the trend line says when the price did not move', (
+      tester,
+    ) async {
+      final full = await _scripted.market(Crop.paddy);
+      final repository = _FakeRepository(
+        (crop, call) => Future.value(
+          CropMarket(
+            crop: crop,
+            referenceMandi: full.referenceMandi,
+            history: const [2000, 2010, 2020, 2030, 2040, 2030, 2010, 2000],
+            quotes: full.quotes,
+          ),
+        ),
+      );
+      await _pump(tester, repository: repository);
+
+      expect(find.text(l10n.chartChangeFlat(7)), findsOneWidget);
+      expect(find.byIcon(Icons.trending_flat), findsOneWidget);
     });
 
     testWidgets('too little history hides the verdict and chart, keeps the list',

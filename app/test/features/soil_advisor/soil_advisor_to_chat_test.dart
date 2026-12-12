@@ -10,12 +10,16 @@ import 'package:bhoomiiq/features/soil_advisor/soil_advisor_screen.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
+import '../../helpers/screen.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -73,8 +77,7 @@ void main() {
   testWidgets('the home tile opens Soil Advisor', (tester) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('Soil Advisor'));
-    await tester.pumpAndSettle();
+    await tapOnHome(tester, HomeKeys.soilAdvisor);
 
     expect(find.byType(SoilAdvisorScreen), findsOneWidget);
     expect(
@@ -92,7 +95,7 @@ void main() {
         final l10n = _l10n(language);
         await _openAdvisor(tester);
 
-        await tester.tap(find.text(l10n.soilAdvisorAskByVoice));
+        await tapVisible(tester, find.text(l10n.soilAdvisorAskByVoice));
         await tester.pumpAndSettle();
 
         expect(find.byType(ChatScreen), findsOneWidget);
@@ -111,10 +114,10 @@ void main() {
         await _pumpApp(tester, language: language);
         final l10n = _l10n(language);
         await _openAdvisor(tester);
-        await tester.tap(find.text(l10n.districtKoraput));
+        await tapVisible(tester, find.text(l10n.districtKoraput));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text(l10n.soilAdvisorAskByVoice));
+        await tapVisible(tester, find.text(l10n.soilAdvisorAskByVoice));
         await tester.pumpAndSettle();
 
         final field = tester.widget<TextField>(find.byType(TextField));
@@ -132,7 +135,7 @@ void main() {
         await _openAdvisor(tester);
         // Paddy tops Bargarh in kharif, and paddy is also a price word.
         expect(find.text(l10n.cropPaddy), findsWidgets);
-        await tester.tap(find.text(l10n.soilAdvisorAskByVoice));
+        await tapVisible(tester, find.text(l10n.soilAdvisorAskByVoice));
         await tester.pumpAndSettle();
 
         await tester.tap(find.byTooltip(l10n.chatSend));
@@ -158,11 +161,11 @@ void main() {
         await _pumpApp(tester, language: language);
         final l10n = _l10n(language);
         await _openAdvisor(tester);
-        await tester.tap(find.text(l10n.districtSambalpur));
+        await tapVisible(tester, find.text(l10n.districtSambalpur));
         await tester.pumpAndSettle();
-        await tester.tap(find.text(l10n.seasonRabi));
+        await tapVisible(tester, find.text(l10n.seasonRabi));
         await tester.pumpAndSettle();
-        await tester.tap(find.text(l10n.soilAdvisorAskByVoice));
+        await tapVisible(tester, find.text(l10n.soilAdvisorAskByVoice));
         await tester.pumpAndSettle();
 
         _router(tester).pop();

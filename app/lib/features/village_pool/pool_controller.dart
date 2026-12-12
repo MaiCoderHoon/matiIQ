@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../sell_smart/mandi_repository.dart' show Crop;
 import 'pool_repository.dart';
 
 /// The farmer's own lot, in kilograms: what "Join pool" adds. A fixed demo
@@ -55,6 +56,22 @@ class PoolsController extends AsyncNotifier<List<Pool>> {
       // farmer gets a message and the list stays as it was.
       debugPrint('PoolsController: join failed: $error');
       return const JoinResult.refused(PoolJoinFailure.unavailable);
+    }
+  }
+
+  /// Starts a pool of [crop] in the farmer's village with their lot, and
+  /// returns it, or null when the repository could not create it. The new
+  /// pool goes to the top of the list.
+  Future<Pool?> create(Crop crop) async {
+    try {
+      final pool = await ref
+          .read(poolRepositoryProvider)
+          .create(crop, quantityKg: ref.read(farmerLotKgProvider));
+      state = AsyncData([pool, ...?state.valueOrNull]);
+      return pool;
+    } on Exception catch (error) {
+      debugPrint('PoolsController: create failed: $error');
+      return null;
     }
   }
 

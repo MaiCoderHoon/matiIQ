@@ -6,31 +6,67 @@ import 'package:flutter/material.dart';
 
 /// Colours.
 ///
-/// The first group is printed on the UX board (`docs/design/ux-board.png`).
-/// The second group is derived by us, not printed on the board: it exists so
-/// text meets 4.5:1 contrast and so nothing is pure white or black.
+/// The brand colours and the sage tints come from the approved screen
+/// mockups. The derived group is chosen by us so text meets 4.5:1 contrast and
+/// nothing is pure white or black. `primary` is a touch darker than the
+/// mockup's green so it also passes as text on the page background.
 abstract final class AppColors {
-  // On the board.
-  static const Color primary = Color(0xFF1B5E20);
-  static const Color secondary = Color(0xFF2E7D32);
+  // Sage-green palette, read from the approved screen mockups (2026-12-12).
+  // It replaces the first palette that was transcribed from the UX board.
+  static const Color primary = Color(0xFF41792F);
+  static const Color secondary = Color(0xFF2F6B2A);
   static const Color accent = Color(0xFFF9A825);
   static const Color soil = Color(0xFF795548);
   static const Color alert = Color(0xFFD32F2F);
-  static const Color surface = Color(0xFFFFF8E1);
-  static const Color background = Color(0xFFF6F1E6);
+  static const Color surface = Color(0xFFFBFAF4);
+  static const Color background = Color(0xFFF6F3EA);
+
+  // Sage tints: pale fills behind dark text, never behind primary text.
+  /// Headings, the wordmark and active navigation labels.
+  static const Color primaryDark = Color(0xFF1F4D1C);
+
+  /// Chat bubbles, the active navigation pill and the best-price row.
+  static const Color sage = Color(0xFFE3EDD5);
+
+  /// Tint for hero cards such as the voice card and the village pool card.
+  static const Color sageSoft = Color(0xFFEEF3E5);
 
   // Derived.
   static const Color onPrimary = Color(0xFFF3FAF2);
-  static const Color ink = Color(0xFF16301A);
-  static const Color inkSecondary = Color(0xFF4A5A4C);
-  static const Color line = Color(0xFFDDD4BF);
+  static const Color ink = Color(0xFF1D261C);
+  static const Color inkSecondary = Color(0xFF556052);
+  static const Color line = Color(0xFFE5E1D3);
   static const Color control = Color(0xFF7A8B7C);
   static const Color disabledSurface = Color(0xFFE4DDCB);
   static const Color disabledInk = Color(0xFF4F5D51);
 
   /// Green-tinted shadow: primary at 20% opacity. Shadows always carry a
   /// vertical offset plus soft blur, never a zero-offset halo.
-  static const Color shadow = Color(0x331B5E20);
+  static const Color shadow = Color(0x3341792F);
+}
+
+/// Colours used only inside the drawn artwork (paddy, hills, village). They
+/// never carry text and never style a control.
+abstract final class AppArtColors {
+  static const Color grain = Color(0xFFE0AE36);
+  static const Color grainEdge = Color(0xFFB9861E);
+  static const Color stalk = Color(0xFFC99A2E);
+  static const Color bladeLight = Color(0xFF8CC065);
+  static const Color blade = Color(0xFF7DB15A);
+  static const Color bladeMid = Color(0xFF6EA34E);
+  static const Color bladeDark = Color(0xFF5E9142);
+  static const Color hillFar = Color(0xFFD9E6C7);
+  static const Color hillNear = Color(0xFFC8DBB1);
+  static const Color fieldFar = Color(0xFFB9D59A);
+  static const Color fieldNear = Color(0xFF9DC679);
+  static const Color treeLight = Color(0xFF9CC86F);
+  static const Color tree = Color(0xFF8CBF62);
+  static const Color treeDark = Color(0xFF76AD4F);
+  static const Color trunk = Color(0xFF7A5A3A);
+  static const Color roof = Color(0xFFA0522D);
+  static const Color wall = Color(0xFFF3E7CF);
+  static const Color door = Color(0xFF8A5A34);
+  static const Color window = Color(0xFF9CB6C9);
 }
 
 /// 4 / 8 / 16 / 24 spacing scale.
@@ -51,6 +87,9 @@ abstract final class AppRadius {
 
   /// Cards and chat bubbles.
   static const double card = 16;
+
+  /// Hero cards: the verdict banner, the voice card, the village pool card.
+  static const double hero = 20;
 
   /// Chips, pills and the language chip.
   static const double pill = 24;

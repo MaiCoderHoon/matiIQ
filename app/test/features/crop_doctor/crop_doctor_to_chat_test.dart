@@ -10,13 +10,17 @@ import 'package:bhoomiiq/features/crop_doctor/crop_doctor_controller.dart';
 import 'package:bhoomiiq/features/crop_doctor/crop_doctor_screen.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
 import 'fakes.dart';
+import '../../helpers/screen.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -70,7 +74,7 @@ GoRouter _router(WidgetTester tester) => ProviderScope.containerOf(
 Future<void> _openResult(WidgetTester tester, AppLanguage language) async {
   unawaited(_router(tester).push(AppRoutes.cropDoctor));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(_l10n(language).cropDoctorTakePhoto));
+  await tapVisible(tester, find.text(_l10n(language).cropDoctorTakePhoto));
   await tester.pumpAndSettle();
 }
 
@@ -78,8 +82,7 @@ void main() {
   testWidgets('the home tile opens Crop Doctor', (tester) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('Crop Doctor'));
-    await tester.pumpAndSettle();
+    await tapOnHome(tester, HomeKeys.cropDoctor);
 
     expect(find.byType(CropDoctorScreen), findsOneWidget);
     expect(
@@ -97,7 +100,7 @@ void main() {
         final l10n = _l10n(language);
         await _openResult(tester, language);
 
-        await tester.tap(find.text(l10n.cropDoctorAskByVoice));
+        await tapVisible(tester, find.text(l10n.cropDoctorAskByVoice));
         await tester.pumpAndSettle();
 
         expect(find.byType(ChatScreen), findsOneWidget);
@@ -115,7 +118,7 @@ void main() {
           await _openResult(tester, language);
           // The dosage on the result is the one the voice answer says.
           expect(find.textContaining('1.5'), findsOneWidget);
-          await tester.tap(find.text(l10n.cropDoctorAskByVoice));
+          await tapVisible(tester, find.text(l10n.cropDoctorAskByVoice));
           await tester.pumpAndSettle();
 
           await tester.tap(find.byTooltip(l10n.chatSend));
@@ -145,7 +148,7 @@ void main() {
         await _pumpApp(tester, language: language);
         final l10n = _l10n(language);
         await _openResult(tester, language);
-        await tester.tap(find.text(l10n.cropDoctorAskByVoice));
+        await tapVisible(tester, find.text(l10n.cropDoctorAskByVoice));
         await tester.pumpAndSettle();
 
         _router(tester).pop();

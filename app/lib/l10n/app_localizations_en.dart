@@ -498,4 +498,501 @@ class AppLocalizationsEn extends AppLocalizations {
   String soilAdvisorAskTopCrop(String crop) {
     return 'Which crop should I grow in my soil? My soil suits $crop.';
   }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSell => 'Sell';
+
+  @override
+  String get navVillage => 'Village';
+
+  @override
+  String get navDoctor => 'Doctor';
+
+  @override
+  String get languageChange => 'Change language';
+
+  @override
+  String get alertsTitle => 'Alerts';
+
+  @override
+  String get schemesTitle => 'Scheme Finder';
+
+  @override
+  String get homeGreeting => 'Namaste';
+
+  @override
+  String homeGreetingName(String name) {
+    return 'Namaste, $name';
+  }
+
+  @override
+  String get homeWeather => '28°C, sunny · Bargarh';
+
+  @override
+  String homeBestPrice(String crop) {
+    return 'Today\'s price · $crop';
+  }
+
+  @override
+  String homePriceAmount(String price) {
+    return '$price / qtl';
+  }
+
+  @override
+  String homePriceCaption(String mandi, String verdict) {
+    return '$mandi mandi · $verdict';
+  }
+
+  @override
+  String homePriceSemantics(
+    String crop,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return 'Today\'s price for $crop: $price rupees per quintal at $mandi mandi. $verdict. Opens Sell Smart.';
+  }
+
+  @override
+  String get homeAskTitle => 'Ask anything by voice';
+
+  @override
+  String get homeAskSubtitle => 'Tap the mic and speak in your language';
+
+  @override
+  String get homeAskButton => 'Ask by voice';
+
+  @override
+  String get homeServices => 'Services';
+
+  @override
+  String get tileSellSmart => 'Sell Smart';
+
+  @override
+  String get tileVillagePool => 'Village Pool';
+
+  @override
+  String get tileCropDoctor => 'Crop Doctor';
+
+  @override
+  String get tileSoilAdvisor => 'Soil Advisor';
+
+  @override
+  String get tileSchemes => 'Govt Schemes';
+
+  @override
+  String get chatSubtitle => 'Speak or type your question';
+
+  @override
+  String get sellSmartSubtitle => 'Get the best price for your crop';
+
+  @override
+  String get poolSubtitle => 'Join or create a pool with nearby farmers';
+
+  @override
+  String get cropDoctorSubtitle => 'Identify crop problems and get solutions';
+
+  @override
+  String get soilAdvisorSubtitle => 'Crops that suit your soil this season';
+
+  @override
+  String get sellBestNetTitle => 'Best price after transport';
+
+  @override
+  String sellBestNetCaption(String mandi, int km) {
+    return 'At $mandi mandi, $km km away';
+  }
+
+  @override
+  String sellBestNetSemantics(String price, String mandi, int km) {
+    return 'Best price after transport: $price rupees per quintal at $mandi mandi, $km km away.';
+  }
+
+  @override
+  String get alertsSubtitle => 'Weather and price news for your farm';
+
+  @override
+  String get alertsFilterAll => 'All';
+
+  @override
+  String get alertsFilterWeather => 'Weather';
+
+  @override
+  String get alertsFilterPrice => 'Price';
+
+  @override
+  String alertsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alertsDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'Yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertsOpenSellSmart => 'See prices';
+
+  @override
+  String get alertRainTitle => 'Heavy rain likely tomorrow';
+
+  @override
+  String get alertRainBody =>
+      'Keep harvested paddy covered and put off spraying.';
+
+  @override
+  String get alertPaddyTitle => 'Paddy price is steady';
+
+  @override
+  String get alertPaddyBody =>
+      'A good week to sell. See which mandi pays most after transport.';
+
+  @override
+  String get alertHeatTitle => 'Hot afternoons this week';
+
+  @override
+  String get alertHeatBody =>
+      'Water your crops early in the morning or in the evening.';
+
+  @override
+  String get alertWheatTitle => 'Wheat price is falling';
+
+  @override
+  String get alertWheatBody =>
+      'If you can store it, waiting may pay more. Check the trend first.';
+
+  @override
+  String alertSemantics(String kind, String time, String title, String body) {
+    return '$kind alert, $time. $title. $body';
+  }
+
+  @override
+  String get schemesSubtitle => 'Answer three questions to see schemes for you';
+
+  @override
+  String schemesStep(int step, int total) {
+    return 'Question $step of $total';
+  }
+
+  @override
+  String get schemesQuestionLand => 'Is farmland registered in your name?';
+
+  @override
+  String get schemesQuestionCrop => 'Are you growing a crop this season?';
+
+  @override
+  String get schemesQuestionKcc => 'Do you already have a Kisan Credit Card?';
+
+  @override
+  String get schemesYes => 'Yes';
+
+  @override
+  String get schemesNo => 'No';
+
+  @override
+  String get schemesBack => 'Previous question';
+
+  @override
+  String get schemesResultTitle => 'Schemes you may get';
+
+  @override
+  String get schemesResultHint =>
+      'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.';
+
+  @override
+  String get schemesStartAgain => 'Start again';
+
+  @override
+  String get schemePmKisanName => 'PM-KISAN';
+
+  @override
+  String get schemePmKisanBenefit =>
+      '₹6,000 a year, paid in three parts to your bank account.';
+
+  @override
+  String get schemePmfbyName => 'Crop insurance (PMFBY)';
+
+  @override
+  String get schemePmfbyBenefit =>
+      'Covers crop loss from drought, flood, pests and disease. Low premium.';
+
+  @override
+  String get schemeKccName => 'Kisan Credit Card';
+
+  @override
+  String get schemeKccBenefit =>
+      'Farm loans at low interest. Apply at your bank.';
+
+  @override
+  String get schemeSoilCardName => 'Soil Health Card';
+
+  @override
+  String get schemeSoilCardBenefit =>
+      'Free soil test with advice on fertiliser for your field.';
+
+  @override
+  String get welcomeSpeakTitle => 'Just speak';
+
+  @override
+  String get welcomeSpeakBody =>
+      'Ask about prices, crops and schemes in your own language.';
+
+  @override
+  String get welcomeSellTitle => 'Sell at the best price';
+
+  @override
+  String get welcomeSellBody =>
+      'See which mandi pays you most after transport.';
+
+  @override
+  String get welcomePoolTitle => 'Grow together';
+
+  @override
+  String get welcomePoolBody =>
+      'Pool your harvest with neighbours to get a better price.';
+
+  @override
+  String welcomePage(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInSubtitle => 'We will send a code to your phone';
+
+  @override
+  String get signInPhoneLabel => 'Mobile number';
+
+  @override
+  String get signInPhoneError => 'Enter a 10-digit mobile number';
+
+  @override
+  String get signInSendCode => 'Send code';
+
+  @override
+  String get signInCodeLabel => '4-digit code';
+
+  @override
+  String signInCodeSent(String phone) {
+    return 'Code sent to +91 $phone';
+  }
+
+  @override
+  String get signInDemoHint => 'Demo mode: no message is sent. Enter 1234.';
+
+  @override
+  String get signInVerify => 'Verify';
+
+  @override
+  String get signInCodeError => 'That code is wrong. Enter 1234.';
+
+  @override
+  String get signInChangeNumber => 'Change number';
+
+  @override
+  String get signInGuest => 'Continue as guest';
+
+  @override
+  String get profileTitle => 'Your farm';
+
+  @override
+  String get profileSubtitle => 'This helps us give advice for your farm';
+
+  @override
+  String get profileName => 'Your name';
+
+  @override
+  String get profileNameError => 'Enter your name';
+
+  @override
+  String get profileVillage => 'Village';
+
+  @override
+  String get profileDistrict => 'District';
+
+  @override
+  String get profileLand => 'Land in acres';
+
+  @override
+  String get profileCrops => 'Main crops';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileSkip => 'Skip for now';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSubtitle => 'Language, profile and app details';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsProfile => 'My farm profile';
+
+  @override
+  String get settingsProfileEmpty => 'Not filled in yet';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsGuest => 'Guest';
+
+  @override
+  String get settingsSignIn => 'Sign in';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsDemoTitle => 'Demo mode';
+
+  @override
+  String get settingsDemoBody =>
+      'Prices, answers and voice clips are sample data for this demo.';
+
+  @override
+  String get settingsAboutTitle => 'About BhoomiIQ';
+
+  @override
+  String get settingsAboutBody => 'A voice-first helper for small farmers.';
+
+  @override
+  String get poolTabMine => 'My village';
+
+  @override
+  String get poolTabNearby => 'Nearby';
+
+  @override
+  String get poolMineEmpty => 'No pool in your village yet. Start one below.';
+
+  @override
+  String get poolNearbyEmpty => 'No pools nearby right now.';
+
+  @override
+  String poolDistance(int km) {
+    return '$km km away';
+  }
+
+  @override
+  String poolFarmerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farmers',
+      one: '1 farmer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get poolExpectedSale => 'Expected sale';
+
+  @override
+  String get poolBetterPrice => 'Better price';
+
+  @override
+  String poolBetterPriceValue(String amount) {
+    return '$amount per kg more than the mandi';
+  }
+
+  @override
+  String get poolBuyers => 'Buyers';
+
+  @override
+  String poolBuyerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count buyers interested',
+      one: '1 buyer interested',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get poolViewDetails => 'View pool details';
+
+  @override
+  String get poolCreate => 'Create a new lot';
+
+  @override
+  String get poolCreateTitle => 'Start a pool in your village';
+
+  @override
+  String poolCreateHint(int kg) {
+    return 'Pick a crop. Your $kg kg is the first lot, and neighbours can join it.';
+  }
+
+  @override
+  String get poolCreateStart => 'Start pool';
+
+  @override
+  String poolCreatedSnack(String crop) {
+    return 'Your $crop pool has started.';
+  }
+
+  @override
+  String get poolCreateFailed => 'Could not start the pool. Please try again.';
+
+  @override
+  String get poolDemoNote =>
+      'Demo mode: the pools, buyers and prices are sample data.';
+
+  @override
+  String get cropDoctorResultLabel => 'Likely problem';
+
+  @override
+  String get cropDoctorDemoNote =>
+      'Demo mode: every photo gets this sample result.';
+
+  @override
+  String get languageSubtitle =>
+      'Choose the language you want to speak and read in';
+
+  @override
+  String chartChangeUp(String amount, String percent, int days) {
+    return 'Up $amount ($percent%) in $days days';
+  }
+
+  @override
+  String chartChangeDown(String amount, String percent, int days) {
+    return 'Down $amount ($percent%) in $days days';
+  }
+
+  @override
+  String chartChangeFlat(int days) {
+    return 'No change in $days days';
+  }
 }

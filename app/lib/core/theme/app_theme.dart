@@ -16,8 +16,8 @@ class AppTheme {
     onPrimaryContainer: AppColors.onPrimary,
     secondary: AppColors.secondary,
     onSecondary: AppColors.onPrimary,
-    secondaryContainer: AppColors.line,
-    onSecondaryContainer: AppColors.ink,
+    secondaryContainer: AppColors.sage,
+    onSecondaryContainer: AppColors.primaryDark,
     tertiary: AppColors.soil,
     onTertiary: AppColors.onPrimary,
     tertiaryContainer: AppColors.line,
@@ -272,10 +272,24 @@ class AppTheme {
       backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
       shadowColor: AppColors.shadow,
-      indicatorColor: AppColors.line,
+      indicatorColor: AppColors.sage,
       elevation: AppElevation.medium,
       height: AppSizes.primaryControl + AppSpacing.lg,
-      labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryDark,
+              )
+            : textTheme.labelMedium?.copyWith(color: AppColors.inkSecondary),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected)
+              ? AppColors.secondary
+              : AppColors.inkSecondary,
+        ),
+      ),
     ),
   );
 }
