@@ -1266,6 +1266,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free soil test with advice on fertiliser for your field.'**
   String get schemeSoilCardBenefit;
+
+  /// Onboarding page 1 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Just speak'**
+  String get welcomeSpeakTitle;
+
+  /// Onboarding page 1 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about prices, crops and schemes in your own language.'**
+  String get welcomeSpeakBody;
+
+  /// Onboarding page 2 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell at the best price'**
+  String get welcomeSellTitle;
+
+  /// Onboarding page 2 text.
+  ///
+  /// In en, this message translates to:
+  /// **'See which mandi pays you most after transport.'**
+  String get welcomeSellBody;
+
+  /// Onboarding page 3 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow together'**
+  String get welcomePoolTitle;
+
+  /// Onboarding page 3 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool your harvest with neighbours to get a better price.'**
+  String get welcomePoolBody;
+
+  /// Screen reader text for the onboarding dots.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String welcomePage(int page, int total);
+
+  /// Onboarding next button.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get welcomeNext;
+
+  /// Onboarding skip button.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get welcomeSkip;
+
+  /// Last onboarding page button.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeStart;
+
+  /// Sign in screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// Line under the sign in title.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a code to your phone'**
+  String get signInSubtitle;
+
+  /// Phone number field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get signInPhoneLabel;
+
+  /// Shown when the phone number is not 10 digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number'**
+  String get signInPhoneError;
+
+  /// Button that sends the one-time code.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get signInSendCode;
+
+  /// Code field label.
+  ///
+  /// In en, this message translates to:
+  /// **'4-digit code'**
+  String get signInCodeLabel;
+
+  /// Shown after the code is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to +91 {phone}'**
+  String signInCodeSent(String phone);
+
+  /// Tells the demo user the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: no message is sent. Enter 1234.'**
+  String get signInDemoHint;
+
+  /// Button that checks the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get signInVerify;
+
+  /// Shown when the code is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong. Enter 1234.'**
+  String get signInCodeError;
+
+  /// Button to go back to the phone field.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get signInChangeNumber;
+
+  /// Skips sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as guest'**
+  String get signInGuest;
+
+  /// Profile setup title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm'**
+  String get profileTitle;
+
+  /// Line under the profile title.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps us give advice for your farm'**
+  String get profileSubtitle;
+
+  /// Name field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get profileName;
+
+  /// Shown when the name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get profileNameError;
+
+  /// Village field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Village'**
+  String get profileVillage;
+
+  /// District field label.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get profileDistrict;
+
+  /// Land size field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Land in acres'**
+  String get profileLand;
+
+  /// Heading over the crop choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Main crops'**
+  String get profileCrops;
+
+  /// Saves the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// Skips the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get profileSkip;
+
+  /// Settings screen title and the Home button's tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Line under the Settings title.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, profile and app details'**
+  String get settingsSubtitle;
+
+  /// Settings row that changes the language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Settings row that opens the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm profile'**
+  String get settingsProfile;
+
+  /// Shown when there is no profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled in yet'**
+  String get settingsProfileEmpty;
+
+  /// Settings row for the sign-in state.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// Shown when the user did not sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get settingsGuest;
+
+  /// Settings button that opens sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get settingsSignIn;
+
+  /// Settings button that signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// Settings row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode'**
+  String get settingsDemoTitle;
+
+  /// Explains demo mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices, answers and voice clips are sample data for this demo.'**
+  String get settingsDemoBody;
+
+  /// Settings row title.
+  ///
+  /// In en, this message translates to:
+  /// **'About BhoomiIQ'**
+  String get settingsAboutTitle;
+
+  /// One line about the app.
+  ///
+  /// In en, this message translates to:
+  /// **'A voice-first helper for small farmers.'**
+  String get settingsAboutBody;
 }
 
 class _AppLocalizationsDelegate

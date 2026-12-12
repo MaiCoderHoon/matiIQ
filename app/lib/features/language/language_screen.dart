@@ -23,7 +23,7 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
 
   void _continue() {
     ref.read(selectedLanguageProvider.notifier).state = _selected;
-    context.go(AppRoutes.home);
+    context.go(AppRoutes.welcome);
   }
 
   @override

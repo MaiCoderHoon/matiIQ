@@ -24,3 +24,10 @@ class FarmerProfile {
 
 /// The saved profile, or null before the farmer fills one in (or as a guest).
 final farmerProfileProvider = StateProvider<FarmerProfile?>((ref) => null);
+
+/// The phone number the farmer signed in with, or null as a guest. Demo mode
+/// checks a fixed code and sends nothing.
+final signedInPhoneProvider = StateProvider<String?>((ref) => null);
+
+/// The code demo mode accepts. No message is ever sent.
+const demoSignInCode = '1234';

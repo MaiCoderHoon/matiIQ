@@ -745,4 +745,146 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get schemeSoilCardBenefit =>
       'मुफ़्त मिट्टी जाँच और आपके खेत के लिए खाद की सलाह।';
+
+  @override
+  String get welcomeSpeakTitle => 'बस बोलिए';
+
+  @override
+  String get welcomeSpeakBody =>
+      'अपनी भाषा में दाम, फ़सल और योजनाओं के बारे में पूछें।';
+
+  @override
+  String get welcomeSellTitle => 'सबसे अच्छे दाम पर बेचें';
+
+  @override
+  String get welcomeSellBody =>
+      'देखें ढुलाई के बाद कौन-सी मंडी आपको ज़्यादा देती है।';
+
+  @override
+  String get welcomePoolTitle => 'साथ मिलकर आगे बढ़ें';
+
+  @override
+  String get welcomePoolBody =>
+      'बेहतर दाम के लिए पड़ोसियों के साथ उपज मिलाकर बेचें।';
+
+  @override
+  String welcomePage(int page, int total) {
+    return 'पेज $page / $total';
+  }
+
+  @override
+  String get welcomeNext => 'आगे';
+
+  @override
+  String get welcomeSkip => 'छोड़ें';
+
+  @override
+  String get welcomeStart => 'शुरू करें';
+
+  @override
+  String get signInTitle => 'साइन इन';
+
+  @override
+  String get signInSubtitle => 'हम आपके फ़ोन पर कोड भेजेंगे';
+
+  @override
+  String get signInPhoneLabel => 'मोबाइल नंबर';
+
+  @override
+  String get signInPhoneError => '10 अंकों का मोबाइल नंबर डालें';
+
+  @override
+  String get signInSendCode => 'कोड भेजें';
+
+  @override
+  String get signInCodeLabel => '4 अंकों का कोड';
+
+  @override
+  String signInCodeSent(String phone) {
+    return '+91 $phone पर कोड भेजा गया';
+  }
+
+  @override
+  String get signInDemoHint => 'डेमो मोड: कोई संदेश नहीं जाता। 1234 डालें।';
+
+  @override
+  String get signInVerify => 'पुष्टि करें';
+
+  @override
+  String get signInCodeError => 'यह कोड गलत है। 1234 डालें।';
+
+  @override
+  String get signInChangeNumber => 'नंबर बदलें';
+
+  @override
+  String get signInGuest => 'मेहमान के रूप में आगे बढ़ें';
+
+  @override
+  String get profileTitle => 'आपका खेत';
+
+  @override
+  String get profileSubtitle => 'इससे हम आपके खेत के लिए सलाह दे पाते हैं';
+
+  @override
+  String get profileName => 'आपका नाम';
+
+  @override
+  String get profileNameError => 'अपना नाम लिखें';
+
+  @override
+  String get profileVillage => 'गाँव';
+
+  @override
+  String get profileDistrict => 'ज़िला';
+
+  @override
+  String get profileLand => 'ज़मीन (एकड़ में)';
+
+  @override
+  String get profileCrops => 'मुख्य फ़सलें';
+
+  @override
+  String get profileSave => 'सहेजें';
+
+  @override
+  String get profileSkip => 'अभी छोड़ें';
+
+  @override
+  String get settingsTitle => 'सेटिंग';
+
+  @override
+  String get settingsSubtitle => 'भाषा, प्रोफ़ाइल और ऐप की जानकारी';
+
+  @override
+  String get settingsLanguage => 'भाषा';
+
+  @override
+  String get settingsProfile => 'मेरे खेत की प्रोफ़ाइल';
+
+  @override
+  String get settingsProfileEmpty => 'अभी नहीं भरी';
+
+  @override
+  String get settingsAccount => 'खाता';
+
+  @override
+  String get settingsGuest => 'मेहमान';
+
+  @override
+  String get settingsSignIn => 'साइन इन करें';
+
+  @override
+  String get settingsSignOut => 'साइन आउट';
+
+  @override
+  String get settingsDemoTitle => 'डेमो मोड';
+
+  @override
+  String get settingsDemoBody => 'दाम, जवाब और आवाज़ इस डेमो के लिए नमूना हैं।';
+
+  @override
+  String get settingsAboutTitle => 'BhoomiIQ के बारे में';
+
+  @override
+  String get settingsAboutBody => 'छोटे किसानों के लिए बोलकर चलने वाला साथी।';
 }

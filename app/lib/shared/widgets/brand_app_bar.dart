@@ -51,10 +51,17 @@ class BrandMark extends StatelessWidget {
 /// there is somewhere to go back to, the brand mark, the language button and
 /// the bell that opens Alerts.
 class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const BrandAppBar({super.key, this.showBell = true});
+  const BrandAppBar({
+    super.key,
+    this.showBell = true,
+    this.showSettings = false,
+  });
 
   /// False on the Alerts screen itself.
   final bool showBell;
+
+  /// True on Home only, where Settings is reached from.
+  final bool showSettings;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -73,6 +80,13 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
             icon: const Icon(Icons.notifications_outlined),
             tooltip: l10n.alertsTitle,
             onPressed: () => context.push(AppRoutes.alerts),
+          ),
+        if (showSettings)
+          IconButton(
+            key: const Key('settings-button'),
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: l10n.settingsTitle,
+            onPressed: () => context.push(AppRoutes.settings),
           ),
         const SizedBox(width: AppSpacing.xs),
       ],

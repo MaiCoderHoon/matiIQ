@@ -12,12 +12,17 @@ class ChoicePill extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.minHeight = AppSizes.primaryControl,
+    this.exclusive = true,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
   final double minHeight;
+
+  /// Whether picking this one unpicks the others. False for a multi-choice
+  /// group, such as the crops on the profile.
+  final bool exclusive;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +34,7 @@ class ChoicePill extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      inMutuallyExclusiveGroup: true,
+      inMutuallyExclusiveGroup: exclusive,
       child: Material(
         color: selected ? AppColors.primary : AppColors.surface,
         shape: shape,

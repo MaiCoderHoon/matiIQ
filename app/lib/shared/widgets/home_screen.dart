@@ -42,7 +42,7 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final name = ref.watch(farmerProfileProvider)?.name;
     return Scaffold(
-      appBar: const BrandAppBar(),
+      appBar: const BrandAppBar(showSettings: true),
       body: ListView(
         padding: const EdgeInsets.only(bottom: AppSpacing.lg),
         children: [

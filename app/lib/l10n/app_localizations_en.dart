@@ -744,4 +744,147 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get schemeSoilCardBenefit =>
       'Free soil test with advice on fertiliser for your field.';
+
+  @override
+  String get welcomeSpeakTitle => 'Just speak';
+
+  @override
+  String get welcomeSpeakBody =>
+      'Ask about prices, crops and schemes in your own language.';
+
+  @override
+  String get welcomeSellTitle => 'Sell at the best price';
+
+  @override
+  String get welcomeSellBody =>
+      'See which mandi pays you most after transport.';
+
+  @override
+  String get welcomePoolTitle => 'Grow together';
+
+  @override
+  String get welcomePoolBody =>
+      'Pool your harvest with neighbours to get a better price.';
+
+  @override
+  String welcomePage(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInSubtitle => 'We will send a code to your phone';
+
+  @override
+  String get signInPhoneLabel => 'Mobile number';
+
+  @override
+  String get signInPhoneError => 'Enter a 10-digit mobile number';
+
+  @override
+  String get signInSendCode => 'Send code';
+
+  @override
+  String get signInCodeLabel => '4-digit code';
+
+  @override
+  String signInCodeSent(String phone) {
+    return 'Code sent to +91 $phone';
+  }
+
+  @override
+  String get signInDemoHint => 'Demo mode: no message is sent. Enter 1234.';
+
+  @override
+  String get signInVerify => 'Verify';
+
+  @override
+  String get signInCodeError => 'That code is wrong. Enter 1234.';
+
+  @override
+  String get signInChangeNumber => 'Change number';
+
+  @override
+  String get signInGuest => 'Continue as guest';
+
+  @override
+  String get profileTitle => 'Your farm';
+
+  @override
+  String get profileSubtitle => 'This helps us give advice for your farm';
+
+  @override
+  String get profileName => 'Your name';
+
+  @override
+  String get profileNameError => 'Enter your name';
+
+  @override
+  String get profileVillage => 'Village';
+
+  @override
+  String get profileDistrict => 'District';
+
+  @override
+  String get profileLand => 'Land in acres';
+
+  @override
+  String get profileCrops => 'Main crops';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileSkip => 'Skip for now';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSubtitle => 'Language, profile and app details';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsProfile => 'My farm profile';
+
+  @override
+  String get settingsProfileEmpty => 'Not filled in yet';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsGuest => 'Guest';
+
+  @override
+  String get settingsSignIn => 'Sign in';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsDemoTitle => 'Demo mode';
+
+  @override
+  String get settingsDemoBody =>
+      'Prices, answers and voice clips are sample data for this demo.';
+
+  @override
+  String get settingsAboutTitle => 'About BhoomiIQ';
+
+  @override
+  String get settingsAboutBody => 'A voice-first helper for small farmers.';
 }
