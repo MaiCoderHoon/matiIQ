@@ -6,6 +6,7 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/art.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/mic_button.dart';
 import '../../shared/widgets/title_band.dart';
@@ -145,53 +146,68 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               },
             ),
           ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.md,
+          // The mic dock: a sage panel with rounded top corners, so the
+          // controls read as one place to speak or type.
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: AppColors.sageSoft,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(AppRadius.hero),
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _text,
-                          minLines: 1,
-                          maxLines: 3,
-                          textInputAction: TextInputAction.send,
-                          onSubmitted: _submit,
-                          decoration: InputDecoration(
-                            hintText: l10n.chatInputHint,
+              border: Border(
+                top: BorderSide(color: AppColors.sage, width: 1.5),
+              ),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.md,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _text,
+                            minLines: 1,
+                            maxLines: 3,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: _submit,
+                            decoration: InputDecoration(
+                              hintText: l10n.chatInputHint,
+                              filled: true,
+                              fillColor: AppColors.surface,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      IconButton.filled(
-                        tooltip: l10n.chatSend,
-                        onPressed: () => _submit(_text.text),
-                        icon: const Icon(Icons.send),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  MicButton(
-                    state: chat.mic,
-                    label: _micLabel(l10n, chat.mic),
-                    onPressed: controller.tapMic,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    _micLabel(l10n, chat.mic),
-                    style: Theme.of(context).textTheme.bodySmall,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                        const SizedBox(width: AppSpacing.sm),
+                        IconButton.filled(
+                          tooltip: l10n.chatSend,
+                          onPressed: () => _submit(_text.text),
+                          icon: const Icon(Icons.send),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    MicButton(
+                      state: chat.mic,
+                      label: _micLabel(l10n, chat.mic),
+                      onPressed: controller.tapMic,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      _micLabel(l10n, chat.mic),
+                      style: Theme.of(context).textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -214,7 +230,8 @@ class _Replay {
 }
 
 /// One chat bubble. The user's are green and right-aligned; the assistant's
-/// are cream with a hairline border, left-aligned.
+/// are soft sage, left-aligned, beside the brand leaf. The corner nearest the
+/// speaker is squared off, like a speech tail.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.role,
@@ -243,9 +260,14 @@ class _Bubble extends StatelessWidget {
     final bubble = Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: isUser ? AppColors.primary : AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: isUser ? null : Border.all(color: AppColors.line),
+        color: isUser ? AppColors.primary : AppColors.sageSoft,
+        borderRadius: BorderRadiusDirectional.only(
+          topStart: const Radius.circular(AppRadius.card),
+          topEnd: const Radius.circular(AppRadius.card),
+          bottomStart: Radius.circular(isUser ? AppRadius.card : AppRadius.sm),
+          bottomEnd: Radius.circular(isUser ? AppRadius.sm : AppRadius.card),
+        ),
+        border: isUser ? null : Border.all(color: AppColors.sage),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,7 +312,11 @@ class _Bubble extends StatelessWidget {
       ),
     );
 
-    final maxWidth = MediaQuery.sizeOf(context).width * 0.85;
+    // The assistant's bubbles give up the leaf's width, so both sides end at
+    // the same distance from the far edge.
+    final maxWidth =
+        MediaQuery.sizeOf(context).width * 0.85 -
+        (isUser ? 0 : _avatarSize + AppSpacing.sm);
     final crop = verdictCrop;
     // The card sits under its answer, as wide as the widest bubble, and enters
     // with it.
@@ -311,19 +337,41 @@ class _Bubble extends StatelessWidget {
             ],
           );
 
+    final content = ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: maxWidth),
+      child: isUser ? bubble : _Enter(child: answer),
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Align(
         alignment: isUser
             ? AlignmentDirectional.centerEnd
             : AlignmentDirectional.centerStart,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
-          child: isUser ? bubble : _Enter(child: answer),
-        ),
+        child: isUser
+            ? content
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox.square(
+                    dimension: _avatarSize,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: AppColors.sage,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(child: BrandLeaf(size: 22)),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Flexible(child: content),
+                ],
+              ),
       ),
     );
   }
+
+  static const double _avatarSize = 36;
 }
 
 /// The verdict card for [crop], with the button that opens Sell Smart on it.
