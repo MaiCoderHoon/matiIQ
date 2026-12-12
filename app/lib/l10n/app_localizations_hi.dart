@@ -1123,4 +1123,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String schemesLandLarge(String hectares) {
     return '$hectares हेक्टेयर से ज़्यादा';
   }
+
+  @override
+  String get languageDraftLabel => 'मसौदा अनुवाद, अभी जाँचा नहीं गया';
 }

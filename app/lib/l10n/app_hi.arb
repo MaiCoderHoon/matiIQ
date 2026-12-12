@@ -327,5 +327,6 @@
   "schemesLandLabel": "आपकी ज़मीन का आकार",
   "schemesLandNotSure": "पता नहीं",
   "schemesLandSmall": "{hectares} हेक्टेयर तक (लगभग {acres} एकड़)",
-  "schemesLandLarge": "{hectares} हेक्टेयर से ज़्यादा"
+  "schemesLandLarge": "{hectares} हेक्टेयर से ज़्यादा",
+  "languageDraftLabel": "मसौदा अनुवाद, अभी जाँचा नहीं गया"
 }
