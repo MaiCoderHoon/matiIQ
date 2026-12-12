@@ -1,5 +1,6 @@
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/core/theme/tokens.dart';
 import 'package:bhoomiiq/features/soil_advisor/crop_requirements.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_advisor_screen.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_repository.dart';
@@ -93,6 +94,14 @@ bool _selected(String label) => find
     .evaluate()
     .isNotEmpty;
 
+/// The crop cards: a surface panel with a sage edge, as on Sell Smart.
+Finder _cards() => find.byWidgetPredicate((widget) {
+  if (widget is! DecoratedBox) return false;
+  final decoration = widget.decoration;
+  return decoration is BoxDecoration &&
+      decoration.border == Border.all(color: AppColors.sage, width: 1.5);
+});
+
 void main() {
   for (final language in AppLanguage.values) {
     group(language.englishName, () {
@@ -178,7 +187,7 @@ void main() {
           await _choose(tester, l10n.seasonZaid);
           expect(find.text(l10n.cropMoong), findsOneWidget);
           expect(find.text(l10n.cropWheat), findsNothing);
-          expect(find.byType(CircleAvatar), findsOneWidget);
+          expect(_cards(), findsOneWidget);
         },
       );
 
@@ -405,5 +414,61 @@ void main() {
         lessThanOrEqualTo(phone.height - bar),
       );
     });
+  });
+
+  // The crop cards share Sell Smart's panel: a surface card, a sage edge and
+  // the hero corner radius. The percentage is the biggest text on each.
+  group('crop card style', () {
+    // Tall, so the lazy list builds every card even at 200% text.
+    const tall = Size(400, 4000);
+
+    for (final language in [AppLanguage.english, AppLanguage.hindi]) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets(
+          '${language.englishName} at $scale x text: sage cards, percentage largest',
+          (tester) async {
+            await _pump(
+              tester,
+              language: language,
+              textScale: scale,
+              size: tall,
+            );
+
+            expect(_cards(), findsNWidgets(3));
+            for (final card in tester.widgetList<DecoratedBox>(_cards())) {
+              final decoration = card.decoration as BoxDecoration;
+              expect(
+                decoration.borderRadius,
+                BorderRadius.circular(AppRadius.hero),
+              );
+              expect(decoration.color, AppColors.surface);
+            }
+
+            for (var i = 0; i < 3; i++) {
+              final texts = tester
+                  .widgetList<Text>(
+                    find.descendant(
+                      of: _cards().at(i),
+                      matching: find.byType(Text),
+                    ),
+                  )
+                  .toList();
+              final percent = texts.singleWhere(
+                (text) => (text.data ?? '').contains('%'),
+              );
+              final others = texts.where((text) => text != percent);
+              for (final other in others) {
+                expect(
+                  percent.style!.fontSize!,
+                  greaterThan(other.style?.fontSize ?? 0),
+                  reason: '${other.data} on card ${i + 1}',
+                );
+              }
+            }
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
   });
 }
