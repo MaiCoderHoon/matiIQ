@@ -258,4 +258,140 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cropDoctorCheckAnother => 'Check another photo';
+
+  @override
+  String get poolTitle => 'Village Pool';
+
+  @override
+  String get poolIntro =>
+      'Join farmers in your village to fill one truck and get a better price.';
+
+  @override
+  String get poolsEmptyTitle => 'No pools yet';
+
+  @override
+  String get poolsEmptyHint => 'Pools in your village will show up here.';
+
+  @override
+  String get poolsError => 'Something went wrong loading pools.';
+
+  @override
+  String poolCardTitle(String crop, String village) {
+    return '$crop in $village';
+  }
+
+  @override
+  String poolProgress(int total, int target) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$totalString of $targetString kg';
+  }
+
+  @override
+  String poolPercentFull(int percent) {
+    return '$percent% full';
+  }
+
+  @override
+  String poolSummarySemantics(
+    String crop,
+    String village,
+    int percent,
+    int total,
+    int target,
+  ) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$crop pool in $village: $percent percent full, $totalString of $targetString kilograms';
+  }
+
+  @override
+  String poolOfferPerKg(String price) {
+    return 'Buyer offer: $price per kg';
+  }
+
+  @override
+  String get poolNoOffer => 'No buyer offer yet';
+
+  @override
+  String get poolJoin => 'Join pool';
+
+  @override
+  String get poolJoinedLabel => 'Joined';
+
+  @override
+  String get poolFullLabel => 'Pool full';
+
+  @override
+  String poolJoinedSnack(int kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return 'You added $kgString kg to the pool.';
+  }
+
+  @override
+  String get poolJoinFull => 'This pool is full. No one else can join.';
+
+  @override
+  String get poolJoinAlready => 'You are already in this pool.';
+
+  @override
+  String get poolJoinFailed => 'Could not join the pool. Please try again.';
+
+  @override
+  String get poolDetailTitle => 'Pool details';
+
+  @override
+  String poolRemaining(int kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '$kgString kg more to fill the truck';
+  }
+
+  @override
+  String get poolTruckFull => 'The truck is full';
+
+  @override
+  String get poolNoOfferHint =>
+      'Each farmer\'s share will show here once a buyer makes an offer.';
+
+  @override
+  String get poolMembersHeading => 'Farmers in this pool';
+
+  @override
+  String get poolMemberYou => 'You';
+
+  @override
+  String poolMemberKg(int kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '$kgString kg';
+  }
+
+  @override
+  String poolMemberShare(String amount) {
+    return 'Share: $amount';
+  }
+
+  @override
+  String get poolNotFound => 'This pool is not available any more.';
 }

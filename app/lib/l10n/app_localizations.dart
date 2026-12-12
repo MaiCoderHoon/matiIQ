@@ -511,6 +511,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check another photo'**
   String get cropDoctorCheckAnother;
+
+  /// App bar title of the Village Pool screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Village Pool'**
+  String get poolTitle;
+
+  /// Line under the title explaining what a pool is.
+  ///
+  /// In en, this message translates to:
+  /// **'Join farmers in your village to fill one truck and get a better price.'**
+  String get poolIntro;
+
+  /// Heading shown when there are no open pools.
+  ///
+  /// In en, this message translates to:
+  /// **'No pools yet'**
+  String get poolsEmptyTitle;
+
+  /// Hint under the no-pools heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Pools in your village will show up here.'**
+  String get poolsEmptyHint;
+
+  /// Shown when the pools could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong loading pools.'**
+  String get poolsError;
+
+  /// Title of a pool: the crop and the village it is pooled in.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} in {village}'**
+  String poolCardTitle(String crop, String village);
+
+  /// How much is pooled out of a full truckload, in kilograms.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of {target} kg'**
+  String poolProgress(int total, int target);
+
+  /// How full the truck is, in whole percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% full'**
+  String poolPercentFull(int percent);
+
+  /// Screen-reader sentence for one pool card.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} pool in {village}: {percent} percent full, {total} of {target} kilograms'**
+  String poolSummarySemantics(
+    String crop,
+    String village,
+    int percent,
+    int total,
+    int target,
+  );
+
+  /// The buyer's offer for the whole truckload. Price is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer offer: {price} per kg'**
+  String poolOfferPerKg(String price);
+
+  /// Shown while no buyer has made an offer for the pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No buyer offer yet'**
+  String get poolNoOffer;
+
+  /// Button that adds the farmer's lot to a pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Join pool'**
+  String get poolJoin;
+
+  /// Disabled button label once the farmer is in the pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get poolJoinedLabel;
+
+  /// Disabled button label when the truck is full.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool full'**
+  String get poolFullLabel;
+
+  /// Message after joining. kg is what was actually added.
+  ///
+  /// In en, this message translates to:
+  /// **'You added {kg} kg to the pool.'**
+  String poolJoinedSnack(int kg);
+
+  /// Shown when a join is refused because the truck is full.
+  ///
+  /// In en, this message translates to:
+  /// **'This pool is full. No one else can join.'**
+  String get poolJoinFull;
+
+  /// Shown when the farmer tries to join a pool twice.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in this pool.'**
+  String get poolJoinAlready;
+
+  /// Shown when a join fails for any other reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not join the pool. Please try again.'**
+  String get poolJoinFailed;
+
+  /// App bar title of the pool detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool details'**
+  String get poolDetailTitle;
+
+  /// How much more is needed for a full truckload.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg more to fill the truck'**
+  String poolRemaining(int kg);
+
+  /// Shown when the pool has reached a full truckload.
+  ///
+  /// In en, this message translates to:
+  /// **'The truck is full'**
+  String get poolTruckFull;
+
+  /// Hint under the no-offer message on the detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Each farmer\'s share will show here once a buyer makes an offer.'**
+  String get poolNoOfferHint;
+
+  /// Heading above the list of pool members.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmers in this pool'**
+  String get poolMembersHeading;
+
+  /// Label for the farmer using the app in the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get poolMemberYou;
+
+  /// A member's lot in kilograms.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg'**
+  String poolMemberKg(int kg);
+
+  /// A member's share of the buyer's offer. Amount is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Share: {amount}'**
+  String poolMemberShare(String amount);
+
+  /// Shown when a pool link points to a pool that does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'This pool is not available any more.'**
+  String get poolNotFound;
 }
 
 class _AppLocalizationsDelegate

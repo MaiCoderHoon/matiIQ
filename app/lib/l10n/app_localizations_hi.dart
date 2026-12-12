@@ -258,4 +258,140 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cropDoctorCheckAnother => 'दूसरी फ़ोटो जाँचें';
+
+  @override
+  String get poolTitle => 'गाँव पूल';
+
+  @override
+  String get poolIntro =>
+      'अपने गाँव के किसानों के साथ मिलकर एक ट्रक भरें और बेहतर दाम पाएँ।';
+
+  @override
+  String get poolsEmptyTitle => 'अभी कोई पूल नहीं';
+
+  @override
+  String get poolsEmptyHint => 'आपके गाँव के पूल यहाँ दिखेंगे।';
+
+  @override
+  String get poolsError => 'पूल लोड करते समय कुछ गड़बड़ हो गई।';
+
+  @override
+  String poolCardTitle(String crop, String village) {
+    return '$village में $crop';
+  }
+
+  @override
+  String poolProgress(int total, int target) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$targetString किलो में से $totalString किलो';
+  }
+
+  @override
+  String poolPercentFull(int percent) {
+    return '$percent% भरा';
+  }
+
+  @override
+  String poolSummarySemantics(
+    String crop,
+    String village,
+    int percent,
+    int total,
+    int target,
+  ) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$village में $crop का पूल: $percent प्रतिशत भरा, $targetString किलो में से $totalString किलो';
+  }
+
+  @override
+  String poolOfferPerKg(String price) {
+    return 'खरीदार का भाव: $price प्रति किलो';
+  }
+
+  @override
+  String get poolNoOffer => 'अभी खरीदार का कोई भाव नहीं';
+
+  @override
+  String get poolJoin => 'पूल में जुड़ें';
+
+  @override
+  String get poolJoinedLabel => 'जुड़ चुके हैं';
+
+  @override
+  String get poolFullLabel => 'पूल भर गया';
+
+  @override
+  String poolJoinedSnack(int kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return 'आपने पूल में $kgString किलो जोड़ा।';
+  }
+
+  @override
+  String get poolJoinFull => 'यह पूल भर चुका है। अब इसमें कोई नहीं जुड़ सकता।';
+
+  @override
+  String get poolJoinAlready => 'आप इस पूल में पहले से हैं।';
+
+  @override
+  String get poolJoinFailed => 'पूल से जुड़ नहीं सके। कृपया फिर कोशिश करें।';
+
+  @override
+  String get poolDetailTitle => 'पूल की जानकारी';
+
+  @override
+  String poolRemaining(int kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return 'ट्रक भरने के लिए $kgString किलो और चाहिए';
+  }
+
+  @override
+  String get poolTruckFull => 'ट्रक भर गया है';
+
+  @override
+  String get poolNoOfferHint =>
+      'खरीदार के भाव देने पर हर किसान का हिस्सा यहाँ दिखेगा।';
+
+  @override
+  String get poolMembersHeading => 'इस पूल के किसान';
+
+  @override
+  String get poolMemberYou => 'आप';
+
+  @override
+  String poolMemberKg(int kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '$kgString किलो';
+  }
+
+  @override
+  String poolMemberShare(String amount) {
+    return 'हिस्सा: $amount';
+  }
+
+  @override
+  String get poolNotFound => 'यह पूल अब उपलब्ध नहीं है।';
 }
