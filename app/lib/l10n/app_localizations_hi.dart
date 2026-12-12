@@ -171,4 +171,91 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trendUnavailable => 'रुझान उपलब्ध नहीं है';
+
+  @override
+  String get cropDoctorTitle => 'फसल डॉक्टर';
+
+  @override
+  String get cropDoctorGuideTitle => 'पत्ते की साफ़ फ़ोटो लें';
+
+  @override
+  String get cropDoctorGuideHint =>
+      'कैमरा पास रखें। एक बीमार पत्ता फ्रेम के अंदर रखें, दिन की रोशनी में।';
+
+  @override
+  String get cropDoctorGuideSemantics =>
+      'फ्रेमिंग गाइड: एक पत्ता फ्रेम के अंदर रखें';
+
+  @override
+  String get cropDoctorTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get cropDoctorChooseGallery => 'गैलरी से चुनें';
+
+  @override
+  String get cropDoctorPhotoSemantics => 'आपके पत्ते की फ़ोटो';
+
+  @override
+  String get cropDoctorAnalysing => 'जाँच हो रही है';
+
+  @override
+  String get cropDoctorError =>
+      'इस फ़ोटो की जाँच नहीं हो सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get cropDoctorDiseaseRiceBlast => 'धान का ब्लास्ट रोग';
+
+  @override
+  String cropDoctorConfidence(int percent) {
+    return '$percent% पक्का';
+  }
+
+  @override
+  String get cropDoctorWhatToDo => 'क्या करें';
+
+  @override
+  String get cropDoctorProductIsoprothiolane => 'आइसोप्रोथियोलेन 40% EC';
+
+  @override
+  String cropDoctorSprayStep(String product, double ml) {
+    final intl.NumberFormat mlNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String mlString = mlNumberFormat.format(ml);
+
+    return '$product छिड़कें: हर लीटर पानी में $mlString मिली।';
+  }
+
+  @override
+  String get cropDoctorSprayTiming =>
+      'शाम को या सुबह जल्दी छिड़काव करें, जब हवा या बारिश न हो।';
+
+  @override
+  String get cropDoctorConfirmKvk => 'छिड़काव से पहले अपने KVK से पूछ लें।';
+
+  @override
+  String get cropDoctorKvkTitle => 'नज़दीकी KVK';
+
+  @override
+  String cropDoctorKvkDistance(int km) {
+    return '$km किमी दूर';
+  }
+
+  @override
+  String get cropDoctorCallKvk => 'KVK को फ़ोन करें';
+
+  @override
+  String cropDoctorCallFailed(String phone) {
+    return 'फ़ोन नहीं खुल सका। कृपया $phone मिलाएँ।';
+  }
+
+  @override
+  String get cropDoctorAskByVoice => 'बोलकर पूछें';
+
+  @override
+  String get cropDoctorAskRiceBlast =>
+      'मेरी फसल में ब्लास्ट रोग है। कौन सी दवा डालूँ?';
+
+  @override
+  String get cropDoctorCheckAnother => 'दूसरी फ़ोटो जाँचें';
 }

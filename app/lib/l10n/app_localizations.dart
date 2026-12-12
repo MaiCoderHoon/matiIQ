@@ -373,6 +373,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trend unavailable'**
   String get trendUnavailable;
+
+  /// App bar title of the Crop Doctor screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Doctor'**
+  String get cropDoctorTitle;
+
+  /// Heading of the framing guide shown before a photo is taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear photo of the leaf'**
+  String get cropDoctorGuideTitle;
+
+  /// Hint under the framing guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the camera close. Put one sick leaf inside the frame, in daylight.'**
+  String get cropDoctorGuideHint;
+
+  /// Screen-reader label of the framing guide picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Framing guide: place one leaf inside the frame'**
+  String get cropDoctorGuideSemantics;
+
+  /// Button that opens the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get cropDoctorTakePhoto;
+
+  /// Button that opens the photo gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get cropDoctorChooseGallery;
+
+  /// Screen-reader label of the photo being checked or diagnosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leaf photo'**
+  String get cropDoctorPhotoSemantics;
+
+  /// Shown over the dimmed photo while the diagnosis is worked out.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing'**
+  String get cropDoctorAnalysing;
+
+  /// Shown when the camera, the gallery or the diagnosis fails.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not check this photo. Please try again.'**
+  String get cropDoctorError;
+
+  /// Disease name: blast of paddy, a fungus that makes brown diamond-shaped spots.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice blast'**
+  String get cropDoctorDiseaseRiceBlast;
+
+  /// How sure the diagnosis is, in whole percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% sure'**
+  String cropDoctorConfidence(int percent);
+
+  /// Heading of the advice list on the result.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do'**
+  String get cropDoctorWhatToDo;
+
+  /// Name of the spray product, as written on the bottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Isoprothiolane 40% EC'**
+  String get cropDoctorProductIsoprothiolane;
+
+  /// Dosage step. ml is millilitres of the product per litre of water.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray {product}: {ml} ml in every litre of water.'**
+  String cropDoctorSprayStep(String product, double ml);
+
+  /// Advice step on when to spray.
+  ///
+  /// In en, this message translates to:
+  /// **'Spray in the evening or early morning, when there is no wind or rain.'**
+  String get cropDoctorSprayTiming;
+
+  /// Advice step. KVK is Krishi Vigyan Kendra, the district farm advice centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Check with your KVK before you spray.'**
+  String get cropDoctorConfirmKvk;
+
+  /// Heading of the card with the nearest farm advice centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest KVK'**
+  String get cropDoctorKvkTitle;
+
+  /// Road distance to the KVK.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String cropDoctorKvkDistance(int km);
+
+  /// Button that opens the phone dialer with the KVK number.
+  ///
+  /// In en, this message translates to:
+  /// **'Call KVK'**
+  String get cropDoctorCallKvk;
+
+  /// Shown when the dialer cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone could not be opened. Please dial {phone}.'**
+  String cropDoctorCallFailed(String phone);
+
+  /// Button that opens the voice chat with the diagnosis as the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get cropDoctorAskByVoice;
+
+  /// Question typed into the voice chat from a rice blast result. The scripted assistant matches it on the words medicine and spray, so keep them.
+  ///
+  /// In en, this message translates to:
+  /// **'My crop has rice blast. Which medicine should I spray?'**
+  String get cropDoctorAskRiceBlast;
+
+  /// Button that goes back to the framing guide to take or choose a new photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Check another photo'**
+  String get cropDoctorCheckAnother;
 }
 
 class _AppLocalizationsDelegate
