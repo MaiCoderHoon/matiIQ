@@ -1,21 +1,563 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+import 'dart:math' as math;
 
-class SellSmartScreen extends StatelessWidget {
-  const SellSmartScreen({super.key});
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/app_language.dart';
+import '../../core/theme/tokens.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/verdict_card.dart';
+import 'mandi_repository.dart';
+
+/// Sell Smart: should the farmer sell or hold, how the price has moved, and
+/// which nearby mandi pays the most once the cost of getting there is taken
+/// off. Prices are scripted sample data (demo mode).
+class SellSmartScreen extends ConsumerStatefulWidget {
+  const SellSmartScreen({super.key, this.initialCrop = Crop.paddy});
+
+  /// The crop shown first. The voice chat opens the screen on the crop it
+  /// just talked about.
+  final Crop initialCrop;
+
+  @override
+  ConsumerState<SellSmartScreen> createState() => _SellSmartScreenState();
+}
+
+class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
+  late Crop _crop = widget.initialCrop;
+  int _days = 7;
+
+  @override
+  void initState() {
+    super.initState();
+    // Ask for every crop's prices now (three small lists the provider keeps).
+    // Otherwise a tap on another crop requests its prices only during that
+    // frame's build, and the card and list blank out for one frame.
+    for (final crop in Crop.values) {
+      ref.read(cropMarketProvider(crop));
+    }
+  }
+
+  @override
+  void didUpdateWidget(SellSmartScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A new link to the same screen (?crop=wheat while paddy is open) is a new
+    // request. The same crop again leaves the user's own pick alone.
+    if (widget.initialCrop != oldWidget.initialCrop) {
+      _crop = widget.initialCrop;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    final market = ref.watch(cropMarketProvider(_crop));
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Sell Smart')),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Sell Smart is coming soon.',
-            textAlign: TextAlign.center,
+      appBar: AppBar(title: Text(l10n.sellSmartTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l10n.cropPickerLabel, style: text.titleSmall),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final crop in Crop.values)
+                _ChoiceButton(
+                  label: crop.label(l10n),
+                  selected: crop == _crop,
+                  onTap: () => setState(() => _crop = crop),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          market.when(
+            loading: () => const _DelayedLoading(),
+            error: (_, _) => _ErrorView(
+              onRetry: () => ref.invalidate(cropMarketProvider(_crop)),
+            ),
+            data: (data) => _buildMarket(l10n, language, data),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMarket(
+    AppLocalizations l10n,
+    AppLanguage language,
+    CropMarket market,
+  ) {
+    final text = Theme.of(context).textTheme;
+    if (market.history.isEmpty && market.quotes.isEmpty) {
+      return _EmptyView(crop: market.crop);
+    }
+
+    final advice = adviseSale(market);
+    final verdict = advice.verdict;
+    final mandiName = market.referenceMandi.name(language);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (verdict != null) ...[
+          VerdictCard(
+            crop: market.crop,
+            price: market.history.last,
+            mandiName: mandiName,
+            verdict: verdict,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Semantics(
+            header: true,
+            child: Text(l10n.chartTitle, style: text.titleLarge),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final (days, label) in [
+                (7, l10n.chartRange7),
+                (30, l10n.chartRange30),
+              ])
+                _ChoiceButton(
+                  label: label,
+                  selected: days == _days,
+                  minHeight: AppSizes.tapTarget,
+                  onTap: () => setState(() => _days = days),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          _PriceChart(prices: _window(market.history, _days)),
+          const SizedBox(height: AppSpacing.xs),
+          Text(l10n.chartCaption(mandiName), style: text.bodySmall),
+        ] else
+          Text(l10n.trendUnavailable, style: text.bodyLarge),
+        if (advice.ranked.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          Semantics(
+            header: true,
+            child: Text(l10n.mandiListTitle, style: text.titleLarge),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(l10n.mandiListHint, style: text.bodySmall),
+          const SizedBox(height: AppSpacing.md),
+          for (var i = 0; i < advice.ranked.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: _MandiRow(
+                rank: i + 1,
+                quote: advice.ranked[i],
+                language: language,
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  /// The last [days] days plus today: `days + 1` points, or all there are.
+  static List<int> _window(List<int> history, int days) =>
+      history.length > days
+      ? history.sublist(history.length - 1 - days)
+      : history;
+}
+
+/// A crop or range button: at least [minHeight] tall, and the chosen one is
+/// filled and carries a tick, so the choice never rests on colour alone.
+class _ChoiceButton extends StatelessWidget {
+  const _ChoiceButton({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.minHeight = AppSizes.primaryControl,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final double minHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.pill),
+      side: BorderSide(color: selected ? AppColors.primary : AppColors.line),
+    );
+    final color = selected ? AppColors.onPrimary : AppColors.ink;
+    return Semantics(
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      child: Material(
+        color: selected ? AppColors.primary : AppColors.surface,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: minHeight,
+              minWidth: AppSizes.tapTarget,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.md,
+                vertical: AppSpacing.sm,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (selected) ...[
+                    Icon(Icons.check, size: 20, color: color),
+                    const SizedBox(width: AppSpacing.xs),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelLarge?.copyWith(color: color),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// One mandi in the ranked list: rank, name, net price, and how it was worked
+/// out. The first row also says it is the best, in words.
+class _MandiRow extends StatelessWidget {
+  const _MandiRow({
+    required this.rank,
+    required this.quote,
+    required this.language,
+  });
+
+  final int rank;
+  final MandiQuote quote;
+  final AppLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final name = quote.mandi.name(language);
+
+    return Semantics(
+      container: true,
+      label: l10n.mandiRowSummary(
+        rank,
+        name,
+        formatRupees(l10n, quote.netPrice, symbol: false),
+        quote.mandi.distanceKm,
+      ),
+      child: ExcludeSemantics(
+        child: Material(
+          color: AppColors.surface,
+          elevation: AppElevation.low,
+          shadowColor: AppColors.shadow,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          // Rank beside a column, never name and price side by side: at 200%
+          // text on a small phone there is no room for both on one line.
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  constraints: const BoxConstraints(
+                    minWidth: AppSizes.tapTarget - AppSpacing.sm,
+                    minHeight: AppSizes.tapTarget - AppSpacing.sm,
+                  ),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: rank == 1 ? AppColors.primary : AppColors.line,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '$rank',
+                    style: text.labelLarge?.copyWith(
+                      color: rank == 1 ? AppColors.onPrimary : AppColors.ink,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: text.titleMedium),
+                      Text(
+                        formatRupees(l10n, quote.netPrice),
+                        style: text.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      if (rank == 1) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.check_circle,
+                              size: 20,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Text(
+                                l10n.mandiBestBadge,
+                                style: text.labelLarge?.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        l10n.mandiBreakdown(
+                          formatRupees(l10n, quote.price),
+                          formatRupees(l10n, quote.transportCost),
+                          quote.mandi.distanceKm,
+                        ),
+                        style: text.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A line chart of daily prices. Drawn by hand so the screen needs no chart
+/// package; the min and max sit beside it as text so they scale with the
+/// user's text size.
+class _PriceChart extends StatelessWidget {
+  const _PriceChart({required this.prices});
+
+  final List<int> prices;
+
+  static const _height = 160.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final low = prices.reduce(math.min);
+    final high = prices.reduce(math.max);
+    final days = prices.length - 1;
+
+    return Semantics(
+      image: true,
+      container: true,
+      label: l10n.chartSemantics(
+        days,
+        formatRupees(l10n, prices.first, symbol: false),
+        formatRupees(l10n, prices.last, symbol: false),
+      ),
+      child: ExcludeSemantics(
+        child: Column(
+          children: [
+            SizedBox(
+              height: _height,
+              child: Row(
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(formatRupees(l10n, high), style: text.bodySmall),
+                      Text(formatRupees(l10n, low), style: text.bodySmall),
+                    ],
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: CustomPaint(
+                      size: Size.infinite,
+                      painter: _ChartPainter(prices),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: Text(l10n.chartStart(days), style: text.bodySmall),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Text(l10n.chartToday, style: text.bodySmall),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChartPainter extends CustomPainter {
+  const _ChartPainter(this.prices);
+
+  final List<int> prices;
+
+  static const _inset = 8.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final grid = Paint()
+      ..color = AppColors.line
+      ..strokeWidth = 1;
+    for (final fraction in const [0.0, 0.5, 1.0]) {
+      final y = _inset + (size.height - 2 * _inset) * fraction;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+    if (prices.isEmpty) return;
+
+    final low = prices.reduce(math.min);
+    final high = prices.reduce(math.max);
+    final span = (high - low).toDouble();
+    final usableHeight = size.height - 2 * _inset;
+    final usableWidth = size.width - 2 * _inset;
+
+    Offset point(int index) {
+      final x = prices.length == 1
+          ? size.width / 2
+          : _inset + usableWidth * index / (prices.length - 1);
+      // A flat series sits on the middle line.
+      final y = span == 0
+          ? size.height / 2
+          : _inset + usableHeight * (1 - (prices[index] - low) / span);
+      return Offset(x, y);
+    }
+
+    final path = Path()..moveTo(point(0).dx, point(0).dy);
+    for (var i = 1; i < prices.length; i++) {
+      final p = point(i);
+      path.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = AppColors.primary
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // Today: a dot with a ring so it stands out from the line.
+    final today = point(prices.length - 1);
+    canvas.drawCircle(today, 8, Paint()..color = AppColors.surface);
+    canvas.drawCircle(today, 5, Paint()..color = AppColors.primary);
+  }
+
+  @override
+  bool shouldRepaint(_ChartPainter old) => !listEquals(old.prices, prices);
+}
+
+/// Shows a spinner only if loading takes longer than 300 ms (design decision
+/// 2A). The data is local, so usually nothing flashes at all.
+class _DelayedLoading extends StatefulWidget {
+  const _DelayedLoading();
+
+  @override
+  State<_DelayedLoading> createState() => _DelayedLoadingState();
+}
+
+class _DelayedLoadingState extends State<_DelayedLoading> {
+  Timer? _timer;
+  bool _visible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) setState(() => _visible = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_visible) return const SizedBox.shrink();
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(AppSpacing.lg),
+        child: CircularProgressIndicator(),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  const _ErrorView({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.sellSmartError, style: Theme.of(context).textTheme.bodyLarge),
+        const SizedBox(height: AppSpacing.md),
+        FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
+      ],
+    );
+  }
+}
+
+class _EmptyView extends StatelessWidget {
+  const _EmptyView({required this.crop});
+
+  final Crop crop;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.noPriceYet(crop.label(l10n)), style: text.titleMedium),
+        const SizedBox(height: AppSpacing.sm),
+        Text(l10n.pickAnotherCrop, style: text.bodyLarge),
+      ],
     );
   }
 }

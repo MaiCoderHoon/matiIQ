@@ -1,0 +1,381 @@
+import 'dart:async';
+
+import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart';
+import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart';
+import 'package:bhoomiiq/l10n/app_localizations.dart';
+import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const _scripted = ScriptedMandiRepository();
+
+AppLocalizations _l10n(AppLanguage language) =>
+    lookupAppLocalizations(language.locale);
+
+/// A repository whose answer the test decides, per call.
+class _FakeRepository implements MandiRepository {
+  _FakeRepository(this.handler);
+
+  final Future<CropMarket> Function(Crop crop, int call) handler;
+  int calls = 0;
+
+  @override
+  Future<CropMarket> market(Crop crop) => handler(crop, ++calls);
+}
+
+/// Tall by default, so the whole list is built; the list is lazy.
+Future<void> _pump(
+  WidgetTester tester, {
+  AppLanguage language = AppLanguage.english,
+  MandiRepository repository = _scripted,
+  Crop crop = Crop.paddy,
+  double textScale = 1,
+  Size size = const Size(400, 2400),
+  Locale? locale,
+  bool settle = true,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        mandiRepositoryProvider.overrideWithValue(repository),
+        selectedLanguageProvider.overrideWith((ref) => language),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light,
+        locale: locale ?? language.locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+        home: SellSmartScreen(initialCrop: crop),
+      ),
+    ),
+  );
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
+}
+
+/// [text] inside the verdict card only: the chart's axis also prints prices.
+Finder _inCard(String text) =>
+    find.descendant(of: find.byType(VerdictCard), matching: find.text(text));
+
+String _plain(AppLocalizations l10n, num amount) =>
+    formatRupees(l10n, amount, symbol: false);
+
+/// The mandi row names, top to bottom.
+List<String> _rowOrder(WidgetTester tester, Iterable<String> names) {
+  final found = [
+    for (final name in names)
+      (name, tester.getTopLeft(find.text(name)).dy),
+  ]..sort((a, b) => a.$2.compareTo(b.$2));
+  return [for (final (name, _) in found) name];
+}
+
+void main() {
+  for (final language in AppLanguage.values) {
+    group(language.englishName, () {
+      final l10n = _l10n(language);
+
+      testWidgets('shows the crop picker, verdict card, chart and ranked mandis',
+          (tester) async {
+        await _pump(tester, language: language);
+        final market = await _scripted.market(Crop.paddy);
+        final name = market.referenceMandi.name(language);
+
+        expect(find.text(l10n.sellSmartTitle), findsOneWidget);
+        expect(find.text(l10n.cropPickerLabel), findsOneWidget);
+        expect(find.text(Crop.wheat.label(l10n)), findsOneWidget);
+        expect(find.text(Crop.maize.label(l10n)), findsOneWidget);
+
+        // The verdict: words, the key number, the mandi, the reason. Paddy is
+        // steady, so Sell now. The card on this screen has no mandi-list button.
+        expect(find.byType(VerdictCard), findsOneWidget);
+        expect(find.text(l10n.verdictSellNow), findsOneWidget);
+        expect(_inCard('₹2,090'), findsOneWidget);
+        expect(find.text(l10n.mandiLine(name)), findsOneWidget);
+        expect(find.text(l10n.reasonSteady), findsOneWidget);
+        expect(find.text(l10n.seeMandiList), findsNothing);
+
+        // The chart and its 7 and 30 day buttons.
+        expect(find.text(l10n.chartTitle), findsOneWidget);
+        expect(find.text(l10n.chartRange7), findsOneWidget);
+        expect(find.text(l10n.chartRange30), findsOneWidget);
+        expect(find.text(l10n.chartCaption(name)), findsOneWidget);
+        expect(find.text(l10n.chartToday), findsOneWidget);
+
+        // The list, best net price first: not the order of the sticker prices.
+        expect(find.text(l10n.mandiListTitle), findsOneWidget);
+        expect(find.text(l10n.mandiListHint), findsOneWidget);
+        expect(find.text(l10n.mandiBestBadge), findsOneWidget);
+        expect(
+          _rowOrder(tester, [for (final q in market.quotes) q.mandi.name(language)]),
+          [
+            for (final id in ['bargarh', 'attabira', 'sambalpur', 'padampur', 'jharsuguda'])
+              market.quotes.singleWhere((q) => q.mandi.id == id).mandi.name(language),
+          ],
+        );
+        // Net price after transport, and how it was worked out.
+        expect(find.text('₹2,048'), findsOneWidget, reason: 'Bargarh 2,090 - 42');
+        expect(find.text('₹1,956'), findsOneWidget, reason: 'Jharsuguda 2,100 - 144');
+        expect(
+          find.text(l10n.mandiBreakdown('₹2,090', '₹42', 42)),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('picking a crop changes the verdict, the reason and the order',
+          (tester) async {
+        await _pump(tester, language: language);
+
+        await tester.tap(find.text(Crop.wheat.label(l10n)));
+        await tester.pumpAndSettle();
+        // Wheat has risen 3% this week: hold.
+        expect(find.text(l10n.verdictHold), findsOneWidget);
+        expect(find.text(l10n.verdictSellNow), findsNothing);
+        expect(find.text(l10n.reasonRising(3)), findsOneWidget);
+        expect(_inCard('₹2,450'), findsOneWidget);
+        final wheat = await _scripted.market(Crop.wheat);
+        expect(
+          _rowOrder(tester, [for (final q in wheat.quotes) q.mandi.name(language)]).first,
+          wheat.quotes.singleWhere((q) => q.mandi.id == 'sambalpur').mandi.name(language),
+          reason: 'Sambalpur wins on net for wheat',
+        );
+
+        await tester.tap(find.text(Crop.maize.label(l10n)));
+        await tester.pumpAndSettle();
+        // Maize has fallen 4%: sell before it drops more.
+        expect(find.text(l10n.verdictSellNow), findsOneWidget);
+        expect(find.text(l10n.reasonFalling(4)), findsOneWidget);
+        expect(_inCard('₹1,860'), findsOneWidget);
+      });
+
+      testWidgets('opens on the crop it was given', (tester) async {
+        await _pump(tester, language: language, crop: Crop.maize);
+        expect(find.text(l10n.reasonFalling(4)), findsOneWidget);
+      });
+
+      testWidgets('the 7 and 30 day buttons redraw the chart', (tester) async {
+        final handle = tester.ensureSemantics();
+        await _pump(tester, language: language);
+
+        // 7 days: the 8 prices from a week ago (2,080) to today (2,090).
+        expect(
+          find.bySemanticsLabel(
+            l10n.chartSemantics(7, _plain(l10n, 2080), _plain(l10n, 2090)),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.chartStart(7)), findsOneWidget);
+
+        await tester.tap(find.text(l10n.chartRange30));
+        await tester.pumpAndSettle();
+        expect(
+          find.bySemanticsLabel(
+            l10n.chartSemantics(30, _plain(l10n, 2036), _plain(l10n, 2090)),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.chartStart(30)), findsOneWidget);
+        expect(find.text(l10n.chartStart(7)), findsNothing);
+        handle.dispose();
+      });
+
+      testWidgets('a screen reader hears the verdict card as one sentence',
+          (tester) async {
+        final handle = tester.ensureSemantics();
+        await _pump(tester, language: language);
+        final name = (await _scripted.market(Crop.paddy)).referenceMandi.name(language);
+
+        expect(
+          find.bySemanticsLabel(
+            l10n.verdictSummary(
+              l10n.verdictSellNow,
+              Crop.paddy.label(l10n),
+              _plain(l10n, 2090),
+              name,
+              l10n.reasonSteady,
+            ),
+          ),
+          findsOneWidget,
+        );
+        // And each mandi row as one sentence, with its rank.
+        expect(
+          find.bySemanticsLabel(l10n.mandiRowSummary(1, name, _plain(l10n, 2048), 42)),
+          findsOneWidget,
+        );
+        handle.dispose();
+      });
+
+      // Value: protects=large-text and small-phone layout rules in CLAUDE.md; fails_when=a fixed height or a Row overflows at 200%; why_new=every layout here is new; seam=none; no_claim=real device fonts (the test font is wider than none but is not Noto Sans)
+      testWidgets('at 200% text on a 360 dp phone nothing overflows',
+          (tester) async {
+        await _pump(
+          tester,
+          language: language,
+          textScale: 2.0,
+          size: const Size(360, 6000),
+        );
+        expect(find.byType(VerdictCard), findsOneWidget);
+        expect(find.text(l10n.mandiBestBadge), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'paddy');
+
+        for (final crop in [Crop.wheat, Crop.maize]) {
+          await tester.tap(find.text(crop.label(l10n)));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$crop');
+        }
+      });
+
+      testWidgets('buttons are at least 56 dp (crops) and 48 dp (chart range)',
+          (tester) async {
+        await _pump(tester, language: language);
+        for (final crop in Crop.values) {
+          final size = tester.getSize(find.widgetWithText(InkWell, crop.label(l10n)));
+          expect(size.height, greaterThanOrEqualTo(56), reason: '$crop');
+          expect(size.width, greaterThanOrEqualTo(48), reason: '$crop');
+        }
+        for (final label in [l10n.chartRange7, l10n.chartRange30]) {
+          final size = tester.getSize(find.widgetWithText(InkWell, label));
+          expect(size.height, greaterThanOrEqualTo(48), reason: label);
+          expect(size.width, greaterThanOrEqualTo(48), reason: label);
+        }
+      });
+    });
+  }
+
+  group('states', () {
+    final l10n = _l10n(AppLanguage.english);
+
+    // Value: protects=picking another crop never shows an empty frame; fails_when=the next crop's prices are only requested by the tap, so the card and list vanish for one frame; why_new=found by /review reading the frame order; seam=none; no_claim=real network latency (scripted data is ready at once)
+    testWidgets('picking a crop shows it on the very next frame', (tester) async {
+      await _pump(tester);
+
+      await tester.tap(find.text(Crop.wheat.label(l10n)));
+      await tester.pump(); // exactly one frame, no settling
+
+      expect(find.byType(VerdictCard), findsOneWidget);
+      expect(find.text(l10n.verdictHold), findsOneWidget);
+      expect(find.text(l10n.mandiListTitle), findsOneWidget);
+    });
+
+    // Value: protects=a slow load shows nothing for 300 ms and then a spinner, never a blank forever; fails_when=the spinner shows at once or never; why_new=design decision 2A is new; seam=none; no_claim=real network timing
+    testWidgets('loading shows a spinner only after 300 ms', (tester) async {
+      final completer = Completer<CropMarket>();
+      await _pump(
+        tester,
+        repository: _FakeRepository((crop, call) => completer.future),
+        settle: false,
+      );
+
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+      completer.complete(await _scripted.market(Crop.paddy));
+      await tester.pumpAndSettle();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(VerdictCard), findsOneWidget);
+    });
+
+    // Value: protects=a failed load shows a message and Retry reloads it; fails_when=the error is swallowed or Retry does nothing; why_new=the screen is new; seam=none; no_claim=real API failures (a fake repository that throws once)
+    testWidgets('an error shows a message and Retry loads again', (tester) async {
+      final repository = _FakeRepository(
+        (crop, call) =>
+            call == 1 ? Future.error(StateError('offline')) : _scripted.market(crop),
+      );
+      await _pump(tester, repository: repository);
+
+      expect(find.text(l10n.sellSmartError), findsOneWidget);
+      expect(find.byType(VerdictCard), findsNothing);
+      // The crop buttons stay usable while the prices are missing.
+      expect(find.text(Crop.wheat.label(l10n)), findsOneWidget);
+
+      await tester.tap(find.text(l10n.retry));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.sellSmartError), findsNothing);
+      expect(find.byType(VerdictCard), findsOneWidget);
+      // Paddy failed once and was asked for again; wheat and maize loaded once.
+      expect(repository.calls, 4);
+    });
+
+    testWidgets('a crop with no prices says so, and another crop still works',
+        (tester) async {
+      final spare = (await _scripted.market(Crop.paddy)).referenceMandi;
+      final repository = _FakeRepository(
+        (crop, call) => crop == Crop.paddy
+            ? Future.value(
+                CropMarket(
+                  crop: crop,
+                  referenceMandi: spare,
+                  history: const [],
+                  quotes: const [],
+                ),
+              )
+            : _scripted.market(crop),
+      );
+      await _pump(tester, repository: repository);
+
+      expect(find.text(l10n.noPriceYet(Crop.paddy.label(l10n))), findsOneWidget);
+      expect(find.text(l10n.pickAnotherCrop), findsOneWidget);
+      expect(find.byType(VerdictCard), findsNothing);
+
+      await tester.tap(find.text(Crop.wheat.label(l10n)));
+      await tester.pumpAndSettle();
+      expect(find.byType(VerdictCard), findsOneWidget);
+      expect(find.text(l10n.noPriceYet(Crop.paddy.label(l10n))), findsNothing);
+    });
+
+    testWidgets('too little history hides the verdict and chart, keeps the list',
+        (tester) async {
+      final full = await _scripted.market(Crop.paddy);
+      final repository = _FakeRepository(
+        (crop, call) => Future.value(
+          CropMarket(
+            crop: crop,
+            referenceMandi: full.referenceMandi,
+            history: const [2000, 2010, 2020, 2030, 2040],
+            quotes: full.quotes,
+          ),
+        ),
+      );
+      await _pump(tester, repository: repository);
+
+      expect(find.text(l10n.trendUnavailable), findsOneWidget);
+      expect(find.byType(VerdictCard), findsNothing);
+      expect(find.text(l10n.chartTitle), findsNothing);
+      expect(find.text(l10n.mandiListTitle), findsOneWidget);
+      expect(find.text(l10n.mandiBestBadge), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('languages with no translation yet', () {
+    // Value: protects=the draft languages show English rather than keys or a crash; fails_when=an unsupported locale throws or shows blanks; why_new=no test pins the fallback; seam=none; no_claim=how the four draft languages will read once translated
+    testWidgets('an unsupported locale shows English', (tester) async {
+      await _pump(tester, locale: const Locale('or'));
+      final en = _l10n(AppLanguage.english);
+
+      expect(find.text(en.sellSmartTitle), findsOneWidget);
+      expect(find.text(en.verdictSellNow), findsOneWidget);
+      expect(find.text(en.mandiListTitle), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}
