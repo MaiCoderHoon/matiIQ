@@ -7,6 +7,7 @@ import 'package:just_audio/just_audio.dart';
 
 import '../../core/app_language.dart';
 import '../../shared/widgets/mic_button.dart' show MicState;
+import '../sell_smart/mandi_repository.dart' show Crop;
 import 'voice_assistant.dart';
 
 enum ChatRole { user, assistant }
@@ -19,6 +20,7 @@ class ChatMessage {
     this.clipAsset,
     this.suggestions = const [],
     this.isError = false,
+    this.verdictCrop,
   });
 
   final int id;
@@ -32,12 +34,18 @@ class ChatMessage {
   /// The assistant failed; the screen shows its own localized error text.
   final bool isError;
 
+  /// The crop whose verdict card goes under this answer, or null for none.
+  final Crop? verdictCrop;
+
+  /// Every field is copied by hand, so a new field must be added here too, or
+  /// it is lost when a clip cannot play (see the clip-failure chat test).
   ChatMessage withoutClip() => ChatMessage(
     id: id,
     role: role,
     text: text,
     suggestions: suggestions,
     isError: isError,
+    verdictCrop: verdictCrop,
   );
 }
 
@@ -249,6 +257,7 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
         text: answer.text,
         clipAsset: answer.clipAsset,
         suggestions: answer.suggestions,
+        verdictCrop: answer.verdictCrop,
       );
     } catch (_) {
       reply = ChatMessage(

@@ -6,6 +6,7 @@ import '../../features/chat/chat_screen.dart';
 import '../../features/crop_doctor/crop_doctor_screen.dart';
 import '../../features/language/language_screen.dart';
 import '../../features/schemes/schemes_screen.dart';
+import '../../features/sell_smart/mandi_repository.dart' show Crop;
 import '../../features/sell_smart/sell_smart_screen.dart';
 import '../../features/soil_advisor/soil_advisor_screen.dart';
 import '../../features/village_pool/village_pool_screen.dart';
@@ -19,6 +20,9 @@ class AppRoutes {
   static const language = '/language';
   static const chat = '/chat';
   static const sellSmart = '/sell-smart';
+
+  /// Sell Smart opened on [crop], as the voice chat's "See mandi list" does.
+  static String sellSmartFor(Crop crop) => '$sellSmart?crop=${crop.name}';
   static const villagePool = '/village-pool';
   static const cropDoctor = '/crop-doctor';
   static const soilAdvisor = '/soil-advisor';
@@ -56,7 +60,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.sellSmart,
-        builder: (context, state) => const SellSmartScreen(),
+        builder: (context, state) => SellSmartScreen(
+          // An unknown or missing ?crop= opens the default crop.
+          initialCrop:
+              Crop.tryParse(state.uri.queryParameters['crop']) ?? Crop.paddy,
+        ),
       ),
       GoRoute(
         path: AppRoutes.villagePool,

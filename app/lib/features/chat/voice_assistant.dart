@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../core/app_language.dart';
+import '../sell_smart/mandi_repository.dart' show Crop;
 
 /// What the assistant says back.
 class VoiceAnswer {
@@ -8,6 +9,7 @@ class VoiceAnswer {
     required this.text,
     this.clipAsset,
     this.suggestions = const [],
+    this.verdictCrop,
   });
 
   final String text;
@@ -17,6 +19,10 @@ class VoiceAnswer {
 
   /// Questions the user can tap next. Set on the "try one of these" reply.
   final List<String> suggestions;
+
+  /// Set when the answer is about selling this crop: the chat shows its
+  /// verdict card under the answer, with a button to the mandi list.
+  final Crop? verdictCrop;
 }
 
 /// The single source of assistant answers. The demo uses
@@ -37,10 +43,14 @@ class _Entry {
     required this.keywords,
     required this.questions,
     required this.answers,
+    this.verdictCrop,
   });
 
   /// Also the clip file stem: `assets/audio/<id>_<language code>.wav`.
   final String id;
+
+  /// The crop whose verdict card goes under this answer, if any.
+  final Crop? verdictCrop;
 
   /// Latin keywords match whole words; keywords in other scripts match
   /// anywhere in the text, so Hindi stems like `बेच` cover `बेचूं` and `बेचना`.
@@ -57,6 +67,7 @@ class _Entry {
 const _entries = <_Entry>[
   _Entry(
     id: 'paddy_price',
+    verdictCrop: Crop.paddy,
     keywords: [
       'price', 'prices', 'rate', 'rates', 'cost', 'paddy', 'rice', 'mandi',
       'bhav', 'bhaav', 'dhan', //
@@ -77,6 +88,7 @@ const _entries = <_Entry>[
   ),
   _Entry(
     id: 'sell_or_wait',
+    verdictCrop: Crop.paddy,
     keywords: [
       'sell', 'selling', 'wait', 'waiting', 'hold', 'now', 'later', //
       'बेच', 'बिक्री', 'रुक', 'रोक', 'कब', 'अभी', 'इंतजार',
@@ -196,6 +208,7 @@ class ScriptedVoiceAssistant implements VoiceAssistant {
     return VoiceAnswer(
       text: entry.answers[language]!,
       clipAsset: entry.clipAsset(language),
+      verdictCrop: entry.verdictCrop,
     );
   }
 }

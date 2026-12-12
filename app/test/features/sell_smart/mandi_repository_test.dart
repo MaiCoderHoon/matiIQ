@@ -241,6 +241,17 @@ void main() {
       expect(hindi.text, contains('₹2,090'));
       expect(hindi.text, contains(market.referenceMandi.name(AppLanguage.hindi)));
     });
+
+    test('only the price and sell answers carry a verdict card', () async {
+      for (final question in ['paddy price', 'should I sell now']) {
+        final answer = await assistant.ask(question, AppLanguage.english);
+        expect(answer.verdictCrop, Crop.paddy, reason: question);
+      }
+      final leaves = await assistant.ask('yellow leaves', AppLanguage.english);
+      expect(leaves.verdictCrop, isNull);
+      final unknown = await assistant.ask('hello there', AppLanguage.english);
+      expect(unknown.verdictCrop, isNull);
+    });
   });
 
   group('providers', () {
