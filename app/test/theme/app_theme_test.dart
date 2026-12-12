@@ -158,6 +158,43 @@ void main() {
       4.5,
     );
     atLeast(
+      'primary on background (text buttons on the screen)',
+      AppColors.primary,
+      AppColors.background,
+      4.5,
+    );
+    atLeast(
+      'primary on sage-soft (outlined buttons on hero cards)',
+      AppColors.primary,
+      AppColors.sageSoft,
+      4.5,
+    );
+    atLeast(
+      'primary-dark on sage (active navigation label)',
+      AppColors.primaryDark,
+      AppColors.sage,
+      4.5,
+    );
+    atLeast(
+      'secondary on sage (active navigation icon)',
+      AppColors.secondary,
+      AppColors.sage,
+      4.5,
+    );
+    atLeast('ink on sage (chat bubbles)', AppColors.ink, AppColors.sage, 4.5);
+    atLeast(
+      'ink-secondary on sage (captions)',
+      AppColors.inkSecondary,
+      AppColors.sage,
+      4.5,
+    );
+    atLeast(
+      'ink-secondary on sage-soft (hero card captions)',
+      AppColors.inkSecondary,
+      AppColors.sageSoft,
+      4.5,
+    );
+    atLeast(
       'alert on surface (error text)',
       AppColors.alert,
       AppColors.surface,
