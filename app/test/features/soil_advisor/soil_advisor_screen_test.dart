@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
+import '../../helpers/screen.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -82,7 +83,7 @@ Finder _button(String label) =>
     find.ancestor(of: find.text(label), matching: find.byType(InkWell));
 
 Future<void> _choose(WidgetTester tester, String label) async {
-  await tester.tap(find.text(label));
+  await tapVisible(tester, find.text(label));
   await tester.pumpAndSettle();
 }
 
@@ -375,7 +376,9 @@ void main() {
           reason: label,
         );
       }
-      final voice = find.byWidgetPredicate((w) => w is ButtonStyleButton);
+      final voice = inBody(
+        find.byWidgetPredicate((w) => w is ButtonStyleButton),
+      );
       expect(voice, findsOneWidget);
       expect(tester.getSize(voice).height, greaterThanOrEqualTo(56));
     });
@@ -390,7 +393,7 @@ void main() {
 
       // The list builds lazily: reach the button, then the very end.
       await tester.dragUntilVisible(
-        find.byType(OutlinedButton),
+        inBody(find.byType(OutlinedButton)),
         find.byType(Scrollable).first,
         const Offset(0, -200),
       );
@@ -398,7 +401,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.getBottomLeft(find.byType(OutlinedButton)).dy,
+        tester.getBottomLeft(inBody(find.byType(OutlinedButton))).dy,
         lessThanOrEqualTo(phone.height - bar),
       );
     });

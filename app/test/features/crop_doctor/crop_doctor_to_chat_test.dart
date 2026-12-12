@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
 import 'fakes.dart';
+import '../../helpers/screen.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -73,7 +74,7 @@ GoRouter _router(WidgetTester tester) => ProviderScope.containerOf(
 Future<void> _openResult(WidgetTester tester, AppLanguage language) async {
   unawaited(_router(tester).push(AppRoutes.cropDoctor));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(_l10n(language).cropDoctorTakePhoto));
+  await tapVisible(tester, find.text(_l10n(language).cropDoctorTakePhoto));
   await tester.pumpAndSettle();
 }
 
@@ -99,7 +100,7 @@ void main() {
         final l10n = _l10n(language);
         await _openResult(tester, language);
 
-        await tester.tap(find.text(l10n.cropDoctorAskByVoice));
+        await tapVisible(tester, find.text(l10n.cropDoctorAskByVoice));
         await tester.pumpAndSettle();
 
         expect(find.byType(ChatScreen), findsOneWidget);
@@ -117,7 +118,7 @@ void main() {
           await _openResult(tester, language);
           // The dosage on the result is the one the voice answer says.
           expect(find.textContaining('1.5'), findsOneWidget);
-          await tester.tap(find.text(l10n.cropDoctorAskByVoice));
+          await tapVisible(tester, find.text(l10n.cropDoctorAskByVoice));
           await tester.pumpAndSettle();
 
           await tester.tap(find.byTooltip(l10n.chatSend));
@@ -147,7 +148,7 @@ void main() {
         await _pumpApp(tester, language: language);
         final l10n = _l10n(language);
         await _openResult(tester, language);
-        await tester.tap(find.text(l10n.cropDoctorAskByVoice));
+        await tapVisible(tester, find.text(l10n.cropDoctorAskByVoice));
         await tester.pumpAndSettle();
 
         _router(tester).pop();

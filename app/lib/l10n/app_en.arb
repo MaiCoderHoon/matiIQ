@@ -361,5 +361,15 @@
   "tileSoilAdvisor": "Soil Advisor",
   "@tileSoilAdvisor": { "description": "Home tile: Soil and Crop Advisor." },
   "tileSchemes": "Govt Schemes",
-  "@tileSchemes": { "description": "Home tile: government scheme finder." }
+  "@tileSchemes": { "description": "Home tile: government scheme finder." },
+  "chatSubtitle": "Speak or type your question",
+  "@chatSubtitle": { "description": "Line under the voice chat title." },
+  "sellSmartSubtitle": "Get the best price for your crop",
+  "@sellSmartSubtitle": { "description": "Line under the Sell Smart title." },
+  "poolSubtitle": "Join or create a pool with nearby farmers",
+  "@poolSubtitle": { "description": "Line under the Village Pool title." },
+  "cropDoctorSubtitle": "Identify crop problems and get solutions",
+  "@cropDoctorSubtitle": { "description": "Line under the Crop Doctor title." },
+  "soilAdvisorSubtitle": "Crops that suit your soil this season",
+  "@soilAdvisorSubtitle": { "description": "Line under the Soil and Crop Advisor title." }
 }

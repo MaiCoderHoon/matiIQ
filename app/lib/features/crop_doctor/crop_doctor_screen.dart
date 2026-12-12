@@ -10,6 +10,9 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import 'crop_doctor_controller.dart';
 import 'diagnosis_repository.dart';
+import '../../shared/widgets/app_nav_bar.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// Crop Doctor: take or choose a photo of a sick leaf and get a diagnosis with
 /// what to spray. Demo mode: every photo gets the same sample result.
@@ -75,8 +78,13 @@ class CropDoctorScreen extends ConsumerWidget {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.cropDoctorTitle)),
-      body: ListView(
+      appBar: const BrandAppBar(),
+      bottomNavigationBar: const AppNavBar(current: AppTab.doctor),
+      body: BandedList(
+        band: TitleBand(
+          title: l10n.cropDoctorTitle,
+          subtitle: l10n.cropDoctorSubtitle,
+        ),
         // The list sets its own padding, so it adds the navigation bar's height
         // itself, or the last button ends up under the bar.
         padding: EdgeInsets.fromLTRB(

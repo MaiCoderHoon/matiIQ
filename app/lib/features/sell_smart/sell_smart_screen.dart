@@ -10,6 +10,9 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
+import '../../shared/widgets/app_nav_bar.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// Sell Smart: should the farmer sell or hold, how the price has moved, and
 /// which nearby mandi pays the most once the cost of getting there is taken
@@ -59,9 +62,13 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     final market = ref.watch(cropMarketProvider(_crop));
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.sellSmartTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+      appBar: const BrandAppBar(),
+      bottomNavigationBar: const AppNavBar(current: AppTab.sell),
+      body: BandedList(
+        band: TitleBand(
+          title: l10n.sellSmartTitle,
+          subtitle: l10n.sellSmartSubtitle,
+        ),
         children: [
           Semantics(
             header: true,
@@ -169,8 +176,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
   }
 
   /// The last [days] days plus today: `days + 1` points, or all there are.
-  static List<int> _window(List<int> history, int days) =>
-      history.length > days
+  static List<int> _window(List<int> history, int days) => history.length > days
       ? history.sublist(history.length - 1 - days)
       : history;
 }

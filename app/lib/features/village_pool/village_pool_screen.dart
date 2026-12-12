@@ -10,6 +10,9 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel;
 import 'pool_controller.dart';
 import 'pool_repository.dart';
+import '../../shared/widgets/app_nav_bar.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// Village Pool: farmers in one village pool small lots of one crop to fill a
 /// truck for one buyer. Pools, members and offers are scripted sample data
@@ -23,7 +26,8 @@ class VillagePoolScreen extends ConsumerWidget {
     final pools = ref.watch(poolsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.poolTitle)),
+      appBar: const BrandAppBar(),
+      bottomNavigationBar: const AppNavBar(current: AppTab.village),
       body: pools.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stack) => PoolMessage(
@@ -53,7 +57,12 @@ class _PoolList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return ListView.separated(
+    return BandedList.builder(
+      band: TitleBand(
+        title: l10n.poolTitle,
+        subtitle: l10n.poolSubtitle,
+        art: BandArt.village,
+      ),
       // The list sets its own padding, so it adds the navigation bar's height
       // itself, or the last card ends up under the bar.
       padding: EdgeInsets.fromLTRB(
@@ -63,8 +72,6 @@ class _PoolList extends StatelessWidget {
         AppSpacing.md + MediaQuery.paddingOf(context).bottom,
       ),
       itemCount: pools.length + 1,
-      separatorBuilder: (context, index) =>
-          const SizedBox(height: AppSpacing.md),
       itemBuilder: (context, index) {
         if (index == 0) {
           return Text(
@@ -72,7 +79,10 @@ class _PoolList extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyLarge,
           );
         }
-        return _PoolCard(pool: pools[index - 1]);
+        return Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          child: _PoolCard(pool: pools[index - 1]),
+        );
       },
     );
   }

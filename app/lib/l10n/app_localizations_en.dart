@@ -582,4 +582,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tileSchemes => 'Govt Schemes';
+
+  @override
+  String get chatSubtitle => 'Speak or type your question';
+
+  @override
+  String get sellSmartSubtitle => 'Get the best price for your crop';
+
+  @override
+  String get poolSubtitle => 'Join or create a pool with nearby farmers';
+
+  @override
+  String get cropDoctorSubtitle => 'Identify crop problems and get solutions';
+
+  @override
+  String get soilAdvisorSubtitle => 'Crops that suit your soil this season';
 }

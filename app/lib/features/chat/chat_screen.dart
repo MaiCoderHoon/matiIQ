@@ -6,7 +6,9 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/mic_button.dart';
+import '../../shared/widgets/title_band.dart';
 import '../../shared/widgets/verdict_card.dart';
 import '../sell_smart/mandi_repository.dart';
 import 'chat_controller.dart';
@@ -53,7 +55,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   void _submit(String value) {
-    final accepted = ref.read(chatControllerProvider.notifier).submitText(value);
+    final accepted = ref
+        .read(chatControllerProvider.notifier)
+        .submitText(value);
     if (accepted) _text.clear();
   }
 
@@ -72,23 +76,26 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final controller = ref.read(chatControllerProvider.notifier);
     final language =
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
-    final examples = ref.read(voiceAssistantProvider).exampleQuestions(language);
+    final examples = ref
+        .read(voiceAssistantProvider)
+        .exampleQuestions(language);
 
-    ref.listen(chatControllerProvider.select((s) => s.messages.length), (
-      _,
-      _,
-    ) {
+    ref.listen(chatControllerProvider.select((s) => s.messages.length), (_, _) {
       _scrollToEnd();
     });
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.chatTitle)),
+      appBar: const BrandAppBar(),
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
+            child: BandedList.builder(
               controller: _scroll,
-              padding: const EdgeInsets.all(AppSpacing.md),
+              band: TitleBand(
+                title: l10n.chatTitle,
+                subtitle: l10n.chatSubtitle,
+                art: BandArt.none,
+              ),
               itemCount: chat.messages.length + 1,
               itemBuilder: (context, index) {
                 if (index == 0) {
@@ -100,7 +107,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   );
                 }
                 final message = chat.messages[index - 1];
-                final speaking = chat.mic == MicState.speaking &&
+                final speaking =
+                    chat.mic == MicState.speaking &&
                     chat.speakingMessageId == message.id;
                 return _Bubble(
                   role: message.role,
@@ -110,13 +118,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   verdictCrop: message.verdictCrop,
                   // Only the newest answer pulls the list down when its card
                   // arrives; an older card resolving must not move the user.
-                  onVerdictResolved:
-                      index == chat.messages.length ? _scrollToEnd : null,
+                  onVerdictResolved: index == chat.messages.length
+                      ? _scrollToEnd
+                      : null,
                   replay: message.clipAsset == null
                       ? null
                       : _Replay(
                           playing: speaking,
-                          label: speaking ? l10n.chatStopReplay : l10n.chatReplay,
+                          label: speaking
+                              ? l10n.chatStopReplay
+                              : l10n.chatReplay,
                           onPressed: () => controller.replay(message.id),
                         ),
                 );
@@ -408,7 +419,10 @@ class _Enter extends StatelessWidget {
       child: child,
       builder: (context, t, child) => Opacity(
         opacity: t,
-        child: Transform.translate(offset: Offset(0, 8 * (1 - t)), child: child),
+        child: Transform.translate(
+          offset: Offset(0, 8 * (1 - t)),
+          child: child,
+        ),
       ),
     );
   }

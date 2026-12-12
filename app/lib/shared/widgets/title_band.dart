@@ -83,3 +83,56 @@ class TitleBand extends StatelessWidget {
     );
   }
 }
+
+/// A screen's scrolling body with a [TitleBand] on top. The band spans the
+/// full width and scrolls away with the content, so at large text it never
+/// squeezes the screen; [padding] applies to the content below it only.
+class BandedList extends StatelessWidget {
+  const BandedList({
+    super.key,
+    required this.band,
+    required List<Widget> children,
+    this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.controller,
+  }) : _children = children,
+       _itemCount = null,
+       _itemBuilder = null;
+
+  const BandedList.builder({
+    super.key,
+    required this.band,
+    required int itemCount,
+    required NullableIndexedWidgetBuilder itemBuilder,
+    this.padding = const EdgeInsets.all(AppSpacing.md),
+    this.controller,
+  }) : _children = null,
+       _itemCount = itemCount,
+       _itemBuilder = itemBuilder;
+
+  final TitleBand band;
+  final EdgeInsetsGeometry padding;
+  final ScrollController? controller;
+  final List<Widget>? _children;
+  final int? _itemCount;
+  final NullableIndexedWidgetBuilder? _itemBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    final children = _children;
+    return CustomScrollView(
+      controller: controller,
+      slivers: [
+        SliverToBoxAdapter(child: band),
+        SliverPadding(
+          padding: padding,
+          sliver: children != null
+              ? SliverList.list(children: children)
+              : SliverList.builder(
+                  itemCount: _itemCount,
+                  itemBuilder: _itemBuilder!,
+                ),
+        ),
+      ],
+    );
+  }
+}

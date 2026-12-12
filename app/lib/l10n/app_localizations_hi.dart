@@ -584,4 +584,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tileSchemes => 'सरकारी योजनाएँ';
+
+  @override
+  String get chatSubtitle => 'बोलकर या लिखकर सवाल पूछें';
+
+  @override
+  String get sellSmartSubtitle => 'अपनी फ़सल का सबसे अच्छा दाम पाएँ';
+
+  @override
+  String get poolSubtitle => 'पास के किसानों के साथ पूल बनाएँ या जुड़ें';
+
+  @override
+  String get cropDoctorSubtitle => 'फ़सल की समस्या पहचानें, उपाय पाएँ';
+
+  @override
+  String get soilAdvisorSubtitle => 'इस मौसम आपकी मिट्टी के लिए सही फ़सलें';
 }

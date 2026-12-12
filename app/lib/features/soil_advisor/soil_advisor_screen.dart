@@ -9,6 +9,8 @@ import 'crop_requirements.dart';
 import 'soil_advisor_controller.dart';
 import 'soil_repository.dart';
 import 'suitability.dart';
+import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/title_band.dart';
 
 /// Soil and Crop Advisor: pick a district and a season and see which crops
 /// suit the soil there, best first, with a reason each. Demo mode: the soil
@@ -25,8 +27,12 @@ class SoilAdvisorScreen extends ConsumerWidget {
     final advice = ref.watch(adviceProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.soilAdvisorTitle)),
-      body: ListView(
+      appBar: const BrandAppBar(),
+      body: BandedList(
+        band: TitleBand(
+          title: l10n.soilAdvisorTitle,
+          subtitle: l10n.soilAdvisorSubtitle,
+        ),
         // The list sets its own padding, so it adds the navigation bar's height
         // itself, or the last button ends up under the bar.
         padding: EdgeInsets.fromLTRB(

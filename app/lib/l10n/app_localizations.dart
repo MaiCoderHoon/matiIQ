@@ -1008,6 +1008,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Govt Schemes'**
   String get tileSchemes;
+
+  /// Line under the voice chat title.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or type your question'**
+  String get chatSubtitle;
+
+  /// Line under the Sell Smart title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the best price for your crop'**
+  String get sellSmartSubtitle;
+
+  /// Line under the Village Pool title.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or create a pool with nearby farmers'**
+  String get poolSubtitle;
+
+  /// Line under the Crop Doctor title.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify crop problems and get solutions'**
+  String get cropDoctorSubtitle;
+
+  /// Line under the Soil and Crop Advisor title.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops that suit your soil this season'**
+  String get soilAdvisorSubtitle;
 }
 
 class _AppLocalizationsDelegate
