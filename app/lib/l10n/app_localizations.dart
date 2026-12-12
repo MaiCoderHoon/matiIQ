@@ -1686,6 +1686,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No change in {days} days'**
   String chartChangeFlat(int days);
+
+  /// Label above the state choices on Scheme Finder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your state'**
+  String get schemesStateLabel;
+
+  /// Label above the crop choices on Scheme Finder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop'**
+  String get schemesCropLabel;
+
+  /// State name.
+  ///
+  /// In en, this message translates to:
+  /// **'Odisha'**
+  String get stateOdisha;
+
+  /// State name.
+  ///
+  /// In en, this message translates to:
+  /// **'West Bengal'**
+  String get stateWestBengal;
+
+  /// State name.
+  ///
+  /// In en, this message translates to:
+  /// **'Telangana'**
+  String get stateTelangana;
+
+  /// State name.
+  ///
+  /// In en, this message translates to:
+  /// **'Maharashtra'**
+  String get stateMaharashtra;
+
+  /// Says which land size the schemes were matched with. acres is like 2.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched using {acres} acres of land from your profile.'**
+  String schemesLandKnown(String acres);
+
+  /// Shown when the farmer has not given a land size.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your land size on your profile to check land-size rules.'**
+  String get schemesLandUnknown;
+
+  /// Shown while the scheme list is loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding schemes'**
+  String get schemesLoading;
+
+  /// Shown when the scheme list cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load the schemes. Please try again.'**
+  String get schemesError;
+
+  /// Shown when the scheme list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No schemes are listed right now.'**
+  String get schemesEmpty;
+
+  /// Shown when no scheme fits the picked state, crop and land.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheme in the list matches this state and crop. Ask at your nearest agriculture office.'**
+  String get schemesNoMatch;
+
+  /// Hint at the end of a scheme card that it opens the scheme's details.
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get schemesSeeDetails;
+
+  /// Heading over the benefit on a scheme's detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get schemeDetailBenefit;
+
+  /// Heading over the short description on a scheme's detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'About this scheme'**
+  String get schemeDetailAbout;
+
+  /// Heading over the eligibility lines on a scheme's detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can get it'**
+  String get schemeDetailEligibility;
+
+  /// Heading over the steps to apply on a scheme's detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'How to apply'**
+  String get schemeDetailHowToApply;
+
+  /// Shown when a scheme's detail screen is opened with an unknown scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'This scheme could not be found.'**
+  String get schemeDetailNotFound;
+
+  /// Eligibility line: the scheme has no state limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in every state'**
+  String get schemeEligAllStates;
+
+  /// Eligibility line: the scheme is open only in these states. states is a list of names.
+  ///
+  /// In en, this message translates to:
+  /// **'Only in {states}'**
+  String schemeEligStates(String states);
+
+  /// Eligibility line: the scheme has no crop limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Any crop'**
+  String get schemeEligAllCrops;
+
+  /// Eligibility line: the scheme covers only these crops. crops is a list of names.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for {crops}'**
+  String schemeEligCrops(String crops);
+
+  /// Eligibility line: the scheme has no land limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Any land size'**
+  String get schemeEligAnyLand;
+
+  /// Eligibility line: the most land a farmer can hold. hectares is like 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Land up to {hectares} hectares'**
+  String schemeEligLandUpTo(String hectares);
+
+  /// What PM-KISAN is, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Income support for farmer families who own farmland.'**
+  String get schemePmKisanAbout;
+
+  /// How to apply for PM-KISAN.
+  ///
+  /// In en, this message translates to:
+  /// **'Register at your nearest Common Service Centre or on the PM-KISAN portal. Keep your Aadhaar, land record and bank passbook ready.'**
+  String get schemePmKisanApply;
+
+  /// What crop insurance (PMFBY) is, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance that pays when a notified crop is lost to weather, pests or disease.'**
+  String get schemePmfbyAbout;
+
+  /// How to apply for crop insurance (PMFBY).
+  ///
+  /// In en, this message translates to:
+  /// **'Apply through your bank, a Common Service Centre or the crop insurance portal before the last date for your crop. Keep your land record and bank details ready.'**
+  String get schemePmfbyApply;
+
+  /// What the Kisan Credit Card is, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'A credit card for low-interest farm loans, for seed, fertiliser and other farm costs.'**
+  String get schemeKccAbout;
+
+  /// How to apply for the Kisan Credit Card.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit your bank or cooperative society with your land record, ID proof and a photo.'**
+  String get schemeKccApply;
+
+  /// What the Soil Health Card is, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'A free report on the nutrients in your soil, with advice on which fertiliser to use.'**
+  String get schemeSoilCardAbout;
+
+  /// How to get a Soil Health Card.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agriculture office or Krishi Vigyan Kendra to take a soil sample. The card is issued after the test.'**
+  String get schemeSoilCardApply;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'KALIA (Odisha)'**
+  String get schemeKaliaName;
+
+  /// KALIA benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash help every year for seed, fertiliser and other farm costs, paid to your bank account.'**
+  String get schemeKaliaBenefit;
+
+  /// What KALIA is, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'An Odisha state scheme that helps small and marginal farmers with the cost of farming.'**
+  String get schemeKaliaAbout;
+
+  /// How to apply for KALIA.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply through your Gram Panchayat or block agriculture office. Keep your Aadhaar and bank passbook ready.'**
+  String get schemeKaliaApply;
+
+  /// Scheme name.
+  ///
+  /// In en, this message translates to:
+  /// **'Oilseeds Mission'**
+  String get schemeOilseedsName;
+
+  /// Oilseeds Mission benefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Help with good seed and farm inputs for groundnut and mustard.'**
+  String get schemeOilseedsBenefit;
+
+  /// What the Oilseeds Mission is, in one line.
+  ///
+  /// In en, this message translates to:
+  /// **'A central government scheme that supports farmers who grow oilseed crops.'**
+  String get schemeOilseedsAbout;
+
+  /// How to get help under the Oilseeds Mission.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your block agriculture office or Krishi Vigyan Kendra about seed and input help for oilseeds.'**
+  String get schemeOilseedsApply;
 }
 
 class _AppLocalizationsDelegate
