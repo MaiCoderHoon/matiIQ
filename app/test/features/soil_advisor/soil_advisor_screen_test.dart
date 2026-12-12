@@ -415,4 +415,60 @@ void main() {
       );
     });
   });
+
+  // The crop cards share Sell Smart's panel: a surface card, a sage edge and
+  // the hero corner radius. The percentage is the biggest text on each.
+  group('crop card style', () {
+    // Tall, so the lazy list builds every card even at 200% text.
+    const tall = Size(400, 4000);
+
+    for (final language in [AppLanguage.english, AppLanguage.hindi]) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets(
+          '${language.englishName} at $scale x text: sage cards, percentage largest',
+          (tester) async {
+            await _pump(
+              tester,
+              language: language,
+              textScale: scale,
+              size: tall,
+            );
+
+            expect(_cards(), findsNWidgets(3));
+            for (final card in tester.widgetList<DecoratedBox>(_cards())) {
+              final decoration = card.decoration as BoxDecoration;
+              expect(
+                decoration.borderRadius,
+                BorderRadius.circular(AppRadius.hero),
+              );
+              expect(decoration.color, AppColors.surface);
+            }
+
+            for (var i = 0; i < 3; i++) {
+              final texts = tester
+                  .widgetList<Text>(
+                    find.descendant(
+                      of: _cards().at(i),
+                      matching: find.byType(Text),
+                    ),
+                  )
+                  .toList();
+              final percent = texts.singleWhere(
+                (text) => (text.data ?? '').contains('%'),
+              );
+              final others = texts.where((text) => text != percent);
+              for (final other in others) {
+                expect(
+                  percent.style!.fontSize!,
+                  greaterThan(other.style?.fontSize ?? 0),
+                  reason: '${other.data} on card ${i + 1}',
+                );
+              }
+            }
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
+  });
 }
