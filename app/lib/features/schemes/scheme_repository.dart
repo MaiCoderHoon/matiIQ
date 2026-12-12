@@ -11,6 +11,11 @@ enum IndiaState { odisha, westBengal, telangana, maharashtra }
 /// files, looked up in `scheme_strings.dart`.
 enum SchemeId { pmKisan, pmfby, kcc, soilHealthCard, kalia, oilseedsMission }
 
+/// The most land, in hectares, of a small or marginal farm. The demo's state
+/// scheme uses it as its land limit, and the finder's land size choices split
+/// at it, so the two cannot drift apart.
+const double smallFarmMaxHectares = 2;
+
 /// A government scheme and who can get it. Only ids and numbers: the screen
 /// turns them into words in the language the farmer chose.
 class Scheme {
@@ -65,7 +70,11 @@ const _demoSchemes = <Scheme>[
   Scheme(id: SchemeId.kcc),
   Scheme(id: SchemeId.soilHealthCard),
   // A state scheme for small and marginal farmers.
-  Scheme(id: SchemeId.kalia, states: {IndiaState.odisha}, maxLandHectares: 2),
+  Scheme(
+    id: SchemeId.kalia,
+    states: {IndiaState.odisha},
+    maxLandHectares: smallFarmMaxHectares,
+  ),
   // A crop scheme: oilseeds only.
   Scheme(
     id: SchemeId.oilseedsMission,

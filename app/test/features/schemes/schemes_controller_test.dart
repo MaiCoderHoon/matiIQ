@@ -177,4 +177,89 @@ void main() {
       expect(container.read(matchingSchemesProvider).hasError, isTrue);
     },
   );
+
+  group('land size choice', () {
+    const small = Scheme(
+      id: SchemeId.kalia,
+      states: {IndiaState.odisha},
+      maxLandHectares: smallFarmMaxHectares,
+    );
+
+    test('with no profile it starts on not sure', () {
+      final container = _container(FakeSchemeRepository());
+
+      expect(container.read(landBandProvider), LandBand.notSure);
+      expect(container.read(landHectaresProvider), isNull);
+    });
+
+    test('a profile with little land starts on the small choice', () {
+      final container = _container(
+        FakeSchemeRepository(),
+        profile: _profile(acres: 4),
+      );
+
+      expect(container.read(landBandProvider), LandBand.small);
+    });
+
+    test('a profile with much land starts on the large choice', () {
+      final container = _container(
+        FakeSchemeRepository(),
+        profile: _profile(acres: 10),
+      );
+
+      expect(container.read(landBandProvider), LandBand.large);
+    });
+
+    test('land exactly at the small-farm limit counts as small', () {
+      // 2 hectares is 4.9421 acres.
+      final container = _container(
+        FakeSchemeRepository(),
+        profile: _profile(acres: 4.9421),
+      );
+
+      expect(container.read(landBandProvider), LandBand.small);
+    });
+
+    test('without a pick the exact profile land is used', () {
+      final container = _container(
+        FakeSchemeRepository(),
+        profile: _profile(acres: 2.47105),
+      );
+
+      expect(container.read(landHectaresProvider), closeTo(1, 1e-9));
+    });
+
+    test('a pick overrides the profile', () {
+      final container = _container(
+        FakeSchemeRepository(),
+        profile: _profile(acres: 10),
+      );
+      container.listen(landBandProvider, (_, _) {});
+
+      container.read(selectedLandBandProvider.notifier).state = LandBand.small;
+
+      expect(container.read(landBandProvider), LandBand.small);
+      expect(container.read(landHectaresProvider), 0);
+    });
+
+    test('each choice filters the land-limited scheme the right way', () async {
+      final container = _container(FakeSchemeRepository([small]));
+      container.listen(matchingSchemesProvider, (_, _) {});
+      final picks = <LandBand, List<SchemeId>>{
+        LandBand.notSure: [SchemeId.kalia],
+        LandBand.small: [SchemeId.kalia],
+        LandBand.large: [],
+      };
+
+      for (final entry in picks.entries) {
+        container.read(selectedLandBandProvider.notifier).state = entry.key;
+        expect(await _matching(container), entry.value, reason: '${entry.key}');
+      }
+    });
+
+    test('the large choice is just over the small-farm limit', () {
+      expect(LandBand.large.hectares, greaterThan(smallFarmMaxHectares));
+      expect(LandBand.large.hectares, lessThan(smallFarmMaxHectares + 0.1));
+    });
+  });
 }

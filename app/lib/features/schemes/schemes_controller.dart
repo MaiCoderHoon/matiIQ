@@ -26,14 +26,55 @@ final landAcresProvider = Provider.autoDispose<double?>((ref) {
   return acres;
 });
 
-/// The same land in hectares, the unit the scheme rules use, to four decimal
-/// places so a farmer exactly on a limit is not pushed over it by rounding in
-/// the conversion. Null means the land is not known, so the land rules cannot
-/// rule a scheme out.
-final landHectaresProvider = Provider.autoDispose<double?>((ref) {
+/// The land on the profile in hectares, the unit the scheme rules use, to four
+/// decimal places so a farmer exactly on a limit is not pushed over it by
+/// rounding in the conversion. Null when the profile has no usable land.
+final profileLandHectaresProvider = Provider.autoDispose<double?>((ref) {
   final acres = ref.watch(landAcresProvider);
   if (acres == null) return null;
   return double.parse((acres / _acresPerHectare).toStringAsFixed(4));
+});
+
+/// The land size choices on the finder. Each stands for the least land it
+/// allows, so a scheme the farmer may get is never hidden by a rough choice.
+enum LandBand {
+  /// The farmer does not know. No land limit rules a scheme out.
+  notSure(null),
+
+  /// Up to [smallFarmMaxHectares]: any land limit can still be met.
+  small(0),
+
+  /// Just over [smallFarmMaxHectares].
+  large(smallFarmMaxHectares + 0.01);
+
+  const LandBand(this.hectares);
+
+  /// The land the finder matches with, in hectares. Null means not known.
+  final double? hectares;
+}
+
+/// The land size the farmer picked, or null while they have not picked one.
+final selectedLandBandProvider = StateProvider.autoDispose<LandBand?>(
+  (ref) => null,
+);
+
+/// The land size choice to show as chosen: the farmer's pick, or else the one
+/// the profile's land falls in, or "not sure" with no profile land.
+final landBandProvider = Provider.autoDispose<LandBand>((ref) {
+  final picked = ref.watch(selectedLandBandProvider);
+  if (picked != null) return picked;
+  final hectares = ref.watch(profileLandHectaresProvider);
+  if (hectares == null) return LandBand.notSure;
+  return hectares <= smallFarmMaxHectares ? LandBand.small : LandBand.large;
+});
+
+/// The land, in hectares, the schemes are matched with: the farmer's pick when
+/// they made one, otherwise the exact land on the profile. Null means the land
+/// is not known, so the land rules cannot rule a scheme out.
+final landHectaresProvider = Provider.autoDispose<double?>((ref) {
+  final picked = ref.watch(selectedLandBandProvider);
+  if (picked != null) return picked.hectares;
+  return ref.watch(profileLandHectaresProvider);
 });
 
 /// Every scheme in the catalogue. Read once while a screen is open, so
