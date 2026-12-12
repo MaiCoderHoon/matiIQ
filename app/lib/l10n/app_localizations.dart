@@ -907,6 +907,107 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheme Finder'**
   String get schemesTitle;
+
+  /// Home title when no name is known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste'**
+  String get homeGreeting;
+
+  /// Home title with the farmer's name from the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste, {name}'**
+  String homeGreetingName(String name);
+
+  /// Home subtitle: today's weather. Sample value in demo mode.
+  ///
+  /// In en, this message translates to:
+  /// **'28°C, sunny · Bargarh'**
+  String get homeWeather;
+
+  /// Title of the price banner on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s price · {crop}'**
+  String homeBestPrice(String crop);
+
+  /// Price per quintal in the Home banner.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / qtl'**
+  String homePriceAmount(String price);
+
+  /// Caption under the Home price: where, and the verdict.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi} mandi · {verdict}'**
+  String homePriceCaption(String mandi, String verdict);
+
+  /// Screen-reader sentence for the Home price banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s price for {crop}: {price} rupees per quintal at {mandi} mandi. {verdict}. Opens Sell Smart.'**
+  String homePriceSemantics(
+    String crop,
+    String price,
+    String mandi,
+    String verdict,
+  );
+
+  /// Title of the voice card on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything by voice'**
+  String get homeAskTitle;
+
+  /// Line under the voice card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic and speak in your language'**
+  String get homeAskSubtitle;
+
+  /// Screen-reader label of the big mic on Home; opens the voice chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get homeAskButton;
+
+  /// Heading above the tile grid on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get homeServices;
+
+  /// Home tile: Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell Smart'**
+  String get tileSellSmart;
+
+  /// Home tile: Village Pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Village Pool'**
+  String get tileVillagePool;
+
+  /// Home tile: Crop Doctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Doctor'**
+  String get tileCropDoctor;
+
+  /// Home tile: Soil and Crop Advisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil Advisor'**
+  String get tileSoilAdvisor;
+
+  /// Home tile: government scheme finder.
+  ///
+  /// In en, this message translates to:
+  /// **'Govt Schemes'**
+  String get tileSchemes;
 }
 
 class _AppLocalizationsDelegate

@@ -163,5 +163,21 @@
   "navDoctor": "डॉक्टर",
   "languageChange": "भाषा बदलें",
   "alertsTitle": "सूचनाएँ",
-  "schemesTitle": "योजना खोजें"
+  "schemesTitle": "योजना खोजें",
+  "homeGreeting": "नमस्ते",
+  "homeGreetingName": "नमस्ते, {name}",
+  "homeWeather": "28°C, धूप · बरगढ़",
+  "homeBestPrice": "आज का भाव · {crop}",
+  "homePriceAmount": "{price} / क्विंटल",
+  "homePriceCaption": "{mandi} मंडी · {verdict}",
+  "homePriceSemantics": "{crop} का आज का भाव: {mandi} मंडी में {price} रुपये प्रति क्विंटल। {verdict}। सही दाम खोलता है।",
+  "homeAskTitle": "बोलकर कुछ भी पूछें",
+  "homeAskSubtitle": "माइक दबाएँ और अपनी भाषा में बोलें",
+  "homeAskButton": "बोलकर पूछें",
+  "homeServices": "सेवाएँ",
+  "tileSellSmart": "सही दाम",
+  "tileVillagePool": "गाँव पूल",
+  "tileCropDoctor": "फ़सल डॉक्टर",
+  "tileSoilAdvisor": "मिट्टी सलाह",
+  "tileSchemes": "सरकारी योजनाएँ"
 }

@@ -10,9 +10,12 @@ import 'package:bhoomiiq/features/crop_doctor/crop_doctor_controller.dart';
 import 'package:bhoomiiq/features/crop_doctor/crop_doctor_screen.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
@@ -78,8 +81,7 @@ void main() {
   testWidgets('the home tile opens Crop Doctor', (tester) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('Crop Doctor'));
-    await tester.pumpAndSettle();
+    await tapOnHome(tester, HomeKeys.cropDoctor);
 
     expect(find.byType(CropDoctorScreen), findsOneWidget);
     expect(

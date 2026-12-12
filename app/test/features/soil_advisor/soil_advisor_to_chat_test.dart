@@ -10,9 +10,12 @@ import 'package:bhoomiiq/features/soil_advisor/soil_advisor_screen.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
@@ -73,8 +76,7 @@ void main() {
   testWidgets('the home tile opens Soil Advisor', (tester) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('Soil Advisor'));
-    await tester.pumpAndSettle();
+    await tapOnHome(tester, HomeKeys.soilAdvisor);
 
     expect(find.byType(SoilAdvisorScreen), findsOneWidget);
     expect(

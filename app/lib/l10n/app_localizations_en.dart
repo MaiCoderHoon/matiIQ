@@ -519,4 +519,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schemesTitle => 'Scheme Finder';
+
+  @override
+  String get homeGreeting => 'Namaste';
+
+  @override
+  String homeGreetingName(String name) {
+    return 'Namaste, $name';
+  }
+
+  @override
+  String get homeWeather => '28°C, sunny · Bargarh';
+
+  @override
+  String homeBestPrice(String crop) {
+    return 'Today\'s price · $crop';
+  }
+
+  @override
+  String homePriceAmount(String price) {
+    return '$price / qtl';
+  }
+
+  @override
+  String homePriceCaption(String mandi, String verdict) {
+    return '$mandi mandi · $verdict';
+  }
+
+  @override
+  String homePriceSemantics(
+    String crop,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return 'Today\'s price for $crop: $price rupees per quintal at $mandi mandi. $verdict. Opens Sell Smart.';
+  }
+
+  @override
+  String get homeAskTitle => 'Ask anything by voice';
+
+  @override
+  String get homeAskSubtitle => 'Tap the mic and speak in your language';
+
+  @override
+  String get homeAskButton => 'Ask by voice';
+
+  @override
+  String get homeServices => 'Services';
+
+  @override
+  String get tileSellSmart => 'Sell Smart';
+
+  @override
+  String get tileVillagePool => 'Village Pool';
+
+  @override
+  String get tileCropDoctor => 'Crop Doctor';
+
+  @override
+  String get tileSoilAdvisor => 'Soil Advisor';
+
+  @override
+  String get tileSchemes => 'Govt Schemes';
 }

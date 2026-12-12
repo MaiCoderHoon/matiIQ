@@ -4,9 +4,12 @@ import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
@@ -82,8 +85,7 @@ GoRouter _router(WidgetTester tester) => ProviderScope.containerOf(
 
 /// Opens Village Pool from the Home tile, as a farmer does.
 Future<void> _openPools(WidgetTester tester) async {
-  await tester.tap(find.text('Village Pool'));
-  await tester.pumpAndSettle();
+  await tapOnHome(tester, HomeKeys.villagePool);
 }
 
 /// The list card whose title is [title].

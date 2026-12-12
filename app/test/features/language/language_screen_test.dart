@@ -6,9 +6,12 @@ import 'package:bhoomiiq/features/chat/voice_assistant.dart';
 import 'package:bhoomiiq/features/language/language_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/main.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/home.dart';
 
 import '../chat/fakes.dart';
 
@@ -105,7 +108,7 @@ void main() {
 
       expect(container.read(selectedLanguageProvider), AppLanguage.english);
       expect(find.byType(LanguageScreen), findsNothing);
-      expect(find.text('Sell Smart'), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
   });
 
@@ -122,8 +125,7 @@ void main() {
         expect(find.text(hi.demoNotice), findsNothing);
 
         // Home -> voice chat, now in Hindi.
-        await tester.tap(find.text('Ask BhoomiIQ'));
-        await tester.pumpAndSettle();
+        await tapOnHome(tester, HomeKeys.mic);
         expect(find.byType(ChatScreen), findsOneWidget);
         expect(find.text(hi.chatTitle), findsOneWidget);
         expect(find.text(hi.demoNotice), findsNothing);

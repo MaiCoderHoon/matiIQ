@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/tokens.dart';
+
+/// A Home service tile: the icon in a sage circle above its label. Grows with
+/// its label, so at large text the row gets taller instead of overflowing.
 class FeatureTile extends StatelessWidget {
   const FeatureTile({
     super.key,
@@ -16,21 +20,40 @@ class FeatureTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        side: const BorderSide(color: AppColors.line),
+      ),
+      elevation: AppElevation.none,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 36, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(height: 12),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 104),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.xs,
+              vertical: AppSpacing.md,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: AppSizes.tapTarget,
+                  height: AppSizes.tapTarget,
+                  decoration: const BoxDecoration(
+                    color: AppColors.sage,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: AppColors.secondary),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ],
+            ),
           ),
         ),
       ),

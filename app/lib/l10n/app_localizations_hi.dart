@@ -521,4 +521,67 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get schemesTitle => 'योजना खोजें';
+
+  @override
+  String get homeGreeting => 'नमस्ते';
+
+  @override
+  String homeGreetingName(String name) {
+    return 'नमस्ते, $name';
+  }
+
+  @override
+  String get homeWeather => '28°C, धूप · बरगढ़';
+
+  @override
+  String homeBestPrice(String crop) {
+    return 'आज का भाव · $crop';
+  }
+
+  @override
+  String homePriceAmount(String price) {
+    return '$price / क्विंटल';
+  }
+
+  @override
+  String homePriceCaption(String mandi, String verdict) {
+    return '$mandi मंडी · $verdict';
+  }
+
+  @override
+  String homePriceSemantics(
+    String crop,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return '$crop का आज का भाव: $mandi मंडी में $price रुपये प्रति क्विंटल। $verdict। सही दाम खोलता है।';
+  }
+
+  @override
+  String get homeAskTitle => 'बोलकर कुछ भी पूछें';
+
+  @override
+  String get homeAskSubtitle => 'माइक दबाएँ और अपनी भाषा में बोलें';
+
+  @override
+  String get homeAskButton => 'बोलकर पूछें';
+
+  @override
+  String get homeServices => 'सेवाएँ';
+
+  @override
+  String get tileSellSmart => 'सही दाम';
+
+  @override
+  String get tileVillagePool => 'गाँव पूल';
+
+  @override
+  String get tileCropDoctor => 'फ़सल डॉक्टर';
+
+  @override
+  String get tileSoilAdvisor => 'मिट्टी सलाह';
+
+  @override
+  String get tileSchemes => 'सरकारी योजनाएँ';
 }
