@@ -20,4 +20,17 @@ void main() {
       });
     }
   });
+
+  group('AppRoutes.poolDetail', () {
+    // Value: protects=a pool id with a reserved character still opens its own pool; fails_when=the id is not escaped and splits the path or query; why_new=the detail route is new; seam=none; no_claim=none beyond protects
+    for (final id in ['paddy-bheden', 'a/b', 'a?b=c', 'a b#c']) {
+      test('keeps "$id" whole', () {
+        final uri = Uri.parse(AppRoutes.poolDetail(id));
+
+        expect(uri.pathSegments, [AppRoutes.villagePool.substring(1), id]);
+        expect(uri.hasQuery, isFalse);
+        expect(uri.fragment, isEmpty);
+      });
+    }
+  });
 }
