@@ -27,5 +27,116 @@
   "micThinking": "Thinking",
   "@micThinking": { "description": "Mic caption and screen-reader label while the answer is prepared." },
   "micSpeaking": "Speaking",
-  "@micSpeaking": { "description": "Mic caption and screen-reader label while the answer clip plays." }
+  "@micSpeaking": { "description": "Mic caption and screen-reader label while the answer clip plays." },
+  "sellSmartTitle": "Sell Smart",
+  "@sellSmartTitle": { "description": "App bar title of the Sell Smart screen." },
+  "cropPickerLabel": "Choose a crop",
+  "@cropPickerLabel": { "description": "Heading above the crop buttons on Sell Smart." },
+  "cropPaddy": "Paddy",
+  "@cropPaddy": { "description": "Crop name: unhusked rice." },
+  "cropWheat": "Wheat",
+  "@cropWheat": { "description": "Crop name." },
+  "cropMaize": "Maize",
+  "@cropMaize": { "description": "Crop name: corn." },
+  "verdictSellNow": "Sell now",
+  "@verdictSellNow": { "description": "Verdict: the farmer should sell today." },
+  "verdictHold": "Hold",
+  "@verdictHold": { "description": "Verdict: the farmer should keep the crop and wait." },
+  "reasonRising": "Price is up {percent}% this week and still climbing. Wait a few days.",
+  "@reasonRising": {
+    "description": "One-line reason for Hold.",
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "reasonSteady": "Price is steady this week. A good time to sell.",
+  "@reasonSteady": { "description": "One-line reason for Sell now when the price has not moved much." },
+  "reasonFalling": "Price fell {percent}% this week. Sell before it drops more.",
+  "@reasonFalling": {
+    "description": "One-line reason for Sell now when the price is falling.",
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "perQuintal": "per quintal",
+  "@perQuintal": { "description": "Unit shown under a price. A quintal is 100 kg." },
+  "mandiLine": "Mandi: {mandi}",
+  "@mandiLine": {
+    "description": "Which market the price on the verdict card is from.",
+    "placeholders": { "mandi": { "type": "String" } }
+  },
+  "seeMandiList": "See mandi list",
+  "@seeMandiList": { "description": "Button on the chat verdict card that opens Sell Smart." },
+  "verdictSummary": "{verdict}. {crop}, {price} rupees per quintal, {mandi} mandi. {reason}",
+  "@verdictSummary": {
+    "description": "Screen-reader sentence for the whole verdict card.",
+    "placeholders": {
+      "verdict": { "type": "String" },
+      "crop": { "type": "String" },
+      "price": { "type": "String" },
+      "mandi": { "type": "String" },
+      "reason": { "type": "String" }
+    }
+  },
+  "chartTitle": "Price trend",
+  "@chartTitle": { "description": "Heading of the price chart." },
+  "chartRange7": "7 days",
+  "@chartRange7": { "description": "Chart range button." },
+  "chartRange30": "30 days",
+  "@chartRange30": { "description": "Chart range button." },
+  "chartCaption": "{mandi} mandi, rupees per quintal",
+  "@chartCaption": {
+    "description": "Under the chart: whose prices it shows and the unit.",
+    "placeholders": { "mandi": { "type": "String" } }
+  },
+  "chartSemantics": "Price over the last {days} days: from {from} rupees to {to} rupees",
+  "@chartSemantics": {
+    "description": "Screen-reader description of the price chart.",
+    "placeholders": {
+      "days": { "type": "int" },
+      "from": { "type": "String" },
+      "to": { "type": "String" }
+    }
+  },
+  "chartStart": "{days} days ago",
+  "@chartStart": {
+    "description": "Left end label of the chart.",
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "chartToday": "Today",
+  "@chartToday": { "description": "Right end label of the chart." },
+  "mandiListTitle": "Mandis ranked by net price",
+  "@mandiListTitle": { "description": "Heading of the ranked mandi list." },
+  "mandiListHint": "Net price is the mandi price minus your cost to carry the crop there.",
+  "@mandiListHint": { "description": "One line explaining net price under the mandi list heading." },
+  "mandiBestBadge": "Best net price",
+  "@mandiBestBadge": { "description": "Label on the first mandi in the list." },
+  "mandiBreakdown": "Price {price} minus transport {transport}, {km} km away",
+  "@mandiBreakdown": {
+    "description": "How a mandi's net price was worked out. Price and transport are formatted rupee amounts.",
+    "placeholders": {
+      "price": { "type": "String" },
+      "transport": { "type": "String" },
+      "km": { "type": "int" }
+    }
+  },
+  "mandiRowSummary": "Rank {rank}: {mandi} mandi, net price {net} rupees, {km} km away",
+  "@mandiRowSummary": {
+    "description": "Screen-reader sentence for one mandi row.",
+    "placeholders": {
+      "rank": { "type": "int" },
+      "mandi": { "type": "String" },
+      "net": { "type": "String" },
+      "km": { "type": "int" }
+    }
+  },
+  "sellSmartError": "Something went wrong loading prices.",
+  "@sellSmartError": { "description": "Shown on Sell Smart when the prices could not be loaded." },
+  "retry": "Retry",
+  "@retry": { "description": "Button that tries loading again." },
+  "noPriceYet": "No price yet for {crop}.",
+  "@noPriceYet": {
+    "description": "Shown when a crop has no prices.",
+    "placeholders": { "crop": { "type": "String" } }
+  },
+  "pickAnotherCrop": "Pick another crop above.",
+  "@pickAnotherCrop": { "description": "Hint under the no-price message." },
+  "trendUnavailable": "Trend unavailable",
+  "@trendUnavailable": { "description": "Shown instead of the verdict and chart when there is too little price history." }
 }

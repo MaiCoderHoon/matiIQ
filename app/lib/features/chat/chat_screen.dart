@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/app_language.dart';
+import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/mic_button.dart';
+import '../../shared/widgets/verdict_card.dart';
+import '../sell_smart/mandi_repository.dart';
 import 'chat_controller.dart';
 
 /// Voice chat: scripted answers, spoken from pre-recorded clips. The typed
@@ -93,6 +97,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   text: message.isError ? l10n.chatError : message.text,
                   suggestions: message.suggestions,
                   onSuggestion: _submit,
+                  verdictCrop: message.verdictCrop,
+                  // Only the newest answer pulls the list down when its card
+                  // arrives; an older card resolving must not move the user.
+                  onVerdictResolved:
+                      index == chat.messages.length ? _scrollToEnd : null,
                   replay: message.clipAsset == null
                       ? null
                       : _Replay(
@@ -181,6 +190,8 @@ class _Bubble extends StatelessWidget {
     required this.suggestions,
     required this.onSuggestion,
     this.replay,
+    this.verdictCrop,
+    this.onVerdictResolved,
   });
 
   final ChatRole role;
@@ -188,6 +199,10 @@ class _Bubble extends StatelessWidget {
   final List<String> suggestions;
   final ValueChanged<String> onSuggestion;
   final _Replay? replay;
+
+  /// Shows this crop's verdict card under the bubble.
+  final Crop? verdictCrop;
+  final VoidCallback? onVerdictResolved;
 
   @override
   Widget build(BuildContext context) {
@@ -243,6 +258,27 @@ class _Bubble extends StatelessWidget {
       ),
     );
 
+    final maxWidth = MediaQuery.sizeOf(context).width * 0.85;
+    final crop = verdictCrop;
+    // The card sits under its answer, as wide as the widest bubble, and enters
+    // with it.
+    final answer = crop == null
+        ? bubble
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              bubble,
+              SizedBox(
+                width: maxWidth,
+                child: _VerdictAttachment(
+                  crop: crop,
+                  onResolved: onVerdictResolved,
+                ),
+              ),
+            ],
+          );
+
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Align(
@@ -250,11 +286,50 @@ class _Bubble extends StatelessWidget {
             ? AlignmentDirectional.centerEnd
             : AlignmentDirectional.centerStart,
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.85,
-          ),
-          child: isUser ? bubble : _Enter(child: bubble),
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: isUser ? bubble : _Enter(child: answer),
         ),
+      ),
+    );
+  }
+}
+
+/// The verdict card for [crop], with the button that opens Sell Smart on it.
+/// Shows nothing while the prices load or if they cannot be loaded, so the
+/// answer is still readable as plain text.
+class _VerdictAttachment extends ConsumerWidget {
+  const _VerdictAttachment({required this.crop, required this.onResolved});
+
+  final Crop crop;
+  final VoidCallback? onResolved;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // The card appears a moment after the answer, once its prices arrive.
+    // Scroll again then, or its button can be left below the fold. When the
+    // prices are already loaded the card is there from the first frame and
+    // this never fires.
+    ref.listen(cropMarketProvider(crop), (previous, next) {
+      if (next.hasValue) onResolved?.call();
+    });
+
+    final market = ref.watch(cropMarketProvider(crop)).valueOrNull;
+    if (market == null || market.history.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final verdict = adviseSale(market).verdict;
+    if (verdict == null) return const SizedBox.shrink();
+
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: VerdictCard(
+        crop: crop,
+        price: market.history.last,
+        mandiName: market.referenceMandi.name(language),
+        verdict: verdict,
+        onSeeMandiList: () => context.push(AppRoutes.sellSmartFor(crop)),
       ),
     );
   }

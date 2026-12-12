@@ -51,4 +51,124 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get micSpeaking => 'बोल रहा हूँ';
+
+  @override
+  String get sellSmartTitle => 'समझदारी से बेचें';
+
+  @override
+  String get cropPickerLabel => 'फसल चुनें';
+
+  @override
+  String get cropPaddy => 'धान';
+
+  @override
+  String get cropWheat => 'गेहूँ';
+
+  @override
+  String get cropMaize => 'मक्का';
+
+  @override
+  String get verdictSellNow => 'अभी बेचें';
+
+  @override
+  String get verdictHold => 'रुकें';
+
+  @override
+  String reasonRising(int percent) {
+    return 'इस हफ़्ते भाव $percent% बढ़ा है और अभी बढ़ रहा है। कुछ दिन रुकें।';
+  }
+
+  @override
+  String get reasonSteady => 'इस हफ़्ते भाव स्थिर है। बेचने का अच्छा समय है।';
+
+  @override
+  String reasonFalling(int percent) {
+    return 'इस हफ़्ते भाव $percent% गिरा है। और गिरने से पहले बेच दें।';
+  }
+
+  @override
+  String get perQuintal => 'प्रति क्विंटल';
+
+  @override
+  String mandiLine(String mandi) {
+    return 'मंडी: $mandi';
+  }
+
+  @override
+  String get seeMandiList => 'मंडी सूची देखें';
+
+  @override
+  String verdictSummary(
+    String verdict,
+    String crop,
+    String price,
+    String mandi,
+    String reason,
+  ) {
+    return '$verdict। $crop, $price रुपये प्रति क्विंटल, $mandi मंडी। $reason';
+  }
+
+  @override
+  String get chartTitle => 'भाव का रुझान';
+
+  @override
+  String get chartRange7 => '7 दिन';
+
+  @override
+  String get chartRange30 => '30 दिन';
+
+  @override
+  String chartCaption(String mandi) {
+    return '$mandi मंडी, रुपये प्रति क्विंटल';
+  }
+
+  @override
+  String chartSemantics(int days, String from, String to) {
+    return 'पिछले $days दिनों का भाव: $from रुपये से $to रुपये तक';
+  }
+
+  @override
+  String chartStart(int days) {
+    return '$days दिन पहले';
+  }
+
+  @override
+  String get chartToday => 'आज';
+
+  @override
+  String get mandiListTitle => 'मंडियाँ, भाड़ा काटकर भाव के क्रम में';
+
+  @override
+  String get mandiListHint =>
+      'शुद्ध भाव यानी मंडी का भाव घटा फसल वहाँ ले जाने का खर्च।';
+
+  @override
+  String get mandiBestBadge => 'सबसे अच्छा शुद्ध भाव';
+
+  @override
+  String mandiBreakdown(String price, String transport, int km) {
+    return 'भाव $price घटा भाड़ा $transport, $km किमी दूर';
+  }
+
+  @override
+  String mandiRowSummary(int rank, String mandi, String net, int km) {
+    return 'क्रम $rank: $mandi मंडी, शुद्ध भाव $net रुपये, $km किमी दूर';
+  }
+
+  @override
+  String get sellSmartError => 'भाव लोड करने में कुछ गड़बड़ हो गई।';
+
+  @override
+  String get retry => 'फिर कोशिश करें';
+
+  @override
+  String noPriceYet(String crop) {
+    return '$crop का भाव अभी उपलब्ध नहीं है।';
+  }
+
+  @override
+  String get pickAnotherCrop => 'ऊपर से कोई और फसल चुनें।';
+
+  @override
+  String get trendUnavailable => 'रुझान उपलब्ध नहीं है';
 }
