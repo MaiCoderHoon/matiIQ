@@ -14,7 +14,11 @@ import 'chat_controller.dart';
 /// Voice chat: scripted answers, spoken from pre-recorded clips. The typed
 /// field is the fallback when the user would rather not use the mic.
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key});
+  const ChatScreen({super.key, this.initialQuestion});
+
+  /// Typed into the field when the chat opens, ready to send. It is never sent
+  /// for the user.
+  final String? initialQuestion;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -22,7 +26,13 @@ class ChatScreen extends ConsumerStatefulWidget {
 
 class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _scroll = ScrollController();
-  final _text = TextEditingController();
+  late final TextEditingController _text;
+
+  @override
+  void initState() {
+    super.initState();
+    _text = TextEditingController(text: widget.initialQuestion?.trim());
+  }
 
   @override
   void dispose() {

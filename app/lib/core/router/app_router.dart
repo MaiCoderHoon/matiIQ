@@ -19,6 +19,12 @@ class AppRoutes {
   static const home = '/';
   static const language = '/language';
   static const chat = '/chat';
+
+  /// The voice chat with [question] already typed into its field, as Crop
+  /// Doctor's "Ask by voice" opens it. The question is not sent.
+  static String chatWith(String question) =>
+      Uri(path: chat, queryParameters: {'q': question}).toString();
+
   static const sellSmart = '/sell-smart';
 
   /// Sell Smart opened on [crop], as the voice chat's "See mandi list" does.
@@ -56,7 +62,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.chat,
-        builder: (context, state) => const ChatScreen(),
+        builder: (context, state) =>
+            ChatScreen(initialQuestion: state.uri.queryParameters['q']),
       ),
       GoRoute(
         path: AppRoutes.sellSmart,
