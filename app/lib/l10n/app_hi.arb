@@ -324,5 +324,9 @@
   "schemeOilseedsName": "तिलहन मिशन",
   "schemeOilseedsBenefit": "मूँगफली और सरसों के लिए अच्छे बीज और खेती के सामान में मदद।",
   "schemeOilseedsAbout": "केंद्र सरकार की योजना, जो तिलहन उगाने वाले किसानों की मदद करती है।",
-  "schemeOilseedsApply": "तिलहन के बीज और सामान की मदद के बारे में ब्लॉक कृषि कार्यालय या कृषि विज्ञान केंद्र में पूछें।"
+  "schemeOilseedsApply": "तिलहन के बीज और सामान की मदद के बारे में ब्लॉक कृषि कार्यालय या कृषि विज्ञान केंद्र में पूछें।",
+  "schemesLandLabel": "आपकी ज़मीन का आकार",
+  "schemesLandNotSure": "पता नहीं",
+  "schemesLandSmall": "{hectares} हेक्टेयर तक (लगभग {acres} एकड़)",
+  "schemesLandLarge": "{hectares} हेक्टेयर से ज़्यादा"
 }

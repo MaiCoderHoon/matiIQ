@@ -1878,6 +1878,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask your block agriculture office or Krishi Vigyan Kendra about seed and input help for oilseeds.'**
   String get schemeOilseedsApply;
+
+  /// Label above the land size choices on Scheme Finder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your land size'**
+  String get schemesLandLabel;
+
+  /// Land size choice: the farmer does not know. No scheme is ruled out for land.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get schemesLandNotSure;
+
+  /// Land size choice: small farms. hectares is like 2 and acres like 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {hectares} hectares (about {acres} acres)'**
+  String schemesLandSmall(String hectares, String acres);
+
+  /// Land size choice: larger farms. hectares is like 2.
+  ///
+  /// In en, this message translates to:
+  /// **'More than {hectares} hectares'**
+  String schemesLandLarge(String hectares);
 }
 
 class _AppLocalizationsDelegate

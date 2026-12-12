@@ -651,5 +651,13 @@
   "schemeOilseedsAbout": "A central government scheme that supports farmers who grow oilseed crops.",
   "@schemeOilseedsAbout": { "description": "What the Oilseeds Mission is, in one line." },
   "schemeOilseedsApply": "Ask your block agriculture office or Krishi Vigyan Kendra about seed and input help for oilseeds.",
-  "@schemeOilseedsApply": { "description": "How to get help under the Oilseeds Mission." }
+  "@schemeOilseedsApply": { "description": "How to get help under the Oilseeds Mission." },
+  "schemesLandLabel": "Your land size",
+  "@schemesLandLabel": { "description": "Label above the land size choices on Scheme Finder." },
+  "schemesLandNotSure": "Not sure",
+  "@schemesLandNotSure": { "description": "Land size choice: the farmer does not know. No scheme is ruled out for land." },
+  "schemesLandSmall": "Up to {hectares} hectares (about {acres} acres)",
+  "@schemesLandSmall": { "description": "Land size choice: small farms. hectares is like 2 and acres like 5.","placeholders": {"hectares": {"type": "String"},"acres": {"type": "String"}} },
+  "schemesLandLarge": "More than {hectares} hectares",
+  "@schemesLandLarge": { "description": "Land size choice: larger farms. hectares is like 2.","placeholders": {"hectares": {"type": "String"}} }
 }

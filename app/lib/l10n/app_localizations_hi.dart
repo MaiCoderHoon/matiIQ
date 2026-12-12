@@ -1111,4 +1111,20 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get schemeOilseedsApply =>
       'तिलहन के बीज और सामान की मदद के बारे में ब्लॉक कृषि कार्यालय या कृषि विज्ञान केंद्र में पूछें।';
+
+  @override
+  String get schemesLandLabel => 'आपकी ज़मीन का आकार';
+
+  @override
+  String get schemesLandNotSure => 'पता नहीं';
+
+  @override
+  String schemesLandSmall(String hectares, String acres) {
+    return '$hectares हेक्टेयर तक (लगभग $acres एकड़)';
+  }
+
+  @override
+  String schemesLandLarge(String hectares) {
+    return '$hectares हेक्टेयर से ज़्यादा';
+  }
 }

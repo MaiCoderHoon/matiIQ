@@ -1114,4 +1114,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get schemeOilseedsApply =>
       'Ask your block agriculture office or Krishi Vigyan Kendra about seed and input help for oilseeds.';
+
+  @override
+  String get schemesLandLabel => 'Your land size';
+
+  @override
+  String get schemesLandNotSure => 'Not sure';
+
+  @override
+  String schemesLandSmall(String hectares, String acres) {
+    return 'Up to $hectares hectares (about $acres acres)';
+  }
+
+  @override
+  String schemesLandLarge(String hectares) {
+    return 'More than $hectares hectares';
+  }
 }
