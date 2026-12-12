@@ -156,5 +156,12 @@
   "soilAdvisorError": "मिट्टी की जानकारी नहीं मिल सकी। कृपया फिर कोशिश करें।",
   "soilAdvisorAskByVoice": "बोलकर पूछें",
   "soilAdvisorAskTopCrop": "मेरी मिट्टी में कौन सी फसल उगाऊँ? मेरी मिट्टी के लिए {crop} सही है।",
-  "@soilAdvisorAskTopCrop": {"placeholders": {"crop": {"type": "String"}}}
+  "@soilAdvisorAskTopCrop": {"placeholders": {"crop": {"type": "String"}}},
+  "navHome": "होम",
+  "navSell": "बेचें",
+  "navVillage": "गाँव",
+  "navDoctor": "डॉक्टर",
+  "languageChange": "भाषा बदलें",
+  "alertsTitle": "सूचनाएँ",
+  "schemesTitle": "योजना खोजें"
 }

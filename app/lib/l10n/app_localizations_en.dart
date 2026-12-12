@@ -498,4 +498,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String soilAdvisorAskTopCrop(String crop) {
     return 'Which crop should I grow in my soil? My soil suits $crop.';
   }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSell => 'Sell';
+
+  @override
+  String get navVillage => 'Village';
+
+  @override
+  String get navDoctor => 'Doctor';
+
+  @override
+  String get languageChange => 'Change language';
+
+  @override
+  String get alertsTitle => 'Alerts';
+
+  @override
+  String get schemesTitle => 'Scheme Finder';
 }

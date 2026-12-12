@@ -865,6 +865,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which crop should I grow in my soil? My soil suits {crop}.'**
   String soilAdvisorAskTopCrop(String crop);
+
+  /// Bottom navigation: Home tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Bottom navigation: Sell Smart tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get navSell;
+
+  /// Bottom navigation: Village Pool tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Village'**
+  String get navVillage;
+
+  /// Bottom navigation: Crop Doctor tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get navDoctor;
+
+  /// Tooltip and screen-reader label of the language button in the app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get languageChange;
+
+  /// Alerts screen title and the bell button's label.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alertsTitle;
+
+  /// Govt schemes screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheme Finder'**
+  String get schemesTitle;
 }
 
 class _AppLocalizationsDelegate

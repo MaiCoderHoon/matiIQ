@@ -275,7 +275,21 @@ class AppTheme {
       indicatorColor: AppColors.sage,
       elevation: AppElevation.medium,
       height: AppSizes.primaryControl + AppSpacing.lg,
-      labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryDark,
+              )
+            : textTheme.labelMedium?.copyWith(color: AppColors.inkSecondary),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          color: states.contains(WidgetState.selected)
+              ? AppColors.secondary
+              : AppColors.inkSecondary,
+        ),
+      ),
     ),
   );
 }

@@ -500,4 +500,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String soilAdvisorAskTopCrop(String crop) {
     return 'मेरी मिट्टी में कौन सी फसल उगाऊँ? मेरी मिट्टी के लिए $crop सही है।';
   }
+
+  @override
+  String get navHome => 'होम';
+
+  @override
+  String get navSell => 'बेचें';
+
+  @override
+  String get navVillage => 'गाँव';
+
+  @override
+  String get navDoctor => 'डॉक्टर';
+
+  @override
+  String get languageChange => 'भाषा बदलें';
+
+  @override
+  String get alertsTitle => 'सूचनाएँ';
+
+  @override
+  String get schemesTitle => 'योजना खोजें';
 }

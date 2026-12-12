@@ -50,11 +50,11 @@ void main() {
       expect(find.text('English'), findsOneWidget);
 
       // Exactly one row is selected, and it is Hindi.
-      expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle), findsOneWidget);
       expect(
         find.descendant(
           of: find.ancestor(of: find.text('हिन्दी'), matching: find.byType(InkWell)),
-          matching: find.byIcon(Icons.radio_button_checked),
+          matching: find.byIcon(Icons.check_circle),
         ),
         findsOneWidget,
       );

@@ -45,6 +45,30 @@ abstract final class AppColors {
   static const Color shadow = Color(0x3341792F);
 }
 
+/// Colours used only inside the drawn artwork (paddy, hills, village). They
+/// never carry text and never style a control.
+abstract final class AppArtColors {
+  static const Color grain = Color(0xFFE0AE36);
+  static const Color grainEdge = Color(0xFFB9861E);
+  static const Color stalk = Color(0xFFC99A2E);
+  static const Color bladeLight = Color(0xFF8CC065);
+  static const Color blade = Color(0xFF7DB15A);
+  static const Color bladeMid = Color(0xFF6EA34E);
+  static const Color bladeDark = Color(0xFF5E9142);
+  static const Color hillFar = Color(0xFFD9E6C7);
+  static const Color hillNear = Color(0xFFC8DBB1);
+  static const Color fieldFar = Color(0xFFB9D59A);
+  static const Color fieldNear = Color(0xFF9DC679);
+  static const Color treeLight = Color(0xFF9CC86F);
+  static const Color tree = Color(0xFF8CBF62);
+  static const Color treeDark = Color(0xFF76AD4F);
+  static const Color trunk = Color(0xFF7A5A3A);
+  static const Color roof = Color(0xFFA0522D);
+  static const Color wall = Color(0xFFF3E7CF);
+  static const Color door = Color(0xFF8A5A34);
+  static const Color window = Color(0xFF9CB6C9);
+}
+
 /// 4 / 8 / 16 / 24 spacing scale.
 abstract final class AppSpacing {
   static const double xs = 4;
