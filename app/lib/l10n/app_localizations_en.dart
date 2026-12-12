@@ -980,4 +980,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get languageSubtitle =>
       'Choose the language you want to speak and read in';
+
+  @override
+  String chartChangeUp(String amount, String percent, int days) {
+    return 'Up $amount ($percent%) in $days days';
+  }
+
+  @override
+  String chartChangeDown(String amount, String percent, int days) {
+    return 'Down $amount ($percent%) in $days days';
+  }
+
+  @override
+  String chartChangeFlat(int days) {
+    return 'No change in $days days';
+  }
 }

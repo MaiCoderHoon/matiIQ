@@ -581,5 +581,11 @@
   "cropDoctorDemoNote": "Demo mode: every photo gets this sample result.",
   "@cropDoctorDemoNote": { "description": "Says the Crop Doctor result is a scripted sample." },
   "languageSubtitle": "Choose the language you want to speak and read in",
-  "@languageSubtitle": { "description": "Subtitle under the language screen title." }
+  "@languageSubtitle": { "description": "Subtitle under the language screen title." },
+  "chartChangeUp": "Up {amount} ({percent}%) in {days} days",
+  "@chartChangeUp": { "description": "How much the price rose over the chart range. amount is like ₹54, percent like 2.7.","placeholders": {"amount": {"type": "String"},"percent": {"type": "String"},"days": {"type": "int"}} },
+  "chartChangeDown": "Down {amount} ({percent}%) in {days} days",
+  "@chartChangeDown": { "description": "How much the price fell over the chart range. amount is like ₹134, percent like 6.7.","placeholders": {"amount": {"type": "String"},"percent": {"type": "String"},"days": {"type": "int"}} },
+  "chartChangeFlat": "No change in {days} days",
+  "@chartChangeFlat": { "description": "The price is the same as at the start of the chart range.","placeholders": {"days": {"type": "int"}} }
 }

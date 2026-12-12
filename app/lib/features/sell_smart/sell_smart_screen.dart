@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../core/app_language.dart';
 import '../../core/theme/tokens.dart';
@@ -146,31 +147,37 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             verdict: verdict,
           ),
           const SizedBox(height: AppSpacing.lg),
-          Semantics(
-            header: true,
-            child: Text(l10n.chartTitle, style: text.titleLarge),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
+          _ChartCard(
             children: [
-              for (final (days, label) in [
-                (7, l10n.chartRange7),
-                (30, l10n.chartRange30),
-              ])
-                ChoicePill(
-                  label: label,
-                  selected: days == _days,
-                  minHeight: AppSizes.tapTarget,
-                  onTap: () => setState(() => _days = days),
-                ),
+              Semantics(
+                header: true,
+                child: Text(l10n.chartTitle, style: text.titleLarge),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final (days, label) in [
+                    (7, l10n.chartRange7),
+                    (30, l10n.chartRange30),
+                  ])
+                    ChoicePill(
+                      label: label,
+                      selected: days == _days,
+                      minHeight: AppSizes.tapTarget,
+                      onTap: () => setState(() => _days = days),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              _PriceChange(prices: _window(market.history, _days)),
+              const SizedBox(height: AppSpacing.md),
+              _PriceChart(prices: _window(market.history, _days)),
+              const SizedBox(height: AppSpacing.xs),
+              Text(l10n.chartCaption(mandiName), style: text.bodySmall),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
-          _PriceChart(prices: _window(market.history, _days)),
-          const SizedBox(height: AppSpacing.xs),
-          Text(l10n.chartCaption(mandiName), style: text.bodySmall),
         ] else
           Text(l10n.trendUnavailable, style: text.bodyLarge),
         if (advice.ranked.isNotEmpty) ...[
@@ -324,6 +331,86 @@ class _MandiRow extends StatelessWidget {
 /// A line chart of daily prices. Drawn by hand so the screen needs no chart
 /// package; the min and max sit beside it as text so they scale with the
 /// user's text size.
+/// The price trend's panel: white with a sage edge and round corners.
+class _ChartCard extends StatelessWidget {
+  const _ChartCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.hero),
+        border: Border.all(color: AppColors.sage, width: 1.5),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      ),
+    );
+  }
+}
+
+/// How the price moved over the chart's range, in words with an arrow:
+/// "Up ₹54 (2.7%) in 30 days". The arrow and colour repeat what the words
+/// say, so neither is needed to read it.
+class _PriceChange extends StatelessWidget {
+  const _PriceChange({required this.prices});
+
+  final List<int> prices;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final days = prices.length - 1;
+    final change = prices.last - prices.first;
+    final percent = prices.first == 0
+        ? ''
+        : (NumberFormat.decimalPattern(l10n.localeName)
+                ..minimumFractionDigits = 0
+                ..maximumFractionDigits = 1)
+              .format(change.abs() * 100 / prices.first);
+    final amount = formatRupees(l10n, change.abs());
+    final (icon, color, label) = change > 0
+        ? (
+            Icons.trending_up,
+            AppColors.primary,
+            l10n.chartChangeUp(amount, percent, days),
+          )
+        : change < 0
+        ? (
+            Icons.trending_down,
+            AppColors.alert,
+            l10n.chartChangeDown(amount, percent, days),
+          )
+        : (
+            Icons.trending_flat,
+            AppColors.inkSecondary,
+            l10n.chartChangeFlat(days),
+          );
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ExcludeSemantics(child: Icon(icon, color: color)),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Text(
+            label,
+            style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _PriceChart extends StatelessWidget {
   const _PriceChart({required this.prices});
 
@@ -430,6 +517,23 @@ class _ChartPainter extends CustomPainter {
       final p = point(i);
       path.lineTo(p.dx, p.dy);
     }
+    // A soft green wash under the line, fading to nothing at the bottom.
+    final area = Path.from(path)
+      ..lineTo(point(prices.length - 1).dx, size.height)
+      ..lineTo(point(0).dx, size.height)
+      ..close();
+    canvas.drawPath(
+      area,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.primary.withValues(alpha: 0.22),
+            AppColors.primary.withValues(alpha: 0),
+          ],
+        ).createShader(Offset.zero & size),
+    );
     canvas.drawPath(
       path,
       Paint()

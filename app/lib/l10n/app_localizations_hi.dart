@@ -979,4 +979,19 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get languageSubtitle =>
       'वह भाषा चुनें जिसमें आप बोलना और पढ़ना चाहते हैं';
+
+  @override
+  String chartChangeUp(String amount, String percent, int days) {
+    return '$days दिनों में $amount ($percent%) बढ़ा';
+  }
+
+  @override
+  String chartChangeDown(String amount, String percent, int days) {
+    return '$days दिनों में $amount ($percent%) घटा';
+  }
+
+  @override
+  String chartChangeFlat(int days) {
+    return '$days दिनों में कोई बदलाव नहीं';
+  }
 }

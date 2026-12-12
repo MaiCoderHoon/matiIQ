@@ -1668,6 +1668,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the language you want to speak and read in'**
   String get languageSubtitle;
+
+  /// How much the price rose over the chart range. amount is like ₹54, percent like 2.7.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {amount} ({percent}%) in {days} days'**
+  String chartChangeUp(String amount, String percent, int days);
+
+  /// How much the price fell over the chart range. amount is like ₹134, percent like 6.7.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {amount} ({percent}%) in {days} days'**
+  String chartChangeDown(String amount, String percent, int days);
+
+  /// The price is the same as at the start of the chart range.
+  ///
+  /// In en, this message translates to:
+  /// **'No change in {days} days'**
+  String chartChangeFlat(int days);
 }
 
 class _AppLocalizationsDelegate

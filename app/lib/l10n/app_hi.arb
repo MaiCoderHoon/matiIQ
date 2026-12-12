@@ -289,5 +289,8 @@
   "poolDemoNote": "डेमो मोड: पूल, खरीदार और दाम नमूना डेटा हैं।",
   "cropDoctorResultLabel": "संभावित समस्या",
   "cropDoctorDemoNote": "डेमो मोड: हर फ़ोटो पर यही नमूना नतीजा आता है।",
-  "languageSubtitle": "वह भाषा चुनें जिसमें आप बोलना और पढ़ना चाहते हैं"
+  "languageSubtitle": "वह भाषा चुनें जिसमें आप बोलना और पढ़ना चाहते हैं",
+  "chartChangeUp": "{days} दिनों में {amount} ({percent}%) बढ़ा",
+  "chartChangeDown": "{days} दिनों में {amount} ({percent}%) घटा",
+  "chartChangeFlat": "{days} दिनों में कोई बदलाव नहीं"
 }
