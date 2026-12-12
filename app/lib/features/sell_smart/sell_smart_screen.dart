@@ -12,6 +12,7 @@ import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/hero_banner.dart';
 import '../../shared/widgets/title_band.dart';
 
@@ -81,7 +82,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             runSpacing: AppSpacing.sm,
             children: [
               for (final crop in Crop.values)
-                _ChoiceButton(
+                ChoicePill(
                   label: crop.label(l10n),
                   selected: crop == _crop,
                   onTap: () => setState(() => _crop = crop),
@@ -158,7 +159,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
                 (7, l10n.chartRange7),
                 (30, l10n.chartRange30),
               ])
-                _ChoiceButton(
+                ChoicePill(
                   label: label,
                   selected: days == _days,
                   minHeight: AppSizes.tapTarget,
@@ -199,74 +200,6 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
   static List<int> _window(List<int> history, int days) => history.length > days
       ? history.sublist(history.length - 1 - days)
       : history;
-}
-
-/// A crop or range button: at least [minHeight] tall, and the chosen one is
-/// filled and carries a tick, so the choice never rests on colour alone.
-class _ChoiceButton extends StatelessWidget {
-  const _ChoiceButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.minHeight = AppSizes.primaryControl,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final double minHeight;
-
-  @override
-  Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      side: BorderSide(color: selected ? AppColors.primary : AppColors.line),
-    );
-    final color = selected ? AppColors.onPrimary : AppColors.ink;
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      child: Material(
-        color: selected ? AppColors.primary : AppColors.surface,
-        shape: shape,
-        child: InkWell(
-          customBorder: shape,
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: minHeight,
-              minWidth: AppSizes.tapTarget,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (selected) ...[
-                    Icon(Icons.check, size: 20, color: color),
-                    const SizedBox(width: AppSpacing.xs),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(color: color),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// One mandi in the ranked list: rank, name, net price, and how it was worked
