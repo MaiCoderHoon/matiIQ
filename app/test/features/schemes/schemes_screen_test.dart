@@ -181,6 +181,17 @@ void main() {
         }
       });
 
+      testWidgets('each card is announced as one button', (tester) async {
+        final handle = tester.ensureSemantics();
+        await _pump(tester, language: language);
+
+        expect(
+          tester.getSemantics(find.byType(SchemeSurface).first),
+          isSemantics(isButton: true, hasTapAction: true),
+        );
+        handle.dispose();
+      });
+
       testWidgets('says the data is demo and where land comes from', (
         tester,
       ) async {

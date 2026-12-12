@@ -18,19 +18,22 @@ class SchemeSurface extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.hero),
       side: const BorderSide(color: AppColors.sage, width: 1.5),
     );
-    return Material(
-      color: AppColors.surface,
-      shape: shape,
-      child: InkWell(
-        customBorder: shape,
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight: onTap == null ? 0 : AppSizes.primaryControl,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: child,
+    return Semantics(
+      button: onTap != null,
+      child: Material(
+        color: AppColors.surface,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: onTap == null ? 0 : AppSizes.primaryControl,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: child,
+            ),
           ),
         ),
       ),
