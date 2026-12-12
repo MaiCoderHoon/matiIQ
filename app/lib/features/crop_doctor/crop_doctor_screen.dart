@@ -77,7 +77,14 @@ class CropDoctorScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.cropDoctorTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        // The list sets its own padding, so it adds the navigation bar's height
+        // itself, or the last button ends up under the bar.
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+        ),
         children: children,
       ),
     );

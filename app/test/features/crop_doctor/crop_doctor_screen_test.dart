@@ -25,11 +25,17 @@ Future<_Env> _pump(
   Locale? locale,
   double textScale = 1,
   Size size = const Size(400, 1400),
+  double bottomInset = 0,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
+  // A system navigation bar along the bottom edge.
+  tester.view.padding = FakeViewPadding(bottom: bottomInset);
+  tester.view.viewPadding = FakeViewPadding(bottom: bottomInset);
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+  addTearDown(tester.view.resetPadding);
+  addTearDown(tester.view.resetViewPadding);
 
   final env = _Env();
   await tester.pumpWidget(
@@ -415,6 +421,48 @@ void main() {
           greaterThanOrEqualTo(56),
         );
       }
+    });
+
+    // The list sets its own padding, so it did not leave room for the system
+    // navigation bar and the last button ended up under it.
+    const bar = 48.0;
+    const phone = Size(360, 640);
+
+    testWidgets('the guide scrolls its last button clear of the navigation bar', (
+      tester,
+    ) async {
+      await _pump(tester, size: phone, bottomInset: bar);
+      final list = find.byType(Scrollable).first;
+
+      await tester.drag(list, const Offset(0, -2000));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getBottomLeft(find.byType(OutlinedButton)).dy,
+        lessThanOrEqualTo(phone.height - bar),
+      );
+    });
+
+    testWidgets('the result scrolls its last button clear of the navigation bar', (
+      tester,
+    ) async {
+      await _pump(tester, size: phone, bottomInset: bar);
+      final list = find.byType(Scrollable).first;
+      await tester.dragUntilVisible(
+        find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto),
+        list,
+        const Offset(0, -200),
+      );
+      await tester.tap(find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto));
+      await tester.pumpAndSettle();
+
+      await tester.drag(list, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getBottomLeft(find.byType(TextButton)).dy,
+        lessThanOrEqualTo(phone.height - bar),
+      );
     });
   });
 }
