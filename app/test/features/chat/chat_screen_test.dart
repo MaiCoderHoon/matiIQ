@@ -173,10 +173,29 @@ void main() {
   });
 
   group('typed questions', () {
+    // Value: protects=the newest answer and its price card end up on screen; fails_when=overlapping scrolls or the card arriving late leave the list part-way; why_new=the list stopped short of the end on a phone-sized screen; seam=none; no_claim=real device scrolling physics
+    testWidgets('the list ends at the newest answer', (tester) async {
+      await _pumpChat(tester, language: AppLanguage.hindi);
+      await _ask(tester, AppLanguage.hindi, 'धान का भाव?');
+
+      final position = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position;
+      expect(position.maxScrollExtent, greaterThan(0));
+      expect(position.pixels, position.maxScrollExtent);
+      expect(find.textContaining('बरगढ़ मंडी में'), findsOneWidget);
+    });
+
     testWidgets('English: both bubbles, the answer, then replay when it ends',
         (tester) async {
       final player = FakeAnswerPlayer()..hold = true;
-      await _pumpChat(tester, language: AppLanguage.english, player: player);
+      // Tall enough that the question and its answer are both on screen.
+      await _pumpChat(
+        tester,
+        language: AppLanguage.english,
+        player: player,
+        size: const Size(400, 1200),
+      );
       final l10n = _l10n(AppLanguage.english);
 
       await _ask(tester, AppLanguage.english, 'What is the price of paddy today?');
@@ -202,7 +221,11 @@ void main() {
     });
 
     testWidgets('Hindi: a Hindi question gets the Hindi answer', (tester) async {
-      await _pumpChat(tester, language: AppLanguage.hindi);
+      await _pumpChat(
+        tester,
+        language: AppLanguage.hindi,
+        size: const Size(400, 1200),
+      );
       await _ask(tester, AppLanguage.hindi, 'धान का भाव?');
 
       expect(find.text('धान का भाव?'), findsOneWidget);

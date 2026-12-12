@@ -46,11 +46,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void _scrollToEnd() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
-      _scroll.animateTo(
-        _scroll.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOut,
-      );
+      // A newer scroll cancels an older one mid-way, and the list can grow
+      // while it runs (the verdict card arriving), so once the animation ends
+      // the list snaps to wherever the end is now.
+      _scroll
+          .animateTo(
+            _scroll.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+          )
+          .whenComplete(() {
+            if (!mounted || !_scroll.hasClients) return;
+            final position = _scroll.position;
+            if (position.pixels < position.maxScrollExtent) {
+              _scroll.jumpTo(position.maxScrollExtent);
+            }
+          });
     });
   }
 
