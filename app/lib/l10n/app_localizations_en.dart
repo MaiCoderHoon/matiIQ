@@ -394,4 +394,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get poolNotFound => 'This pool is not available any more.';
+
+  @override
+  String get soilAdvisorTitle => 'Soil & Crop Advisor';
+
+  @override
+  String get soilAdvisorDistrictLabel => 'Your district';
+
+  @override
+  String get soilAdvisorSeasonLabel => 'Season';
+
+  @override
+  String get districtBargarh => 'Bargarh';
+
+  @override
+  String get districtSambalpur => 'Sambalpur';
+
+  @override
+  String get districtKoraput => 'Koraput';
+
+  @override
+  String get seasonKharif => 'Kharif (monsoon)';
+
+  @override
+  String get seasonRabi => 'Rabi (winter)';
+
+  @override
+  String get seasonZaid => 'Zaid (summer)';
+
+  @override
+  String get cropGroundnut => 'Groundnut';
+
+  @override
+  String get cropMustard => 'Mustard';
+
+  @override
+  String get cropChickpea => 'Chickpea';
+
+  @override
+  String get cropMoong => 'Moong';
+
+  @override
+  String get soilAdvisorDemoNote =>
+      'Sample soil values for the demo, not a soil test.';
+
+  @override
+  String get soilAdvisorLoading => 'Reading the soil';
+
+  @override
+  String get soilAdvisorBestCrops => 'Best crops for your soil';
+
+  @override
+  String soilAdvisorSuitability(int percent) {
+    return '$percent% suitable';
+  }
+
+  @override
+  String get soilFactorPh => 'Soil pH';
+
+  @override
+  String get soilFactorOrganicCarbon => 'Organic carbon';
+
+  @override
+  String get soilFactorNitrogen => 'Nitrogen';
+
+  @override
+  String get soilFactorPhosphorus => 'Phosphorus';
+
+  @override
+  String get soilFactorPotassium => 'Potassium';
+
+  @override
+  String get soilReasonFitsWell => 'All your soil values suit it.';
+
+  @override
+  String soilReasonLow(String factor) {
+    return '$factor is low for it.';
+  }
+
+  @override
+  String soilReasonHigh(String factor) {
+    return '$factor is high for it.';
+  }
+
+  @override
+  String get soilReasonTexture => 'Your soil texture is not the best for it.';
+
+  @override
+  String get soilAdvisorNoSeason => 'No crops are listed for this season yet.';
+
+  @override
+  String get soilAdvisorNoMatch =>
+      'No crop in this season suits this soil well. Ask your KVK for advice.';
+
+  @override
+  String get soilAdvisorError =>
+      'We could not read the soil. Please try again.';
+
+  @override
+  String get soilAdvisorAskByVoice => 'Ask by voice';
+
+  @override
+  String soilAdvisorAskTopCrop(String crop) {
+    return 'Which crop should I grow in my soil? My soil suits $crop.';
+  }
 }

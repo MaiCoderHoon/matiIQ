@@ -394,4 +394,110 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get poolNotFound => 'यह पूल अब उपलब्ध नहीं है।';
+
+  @override
+  String get soilAdvisorTitle => 'मिट्टी और फसल सलाहकार';
+
+  @override
+  String get soilAdvisorDistrictLabel => 'आपका ज़िला';
+
+  @override
+  String get soilAdvisorSeasonLabel => 'मौसम';
+
+  @override
+  String get districtBargarh => 'बरगढ़';
+
+  @override
+  String get districtSambalpur => 'संबलपुर';
+
+  @override
+  String get districtKoraput => 'कोरापुट';
+
+  @override
+  String get seasonKharif => 'खरीफ़ (बरसात)';
+
+  @override
+  String get seasonRabi => 'रबी (सर्दी)';
+
+  @override
+  String get seasonZaid => 'जायद (गर्मी)';
+
+  @override
+  String get cropGroundnut => 'मूँगफली';
+
+  @override
+  String get cropMustard => 'सरसों';
+
+  @override
+  String get cropChickpea => 'चना';
+
+  @override
+  String get cropMoong => 'मूँग';
+
+  @override
+  String get soilAdvisorDemoNote =>
+      'डेमो के लिए नमूना मिट्टी के आँकड़े, मिट्टी की जाँच नहीं।';
+
+  @override
+  String get soilAdvisorLoading => 'मिट्टी की जानकारी देख रहे हैं';
+
+  @override
+  String get soilAdvisorBestCrops => 'आपकी मिट्टी के लिए सबसे अच्छी फसलें';
+
+  @override
+  String soilAdvisorSuitability(int percent) {
+    return '$percent% उपयुक्त';
+  }
+
+  @override
+  String get soilFactorPh => 'मिट्टी का pH';
+
+  @override
+  String get soilFactorOrganicCarbon => 'जैविक कार्बन';
+
+  @override
+  String get soilFactorNitrogen => 'नाइट्रोजन';
+
+  @override
+  String get soilFactorPhosphorus => 'फ़ॉस्फ़ोरस';
+
+  @override
+  String get soilFactorPotassium => 'पोटैशियम';
+
+  @override
+  String get soilReasonFitsWell => 'आपकी मिट्टी के सभी मान इसके अनुकूल हैं।';
+
+  @override
+  String soilReasonLow(String factor) {
+    return 'इसके लिए $factor कम है।';
+  }
+
+  @override
+  String soilReasonHigh(String factor) {
+    return 'इसके लिए $factor ज़्यादा है।';
+  }
+
+  @override
+  String get soilReasonTexture =>
+      'आपकी मिट्टी की बनावट इसके लिए सबसे अच्छी नहीं है।';
+
+  @override
+  String get soilAdvisorNoSeason =>
+      'इस मौसम के लिए अभी कोई फसल सूची में नहीं है।';
+
+  @override
+  String get soilAdvisorNoMatch =>
+      'इस मौसम की कोई फसल इस मिट्टी में अच्छी नहीं बैठती। अपने KVK से सलाह लें।';
+
+  @override
+  String get soilAdvisorError =>
+      'मिट्टी की जानकारी नहीं मिल सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get soilAdvisorAskByVoice => 'बोलकर पूछें';
+
+  @override
+  String soilAdvisorAskTopCrop(String crop) {
+    return 'मेरी मिट्टी में कौन सी फसल उगाऊँ? मेरी मिट्टी के लिए $crop सही है।';
+  }
 }
