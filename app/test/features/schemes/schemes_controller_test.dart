@@ -123,6 +123,20 @@ void main() {
       }
     });
 
+    test('a farmer exactly on a land limit is not pushed over it', () async {
+      // 17.29735 acres divided by 2.47105 is 7.000000000000001 in doubles.
+      final container = _container(
+        FakeSchemeRepository([
+          const Scheme(id: SchemeId.pmfby, maxLandHectares: 7),
+        ]),
+        profile: _profile(acres: 17.29735),
+      );
+      container.listen(matchingSchemesProvider, (_, _) {});
+
+      expect(container.read(landHectaresProvider), 7);
+      expect(await _matching(container), [SchemeId.pmfby]);
+    });
+
     test('unknown land keeps a scheme with a land limit', () async {
       final container = _container(FakeSchemeRepository([_smallFarms]));
       container.listen(matchingSchemesProvider, (_, _) {});

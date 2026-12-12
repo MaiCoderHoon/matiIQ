@@ -26,11 +26,14 @@ final landAcresProvider = Provider.autoDispose<double?>((ref) {
   return acres;
 });
 
-/// The same land in hectares, the unit the scheme rules use. Null means the
-/// land is not known, so the land rules cannot rule a scheme out.
+/// The same land in hectares, the unit the scheme rules use, to four decimal
+/// places so a farmer exactly on a limit is not pushed over it by rounding in
+/// the conversion. Null means the land is not known, so the land rules cannot
+/// rule a scheme out.
 final landHectaresProvider = Provider.autoDispose<double?>((ref) {
   final acres = ref.watch(landAcresProvider);
-  return acres == null ? null : acres / _acresPerHectare;
+  if (acres == null) return null;
+  return double.parse((acres / _acresPerHectare).toStringAsFixed(4));
 });
 
 /// Every scheme in the catalogue. Read once while a screen is open, so
