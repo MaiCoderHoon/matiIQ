@@ -291,6 +291,22 @@ void main() {
       expect(player.played, hasLength(1));
       expect(chatOf(r).mic, MicState.idle);
     });
+
+    // Value: protects=a replay tap while the mic is listening is ignored, so no clip talks over the user; fails_when=listening is dropped from replay's early-return guard; why_new=the thinking-case test above covers only the other half of that guard; seam=none; no_claim=none beyond protects
+    test('is ignored while listening', () async {
+      final r = rig();
+      r.controller.submitText('hello');
+      await pumpEventQueue();
+      final answerId = chatOf(r).messages.last.id;
+      expect(player.played, hasLength(1));
+
+      r.controller.tapMic();
+      expect(chatOf(r).mic, MicState.listening);
+      r.controller.replay(answerId);
+
+      expect(player.played, hasLength(1), reason: 'no clip over the user');
+      expect(chatOf(r).mic, MicState.listening);
+    });
   });
 
   group('leaving the screen', () {

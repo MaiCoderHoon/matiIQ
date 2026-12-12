@@ -208,6 +208,32 @@ void main() {
       expect(find.textContaining('₹2,090'), findsNothing);
     });
 
+    // Value: protects=a question typed while the assistant is thinking is kept in the field, not lost; fails_when=the field is cleared even though submitText refused the send; why_new=chat_controller_test checks the returned false, not what the screen does with it; seam=none; no_claim=none beyond protects
+    testWidgets('a send refused while thinking keeps what the user typed',
+        (tester) async {
+      final assistant = FakeVoiceAssistant()..hold = true;
+      await _pumpChat(tester, language: AppLanguage.english, assistant: assistant);
+      final l10n = _l10n(AppLanguage.english);
+
+      await _ask(tester, AppLanguage.english, 'first question');
+      expect(find.text(l10n.micThinking), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'second question');
+      await tester.tap(find.byTooltip(l10n.chatSend));
+      await tester.pump();
+
+      expect(assistant.asked, ['first question'], reason: 'second was refused');
+      expect(find.widgetWithText(TextField, 'second question'), findsOneWidget);
+
+      // Once the answer is in, the same text can be sent.
+      assistant.release();
+      await tester.pump();
+      await _settle(tester);
+      await tester.tap(find.byTooltip(l10n.chatSend));
+      await tester.pump();
+      expect(assistant.asked, ['first question', 'second question']);
+    });
+
     testWidgets('a clip that cannot play hides replay but keeps the answer',
         (tester) async {
       final player = FakeAnswerPlayer()..playResult = false;
