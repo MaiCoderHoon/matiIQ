@@ -10,6 +10,7 @@ import 'soil_advisor_controller.dart';
 import 'soil_repository.dart';
 import 'suitability.dart';
 import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
 
 /// Soil and Crop Advisor: pick a district and a season and see which crops
@@ -52,7 +53,7 @@ class SoilAdvisorScreen extends ConsumerWidget {
             runSpacing: AppSpacing.sm,
             children: [
               for (final value in District.values)
-                _ChoiceButton(
+                ChoicePill(
                   label: _districtName(l10n, value),
                   selected: value == district,
                   onTap: () =>
@@ -71,7 +72,7 @@ class SoilAdvisorScreen extends ConsumerWidget {
             runSpacing: AppSpacing.sm,
             children: [
               for (final value in Season.values)
-                _ChoiceButton(
+                ChoicePill(
                   label: _seasonName(l10n, value),
                   selected: value == season,
                   onTap: () =>
@@ -327,72 +328,6 @@ class _ErrorView extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
       ],
-    );
-  }
-}
-
-/// A pill-shaped button in a group where one is selected, like the crop
-/// buttons on Sell Smart. Always at least as tall as a primary control.
-class _ChoiceButton extends StatelessWidget {
-  const _ChoiceButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppRadius.pill),
-      side: BorderSide(color: selected ? AppColors.primary : AppColors.line),
-    );
-    final color = selected ? AppColors.onPrimary : AppColors.ink;
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      child: Material(
-        color: selected ? AppColors.primary : AppColors.surface,
-        shape: shape,
-        child: InkWell(
-          customBorder: shape,
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: AppSizes.primaryControl,
-              minWidth: AppSizes.tapTarget,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (selected) ...[
-                    Icon(Icons.check, size: 20, color: color),
-                    const SizedBox(width: AppSpacing.xs),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge?.copyWith(color: color),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
