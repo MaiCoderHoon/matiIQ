@@ -1,6 +1,7 @@
 import '../../l10n/app_localizations.dart';
 import '../soil_advisor/soil_crop_name.dart';
 import 'scheme_repository.dart';
+import 'schemes_controller.dart' show LandBand;
 
 // Every switch here stops compiling when a new SchemeId or IndiaState is added
 // without its strings.
@@ -11,6 +12,21 @@ String stateName(AppLocalizations l10n, IndiaState state) => switch (state) {
   IndiaState.telangana => l10n.stateTelangana,
   IndiaState.maharashtra => l10n.stateMaharashtra,
 };
+
+/// The words on a land size choice. The numbers come from the same limit the
+/// small-farm schemes use, so the choice cannot say one thing and filter on
+/// another.
+String landBandLabel(AppLocalizations l10n, LandBand band) {
+  final hectares = formatNumber(smallFarmMaxHectares);
+  return switch (band) {
+    LandBand.notSure => l10n.schemesLandNotSure,
+    LandBand.small => l10n.schemesLandSmall(
+      hectares,
+      formatNumber((smallFarmMaxHectares * acresPerHectare).roundToDouble()),
+    ),
+    LandBand.large => l10n.schemesLandLarge(hectares),
+  };
+}
 
 String schemeName(AppLocalizations l10n, SchemeId id) => switch (id) {
   SchemeId.pmKisan => l10n.schemePmKisanName,

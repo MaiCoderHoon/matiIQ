@@ -586,8 +586,6 @@
   "@stateMaharashtra": { "description": "State name." },
   "schemesLandKnown": "Matched using {acres} acres of land from your profile.",
   "@schemesLandKnown": { "description": "Says which land size the schemes were matched with. acres is like 2.5.","placeholders": {"acres": {"type": "String"}} },
-  "schemesLandUnknown": "Add your land size on your profile to check land-size rules.",
-  "@schemesLandUnknown": { "description": "Shown when the farmer has not given a land size." },
   "schemesLoading": "Finding schemes",
   "@schemesLoading": { "description": "Shown while the scheme list is loading." },
   "schemesError": "We could not load the schemes. Please try again.",

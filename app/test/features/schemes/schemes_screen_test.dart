@@ -192,13 +192,69 @@ void main() {
         handle.dispose();
       });
 
-      testWidgets('says the data is demo and where land comes from', (
+      testWidgets('says the data is demo', (tester) async {
+        await _pump(tester, language: language);
+
+        expect(find.text(l10n.schemesResultHint), findsOneWidget);
+      });
+
+      testWidgets('offers three land sizes, with not sure chosen at first', (
         tester,
       ) async {
         await _pump(tester, language: language);
 
-        expect(find.text(l10n.schemesResultHint), findsOneWidget);
-        expect(find.text(l10n.schemesLandUnknown), findsOneWidget);
+        expect(find.text(l10n.schemesLandLabel), findsOneWidget);
+        expect(find.text(l10n.schemesLandSmall('2', '5')), findsOneWidget);
+        expect(find.text(l10n.schemesLandLarge('2')), findsOneWidget);
+        expect(find.text(l10n.schemesLandNotSure), findsOneWidget);
+        // No profile land: no note, and nothing is ruled out for land.
+        expect(find.text(l10n.schemesLandKnown('10')), findsNothing);
+        expect(find.text(l10n.schemeKaliaName), findsOneWidget);
+        // The chosen pill carries a tick.
+        expect(
+          find.descendant(
+            of: _pill(l10n.schemesLandNotSure),
+            matching: find.byIcon(Icons.check),
+          ),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('picking more land drops the small-farm scheme', (
+        tester,
+      ) async {
+        await _pump(tester, language: language);
+
+        await _pick(tester, l10n.schemesLandLarge('2'));
+        expect(find.text(l10n.schemeKaliaName), findsNothing);
+        expect(find.text(l10n.schemePmKisanName), findsOneWidget);
+
+        await _pick(tester, l10n.schemesLandSmall('2', '5'));
+        expect(find.text(l10n.schemeKaliaName), findsOneWidget);
+
+        await _pick(tester, l10n.schemesLandLarge('2'));
+        await _pick(tester, l10n.schemesLandNotSure);
+        expect(find.text(l10n.schemeKaliaName), findsOneWidget);
+      });
+
+      testWidgets('a profile starts on its land size, and a pick wins', (
+        tester,
+      ) async {
+        await _pump(tester, language: language, profile: _profile(10));
+        expect(
+          find.descendant(
+            of: _pill(l10n.schemesLandLarge('2')),
+            matching: find.byIcon(Icons.check),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.schemesLandKnown('10')), findsOneWidget);
+
+        await _pick(tester, l10n.schemesLandSmall('2', '5'));
+
+        // The farmer's pick replaces the profile, and the note goes.
+        expect(find.text(l10n.schemeKaliaName), findsOneWidget);
+        expect(find.text(l10n.schemesLandKnown('10')), findsNothing);
       });
 
       testWidgets('a profile with too much land drops the small-farm scheme', (
@@ -352,6 +408,9 @@ void main() {
           l10n.stateMaharashtra,
           l10n.cropPaddy,
           l10n.cropMoong,
+          l10n.schemesLandNotSure,
+          l10n.schemesLandSmall('2', '5'),
+          l10n.schemesLandLarge('2'),
         ]) {
           expect(
             tester.getSize(_pill(label)).height,

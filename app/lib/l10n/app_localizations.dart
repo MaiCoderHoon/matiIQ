@@ -1681,12 +1681,6 @@ abstract class AppLocalizations {
   /// **'Matched using {acres} acres of land from your profile.'**
   String schemesLandKnown(String acres);
 
-  /// Shown when the farmer has not given a land size.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your land size on your profile to check land-size rules.'**
-  String get schemesLandUnknown;
-
   /// Shown while the scheme list is loading.
   ///
   /// In en, this message translates to:

@@ -995,10 +995,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schemesLandUnknown =>
-      'Add your land size on your profile to check land-size rules.';
-
-  @override
   String get schemesLoading => 'Finding schemes';
 
   @override

@@ -992,10 +992,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get schemesLandUnknown =>
-      'ज़मीन के आकार के नियम जाँचने के लिए प्रोफ़ाइल में अपनी ज़मीन जोड़ें।';
-
-  @override
   String get schemesLoading => 'योजनाएँ खोज रहे हैं';
 
   @override

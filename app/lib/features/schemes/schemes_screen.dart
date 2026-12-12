@@ -27,6 +27,7 @@ class SchemesScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final state = ref.watch(selectedStateProvider);
     final crop = ref.watch(selectedSchemeCropProvider);
+    final land = ref.watch(landBandProvider);
     final matches = ref.watch(matchingSchemesProvider);
 
     return Scaffold(
@@ -84,8 +85,26 @@ class SchemesScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          const _LandNote(),
+          Semantics(
+            header: true,
+            child: Text(l10n.schemesLandLabel, style: text.titleSmall),
+          ),
           const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final value in LandBand.values)
+                ChoicePill(
+                  label: landBandLabel(l10n, value),
+                  selected: value == land,
+                  onTap: () =>
+                      ref.read(selectedLandBandProvider.notifier).state = value,
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          const _LandNote(),
           Text(l10n.schemesResultHint, style: text.bodySmall),
           const SizedBox(height: AppSpacing.lg),
           matches.when(
@@ -101,19 +120,24 @@ class SchemesScreen extends ConsumerWidget {
   }
 }
 
-/// Which land size the list was matched with, or how to give one.
+/// Says the list was matched with the land on the profile. Shown only until
+/// the farmer picks a land size of their own, and only when there is profile
+/// land to say so about.
 class _LandNote extends ConsumerWidget {
   const _LandNote();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
     final acres = ref.watch(landAcresProvider);
-    return Text(
-      acres == null
-          ? l10n.schemesLandUnknown
-          : l10n.schemesLandKnown(formatNumber(acres)),
-      style: Theme.of(context).textTheme.bodySmall,
+    if (acres == null || ref.watch(selectedLandBandProvider) != null) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Text(
+        AppLocalizations.of(context).schemesLandKnown(formatNumber(acres)),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
     );
   }
 }

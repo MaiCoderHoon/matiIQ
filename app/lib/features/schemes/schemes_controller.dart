@@ -16,8 +16,6 @@ final selectedSchemeCropProvider = StateProvider.autoDispose<SoilCrop>(
   (ref) => SoilCrop.paddy,
 );
 
-const _acresPerHectare = 2.47105;
-
 /// The farmer's land in acres, as saved on the profile, or null when there is
 /// no profile or no usable land size on it.
 final landAcresProvider = Provider.autoDispose<double?>((ref) {
@@ -32,7 +30,7 @@ final landAcresProvider = Provider.autoDispose<double?>((ref) {
 final profileLandHectaresProvider = Provider.autoDispose<double?>((ref) {
   final acres = ref.watch(landAcresProvider);
   if (acres == null) return null;
-  return double.parse((acres / _acresPerHectare).toStringAsFixed(4));
+  return double.parse((acres / acresPerHectare).toStringAsFixed(4));
 });
 
 /// The land size choices on the finder. Each stands for the least land it

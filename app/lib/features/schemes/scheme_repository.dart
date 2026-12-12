@@ -16,6 +16,10 @@ enum SchemeId { pmKisan, pmfby, kcc, soilHealthCard, kalia, oilseedsMission }
 /// at it, so the two cannot drift apart.
 const double smallFarmMaxHectares = 2;
 
+/// How many acres make a hectare. Farmers give land in acres, the scheme rules
+/// are in hectares.
+const double acresPerHectare = 2.47105;
+
 /// A government scheme and who can get it. Only ids and numbers: the screen
 /// turns them into words in the language the farmer chose.
 class Scheme {
