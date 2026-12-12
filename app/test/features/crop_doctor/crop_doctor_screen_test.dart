@@ -71,6 +71,11 @@ Future<void> _takePhoto(WidgetTester tester, AppLanguage language) async {
   await tester.pumpAndSettle();
 }
 
+/// The farmer's photo. The brand logo in the app bar is an image too.
+Finder _photo() => find.byWidgetPredicate(
+  (widget) => widget is Image && widget.image is! AssetImage,
+);
+
 void main() {
   group('before a photo', () {
     for (final language in AppLanguage.values) {
@@ -144,7 +149,7 @@ void main() {
           await tester.pump();
 
           expect(find.text(l10n.cropDoctorAnalysing), findsOneWidget);
-          expect(find.byType(Image), findsOneWidget);
+          expect(_photo(), findsOneWidget);
           expect(find.byType(CircularProgressIndicator), findsOneWidget);
           expect(inBody(find.byType(FilledButton)), findsNothing);
           expect(inBody(find.byType(OutlinedButton)), findsNothing);
@@ -321,7 +326,7 @@ void main() {
           await _takePhoto(tester, language);
 
           expect(find.text(l10n.cropDoctorError), findsOneWidget);
-          expect(find.byType(Image), findsOneWidget);
+          expect(_photo(), findsOneWidget);
           expect(find.text(l10n.retry), findsOneWidget);
           expect(find.text(l10n.cropDoctorCheckAnother), findsOneWidget);
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsNothing);
