@@ -16,6 +16,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // Launch lands on the language screen first; Continue leads to home.
+    expect(find.text('Sell Smart'), findsNothing);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+
     expect(find.text('BhoomiIQ'), findsOneWidget);
     expect(find.text('Sell Smart'), findsOneWidget);
     expect(find.text('Village Pool'), findsOneWidget);
