@@ -23,6 +23,11 @@ void main() {
       // with the first entry that knows it.
       'which medicine should I spray for blast': 'blast_spray',
       'my crop has blast': 'yellow_leaves',
+      // It also needs the disease: loose spray questions about another crop
+      // must not get the rice blast dosage.
+      'which medicine for wheat rust': null,
+      'what dose of fungicide for maize': null,
+      'spray': null,
       // Hindi
       'आज धान का भाव क्या है?': 'paddy_price',
       'धान का भाव?': 'paddy_price',
@@ -33,6 +38,8 @@ void main() {
       'अभी धान बेचूं': 'sell_or_wait',
       // Casing, punctuation, extra spaces.
       'ब्लास्ट के लिए कौन सी दवा छिड़कूं': 'blast_spray',
+      'गेहूं के लिए कौन सी दवा': null,
+      'गेहूं के लिए कौन सी दवाई': null,
       '  PADDY   PRICE!!!  ': 'paddy_price',
       'paddy,price;today': 'paddy_price',
       // A word must match whole: "rice" is a keyword, "price" is not "rice".
