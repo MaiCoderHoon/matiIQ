@@ -254,9 +254,11 @@ class _CropCard extends StatelessWidget {
                           horizontal: AppSpacing.md,
                           vertical: AppSpacing.xs,
                         ),
+                        // The number that decides the ranking, so it is the
+                        // largest text on the card.
                         child: Text(
                           l10n.soilAdvisorSuitability(match.percent),
-                          style: text.labelLarge?.copyWith(
+                          style: text.headlineSmall?.copyWith(
                             color: AppColors.onPrimary,
                           ),
                         ),
