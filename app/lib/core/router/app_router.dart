@@ -6,6 +6,8 @@ import '../../features/chat/chat_screen.dart';
 import '../../features/crop_doctor/crop_doctor_screen.dart';
 import '../../features/language/language_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../features/schemes/scheme_detail_screen.dart';
+import '../../features/schemes/scheme_repository.dart' show SchemeId;
 import '../../features/schemes/schemes_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/sign_in/sign_in_screen.dart';
@@ -43,6 +45,9 @@ class AppRoutes {
   static const cropDoctor = '/crop-doctor';
   static const soilAdvisor = '/soil-advisor';
   static const schemes = '/schemes';
+
+  /// The detail view of the scheme [id].
+  static String schemeDetail(SchemeId id) => '$schemes/${id.name}';
   static const alerts = '/alerts';
   static const welcome = '/welcome';
   static const signIn = '/sign-in';
@@ -109,6 +114,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.schemes,
         builder: (context, state) => const SchemesScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (context, state) => SchemeDetailScreen(
+              // An unknown id opens the not-found message.
+              schemeId: SchemeId.values.asNameMap()[state.pathParameters['id']],
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.alerts,

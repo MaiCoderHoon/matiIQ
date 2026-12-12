@@ -682,31 +682,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get schemesSubtitle => 'तीन सवालों के जवाब दें, अपनी योजनाएँ देखें';
-
-  @override
-  String schemesStep(int step, int total) {
-    return 'सवाल $step / $total';
-  }
-
-  @override
-  String get schemesQuestionLand => 'क्या खेती की ज़मीन आपके नाम पर दर्ज है?';
-
-  @override
-  String get schemesQuestionCrop => 'क्या आप इस मौसम में फ़सल उगा रहे हैं?';
-
-  @override
-  String get schemesQuestionKcc =>
-      'क्या आपके पास पहले से किसान क्रेडिट कार्ड है?';
-
-  @override
-  String get schemesYes => 'हाँ';
-
-  @override
-  String get schemesNo => 'नहीं';
-
-  @override
-  String get schemesBack => 'पिछला सवाल';
+  String get schemesSubtitle => 'अपना राज्य और फ़सल चुनें, अपनी योजनाएँ देखें';
 
   @override
   String get schemesResultTitle => 'ये योजनाएँ आपको मिल सकती हैं';
@@ -714,9 +690,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get schemesResultHint =>
       'डेमो मोड। पास के जन सेवा केंद्र या कृषि कार्यालय में पक्का करें।';
-
-  @override
-  String get schemesStartAgain => 'फिर से शुरू करें';
 
   @override
   String get schemePmKisanName => 'पीएम-किसान';
@@ -993,5 +966,161 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String chartChangeFlat(int days) {
     return '$days दिनों में कोई बदलाव नहीं';
+  }
+
+  @override
+  String get schemesStateLabel => 'आपका राज्य';
+
+  @override
+  String get schemesCropLabel => 'आपकी फ़सल';
+
+  @override
+  String get stateOdisha => 'ओडिशा';
+
+  @override
+  String get stateWestBengal => 'पश्चिम बंगाल';
+
+  @override
+  String get stateTelangana => 'तेलंगाना';
+
+  @override
+  String get stateMaharashtra => 'महाराष्ट्र';
+
+  @override
+  String schemesLandKnown(String acres) {
+    return 'आपकी प्रोफ़ाइल की $acres एकड़ ज़मीन से योजनाएँ मिलाई गईं।';
+  }
+
+  @override
+  String get schemesLoading => 'योजनाएँ खोज रहे हैं';
+
+  @override
+  String get schemesError => 'योजनाएँ नहीं मिल सकीं। कृपया फिर कोशिश करें।';
+
+  @override
+  String get schemesEmpty => 'अभी कोई योजना सूची में नहीं है।';
+
+  @override
+  String get schemesNoMatch =>
+      'इस राज्य और फ़सल के लिए सूची में कोई योजना नहीं मिली। पास के कृषि कार्यालय में पूछें।';
+
+  @override
+  String get schemesSeeDetails => 'विवरण देखें';
+
+  @override
+  String get schemeDetailBenefit => 'आपको क्या मिलेगा';
+
+  @override
+  String get schemeDetailAbout => 'इस योजना के बारे में';
+
+  @override
+  String get schemeDetailEligibility => 'कौन पा सकता है';
+
+  @override
+  String get schemeDetailHowToApply => 'आवेदन कैसे करें';
+
+  @override
+  String get schemeDetailNotFound => 'यह योजना नहीं मिली।';
+
+  @override
+  String get schemeEligAllStates => 'हर राज्य में उपलब्ध';
+
+  @override
+  String schemeEligStates(String states) {
+    return 'केवल $states में';
+  }
+
+  @override
+  String get schemeEligAllCrops => 'कोई भी फ़सल';
+
+  @override
+  String schemeEligCrops(String crops) {
+    return 'केवल $crops के लिए';
+  }
+
+  @override
+  String get schemeEligAnyLand => 'ज़मीन का कोई भी आकार';
+
+  @override
+  String schemeEligLandUpTo(String hectares) {
+    return '$hectares हेक्टेयर तक की ज़मीन';
+  }
+
+  @override
+  String get schemePmKisanAbout =>
+      'ज़मीन वाले किसान परिवारों के लिए आय सहायता।';
+
+  @override
+  String get schemePmKisanApply =>
+      'नज़दीकी जन सेवा केंद्र या पीएम-किसान पोर्टल पर पंजीकरण करें। आधार, ज़मीन के कागज़ और बैंक पासबुक साथ रखें।';
+
+  @override
+  String get schemePmfbyAbout =>
+      'ऐसा बीमा जो मौसम, कीट या रोग से अधिसूचित फ़सल के नुकसान पर भुगतान करता है।';
+
+  @override
+  String get schemePmfbyApply =>
+      'अपनी फ़सल की अंतिम तिथि से पहले बैंक, जन सेवा केंद्र या फ़सल बीमा पोर्टल पर आवेदन करें। ज़मीन के कागज़ और बैंक की जानकारी साथ रखें।';
+
+  @override
+  String get schemeKccAbout =>
+      'कम ब्याज पर खेती के कर्ज़ का कार्ड, बीज, खाद और खेती के दूसरे खर्च के लिए।';
+
+  @override
+  String get schemeKccApply =>
+      'ज़मीन के कागज़, पहचान पत्र और फ़ोटो लेकर अपने बैंक या सहकारी समिति जाएँ।';
+
+  @override
+  String get schemeSoilCardAbout =>
+      'आपकी मिट्टी के पोषक तत्वों की मुफ़्त रिपोर्ट, साथ में खाद की सलाह।';
+
+  @override
+  String get schemeSoilCardApply =>
+      'कृषि कार्यालय या कृषि विज्ञान केंद्र में मिट्टी का नमूना दें। जाँच के बाद कार्ड मिलता है।';
+
+  @override
+  String get schemeKaliaName => 'कालिया (ओडिशा)';
+
+  @override
+  String get schemeKaliaBenefit =>
+      'बीज, खाद और खेती के दूसरे खर्च के लिए हर साल नकद मदद, सीधे आपके बैंक खाते में।';
+
+  @override
+  String get schemeKaliaAbout =>
+      'ओडिशा सरकार की योजना, जो छोटे और सीमांत किसानों को खेती के खर्च में मदद देती है।';
+
+  @override
+  String get schemeKaliaApply =>
+      'ग्राम पंचायत या ब्लॉक कृषि कार्यालय में आवेदन करें। आधार और बैंक पासबुक साथ रखें।';
+
+  @override
+  String get schemeOilseedsName => 'तिलहन मिशन';
+
+  @override
+  String get schemeOilseedsBenefit =>
+      'मूँगफली और सरसों के लिए अच्छे बीज और खेती के सामान में मदद।';
+
+  @override
+  String get schemeOilseedsAbout =>
+      'केंद्र सरकार की योजना, जो तिलहन उगाने वाले किसानों की मदद करती है।';
+
+  @override
+  String get schemeOilseedsApply =>
+      'तिलहन के बीज और सामान की मदद के बारे में ब्लॉक कृषि कार्यालय या कृषि विज्ञान केंद्र में पूछें।';
+
+  @override
+  String get schemesLandLabel => 'आपकी ज़मीन का आकार';
+
+  @override
+  String get schemesLandNotSure => 'पता नहीं';
+
+  @override
+  String schemesLandSmall(String hectares, String acres) {
+    return '$hectares हेक्टेयर तक (लगभग $acres एकड़)';
+  }
+
+  @override
+  String schemesLandLarge(String hectares) {
+    return '$hectares हेक्टेयर से ज़्यादा';
   }
 }

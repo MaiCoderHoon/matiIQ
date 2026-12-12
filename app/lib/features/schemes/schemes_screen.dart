@@ -1,50 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/brand_app_bar.dart';
+import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
+import '../soil_advisor/crop_requirements.dart' show SoilCrop;
+import '../soil_advisor/soil_crop_name.dart';
+import 'scheme_repository.dart';
+import 'scheme_strings.dart';
+import 'scheme_widgets.dart';
+import 'schemes_controller.dart';
 
-/// The yes or no questions, in the order they are asked.
-enum SchemeQuestion { ownsLand, growsCrop, hasKcc }
-
-/// A government scheme the finder can suggest.
-enum Scheme { pmKisan, pmfby, kcc, soilCard }
-
-/// The schemes that fit [answers], in the order they are shown. The rules are
-/// simplified for the demo; the screen says to confirm at a service centre.
-List<Scheme> matchSchemes(Map<SchemeQuestion, bool> answers) => [
-  if (answers[SchemeQuestion.ownsLand] ?? false) Scheme.pmKisan,
-  if (answers[SchemeQuestion.growsCrop] ?? false) Scheme.pmfby,
-  if (!(answers[SchemeQuestion.hasKcc] ?? true)) Scheme.kcc,
-  Scheme.soilCard,
-];
-
-/// Asks one yes or no question at a time, then lists the schemes that fit.
-class SchemesScreen extends StatefulWidget {
+/// Scheme Finder: pick a state and a crop and see the government schemes the
+/// farmer can get, the benefit first. Each scheme opens a detail view. Demo
+/// mode: the schemes are sample data.
+class SchemesScreen extends ConsumerWidget {
   const SchemesScreen({super.key});
 
   @override
-  State<SchemesScreen> createState() => _SchemesScreenState();
-}
-
-class _SchemesScreenState extends State<SchemesScreen> {
-  final Map<SchemeQuestion, bool> _answers = {};
-
-  int get _step => _answers.length;
-  bool get _done => _step == SchemeQuestion.values.length;
-
-  void _answer(bool yes) =>
-      setState(() => _answers[SchemeQuestion.values[_step]] = yes);
-
-  void _back() =>
-      setState(() => _answers.remove(SchemeQuestion.values[_step - 1]));
-
-  void _restart() => setState(_answers.clear);
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final state = ref.watch(selectedStateProvider);
+    final crop = ref.watch(selectedSchemeCropProvider);
+    final land = ref.watch(landBandProvider);
+    final matches = ref.watch(matchingSchemesProvider);
+
     return Scaffold(
       appBar: const BrandAppBar(),
       body: BandedList(
@@ -52,105 +37,150 @@ class _SchemesScreenState extends State<SchemesScreen> {
           title: l10n.schemesTitle,
           subtitle: l10n.schemesSubtitle,
         ),
-        children: _done ? _results(l10n) : _question(l10n),
+        // The list sets its own padding, so it adds the navigation bar's height
+        // itself, or the last card ends up under the bar.
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l10n.schemesStateLabel, style: text.titleSmall),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final value in IndiaState.values)
+                ChoicePill(
+                  label: stateName(l10n, value),
+                  selected: value == state,
+                  onTap: () =>
+                      ref.read(selectedStateProvider.notifier).state = value,
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Semantics(
+            header: true,
+            child: Text(l10n.schemesCropLabel, style: text.titleSmall),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final value in SoilCrop.values)
+                ChoicePill(
+                  label: soilCropName(l10n, value),
+                  selected: value == crop,
+                  onTap: () =>
+                      ref.read(selectedSchemeCropProvider.notifier).state =
+                          value,
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Semantics(
+            header: true,
+            child: Text(l10n.schemesLandLabel, style: text.titleSmall),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final value in LandBand.values)
+                ChoicePill(
+                  label: landBandLabel(l10n, value),
+                  selected: value == land,
+                  onTap: () =>
+                      ref.read(selectedLandBandProvider.notifier).state = value,
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          const _LandNote(),
+          Text(l10n.schemesResultHint, style: text.bodySmall),
+          const SizedBox(height: AppSpacing.lg),
+          matches.when(
+            loading: () => const SchemeLoading(),
+            error: (_, _) => SchemeError(
+              onRetry: () => ref.invalidate(schemeCatalogueProvider),
+            ),
+            data: (schemes) => _Result(schemes: schemes),
+          ),
+        ],
       ),
     );
   }
+}
 
-  List<Widget> _question(AppLocalizations l10n) {
-    final text = Theme.of(context).textTheme;
-    final question = SchemeQuestion.values[_step];
-    final total = SchemeQuestion.values.length;
-    return [
-      Text(
-        l10n.schemesStep(_step + 1, total),
-        style: text.labelLarge?.copyWith(color: AppColors.inkSecondary),
-      ),
-      const SizedBox(height: AppSpacing.sm),
-      // Progress shown as a bar and in words above it.
-      ExcludeSemantics(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          child: LinearProgressIndicator(
-            value: (_step + 1) / total,
-            minHeight: 8,
-            color: AppColors.primary,
-            backgroundColor: AppColors.sage,
-          ),
-        ),
-      ),
-      const SizedBox(height: AppSpacing.lg),
-      Container(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        decoration: BoxDecoration(
-          color: AppColors.sageSoft,
-          borderRadius: BorderRadius.circular(AppRadius.hero),
-        ),
-        child: Semantics(
-          header: true,
-          child: Text(_questionText(l10n, question), style: text.titleLarge),
-        ),
-      ),
-      const SizedBox(height: AppSpacing.lg),
-      FilledButton.icon(
-        key: const Key('scheme-yes'),
-        onPressed: () => _answer(true),
-        icon: const Icon(Icons.check),
-        label: Text(l10n.schemesYes),
-      ),
-      const SizedBox(height: AppSpacing.sm),
-      OutlinedButton.icon(
-        key: const Key('scheme-no'),
-        onPressed: () => _answer(false),
-        icon: const Icon(Icons.close),
-        label: Text(l10n.schemesNo),
-      ),
-      if (_step > 0) ...[
-        const SizedBox(height: AppSpacing.sm),
-        TextButton.icon(
-          style: TextButton.styleFrom(
-            minimumSize: const Size.fromHeight(AppSizes.primaryControl),
-          ),
-          onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
-          label: Text(l10n.schemesBack),
-        ),
-      ],
-    ];
-  }
+/// Says the list was matched with the land on the profile. Shown only until
+/// the farmer picks a land size of their own, and only when there is profile
+/// land to say so about.
+class _LandNote extends ConsumerWidget {
+  const _LandNote();
 
-  List<Widget> _results(AppLocalizations l10n) {
-    final text = Theme.of(context).textTheme;
-    return [
-      Semantics(
-        header: true,
-        child: Text(l10n.schemesResultTitle, style: text.titleLarge),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final acres = ref.watch(landAcresProvider);
+    if (acres == null || ref.watch(selectedLandBandProvider) != null) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Text(
+        AppLocalizations.of(context).schemesLandKnown(formatNumber(acres)),
+        style: Theme.of(context).textTheme.bodySmall,
       ),
-      const SizedBox(height: AppSpacing.md),
-      for (final scheme in matchSchemes(_answers))
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-          child: _SchemeCard(scheme: scheme),
-        ),
-      const SizedBox(height: AppSpacing.sm),
-      Text(l10n.schemesResultHint, style: text.bodySmall),
-      const SizedBox(height: AppSpacing.lg),
-      OutlinedButton.icon(
-        onPressed: _restart,
-        icon: const Icon(Icons.refresh),
-        label: Text(l10n.schemesStartAgain),
-      ),
-    ];
+    );
   }
 }
 
-String _questionText(AppLocalizations l10n, SchemeQuestion question) =>
-    switch (question) {
-      SchemeQuestion.ownsLand => l10n.schemesQuestionLand,
-      SchemeQuestion.growsCrop => l10n.schemesQuestionCrop,
-      SchemeQuestion.hasKcc => l10n.schemesQuestionKcc,
-    };
+/// The matching schemes, or the reason there are none.
+class _Result extends ConsumerWidget {
+  const _Result({required this.schemes});
 
+  final List<Scheme> schemes;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    if (schemes.isEmpty) {
+      // Nothing matched: either the catalogue is empty, or the pick is.
+      final catalogueEmpty =
+          ref.watch(schemeCatalogueProvider).valueOrNull?.isEmpty ?? false;
+      return SchemeMessage(
+        catalogueEmpty ? l10n.schemesEmpty : l10n.schemesNoMatch,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.schemesResultTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        for (final scheme in schemes) ...[
+          _SchemeCard(scheme: scheme),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ],
+    );
+  }
+}
+
+/// One scheme: what the farmer gets first, then its name and a line about it.
+/// The card is the same one as on Soil Advisor and Sell Smart.
 class _SchemeCard extends StatelessWidget {
   const _SchemeCard({required this.scheme});
 
@@ -160,63 +190,55 @@ class _SchemeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final (icon, name, benefit) = switch (scheme) {
-      Scheme.pmKisan => (
-        Icons.account_balance_outlined,
-        l10n.schemePmKisanName,
-        l10n.schemePmKisanBenefit,
-      ),
-      Scheme.pmfby => (
-        Icons.shield_outlined,
-        l10n.schemePmfbyName,
-        l10n.schemePmfbyBenefit,
-      ),
-      Scheme.kcc => (
-        Icons.credit_card,
-        l10n.schemeKccName,
-        l10n.schemeKccBenefit,
-      ),
-      Scheme.soilCard => (
-        Icons.science_outlined,
-        l10n.schemeSoilCardName,
-        l10n.schemeSoilCardBenefit,
-      ),
-    };
-
     return MergeSemantics(
-      child: Material(
-        color: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          side: const BorderSide(color: AppColors.line),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: const BoxDecoration(
-                  color: AppColors.sage,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, color: AppColors.secondary),
+      child: SchemeSurface(
+        onTap: () => context.push(AppRoutes.schemeDetail(scheme.id)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // The benefit leads: it is what the farmer is looking for.
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.sage,
+                borderRadius: BorderRadius.circular(AppRadius.card),
               ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(name, style: text.titleMedium),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(benefit, style: text.bodyMedium),
-                  ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Text(
+                  schemeBenefit(l10n, scheme.id),
+                  style: text.titleMedium?.copyWith(
+                    color: AppColors.primaryDark,
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(schemeName(l10n, scheme.id), style: text.titleLarge),
+            const SizedBox(height: AppSpacing.xs),
+            Text(schemeAbout(l10n, scheme.id), style: text.bodyLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    l10n.schemesSeeDetails,
+                    style: text.labelLarge?.copyWith(color: AppColors.primary),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                const ExcludeSemantics(
+                  child: Icon(
+                    Icons.chevron_right,
+                    color: AppColors.primary,
+                    size: 24,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
