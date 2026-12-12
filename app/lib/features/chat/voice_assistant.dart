@@ -1,0 +1,201 @@
+import 'dart:async';
+
+import '../../core/app_language.dart';
+
+/// What the assistant says back.
+class VoiceAnswer {
+  const VoiceAnswer({
+    required this.text,
+    this.clipAsset,
+    this.suggestions = const [],
+  });
+
+  final String text;
+
+  /// Asset path of the pre-recorded clip, or null when the answer is text only.
+  final String? clipAsset;
+
+  /// Questions the user can tap next. Set on the "try one of these" reply.
+  final List<String> suggestions;
+}
+
+/// The single source of assistant answers. The demo uses
+/// [ScriptedVoiceAssistant]; the real backend replaces it with one provider
+/// override (see TODOS.md).
+abstract interface class VoiceAssistant {
+  /// Questions the scripted set can answer, in [language]. Shown as chips and
+  /// used as the "heard" question when the mic is tapped.
+  List<String> exampleQuestions(AppLanguage language);
+
+  Future<VoiceAnswer> ask(String question, AppLanguage language);
+}
+
+/// One scripted question with its keywords and its answer in every language.
+class _Entry {
+  const _Entry({
+    required this.id,
+    required this.keywords,
+    required this.questions,
+    required this.answers,
+  });
+
+  /// Also the clip file stem: `assets/audio/<id>_<language code>.wav`.
+  final String id;
+
+  /// Latin keywords match whole words; keywords in other scripts match
+  /// anywhere in the text, so Hindi stems like `बेच` cover `बेचूं` and `बेचना`.
+  /// Written in normalised form (see [_normalise]).
+  final List<String> keywords;
+  final Map<AppLanguage, String> questions;
+  final Map<AppLanguage, String> answers;
+
+  String clipAsset(AppLanguage language) =>
+      'assets/audio/${id}_${language.code}.wav';
+}
+
+// Sample answers for the demo. The prices are not real market data.
+const _entries = <_Entry>[
+  _Entry(
+    id: 'paddy_price',
+    keywords: [
+      'price', 'prices', 'rate', 'rates', 'cost', 'paddy', 'rice', 'mandi',
+      'bhav', 'bhaav', 'dhan', //
+      'भाव', 'कीमत', 'दाम', 'रेट', 'धान', 'मंडी', 'मण्डी',
+    ],
+    questions: {
+      AppLanguage.english: 'What is the price of paddy today?',
+      AppLanguage.hindi: 'आज धान का भाव क्या है?',
+    },
+    answers: {
+      AppLanguage.english:
+          'Paddy is ₹2,090 per quintal today at Bargarh mandi, 42 km away. '
+          'That is the best price near you this week.',
+      AppLanguage.hindi:
+          'आपके क्षेत्र में आज धान का सबसे अच्छा भाव ₹2,090 प्रति क्विंटल है, '
+          'बरगढ़ मंडी में।',
+    },
+  ),
+  _Entry(
+    id: 'sell_or_wait',
+    keywords: [
+      'sell', 'selling', 'wait', 'waiting', 'hold', 'now', 'later', //
+      'बेच', 'बिक्री', 'रुक', 'रोक', 'कब', 'अभी', 'इंतजार',
+    ],
+    questions: {
+      AppLanguage.english: 'Should I sell my paddy now?',
+      AppLanguage.hindi: 'क्या मुझे अभी धान बेचना चाहिए?',
+    },
+    answers: {
+      AppLanguage.english:
+          'Sell now. The price is steady at ₹2,090 and rain is likely this '
+          'weekend, so waiting puts your harvest at risk.',
+      AppLanguage.hindi:
+          'अभी बेचें। भाव ₹2,090 पर स्थिर है और इस सप्ताहांत बारिश की संभावना '
+          'है, इसलिए रुकने से आपकी फसल को खतरा है।',
+    },
+  ),
+  _Entry(
+    id: 'yellow_leaves',
+    keywords: [
+      'yellow', 'yellowing', 'leaf', 'leaves', 'disease', 'diseases', 'spot',
+      'spots', 'pest', 'pests', 'sick', 'blast', 'dying', //
+      'पीले', 'पीला', 'पत्ते', 'पत्ती', 'बीमारी', 'रोग', 'कीट', 'धब्बे', 'सूख',
+    ],
+    questions: {
+      AppLanguage.english: 'Why are my paddy leaves turning yellow?',
+      AppLanguage.hindi: 'धान के पत्ते पीले क्यों हो रहे हैं?',
+    },
+    answers: {
+      AppLanguage.english:
+          'Yellow leaves in paddy are often a sign of nitrogen shortage or '
+          'blast disease. Look for brown, diamond-shaped spots. If you see '
+          'them, call your nearest KVK before spraying.',
+      AppLanguage.hindi:
+          'धान के पत्ते पीले होना अक्सर नाइट्रोजन की कमी या ब्लास्ट रोग का '
+          'संकेत है। भूरे, हीरे जैसे धब्बे देखें। धब्बे दिखें तो छिड़काव से पहले '
+          'अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) से बात करें।',
+    },
+  ),
+];
+
+const _tryOneOfThese = <AppLanguage, String>{
+  AppLanguage.english: "Sorry, I didn't understand that. Try one of these:",
+  AppLanguage.hindi: 'माफ़ कीजिए, मैं यह समझ नहीं पाया। इनमें से कोई एक पूछकर देखें:',
+};
+
+/// Lower-cases and folds the Devanagari spellings that differ only in
+/// chandrabindu/anusvara and nukta, so `बेचूँ` and `बेचूं` match one keyword.
+String _normalise(String text) => text
+    .toLowerCase()
+    .replaceAll('ँ', 'ं') // ँ -> ं
+    .replaceAll('़', ''); // drop nukta
+
+final _wordSeparators = RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true);
+
+bool _isLatin(String keyword) => keyword.codeUnits.every((c) => c < 128);
+
+/// Returns the id of the scripted question that best matches [text], or null
+/// when nothing matches. Works for both languages whatever the selected
+/// language is, because a Hindi-speaking user may type English. The entry with
+/// the most keyword hits wins; a tie goes to the first entry.
+String? matchScriptedQuestion(String text) {
+  final normal = _normalise(text).trim();
+  if (normal.isEmpty) return null;
+  final words = normal.split(_wordSeparators).where((w) => w.isNotEmpty).toSet();
+
+  String? bestId;
+  var bestScore = 0;
+  for (final entry in _entries) {
+    var score = 0;
+    for (final keyword in entry.keywords) {
+      final hit = _isLatin(keyword)
+          ? words.contains(keyword)
+          : normal.contains(keyword);
+      if (hit) score++;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = entry.id;
+    }
+  }
+  return bestId;
+}
+
+/// Fixed answers for the demo questions, after a short "thinking" pause.
+class ScriptedVoiceAssistant implements VoiceAssistant {
+  const ScriptedVoiceAssistant({
+    this.thinkingDelay = const Duration(milliseconds: 1200),
+  });
+
+  /// How long the mic stays in the thinking state. Tests pass [Duration.zero].
+  final Duration thinkingDelay;
+
+  /// Every clip a scripted answer can play. The clip test checks that each of
+  /// these is bundled, so a renamed id cannot silently lose its audio.
+  static List<String> get clipAssets => [
+    for (final entry in _entries)
+      for (final language in AppLanguage.values) entry.clipAsset(language),
+  ];
+
+  @override
+  List<String> exampleQuestions(AppLanguage language) => [
+    for (final entry in _entries) entry.questions[language]!,
+  ];
+
+  @override
+  Future<VoiceAnswer> ask(String question, AppLanguage language) async {
+    await Future<void>.delayed(thinkingDelay);
+    final id = matchScriptedQuestion(question);
+    if (id == null) {
+      return VoiceAnswer(
+        text: _tryOneOfThese[language]!,
+        suggestions: exampleQuestions(language),
+      );
+    }
+    final entry = _entries.firstWhere((e) => e.id == id);
+    return VoiceAnswer(
+      text: entry.answers[language]!,
+      clipAsset: entry.clipAsset(language),
+    );
+  }
+}
