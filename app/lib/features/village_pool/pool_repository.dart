@@ -1,0 +1,268 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/app_language.dart';
+import '../sell_smart/mandi_repository.dart' show Crop;
+
+/// One farmer's lot in a pool.
+class PoolMember {
+  const PoolMember({
+    required this.id,
+    required this.quantityKg,
+    this.names = const {},
+    this.isYou = false,
+  }) : assert(quantityKg > 0);
+
+  final String id;
+
+  /// The farmer's name in each language. English is the fallback for any
+  /// language without an entry. Empty for [isYou]: the screen says "You".
+  final Map<AppLanguage, String> names;
+
+  /// The lot this farmer adds, in kilograms.
+  final int quantityKg;
+
+  /// True for the person using the app.
+  final bool isYou;
+
+  String name(AppLanguage language) =>
+      names[language] ?? names[AppLanguage.english] ?? id;
+}
+
+/// Several farmers' small lots of one crop in one village, pooled to fill a
+/// truck for one buyer.
+class Pool {
+  Pool({
+    required this.id,
+    required this.crop,
+    required this.villageNames,
+    required this.targetKg,
+    required this.members,
+    this.offerPaisePerKg,
+  }) : assert(targetKg > 0),
+       assert(offerPaisePerKg == null || offerPaisePerKg > 0);
+
+  final String id;
+  final Crop crop;
+
+  /// The village's name in each language, English as the fallback.
+  final Map<AppLanguage, String> villageNames;
+
+  /// A full truckload, in kilograms.
+  final int targetKg;
+
+  /// The buyer's offer in paise per kilogram, or null while no buyer has bid.
+  /// Paise keep the money in whole numbers, so no share is ever off by a
+  /// floating-point fraction.
+  final int? offerPaisePerKg;
+
+  final List<PoolMember> members;
+
+  String villageName(AppLanguage language) =>
+      villageNames[language] ?? villageNames[AppLanguage.english] ?? id;
+
+  int get totalKg => poolTotalKg(members);
+  int get remainingKg => (targetKg - totalKg).clamp(0, targetKg);
+  int get percentFilled => percentFilledOf(totalKg, targetKg);
+  bool get isFull => totalKg >= targetKg;
+  bool get hasJoined => members.any((m) => m.isYou);
+
+  /// What [member] would take home at the buyer's offer, in whole rupees, or
+  /// null while there is no offer.
+  int? shareRupees(PoolMember member) {
+    final offer = offerPaisePerKg;
+    return offer == null ? null : memberShareRupees(member.quantityKg, offer);
+  }
+
+  Pool copyWith({List<PoolMember>? members}) => Pool(
+    id: id,
+    crop: crop,
+    villageNames: villageNames,
+    targetKg: targetKg,
+    offerPaisePerKg: offerPaisePerKg,
+    members: members ?? this.members,
+  );
+}
+
+/// Total kilograms in a pool.
+int poolTotalKg(Iterable<PoolMember> members) =>
+    members.fold(0, (sum, member) => sum + member.quantityKg);
+
+/// How full a truck is, in whole percent. Rounded down, so a pool that is one
+/// kilogram short never reads "100%". Clamped to 0..100.
+int percentFilledOf(int totalKg, int targetKg) {
+  if (targetKg <= 0) return 0;
+  return (totalKg * 100 ~/ targetKg).clamp(0, 100);
+}
+
+/// A farmer's share of the buyer's offer: their kilograms times the offer per
+/// kilogram, in whole rupees, halves rounded up. The shares of a pool can
+/// differ from the pool's total by a rupee or two because each is rounded.
+int memberShareRupees(int quantityKg, int offerPaisePerKg) =>
+    (quantityKg * offerPaisePerKg + 50) ~/ 100;
+
+enum PoolJoinFailure {
+  notFound,
+  full,
+  alreadyJoined,
+  invalidQuantity,
+
+  /// The repository could not be reached or failed in some other way. Never
+  /// thrown by the repository itself: the controller reports it.
+  unavailable,
+}
+
+/// A join that was refused. Never thrown for a normal join.
+class PoolJoinException implements Exception {
+  const PoolJoinException(this.failure);
+
+  final PoolJoinFailure failure;
+
+  @override
+  String toString() => 'PoolJoinException(${failure.name})';
+}
+
+/// The single source of village pools. The demo uses
+/// [ScriptedPoolRepository]; the real backend replaces it with one provider
+/// override (see TODOS.md). The repository owns the pools: callers keep only
+/// what it last returned.
+abstract interface class PoolRepository {
+  Future<List<Pool>> pools();
+
+  /// Adds [quantityKg] from the farmer to the pool [poolId] and returns the
+  /// updated pool. A pool that has less room than [quantityKg] takes only what
+  /// fits. Throws [PoolJoinException] when the pool is unknown, already full,
+  /// already has the farmer, or [quantityKg] is not positive.
+  Future<Pool> join(String poolId, {required int quantityKg});
+}
+
+// Sample data for the demo. The names, villages and offers are not real.
+const _you = 'you';
+
+PoolMember _member(String id, int kg, String en, String hi) => PoolMember(
+  id: id,
+  quantityKg: kg,
+  names: {AppLanguage.english: en, AppLanguage.hindi: hi},
+);
+
+/// Five pools: three still filling, one that a single lot of 200 kg fills, and
+/// one already full.
+List<Pool> _seedPools() => [
+  Pool(
+    id: 'paddy-bheden',
+    crop: Crop.paddy,
+    villageNames: const {
+      AppLanguage.english: 'Bheden',
+      AppLanguage.hindi: 'भेडेन',
+    },
+    targetKg: 10000,
+    offerPaisePerKg: 2150,
+    members: [
+      _member('ramesh', 1800, 'Ramesh Sahu', 'रमेश साहू'),
+      _member('sunita', 1200, 'Sunita Bhoi', 'सुनीता भोई'),
+      _member('kishore', 900, 'Kishore Nayak', 'किशोर नायक'),
+      _member('laxmi', 1500, 'Laxmi Pradhan', 'लक्ष्मी प्रधान'),
+      _member('dibakar', 1000, 'Dibakar Meher', 'दिवाकर मेहर'),
+    ],
+  ),
+  Pool(
+    id: 'maize-sohela',
+    crop: Crop.maize,
+    villageNames: const {
+      AppLanguage.english: 'Sohela',
+      AppLanguage.hindi: 'सोहेला',
+    },
+    targetKg: 8000,
+    offerPaisePerKg: 1900,
+    members: [
+      _member('pramod', 1400, 'Pramod Behera', 'प्रमोद बेहरा'),
+      _member('gita', 900, 'Gita Naik', 'गीता नाइक'),
+      _member('santosh', 1100, 'Santosh Bag', 'संतोष बाग'),
+      _member('mamata', 700, 'Mamata Sahu', 'ममता साहू'),
+    ],
+  ),
+  // No buyer has bid yet.
+  Pool(
+    id: 'wheat-bijepur',
+    crop: Crop.wheat,
+    villageNames: const {
+      AppLanguage.english: 'Bijepur',
+      AppLanguage.hindi: 'बिजेपुर',
+    },
+    targetKg: 6000,
+    members: [
+      _member('harihar', 800, 'Harihar Panda', 'हरिहर पंडा'),
+      _member('rina', 600, 'Rina Meher', 'रीना मेहर'),
+      _member('bhagaban', 500, 'Bhagaban Sahu', 'भगवान साहू'),
+    ],
+  ),
+  // 200 kg short: the demo farmer's lot fills it.
+  Pool(
+    id: 'paddy-attabira',
+    crop: Crop.paddy,
+    villageNames: const {
+      AppLanguage.english: 'Attabira',
+      AppLanguage.hindi: 'अटाबिरा',
+    },
+    targetKg: 10000,
+    offerPaisePerKg: 2140,
+    members: [
+      _member('surendra', 3200, 'Surendra Barik', 'सुरेंद्र बारिक'),
+      _member('kamala', 2600, 'Kamala Dash', 'कमला दास'),
+      _member('trilochan', 2400, 'Trilochan Sahu', 'त्रिलोचन साहू'),
+      _member('anita', 1600, 'Anita Majhi', 'अनीता माझी'),
+    ],
+  ),
+  Pool(
+    id: 'maize-bhatli',
+    crop: Crop.maize,
+    villageNames: const {
+      AppLanguage.english: 'Bhatli',
+      AppLanguage.hindi: 'भटली',
+    },
+    targetKg: 5000,
+    offerPaisePerKg: 1920,
+    members: [
+      _member('pitambar', 1500, 'Pitambar Das', 'पीतांबर दास'),
+      _member('basanti', 1200, 'Basanti Nag', 'बसंती नाग'),
+      _member('jagannath', 1300, 'Jagannath Sahu', 'जगन्नाथ साहू'),
+      _member('parbati', 1000, 'Parbati Behera', 'पार्वती बेहरा'),
+    ],
+  ),
+];
+
+/// Seeded pools held in memory. Joins last until the app closes.
+class ScriptedPoolRepository implements PoolRepository {
+  ScriptedPoolRepository({List<Pool>? pools}) : _pools = pools ?? _seedPools();
+
+  final List<Pool> _pools;
+
+  @override
+  Future<List<Pool>> pools() => Future.value(List.unmodifiable(_pools));
+
+  @override
+  Future<Pool> join(String poolId, {required int quantityKg}) {
+    final index = _pools.indexWhere((p) => p.id == poolId);
+    if (index < 0) return _refuse(PoolJoinFailure.notFound);
+    final pool = _pools[index];
+    if (quantityKg <= 0) return _refuse(PoolJoinFailure.invalidQuantity);
+    if (pool.hasJoined) return _refuse(PoolJoinFailure.alreadyJoined);
+    if (pool.isFull) return _refuse(PoolJoinFailure.full);
+
+    final added = quantityKg < pool.remainingKg ? quantityKg : pool.remainingKg;
+    final updated = pool.copyWith(
+      members: [
+        ...pool.members,
+        PoolMember(id: _you, quantityKg: added, isYou: true),
+      ],
+    );
+    _pools[index] = updated;
+    return Future.value(updated);
+  }
+
+  Future<Pool> _refuse(PoolJoinFailure failure) =>
+      Future.error(PoolJoinException(failure));
+}
+
+final poolRepositoryProvider = Provider<PoolRepository>(
+  (ref) => ScriptedPoolRepository(),
+);

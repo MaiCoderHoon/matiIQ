@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/app_language.dart';
+import '../../core/theme/tokens.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
+import 'pool_controller.dart';
+import 'pool_repository.dart';
+import 'village_pool_screen.dart';
+
+/// One pool: how full the truck is, the buyer's offer and who is in it, with
+/// each farmer's share of the offer.
+class PoolDetailScreen extends ConsumerWidget {
+  const PoolDetailScreen({super.key, required this.poolId});
+
+  final String poolId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final pools = ref.watch(poolsProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.poolDetailTitle)),
+      body: pools.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stack) => PoolMessage(
+          text: l10n.poolsError,
+          action: FilledButton(
+            onPressed: () => ref.invalidate(poolsProvider),
+            child: Text(l10n.retry),
+          ),
+        ),
+        data: (pools) {
+          final pool = pools.where((p) => p.id == poolId).firstOrNull;
+          return pool == null
+              ? PoolMessage(text: l10n.poolNotFound)
+              : _PoolDetail(pool: pool);
+        },
+      ),
+    );
+  }
+}
+
+class _PoolDetail extends ConsumerWidget {
+  const _PoolDetail({required this.pool});
+
+  final Pool pool;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    final offer = pool.offerPaisePerKg;
+
+    return ListView(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+      ),
+      children: [
+        PoolProgress(
+          pool: pool,
+          showOffer: false,
+          title: l10n.poolCardTitle(
+            pool.crop.label(l10n),
+            pool.villageName(language),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          pool.isFull
+              ? l10n.poolTruckFull
+              : l10n.poolRemaining(pool.remainingKg),
+          style: text.bodyLarge,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        PoolJoinButton(pool: pool),
+        const SizedBox(height: AppSpacing.lg),
+        if (offer == null) ...[
+          Text(l10n.poolNoOffer, style: text.titleMedium),
+          Text(l10n.poolNoOfferHint, style: text.bodySmall),
+        ] else
+          Text(
+            l10n.poolOfferPerKg(formatOfferPerKg(l10n, offer)),
+            style: text.titleMedium,
+          ),
+        const SizedBox(height: AppSpacing.lg),
+        Text(l10n.poolMembersHeading, style: text.titleMedium),
+        const SizedBox(height: AppSpacing.sm),
+        for (final member in pool.members) ...[
+          _MemberRow(
+            member: member,
+            name: member.isYou ? l10n.poolMemberYou : member.name(language),
+            share: pool.shareRupees(member),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ],
+    );
+  }
+}
+
+class _MemberRow extends StatelessWidget {
+  const _MemberRow({required this.member, required this.name, this.share});
+
+  final PoolMember member;
+  final String name;
+
+  /// The member's share in whole rupees; null while there is no offer.
+  final int? share;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final kg = l10n.poolMemberKg(member.quantityKg);
+    final shareText = share == null
+        ? null
+        : l10n.poolMemberShare(formatRupees(l10n, share!));
+
+    return Semantics(
+      container: true,
+      label: [name, kg, ?shareText].join(', '),
+      excludeSemantics: true,
+      child: Card(
+        color: member.isYou ? AppColors.onPrimary : null,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          // Stacked, not side by side: at 200% text a name, a weight and a
+          // rupee share do not fit on one line of a phone.
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                style: text.bodyLarge?.copyWith(
+                  fontWeight: member.isYou ? FontWeight.w800 : null,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(
+                spacing: AppSpacing.md,
+                children: [
+                  Text(kg, style: text.bodyLarge),
+                  // Same size as the weight, so the two share a baseline.
+                  if (shareText != null) Text(shareText, style: text.bodyLarge),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
