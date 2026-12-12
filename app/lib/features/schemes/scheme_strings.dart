@@ -74,6 +74,7 @@ List<String> schemeEligibility(AppLocalizations l10n, Scheme scheme) {
 
 String _joinNames(List<String> names) => names.join(', ');
 
-/// 2 as "2" and 2.5 as "2.5": no trailing ".0".
+/// [value] to at most two decimals with no trailing zeros: 2 as "2", 2.5 as
+/// "2.5" and 2.123456 as "2.12".
 String formatNumber(double value) =>
-    value == value.roundToDouble() ? '${value.toInt()}' : '$value';
+    value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
