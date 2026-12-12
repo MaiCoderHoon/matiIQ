@@ -975,4 +975,8 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cropDoctorDemoNote =>
       'डेमो मोड: हर फ़ोटो पर यही नमूना नतीजा आता है।';
+
+  @override
+  String get languageSubtitle =>
+      'वह भाषा चुनें जिसमें आप बोलना और पढ़ना चाहते हैं';
 }

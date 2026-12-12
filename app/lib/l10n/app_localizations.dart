@@ -1662,6 +1662,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo mode: every photo gets this sample result.'**
   String get cropDoctorDemoNote;
+
+  /// Subtitle under the language screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language you want to speak and read in'**
+  String get languageSubtitle;
 }
 
 class _AppLocalizationsDelegate

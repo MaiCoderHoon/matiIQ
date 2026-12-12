@@ -1,5 +1,6 @@
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
+import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/chat/chat_controller.dart';
 import 'package:bhoomiiq/features/chat/chat_screen.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/first_run.dart';
 import '../../helpers/home.dart';
+import '../../helpers/screen.dart';
 
 import '../chat/fakes.dart';
 
@@ -50,6 +52,11 @@ void main() {
 
         expect(find.byType(LanguageScreen), findsOneWidget);
         expect(find.text('अपनी भाषा चुनें'), findsOneWidget);
+        expect(
+          find.text(_l10n(AppLanguage.hindi).languageSubtitle),
+          findsOneWidget,
+        );
+        expect(find.bySemanticsLabel('BhoomiIQ'), findsOneWidget);
         expect(
           find.text(
             'यह एक डेमो है। उत्तर पहले से तय हैं और भाव नमूना डेटा हैं।',
@@ -157,4 +164,44 @@ void main() {
       },
     );
   });
+
+  // Value: protects=the first screen a farmer sees stays usable at large text; fails_when=the band, a language row or the notice overflows; why_new=the screen gained a brand row and title band; seam=none; no_claim=real device fonts (test font)
+  for (final scale in [1.3, 2.0]) {
+    testWidgets('the language screen fits at ${scale}x text', (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(scale)),
+              child: child!,
+            ),
+            home: const LanguageScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tapVisible(tester, find.text('English'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        find.text(
+          _l10n(AppLanguage.english).languageSubtitle,
+          skipOffstage: false,
+        ),
+        findsOneWidget,
+      );
+    });
+  }
 }

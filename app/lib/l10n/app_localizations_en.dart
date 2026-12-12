@@ -976,4 +976,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cropDoctorDemoNote =>
       'Demo mode: every photo gets this sample result.';
+
+  @override
+  String get languageSubtitle =>
+      'Choose the language you want to speak and read in';
 }
