@@ -18,13 +18,19 @@ final selectedSchemeCropProvider = StateProvider.autoDispose<SoilCrop>(
 
 const _acresPerHectare = 2.47105;
 
-/// The farmer's land in hectares, from the saved profile, or null when there
-/// is no profile or no usable land size on it. Null means the land rules
-/// cannot rule a scheme out.
-final landHectaresProvider = Provider.autoDispose<double?>((ref) {
+/// The farmer's land in acres, as saved on the profile, or null when there is
+/// no profile or no usable land size on it.
+final landAcresProvider = Provider.autoDispose<double?>((ref) {
   final acres = ref.watch(farmerProfileProvider)?.landAcres;
   if (acres == null || !acres.isFinite || acres < 0) return null;
-  return acres / _acresPerHectare;
+  return acres;
+});
+
+/// The same land in hectares, the unit the scheme rules use. Null means the
+/// land is not known, so the land rules cannot rule a scheme out.
+final landHectaresProvider = Provider.autoDispose<double?>((ref) {
+  final acres = ref.watch(landAcresProvider);
+  return acres == null ? null : acres / _acresPerHectare;
 });
 
 /// Every scheme in the catalogue. Read once while a screen is open, so

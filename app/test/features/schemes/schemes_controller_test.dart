@@ -91,6 +91,15 @@ void main() {
   });
 
   group('land from the profile', () {
+    test('acres are read as they were saved on the profile', () {
+      final container = _container(
+        FakeSchemeRepository(),
+        profile: _profile(acres: 2.5),
+      );
+
+      expect(container.read(landAcresProvider), 2.5);
+    });
+
     test('acres become hectares', () {
       final container = _container(
         FakeSchemeRepository(),
