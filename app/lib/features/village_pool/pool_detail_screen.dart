@@ -93,6 +93,8 @@ class _PoolDetail extends ConsumerWidget {
             l10n.poolOfferPerKg(formatOfferPerKg(l10n, offer)),
             style: text.titleMedium,
           ),
+        const SizedBox(height: AppSpacing.sm),
+        PoolFacts(pool: pool),
         const SizedBox(height: AppSpacing.lg),
         Text(l10n.poolMembersHeading, style: text.titleMedium),
         const SizedBox(height: AppSpacing.sm),

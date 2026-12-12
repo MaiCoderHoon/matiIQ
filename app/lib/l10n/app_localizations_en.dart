@@ -887,4 +887,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBody => 'A voice-first helper for small farmers.';
+
+  @override
+  String get poolTabMine => 'My village';
+
+  @override
+  String get poolTabNearby => 'Nearby';
+
+  @override
+  String get poolMineEmpty => 'No pool in your village yet. Start one below.';
+
+  @override
+  String get poolNearbyEmpty => 'No pools nearby right now.';
+
+  @override
+  String poolDistance(int km) {
+    return '$km km away';
+  }
+
+  @override
+  String poolFarmerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farmers',
+      one: '1 farmer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get poolExpectedSale => 'Expected sale';
+
+  @override
+  String get poolBetterPrice => 'Better price';
+
+  @override
+  String poolBetterPriceValue(String amount) {
+    return '$amount per kg more than the mandi';
+  }
+
+  @override
+  String get poolBuyers => 'Buyers';
+
+  @override
+  String poolBuyerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count buyers interested',
+      one: '1 buyer interested',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get poolViewDetails => 'View pool details';
+
+  @override
+  String get poolCreate => 'Create a new lot';
+
+  @override
+  String get poolCreateTitle => 'Start a pool in your village';
+
+  @override
+  String poolCreateHint(int kg) {
+    return 'Pick a crop. Your $kg kg is the first lot, and neighbours can join it.';
+  }
+
+  @override
+  String get poolCreateStart => 'Start pool';
+
+  @override
+  String poolCreatedSnack(String crop) {
+    return 'Your $crop pool has started.';
+  }
+
+  @override
+  String get poolCreateFailed => 'Could not start the pool. Please try again.';
+
+  @override
+  String get poolDemoNote =>
+      'Demo mode: the pools, buyers and prices are sample data.';
 }

@@ -1536,6 +1536,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A voice-first helper for small farmers.'**
   String get settingsAboutBody;
+
+  /// Village Pool tab: pools in the farmer's own village.
+  ///
+  /// In en, this message translates to:
+  /// **'My village'**
+  String get poolTabMine;
+
+  /// Village Pool tab: pools in nearby villages.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get poolTabNearby;
+
+  /// Shown on the My village tab when it has no pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No pool in your village yet. Start one below.'**
+  String get poolMineEmpty;
+
+  /// Shown on the Nearby tab when it has no pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No pools nearby right now.'**
+  String get poolNearbyEmpty;
+
+  /// How far a nearby pool's village is.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String poolDistance(int km);
+
+  /// How many farmers are in a pool.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 farmer} other{{count} farmers}}'**
+  String poolFarmerCount(int count);
+
+  /// Label: the whole truck's sale at the buyer's offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected sale'**
+  String get poolExpectedSale;
+
+  /// Label: how much more the pool pays than the mandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Better price'**
+  String get poolBetterPrice;
+
+  /// How much more a kilogram fetches in the pool. amount is like ₹1.40.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per kg more than the mandi'**
+  String poolBetterPriceValue(String amount);
+
+  /// Label: how many buyers are interested.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers'**
+  String get poolBuyers;
+
+  /// How many buyers have shown interest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 buyer interested} other{{count} buyers interested}}'**
+  String poolBuyerCount(int count);
+
+  /// Button: opens the pool detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'View pool details'**
+  String get poolViewDetails;
+
+  /// Button: starts a new pool in the farmer's village.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new lot'**
+  String get poolCreate;
+
+  /// Title of the sheet that starts a new pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a pool in your village'**
+  String get poolCreateTitle;
+
+  /// Explains what starting a pool does.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a crop. Your {kg} kg is the first lot, and neighbours can join it.'**
+  String poolCreateHint(int kg);
+
+  /// Button: creates the pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Start pool'**
+  String get poolCreateStart;
+
+  /// Shown after a pool is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {crop} pool has started.'**
+  String poolCreatedSnack(String crop);
+
+  /// Shown when creating a pool fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the pool. Please try again.'**
+  String get poolCreateFailed;
+
+  /// Says the Village Pool data is not real.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: the pools, buyers and prices are sample data.'**
+  String get poolDemoNote;
 }
 
 class _AppLocalizationsDelegate

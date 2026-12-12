@@ -7,7 +7,9 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/verdict_card.dart' show CropLabel;
+import '../../shared/widgets/choice_pill.dart';
+import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
+import '../sell_smart/mandi_repository.dart' show Crop;
 import 'pool_controller.dart';
 import 'pool_repository.dart';
 import '../../shared/widgets/app_nav_bar.dart';
@@ -49,15 +51,48 @@ class VillagePoolScreen extends ConsumerWidget {
   }
 }
 
-class _PoolList extends StatelessWidget {
+/// Keys for the Village Pool controls that tests and the voice flow tap.
+abstract final class PoolKeys {
+  static const mineTab = Key('pool-tab-mine');
+  static const nearbyTab = Key('pool-tab-nearby');
+  static const create = Key('pool-create');
+  static const createStart = Key('pool-create-start');
+}
+
+enum _PoolTab { mine, nearby }
+
+class _PoolList extends StatefulWidget {
   const _PoolList({required this.pools});
 
   final List<Pool> pools;
 
   @override
+  State<_PoolList> createState() => _PoolListState();
+}
+
+class _PoolListState extends State<_PoolList> {
+  _PoolTab _tab = _PoolTab.mine;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return BandedList.builder(
+    final text = Theme.of(context).textTheme;
+    final local = widget.pools.where((p) => p.isLocal).toList();
+    final nearby = widget.pools.where((p) => !p.isLocal).toList()
+      ..sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
+    // A crop can get a new pool only when the village has no open one for it.
+    final openCrops = {
+      for (final pool in local)
+        if (!pool.isFull) pool.crop,
+    };
+    final newCrops = Crop.values.where((c) => !openCrops.contains(c)).toList();
+
+    Widget gap(Widget child) => Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: child,
+    );
+
+    return BandedList(
       band: TitleBand(
         title: l10n.poolTitle,
         subtitle: l10n.poolSubtitle,
@@ -71,23 +106,362 @@ class _PoolList extends StatelessWidget {
         AppSpacing.md,
         AppSpacing.md + MediaQuery.paddingOf(context).bottom,
       ),
-      itemCount: pools.length + 1,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return Text(
-            l10n.poolIntro,
-            style: Theme.of(context).textTheme.bodyLarge,
-          );
-        }
-        return Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.md),
-          child: _PoolCard(pool: pools[index - 1]),
-        );
-      },
+      children: [
+        Text(l10n.poolIntro, style: text.bodyLarge),
+        const SizedBox(height: AppSpacing.md),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            ChoicePill(
+              key: PoolKeys.mineTab,
+              label: l10n.poolTabMine,
+              selected: _tab == _PoolTab.mine,
+              onTap: () => setState(() => _tab = _PoolTab.mine),
+            ),
+            ChoicePill(
+              key: PoolKeys.nearbyTab,
+              label: l10n.poolTabNearby,
+              selected: _tab == _PoolTab.nearby,
+              onTap: () => setState(() => _tab = _PoolTab.nearby),
+            ),
+          ],
+        ),
+        if (_tab == _PoolTab.mine) ...[
+          if (local.isEmpty)
+            gap(Text(l10n.poolMineEmpty, style: text.bodyLarge)),
+          for (final pool in local) gap(_HeroPoolCard(pool: pool)),
+          if (newCrops.isNotEmpty)
+            gap(
+              OutlinedButton.icon(
+                key: PoolKeys.create,
+                onPressed: () => _showCreateSheet(context, newCrops),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.poolCreate),
+              ),
+            ),
+        ] else ...[
+          if (nearby.isEmpty)
+            gap(Text(l10n.poolNearbyEmpty, style: text.bodyLarge)),
+          for (final pool in nearby) gap(_PoolCard(pool: pool)),
+        ],
+        gap(Text(l10n.poolDemoNote, style: text.bodySmall)),
+      ],
     );
   }
 }
 
+/// The sheet that starts a pool in the farmer's village with their own lot.
+Future<void> _showCreateSheet(BuildContext context, List<Crop> crops) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) => _CreateSheet(crops: crops),
+  );
+}
+
+class _CreateSheet extends ConsumerStatefulWidget {
+  const _CreateSheet({required this.crops});
+
+  final List<Crop> crops;
+
+  @override
+  ConsumerState<_CreateSheet> createState() => _CreateSheetState();
+}
+
+class _CreateSheetState extends ConsumerState<_CreateSheet> {
+  late Crop _crop = widget.crops.first;
+  bool _creating = false;
+
+  Future<void> _create() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final l10n = AppLocalizations.of(context);
+    setState(() => _creating = true);
+    final pool = await ref.read(poolsProvider.notifier).create(_crop);
+    if (mounted) navigator.pop();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          pool == null
+              ? l10n.poolCreateFailed
+              : l10n.poolCreatedSnack(pool.crop.label(l10n)),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          0,
+          AppSpacing.md,
+          AppSpacing.lg,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.poolCreateTitle, style: text.titleLarge),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.poolCreateHint(ref.watch(farmerLotKgProvider)),
+              style: text.bodyLarge,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final crop in widget.crops)
+                  ChoicePill(
+                    label: crop.label(l10n),
+                    selected: crop == _crop,
+                    onTap: () => setState(() => _crop = crop),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            FilledButton(
+              key: PoolKeys.createStart,
+              onPressed: _creating ? null : _create,
+              child: Text(l10n.poolCreateStart),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A pool in the farmer's own village: a large sage card with how full the
+/// truck is, who is in it, what the truck should fetch and the join button.
+class _HeroPoolCard extends ConsumerWidget {
+  const _HeroPoolCard({required this.pool});
+
+  final Pool pool;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    final crop = pool.crop.label(l10n);
+    final village = pool.villageName(language);
+    void open() => context.push(AppRoutes.poolDetail(pool.id));
+
+    return Card(
+      color: AppColors.sage,
+      elevation: AppElevation.none,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.hero),
+        side: const BorderSide(color: AppColors.primary, width: 1.5),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              button: true,
+              excludeSemantics: true,
+              label: l10n.poolSummarySemantics(
+                crop,
+                village,
+                pool.percentFilled,
+                pool.totalKg,
+                pool.targetKg,
+              ),
+              onTap: open,
+              child: InkWell(
+                onTap: open,
+                borderRadius: BorderRadius.circular(AppRadius.card),
+                child: PoolProgress(
+                  pool: pool,
+                  title: l10n.poolCardTitle(crop, village),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            PoolMembersStrip(pool: pool),
+            const SizedBox(height: AppSpacing.sm),
+            PoolFacts(pool: pool),
+            const SizedBox(height: AppSpacing.md),
+            PoolJoinButton(pool: pool),
+            const SizedBox(height: AppSpacing.xs),
+            TextButton(onPressed: open, child: Text(l10n.poolViewDetails)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The first few farmers in a pool as initials in circles, then how many
+/// there are in words. The circles are decoration: the count is what a
+/// screen reader says.
+class PoolMembersStrip extends ConsumerWidget {
+  const PoolMembersStrip({super.key, required this.pool});
+
+  final Pool pool;
+
+  static const _shown = 5;
+  static const _fills = [
+    AppArtColors.hillNear,
+    AppArtColors.wall,
+    AppArtColors.fieldFar,
+    AppColors.sageSoft,
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+    final members = pool.members;
+
+    return Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        ExcludeSemantics(
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            children: [
+              for (final (i, member) in members.take(_shown).indexed)
+                CircleAvatar(
+                  radius: 20,
+                  backgroundColor: member.isYou
+                      ? AppColors.primary
+                      : _fills[i % _fills.length],
+                  child: member.isYou
+                      ? const Icon(Icons.person, color: AppColors.onPrimary)
+                      : Text(
+                          memberInitials(member.name(language)),
+                          style: text.labelLarge?.copyWith(
+                            color: AppColors.ink,
+                          ),
+                          textScaler: TextScaler.noScaling,
+                        ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacing.xs),
+        Text(l10n.poolFarmerCount(members.length), style: text.bodyLarge),
+      ],
+    );
+  }
+}
+
+/// The first letter of a name's first and last words: "RS" for Ramesh Sahu.
+/// Works on whole characters, so a Hindi letter keeps its vowel sign.
+String memberInitials(String name) {
+  final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+  if (words.isEmpty) return '';
+  final first = words.first.characters.first;
+  if (words.length == 1) return first;
+  return first + words.last.characters.first;
+}
+
+/// What the whole truck should fetch, how much more that is than the mandi,
+/// and how many buyers are interested. A line is left out when its number is
+/// not known yet.
+class PoolFacts extends StatelessWidget {
+  const PoolFacts({super.key, required this.pool});
+
+  final Pool pool;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final sale = pool.expectedSaleRupees;
+    final extra = pool.extraPaisePerKg;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (sale != null)
+          _FactRow(
+            icon: Icons.currency_rupee,
+            label: l10n.poolExpectedSale,
+            value: formatRupees(l10n, sale),
+          ),
+        if (extra != null)
+          _FactRow(
+            icon: Icons.trending_up,
+            label: l10n.poolBetterPrice,
+            value: l10n.poolBetterPriceValue(formatOfferPerKg(l10n, extra)),
+          ),
+        if (pool.buyerCount > 0)
+          _FactRow(
+            icon: Icons.storefront_outlined,
+            label: l10n.poolBuyers,
+            value: l10n.poolBuyerCount(pool.buyerCount),
+          ),
+      ],
+    );
+  }
+}
+
+class _FactRow extends StatelessWidget {
+  const _FactRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: AppColors.primary),
+            const SizedBox(width: AppSpacing.sm),
+            // Label above value: at 200% text the two do not fit side by side.
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: text.bodySmall?.copyWith(
+                      color: AppColors.inkSecondary,
+                    ),
+                  ),
+                  Text(
+                    value,
+                    style: text.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A pool in a nearby village: progress, the offer and how far away it is.
 class _PoolCard extends ConsumerWidget {
   const _PoolCard({required this.pool});
 
@@ -96,6 +470,7 @@ class _PoolCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
     final language =
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final crop = pool.crop.label(l10n);
@@ -110,21 +485,46 @@ class _PoolCard extends ConsumerWidget {
           Semantics(
             button: true,
             excludeSemantics: true,
-            label: l10n.poolSummarySemantics(
-              crop,
-              village,
-              pool.percentFilled,
-              pool.totalKg,
-              pool.targetKg,
-            ),
+            label: [
+              l10n.poolSummarySemantics(
+                crop,
+                village,
+                pool.percentFilled,
+                pool.totalKg,
+                pool.targetKg,
+              ),
+              l10n.poolDistance(pool.distanceKm),
+            ].join(', '),
             onTap: open,
             child: InkWell(
               onTap: open,
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
-                child: PoolProgress(
-                  pool: pool,
-                  title: l10n.poolCardTitle(crop, village),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    PoolProgress(
+                      pool: pool,
+                      title: l10n.poolCardTitle(crop, village),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.place_outlined,
+                          size: 20,
+                          color: AppColors.inkSecondary,
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Flexible(
+                          child: Text(
+                            l10n.poolDistance(pool.distanceKm),
+                            style: text.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
