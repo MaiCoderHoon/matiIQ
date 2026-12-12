@@ -28,6 +28,12 @@ void main() {
       'which medicine for wheat rust': null,
       'what dose of fungicide for maize': null,
       'spray': null,
+      // Soil Advisor's hand-off needs the word soil, so a loose crop question
+      // stays unanswered, and a paddy or price word in it does not win.
+      'which crop should I grow in my soil': 'soil_crop',
+      'my soil suits paddy': 'soil_crop',
+      'which crop should I grow': null,
+      'what is the price of paddy in my soil': 'paddy_price',
       // Hindi
       'आज धान का भाव क्या है?': 'paddy_price',
       'धान का भाव?': 'paddy_price',
@@ -39,6 +45,8 @@ void main() {
       // Casing, punctuation, extra spaces.
       'ब्लास्ट के लिए कौन सी दवा छिड़कूं': 'blast_spray',
       'गेहूं के लिए कौन सी दवा': null,
+      'मेरी मिट्टी में कौन सी फसल उगाऊँ': 'soil_crop',
+      'कौन सी फसल उगाऊँ': null,
       'गेहूं के लिए कौन सी दवाई': null,
       '  PADDY   PRICE!!!  ': 'paddy_price',
       'paddy,price;today': 'paddy_price',
@@ -154,14 +162,43 @@ void main() {
       }
     });
 
-    test('the hand-off answer is not an example question', () {
+    test('the question Soil Advisor types gets the soil answer for any crop', () async {
+      // Each top crop is worded into the question. A crop name that is also a
+      // price word (paddy, and धान) must not win the match.
+      for (final language in AppLanguage.values) {
+        final l10n = lookupAppLocalizations(language.locale);
+        final names = [
+          l10n.cropPaddy,
+          l10n.cropMaize,
+          l10n.cropGroundnut,
+          l10n.cropWheat,
+          l10n.cropMustard,
+          l10n.cropChickpea,
+          l10n.cropMoong,
+        ];
+        for (final name in names) {
+          final question = l10n.soilAdvisorAskTopCrop(name);
+          final answer = await assistant.ask(question, language);
+
+          expect(
+            answer.clipAsset,
+            'assets/audio/soil_crop_${language.code}.wav',
+            reason: '${language.code}: $question',
+          );
+          expect(answer.verdictCrop, isNull, reason: question);
+          expect(answer.suggestions, isEmpty, reason: question);
+        }
+      }
+    });
+
+    test('the hand-off answers are not example questions', () {
       for (final language in AppLanguage.values) {
         final questions = assistant.exampleQuestions(language);
         expect(questions, hasLength(3), reason: language.code);
         for (final question in questions) {
           expect(
             matchScriptedQuestion(question),
-            isNot('blast_spray'),
+            isNot(anyOf('blast_spray', 'soil_crop')),
             reason: question,
           );
         }
@@ -184,7 +221,7 @@ void main() {
 
   test('every clip a scripted answer can play is bundled', () async {
     final clips = ScriptedVoiceAssistant.clipAssets;
-    expect(clips, hasLength(8)); // 4 answers x 2 languages
+    expect(clips, hasLength(10)); // 5 answers x 2 languages
     expect(clips.toSet(), hasLength(clips.length), reason: 'no duplicates');
     for (final clip in clips) {
       final data = await rootBundle.load(clip);

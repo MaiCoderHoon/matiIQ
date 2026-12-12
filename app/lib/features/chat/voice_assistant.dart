@@ -162,6 +162,28 @@ const _entries = <_Entry>[
           'पहले नहीं। छिड़काव से पहले अपने नज़दीकी KVK से पूछ लें।',
     },
   ),
+  // The answer to the question Soil Advisor types. It does not name a crop, so
+  // one answer serves every result. Needs the word soil, so a loose question
+  // about a crop stays with the other entries.
+  _Entry(
+    id: 'soil_crop',
+    mustMatchOneOf: ['soil', 'मिट्टी', 'मिटटी'],
+    keywords: [
+      'soil', 'crop', 'crops', 'grow', 'sow', 'sowing', 'suit', 'suits', //
+      'suitable', 'मिट्टी', 'मिटटी', 'फसल', 'उगा', 'बुवाई',
+    ],
+    questions: {},
+    answers: {
+      AppLanguage.english:
+          'Pick a crop that suits your soil and the season. Soil Advisor shows '
+          'the three best fits for your district. Before you sow, get your '
+          'soil tested at your nearest KVK.',
+      AppLanguage.hindi:
+          'अपनी मिट्टी और मौसम के हिसाब से फसल चुनें। मिट्टी और फसल सलाहकार आपके '
+          'ज़िले की तीन सबसे अच्छी फसलें दिखाता है। बोने से पहले अपने नज़दीकी KVK '
+          'में मिट्टी की जाँच करा लें।',
+    },
+  ),
 ];
 
 const _tryOneOfThese = <AppLanguage, String>{

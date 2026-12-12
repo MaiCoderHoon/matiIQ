@@ -679,6 +679,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This pool is not available any more.'**
   String get poolNotFound;
+
+  /// App bar title of the Soil and Crop Advisor screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil & Crop Advisor'**
+  String get soilAdvisorTitle;
+
+  /// Heading above the district buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Your district'**
+  String get soilAdvisorDistrictLabel;
+
+  /// Heading above the season buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get soilAdvisorSeasonLabel;
+
+  /// District name.
+  ///
+  /// In en, this message translates to:
+  /// **'Bargarh'**
+  String get districtBargarh;
+
+  /// District name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sambalpur'**
+  String get districtSambalpur;
+
+  /// District name.
+  ///
+  /// In en, this message translates to:
+  /// **'Koraput'**
+  String get districtKoraput;
+
+  /// Cropping season sown with the monsoon rains, June to July.
+  ///
+  /// In en, this message translates to:
+  /// **'Kharif (monsoon)'**
+  String get seasonKharif;
+
+  /// Cropping season sown in the cool months, October to November.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi (winter)'**
+  String get seasonRabi;
+
+  /// Short cropping season between rabi and kharif, March to June.
+  ///
+  /// In en, this message translates to:
+  /// **'Zaid (summer)'**
+  String get seasonZaid;
+
+  /// Crop name: peanut.
+  ///
+  /// In en, this message translates to:
+  /// **'Groundnut'**
+  String get cropGroundnut;
+
+  /// Crop name: an oilseed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustard'**
+  String get cropMustard;
+
+  /// Crop name: chana, gram.
+  ///
+  /// In en, this message translates to:
+  /// **'Chickpea'**
+  String get cropChickpea;
+
+  /// Crop name: green gram, a pulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Moong'**
+  String get cropMoong;
+
+  /// Small note on the advisor screen. The soil values and crop needs are demo data.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample soil values for the demo, not a soil test.'**
+  String get soilAdvisorDemoNote;
+
+  /// Shown while the district's soil is being read.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the soil'**
+  String get soilAdvisorLoading;
+
+  /// Heading above the ranked crops.
+  ///
+  /// In en, this message translates to:
+  /// **'Best crops for your soil'**
+  String get soilAdvisorBestCrops;
+
+  /// How well a crop suits the soil, in whole percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% suitable'**
+  String soilAdvisorSuitability(int percent);
+
+  /// Name of the soil acidity value, used in a reason such as 'Soil pH is low for it'.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil pH'**
+  String get soilFactorPh;
+
+  /// Name of a soil value: the carbon from plant and animal matter.
+  ///
+  /// In en, this message translates to:
+  /// **'Organic carbon'**
+  String get soilFactorOrganicCarbon;
+
+  /// Name of a soil nutrient.
+  ///
+  /// In en, this message translates to:
+  /// **'Nitrogen'**
+  String get soilFactorNitrogen;
+
+  /// Name of a soil nutrient.
+  ///
+  /// In en, this message translates to:
+  /// **'Phosphorus'**
+  String get soilFactorPhosphorus;
+
+  /// Name of a soil nutrient.
+  ///
+  /// In en, this message translates to:
+  /// **'Potassium'**
+  String get soilFactorPotassium;
+
+  /// One-line reason under a crop whose soil needs are all met.
+  ///
+  /// In en, this message translates to:
+  /// **'All your soil values suit it.'**
+  String get soilReasonFitsWell;
+
+  /// One-line reason under a crop. The factor is a soil value name, such as Nitrogen.
+  ///
+  /// In en, this message translates to:
+  /// **'{factor} is low for it.'**
+  String soilReasonLow(String factor);
+
+  /// One-line reason under a crop. The factor is a soil value name, such as Nitrogen.
+  ///
+  /// In en, this message translates to:
+  /// **'{factor} is high for it.'**
+  String soilReasonHigh(String factor);
+
+  /// One-line reason under a crop. Texture is how sandy or clayey the soil is.
+  ///
+  /// In en, this message translates to:
+  /// **'Your soil texture is not the best for it.'**
+  String get soilReasonTexture;
+
+  /// Shown when the chosen season has no crop in the table.
+  ///
+  /// In en, this message translates to:
+  /// **'No crops are listed for this season yet.'**
+  String get soilAdvisorNoSeason;
+
+  /// Shown when no crop of the season suits the soil. KVK is Krishi Vigyan Kendra, the district farm advice centre.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop in this season suits this soil well. Ask your KVK for advice.'**
+  String get soilAdvisorNoMatch;
+
+  /// Shown when the soil data cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read the soil. Please try again.'**
+  String get soilAdvisorError;
+
+  /// Button that opens the voice chat with the best crop as the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get soilAdvisorAskByVoice;
+
+  /// Question typed into the voice chat from the advisor. The scripted assistant matches it on the words soil, crop and grow, so keep them. The crop is the best crop's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Which crop should I grow in my soil? My soil suits {crop}.'**
+  String soilAdvisorAskTopCrop(String crop);
 }
 
 class _AppLocalizationsDelegate
