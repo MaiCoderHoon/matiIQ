@@ -1156,50 +1156,8 @@ abstract class AppLocalizations {
   /// Line under the Scheme Finder title.
   ///
   /// In en, this message translates to:
-  /// **'Answer three questions to see schemes for you'**
+  /// **'Pick your state and crop to see schemes you may get'**
   String get schemesSubtitle;
-
-  /// Progress through the questions.
-  ///
-  /// In en, this message translates to:
-  /// **'Question {step} of {total}'**
-  String schemesStep(int step, int total);
-
-  /// Scheme Finder question 1.
-  ///
-  /// In en, this message translates to:
-  /// **'Is farmland registered in your name?'**
-  String get schemesQuestionLand;
-
-  /// Scheme Finder question 2.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you growing a crop this season?'**
-  String get schemesQuestionCrop;
-
-  /// Scheme Finder question 3.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you already have a Kisan Credit Card?'**
-  String get schemesQuestionKcc;
-
-  /// Answer button.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get schemesYes;
-
-  /// Answer button.
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get schemesNo;
-
-  /// Button to go back one question.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous question'**
-  String get schemesBack;
 
   /// Heading over the matched schemes.
   ///
@@ -1212,12 +1170,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.'**
   String get schemesResultHint;
-
-  /// Button to answer the questions again.
-  ///
-  /// In en, this message translates to:
-  /// **'Start again'**
-  String get schemesStartAgain;
 
   /// Scheme name.
   ///

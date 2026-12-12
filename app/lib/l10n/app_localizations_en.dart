@@ -682,30 +682,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schemesSubtitle => 'Answer three questions to see schemes for you';
-
-  @override
-  String schemesStep(int step, int total) {
-    return 'Question $step of $total';
-  }
-
-  @override
-  String get schemesQuestionLand => 'Is farmland registered in your name?';
-
-  @override
-  String get schemesQuestionCrop => 'Are you growing a crop this season?';
-
-  @override
-  String get schemesQuestionKcc => 'Do you already have a Kisan Credit Card?';
-
-  @override
-  String get schemesYes => 'Yes';
-
-  @override
-  String get schemesNo => 'No';
-
-  @override
-  String get schemesBack => 'Previous question';
+  String get schemesSubtitle =>
+      'Pick your state and crop to see schemes you may get';
 
   @override
   String get schemesResultTitle => 'Schemes you may get';
@@ -713,9 +691,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get schemesResultHint =>
       'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.';
-
-  @override
-  String get schemesStartAgain => 'Start again';
 
   @override
   String get schemePmKisanName => 'PM-KISAN';

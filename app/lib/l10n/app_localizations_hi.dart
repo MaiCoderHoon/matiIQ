@@ -682,31 +682,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get schemesSubtitle => 'तीन सवालों के जवाब दें, अपनी योजनाएँ देखें';
-
-  @override
-  String schemesStep(int step, int total) {
-    return 'सवाल $step / $total';
-  }
-
-  @override
-  String get schemesQuestionLand => 'क्या खेती की ज़मीन आपके नाम पर दर्ज है?';
-
-  @override
-  String get schemesQuestionCrop => 'क्या आप इस मौसम में फ़सल उगा रहे हैं?';
-
-  @override
-  String get schemesQuestionKcc =>
-      'क्या आपके पास पहले से किसान क्रेडिट कार्ड है?';
-
-  @override
-  String get schemesYes => 'हाँ';
-
-  @override
-  String get schemesNo => 'नहीं';
-
-  @override
-  String get schemesBack => 'पिछला सवाल';
+  String get schemesSubtitle => 'अपना राज्य और फ़सल चुनें, अपनी योजनाएँ देखें';
 
   @override
   String get schemesResultTitle => 'ये योजनाएँ आपको मिल सकती हैं';
@@ -714,9 +690,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get schemesResultHint =>
       'डेमो मोड। पास के जन सेवा केंद्र या कृषि कार्यालय में पक्का करें।';
-
-  @override
-  String get schemesStartAgain => 'फिर से शुरू करें';
 
   @override
   String get schemePmKisanName => 'पीएम-किसान';
