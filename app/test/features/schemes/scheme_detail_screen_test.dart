@@ -103,6 +103,20 @@ void main() {
         expect(find.text(l10n.schemeEligAllStates), findsNothing);
       });
 
+      testWidgets('the eligibility ticks grow with the text', (tester) async {
+        double tickSize() => tester
+            .widget<Icon>(find.byIcon(Icons.check_circle_outline).first)
+            .size!;
+
+        await _pump(tester, language: language);
+        await _scrollTo(tester, find.text(l10n.schemeDetailEligibility));
+        expect(tickSize(), 20);
+
+        await _pump(tester, language: language, textScale: 2);
+        await _scrollTo(tester, find.text(l10n.schemeDetailEligibility));
+        expect(tickSize(), 40);
+      });
+
       testWidgets('a crop scheme names its crops', (tester) async {
         await _pump(tester, id: SchemeId.oilseedsMission, language: language);
         await _scrollTo(tester, find.text(l10n.schemeDetailEligibility));

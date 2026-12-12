@@ -10,6 +10,9 @@ import 'scheme_strings.dart';
 import 'scheme_widgets.dart';
 import 'schemes_controller.dart';
 
+/// The size of the tick before an eligibility line, before text scaling.
+const double _tickSize = 20;
+
 /// One scheme: what the farmer gets, who can get it and how to apply. Demo
 /// mode: the scheme data is sample data.
 class SchemeDetailScreen extends ConsumerWidget {
@@ -67,6 +70,11 @@ class SchemeDetailScreen extends ConsumerWidget {
   List<Widget> _sections(BuildContext context, Scheme scheme) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+    // The tick grows with the text and is centred on the line's first row.
+    final scaler = MediaQuery.textScalerOf(context);
+    final tickSize = scaler.scale(_tickSize);
+    final lineHeight =
+        scaler.scale(text.bodyLarge!.fontSize!) * text.bodyLarge!.height!;
     return [
       _Section(
         heading: l10n.schemeDetailBenefit,
@@ -92,13 +100,15 @@ class SchemeDetailScreen extends ConsumerWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const ExcludeSemantics(
+                    ExcludeSemantics(
                       child: Padding(
-                        padding: EdgeInsets.only(top: AppSpacing.xs),
+                        padding: EdgeInsets.only(
+                          top: (lineHeight - tickSize) / 2,
+                        ),
                         child: Icon(
                           Icons.check_circle_outline,
                           color: AppColors.primary,
-                          size: 20,
+                          size: tickSize,
                         ),
                       ),
                     ),
