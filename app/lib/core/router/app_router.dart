@@ -38,6 +38,10 @@ class AppRoutes {
   static String sellSmartFor(Crop crop) => '$sellSmart?crop=${crop.name}';
   static const villagePool = '/village-pool';
 
+  /// Village Pool opened on [crop]: that crop's pools first, and the new-pool
+  /// sheet starts on it.
+  static String villagePoolFor(Crop crop) => '$villagePool?crop=${crop.name}';
+
   /// The detail view of the pool [id].
   static String poolDetail(String id) =>
       '$villagePool/${Uri.encodeComponent(id)}';
@@ -94,7 +98,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.villagePool,
-        builder: (context, state) => const VillagePoolScreen(),
+        builder: (context, state) => VillagePoolScreen(
+          // An unknown or missing ?crop= leaves the list as it is.
+          initialCrop: Crop.tryParse(state.uri.queryParameters['crop']),
+        ),
         routes: [
           GoRoute(
             path: ':id',

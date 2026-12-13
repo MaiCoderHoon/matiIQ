@@ -1584,8 +1584,26 @@ abstract class AppLocalizations {
   /// Explains what starting a pool does.
   ///
   /// In en, this message translates to:
-  /// **'Pick a crop. Your {kg} kg is the first lot, and neighbours can join it.'**
-  String poolCreateHint(int kg);
+  /// **'Pick a crop and say how much you have. That is the first lot, and neighbours can join it.'**
+  String get poolCreateHint;
+
+  /// Label of the field where the farmer enters how many kilograms they are putting into a new pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lot'**
+  String get poolCreateQuantityLabel;
+
+  /// Shown when the lot is empty, zero or more than one truck holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to {max} kg.'**
+  String poolCreateQuantityError(int max);
+
+  /// Unit shown after a weight the farmer types.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get poolKgUnit;
 
   /// Button: creates the pool.
   ///
@@ -1910,6 +1928,161 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft translation, not yet reviewed'**
   String get languageDraftLabel;
+
+  /// Button under the Sell Smart verdict that opens Village Pool for the same crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool this crop with neighbours'**
+  String get sellPoolCrop;
+
+  /// Heading of the list of papers to collect before applying.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to keep ready'**
+  String get schemeDetailDocuments;
+
+  /// Hint under the documents heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap each one when you have it.'**
+  String get schemeDocumentsHint;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar card'**
+  String get schemeDocAadhaar;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank passbook with account number'**
+  String get schemeDocBank;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Land record (khata or patta)'**
+  String get schemeDocLand;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport size photo'**
+  String get schemeDocPhoto;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number linked to Aadhaar'**
+  String get schemeDocMobile;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of sowing, with your crop details'**
+  String get schemeDocSowing;
+
+  /// Button that shares the scheme details, for example in WhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this scheme'**
+  String get schemeShare;
+
+  /// The text shared from a scheme. name is the scheme, benefit what it gives, apply how to apply, documents the papers to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\n\nYou get: {benefit}\n\nHow to apply: {apply}\n\nKeep ready: {documents}\n\nSample information from the BhoomiIQ demo, not checked against the current rules.'**
+  String schemeShareMessage(
+    String name,
+    String benefit,
+    String apply,
+    String documents,
+  );
+
+  /// Shown when the share sheet cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open sharing. Please try again.'**
+  String get schemeShareFailed;
+
+  /// Heading of the Home card with today's alert and a scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Today for you'**
+  String get homeTodayTitle;
+
+  /// Row on the Home card showing the newest alert. title is the alert's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert: {title}'**
+  String homeTodayAlert(String title);
+
+  /// Row on the Home card suggesting a scheme. name is the scheme's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheme: {name}'**
+  String homeTodayScheme(String name);
+
+  /// Button that opens the voice chat to ask about schemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get schemesAskByVoice;
+
+  /// Question typed into the voice chat from Scheme Finder. The scripted assistant matches it on the words scheme and government, so keep them.
+  ///
+  /// In en, this message translates to:
+  /// **'Which government schemes can I get?'**
+  String get schemesAskQuestion;
+
+  /// Question typed into the voice chat from the PM-KISAN page. The scripted assistant matches it on the words PM, kisan and apply, so keep them.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I apply for PM-KISAN?'**
+  String get schemePmKisanAskQuestion;
+
+  /// Notice shown when the app has no connection and shows the last saved data. when is a date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Showing what was saved on {when}.'**
+  String offlineNotice(String when);
+
+  /// Short caption on the Home price when it is the last saved price.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, saved prices'**
+  String get offlineSavedPrices;
+
+  /// Settings row that switches the demo's offline mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo: pretend there is no internet'**
+  String get settingsOfflineTitle;
+
+  /// Value of the offline row when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Prices and schemes load as usual.'**
+  String get settingsOfflineOff;
+
+  /// Value of the offline row when it is on.
+  ///
+  /// In en, this message translates to:
+  /// **'On. Prices and schemes show what was saved last.'**
+  String get settingsOfflineOn;
+
+  /// Action text under a settings row that is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get settingsTurnOn;
+
+  /// Action text under a settings row that is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get settingsTurnOff;
 }
 
 class _AppLocalizationsDelegate

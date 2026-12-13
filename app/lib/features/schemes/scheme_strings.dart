@@ -66,6 +66,37 @@ String schemeHowToApply(AppLocalizations l10n, SchemeId id) => switch (id) {
   SchemeId.oilseedsMission => l10n.schemeOilseedsApply,
 };
 
+/// The question the "Ask by voice" button on a scheme types into the voice
+/// chat, or null for a scheme the scripted assistant has no answer about.
+String? schemeVoiceQuestion(AppLocalizations l10n, SchemeId id) =>
+    switch (id) {
+      SchemeId.pmKisan => l10n.schemePmKisanAskQuestion,
+      _ => null,
+    };
+
+String schemeDocumentName(AppLocalizations l10n, SchemeDocument document) =>
+    switch (document) {
+      SchemeDocument.aadhaar => l10n.schemeDocAadhaar,
+      SchemeDocument.bankPassbook => l10n.schemeDocBank,
+      SchemeDocument.landRecord => l10n.schemeDocLand,
+      SchemeDocument.photo => l10n.schemeDocPhoto,
+      SchemeDocument.mobile => l10n.schemeDocMobile,
+      SchemeDocument.sowing => l10n.schemeDocSowing,
+    };
+
+/// The message a farmer shares: the scheme in a few lines they can read out
+/// or forward. It says it is demo data, so a forwarded copy is not mistaken
+/// for the real notice.
+String schemeShareText(AppLocalizations l10n, Scheme scheme) =>
+    l10n.schemeShareMessage(
+      schemeName(l10n, scheme.id),
+      schemeBenefit(l10n, scheme.id),
+      schemeHowToApply(l10n, scheme.id),
+      [
+        for (final d in scheme.documents) schemeDocumentName(l10n, d),
+      ].join(', '),
+    );
+
 /// Who can get the scheme, one line each for state, crop and land. Built from
 /// the scheme's own rule, the same one the finder filters with, so the words
 /// cannot drift from what the finder does.

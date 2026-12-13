@@ -180,6 +180,9 @@ abstract interface class PoolRepository {
   Future<Pool> create(Crop crop, {required int quantityKg});
 }
 
+/// The most one farmer can put in a new pool: a new pool fills one truck.
+const maxNewLotKg = ScriptedPoolRepository.newPoolTargetKg;
+
 // Sample data for the demo. The names, villages and offers are not real.
 const _you = 'you';
 

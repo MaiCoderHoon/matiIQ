@@ -195,6 +195,49 @@ const _entries = <_Entry>[
           'में मिट्टी की जाँच करा लें।',
     },
   ),
+  // Scheme Finder's two voice answers. Scheme Finder's "Ask by voice" buttons
+  // type the questions in, so neither is offered as an example chip. The facts
+  // come from the scripted schemes (demo data); a test keeps the PM-KISAN
+  // answer in step with them.
+  _Entry(
+    id: 'schemes_list',
+    mustMatchOneOf: ['scheme', 'schemes', 'yojana', 'योजना'],
+    keywords: [
+      'scheme', 'schemes', 'government', 'govt', 'subsidy', 'subsidies',
+      'benefit', 'benefits', 'yojana', //
+      'योजना', 'सरकारी', 'सब्सिडी', 'लाभ',
+    ],
+    questions: {},
+    answers: {
+      AppLanguage.english:
+          'You may be able to get PM-KISAN, crop insurance, a Kisan Credit '
+          'Card and a Soil Health Card, and in Odisha, KALIA. Open Govt '
+          'Schemes to see which ones fit your crop and land.',
+      AppLanguage.hindi:
+          'आप पीएम-किसान, फसल बीमा, किसान क्रेडिट कार्ड और मृदा स्वास्थ्य कार्ड '
+          'पा सकते हैं, और ओडिशा में कालिया। आपकी फसल और ज़मीन पर कौन सी लागू '
+          'होती हैं, यह देखने के लिए सरकारी योजनाएँ खोलें।',
+    },
+  ),
+  _Entry(
+    id: 'pm_kisan_apply',
+    mustMatchOneOf: ['kisan', 'pm', 'किसान', 'पीएम'],
+    keywords: [
+      'pm', 'kisan', 'apply', 'application', 'register', 'registration', //
+      'पीएम', 'किसान', 'आवेदन', 'पंजीकरण', 'रजिस्टर',
+    ],
+    questions: {},
+    answers: {
+      AppLanguage.english:
+          'For PM-KISAN, register at your nearest Common Service Centre or on '
+          'the PM-KISAN portal. Keep your Aadhaar, land record and bank '
+          'passbook ready. You get ₹6,000 a year, in three parts.',
+      AppLanguage.hindi:
+          'पीएम-किसान के लिए नज़दीकी जन सेवा केंद्र या पीएम-किसान पोर्टल पर '
+          'पंजीकरण करें। आधार, ज़मीन के कागज़ और बैंक पासबुक साथ रखें। आपको '
+          'साल में ₹6,000 मिलेंगे, तीन किस्तों में।',
+    },
+  ),
 ];
 
 const _tryOneOfThese = <AppLanguage, String>{

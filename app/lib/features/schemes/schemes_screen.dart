@@ -7,6 +7,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
+import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import '../soil_advisor/soil_crop_name.dart';
@@ -14,6 +15,11 @@ import 'scheme_repository.dart';
 import 'scheme_strings.dart';
 import 'scheme_widgets.dart';
 import 'schemes_controller.dart';
+
+/// Keys for Scheme Finder's controls that tests tap.
+abstract final class SchemesKeys {
+  static const askByVoice = Key('schemes-ask-by-voice');
+}
 
 /// Scheme Finder: pick a state and a crop and see the government schemes the
 /// farmer can get, the benefit first. Each scheme opens a detail view. Demo
@@ -46,6 +52,14 @@ class SchemesScreen extends ConsumerWidget {
           AppSpacing.md + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
+          OutlinedButton.icon(
+            key: SchemesKeys.askByVoice,
+            onPressed: () =>
+                context.push(AppRoutes.chatWith(l10n.schemesAskQuestion)),
+            icon: const Icon(Icons.mic),
+            label: Text(l10n.schemesAskByVoice),
+          ),
+          const SizedBox(height: AppSpacing.md),
           Semantics(
             header: true,
             child: Text(l10n.schemesStateLabel, style: text.titleSmall),
@@ -107,6 +121,11 @@ class SchemesScreen extends ConsumerWidget {
           const _LandNote(),
           Text(l10n.schemesResultHint, style: text.bodySmall),
           const SizedBox(height: AppSpacing.lg),
+          if (ref.watch(schemeCatalogueSavedAtProvider)
+              case final savedAt?) ...[
+            OfflineNotice(savedAt: savedAt),
+            const SizedBox(height: AppSpacing.md),
+          ],
           matches.when(
             loading: () => const SchemeLoading(),
             error: (_, _) => SchemeError(

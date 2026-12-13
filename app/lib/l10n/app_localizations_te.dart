@@ -926,9 +926,24 @@ class AppLocalizationsTe extends AppLocalizations {
   String get poolCreateTitle => 'Start a pool in your village';
 
   @override
-  String poolCreateHint(int kg) {
-    return 'Pick a crop. Your $kg kg is the first lot, and neighbours can join it.';
+  String get poolCreateHint =>
+      'Pick a crop and say how much you have. That is the first lot, and neighbours can join it.';
+
+  @override
+  String get poolCreateQuantityLabel => 'Your lot';
+
+  @override
+  String poolCreateQuantityError(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Enter a whole number from 1 to $maxString kg.';
   }
+
+  @override
+  String get poolKgUnit => 'kg';
 
   @override
   String get poolCreateStart => 'Start pool';
@@ -1129,4 +1144,93 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get languageDraftLabel => 'ముసాయిదా అనువాదం, ఇంకా సమీక్షించలేదు';
+
+  @override
+  String get sellPoolCrop => 'Pool this crop with neighbours';
+
+  @override
+  String get schemeDetailDocuments => 'Documents to keep ready';
+
+  @override
+  String get schemeDocumentsHint => 'Tap each one when you have it.';
+
+  @override
+  String get schemeDocAadhaar => 'Aadhaar card';
+
+  @override
+  String get schemeDocBank => 'Bank passbook with account number';
+
+  @override
+  String get schemeDocLand => 'Land record (khata or patta)';
+
+  @override
+  String get schemeDocPhoto => 'Passport size photo';
+
+  @override
+  String get schemeDocMobile => 'Mobile number linked to Aadhaar';
+
+  @override
+  String get schemeDocSowing => 'Proof of sowing, with your crop details';
+
+  @override
+  String get schemeShare => 'Share this scheme';
+
+  @override
+  String schemeShareMessage(
+    String name,
+    String benefit,
+    String apply,
+    String documents,
+  ) {
+    return '$name\n\nYou get: $benefit\n\nHow to apply: $apply\n\nKeep ready: $documents\n\nSample information from the BhoomiIQ demo, not checked against the current rules.';
+  }
+
+  @override
+  String get schemeShareFailed => 'Could not open sharing. Please try again.';
+
+  @override
+  String get homeTodayTitle => 'Today for you';
+
+  @override
+  String homeTodayAlert(String title) {
+    return 'Alert: $title';
+  }
+
+  @override
+  String homeTodayScheme(String name) {
+    return 'Scheme: $name';
+  }
+
+  @override
+  String get schemesAskByVoice => 'Ask by voice';
+
+  @override
+  String get schemesAskQuestion => 'Which government schemes can I get?';
+
+  @override
+  String get schemePmKisanAskQuestion => 'How do I apply for PM-KISAN?';
+
+  @override
+  String offlineNotice(String when) {
+    return 'Offline. Showing what was saved on $when.';
+  }
+
+  @override
+  String get offlineSavedPrices => 'Offline, saved prices';
+
+  @override
+  String get settingsOfflineTitle => 'Demo: pretend there is no internet';
+
+  @override
+  String get settingsOfflineOff => 'Off. Prices and schemes load as usual.';
+
+  @override
+  String get settingsOfflineOn =>
+      'On. Prices and schemes show what was saved last.';
+
+  @override
+  String get settingsTurnOn => 'Turn on';
+
+  @override
+  String get settingsTurnOff => 'Turn off';
 }

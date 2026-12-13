@@ -3,12 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
+import '../sell_smart/mandi_repository.dart' show cropMarketProvider;
+import '../schemes/schemes_controller.dart' show schemeCatalogueProvider;
 
 /// Language, farm profile, account and a note on demo mode.
 class SettingsScreen extends ConsumerWidget {
@@ -21,6 +24,7 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final profile = ref.watch(farmerProfileProvider);
     final phone = ref.watch(signedInPhoneProvider);
+    final offline = ref.watch(demoOfflineProvider);
 
     return Scaffold(
       appBar: const BrandAppBar(showBell: false),
@@ -69,6 +73,20 @@ class SettingsScreen extends ConsumerWidget {
             icon: Icons.eco_outlined,
             title: l10n.settingsAboutTitle,
             value: l10n.settingsAboutBody,
+          ),
+          _SettingsRow(
+            key: const Key('settings-offline'),
+            icon: Icons.cloud_off_outlined,
+            title: l10n.settingsOfflineTitle,
+            value: offline ? l10n.settingsOfflineOn : l10n.settingsOfflineOff,
+            action: offline ? l10n.settingsTurnOff : l10n.settingsTurnOn,
+            onTap: () {
+              ref.read(demoOfflineProvider.notifier).state = !offline;
+              // Prices and schemes are kept between reads, so read them again
+              // now, as the app would on its next visit.
+              ref.invalidate(cropMarketProvider);
+              ref.invalidate(schemeCatalogueProvider);
+            },
           ),
         ],
       ),

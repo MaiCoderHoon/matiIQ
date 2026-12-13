@@ -14,6 +14,7 @@ import 'brand_app_bar.dart';
 import 'feature_tile.dart';
 import 'hero_banner.dart';
 import 'title_band.dart';
+import 'today_card.dart';
 import 'verdict_card.dart';
 
 /// Keys for Home's controls, so tests reach them in any language.
@@ -33,7 +34,8 @@ const double _twoColumnScale = 1.3;
 
 /// App home, top to bottom: greeting and weather, today's price (shown with
 /// no tap, design decision 1A), the voice card with the mic and three example
-/// questions, then the six service tiles.
+/// questions, the Today card (the newest alert and one scheme), then the six
+/// service tiles.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -54,6 +56,8 @@ class HomeScreen extends ConsumerWidget {
           ),
           const _PriceBanner(),
           const _VoiceCard(),
+          // Below the mic: Home is voice first, so nothing pushes it down.
+          const TodayCard(),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.md,
@@ -113,13 +117,20 @@ class _PriceBanner extends ConsumerWidget {
         icon: Icons.grass,
         title: l10n.homeBestPrice(crop),
         amount: l10n.homePriceAmount(formatRupees(l10n, price)),
-        caption: word.isEmpty ? null : l10n.homePriceCaption(mandi, word),
-        semanticsLabel: l10n.homePriceSemantics(
-          crop,
-          formatRupees(l10n, price, symbol: false),
-          mandi,
-          word,
-        ),
+        caption: market.cachedAt != null
+            ? l10n.offlineSavedPrices
+            : word.isEmpty
+            ? null
+            : l10n.homePriceCaption(mandi, word),
+        semanticsLabel: [
+          l10n.homePriceSemantics(
+            crop,
+            formatRupees(l10n, price, symbol: false),
+            mandi,
+            word,
+          ),
+          if (market.cachedAt != null) l10n.offlineSavedPrices,
+        ].join('. '),
         onTap: () => context.push(AppRoutes.sellSmartFor(market.crop)),
       ),
     );
