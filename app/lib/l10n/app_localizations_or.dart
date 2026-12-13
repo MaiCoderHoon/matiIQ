@@ -1233,4 +1233,59 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get settingsTurnOff => 'Turn off';
+
+  @override
+  String get calendarTitle => 'Crop calendar';
+
+  @override
+  String get calendarSubtitle => 'What to do on your farm, month by month';
+
+  @override
+  String calendarSow(String crop) {
+    return 'Sow $crop';
+  }
+
+  @override
+  String calendarCare(String crop) {
+    return 'Water and feed $crop';
+  }
+
+  @override
+  String calendarHarvest(String crop) {
+    return 'Harvest $crop';
+  }
+
+  @override
+  String get calendarNow => 'This month';
+
+  @override
+  String get calendarSoon => 'Next month';
+
+  @override
+  String get calendarLater => 'Later';
+
+  @override
+  String calendarMonths(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String calendarEntrySemantics(String title, String status, String months) {
+    return '$title. $status. $months';
+  }
+
+  @override
+  String get calendarDemoNote =>
+      'Sample seasons for the demo. Real dates change with your district and the monsoon.';
+
+  @override
+  String get alertsFilterCalendar => 'Calendar';
+
+  @override
+  String get alertsOpenCalendar => 'Open crop calendar';
+
+  @override
+  String homeTodayCalendar(String task) {
+    return 'Crop calendar: $task';
+  }
 }

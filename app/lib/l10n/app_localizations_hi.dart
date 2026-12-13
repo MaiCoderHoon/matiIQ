@@ -1231,4 +1231,59 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsTurnOff => 'बंद करें';
+
+  @override
+  String get calendarTitle => 'फसल कैलेंडर';
+
+  @override
+  String get calendarSubtitle => 'आपके खेत में महीने-दर-महीने क्या करना है';
+
+  @override
+  String calendarSow(String crop) {
+    return '$crop बोएं';
+  }
+
+  @override
+  String calendarCare(String crop) {
+    return '$crop में पानी और खाद दें';
+  }
+
+  @override
+  String calendarHarvest(String crop) {
+    return '$crop की कटाई करें';
+  }
+
+  @override
+  String get calendarNow => 'इस महीने';
+
+  @override
+  String get calendarSoon => 'अगले महीने';
+
+  @override
+  String get calendarLater => 'आगे';
+
+  @override
+  String calendarMonths(String start, String end) {
+    return '$start से $end';
+  }
+
+  @override
+  String calendarEntrySemantics(String title, String status, String months) {
+    return '$title। $status। $months';
+  }
+
+  @override
+  String get calendarDemoNote =>
+      'डेमो के लिए नमूना मौसम। असली तारीखें आपके ज़िले और मानसून के हिसाब से बदलती हैं।';
+
+  @override
+  String get alertsFilterCalendar => 'कैलेंडर';
+
+  @override
+  String get alertsOpenCalendar => 'फसल कैलेंडर खोलें';
+
+  @override
+  String homeTodayCalendar(String task) {
+    return 'फसल कैलेंडर: $task';
+  }
 }
