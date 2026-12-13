@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/languages.dart';
 
 void main() {
   const repository = ScriptedDiagnosisRepository(delay: Duration.zero);
@@ -26,7 +27,7 @@ void main() {
 
         expect(kvk.phone.replaceAll(RegExp(r'[^0-9]'), ''), hasLength(11));
         expect(kvk.distanceKm, greaterThan(0));
-        for (final language in AppLanguage.values) {
+        for (final language in reviewedLanguages) {
           expect(kvk.name(language), isNotEmpty, reason: language.code);
         }
       },

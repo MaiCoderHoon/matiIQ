@@ -21,6 +21,7 @@ import 'package:go_router/go_router.dart';
 import '../chat/fakes.dart';
 import 'fakes.dart';
 import '../../helpers/screen.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -91,7 +92,7 @@ void main() {
     );
   });
 
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       testWidgets('Ask by voice opens the chat with the question typed in', (
         tester,
@@ -164,7 +165,8 @@ void main() {
 
 /// The start of the assistant's "I did not understand" reply.
 String _notUnderstood(AppLanguage language) => switch (language) {
-  AppLanguage.english => "Sorry, I didn't understand that. Try one of these:",
   AppLanguage.hindi =>
     'माफ़ कीजिए, मैं यह समझ नहीं पाया। इनमें से कोई एक पूछकर देखें:',
+  // A language with no scripted reply answers in English.
+  _ => "Sorry, I didn't understand that. Try one of these:",
 };

@@ -657,5 +657,7 @@
   "schemesLandSmall": "Up to {hectares} hectares (about {acres} acres)",
   "@schemesLandSmall": { "description": "Land size choice: small farms. hectares is like 2 and acres like 5.","placeholders": {"hectares": {"type": "String"},"acres": {"type": "String"}} },
   "schemesLandLarge": "More than {hectares} hectares",
-  "@schemesLandLarge": { "description": "Land size choice: larger farms. hectares is like 2.","placeholders": {"hectares": {"type": "String"}} }
+  "@schemesLandLarge": { "description": "Land size choice: larger farms. hectares is like 2.","placeholders": {"hectares": {"type": "String"}} },
+  "languageDraftLabel": "Draft translation, not yet reviewed",
+  "@languageDraftLabel": { "description": "Small label on a language that a native speaker has not reviewed yet." }
 }

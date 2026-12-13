@@ -5,8 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_bn.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_mr.dart';
+import 'app_localizations_or.dart';
+import 'app_localizations_te.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,8 +98,12 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('bn'),
     Locale('en'),
     Locale('hi'),
+    Locale('mr'),
+    Locale('or'),
+    Locale('te'),
   ];
 
   /// Heading on the language screen.
@@ -1896,6 +1904,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than {hectares} hectares'**
   String schemesLandLarge(String hectares);
+
+  /// Small label on a language that a native speaker has not reviewed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft translation, not yet reviewed'**
+  String get languageDraftLabel;
 }
 
 class _AppLocalizationsDelegate
@@ -1908,8 +1922,14 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'bn',
+    'en',
+    'hi',
+    'mr',
+    'or',
+    'te',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1918,10 +1938,18 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'bn':
+      return AppLocalizationsBn();
     case 'en':
       return AppLocalizationsEn();
     case 'hi':
       return AppLocalizationsHi();
+    case 'mr':
+      return AppLocalizationsMr();
+    case 'or':
+      return AppLocalizationsOr();
+    case 'te':
+      return AppLocalizationsTe();
   }
 
   throw FlutterError(

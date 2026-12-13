@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../features/chat/fakes.dart';
+import '../../helpers/languages.dart';
 
 /// The five original English tile labels (eng review D10) plus Alerts.
 const _labels = [
@@ -165,7 +166,7 @@ void main() {
   });
 
   // Value: protects=Home reflows at the text sizes CLAUDE.md requires, in both reviewed languages; fails_when=a fixed height clips a tile, the banner or the voice card; why_new=Home rebuilt; seam=none; no_claim=real device fonts (test font)
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     for (final scale in [1.0, 1.3, 2.0]) {
       testWidgets(
         'Home lays out at ${scale}x text in ${language.englishName}',

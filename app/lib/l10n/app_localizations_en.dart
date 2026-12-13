@@ -1126,4 +1126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String schemesLandLarge(String hectares) {
     return 'More than $hectares hectares';
   }
+
+  @override
+  String get languageDraftLabel => 'Draft translation, not yet reviewed';
 }

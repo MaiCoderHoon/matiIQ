@@ -24,6 +24,7 @@ class BhoomiIqApp extends ConsumerWidget {
       locale: language.locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: resolveAppLocale,
     );
   }
 }

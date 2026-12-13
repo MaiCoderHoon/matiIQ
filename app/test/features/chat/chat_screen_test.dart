@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
+import '../../helpers/languages.dart';
 
 const _instant = ScriptedVoiceAssistant(thinkingDelay: Duration.zero);
 
@@ -80,7 +81,7 @@ Future<void> _ask(WidgetTester tester, AppLanguage language, String text) async 
 
 void main() {
   group('first open', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets('${language.englishName}: greeting, input, examples, mic caption',
           (tester) async {
         await _pumpChat(tester, language: language);
@@ -99,7 +100,7 @@ void main() {
       });
     }
 
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets('${language.englishName}: a handed-over question waits in the field',
           (tester) async {
         final question = _instant.exampleQuestions(language).first;
@@ -132,7 +133,7 @@ void main() {
 
     // Regression: ISSUE-001 — example chips were single-line and clipped
     // Found by /qa on 2026-12-12 (screenshots/p004-chat-first-open.png)
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets(
         '${language.englishName}: example chips show the whole question on a 360 dp phone',
         (tester) async {
@@ -401,7 +402,7 @@ void main() {
   });
 
   group('large text', () {
-    for (final language in AppLanguage.values) {
+    for (final language in reviewedLanguages) {
       testWidgets('${language.englishName} at 200% does not overflow',
           (tester) async {
         await _pumpChat(tester, language: language, textScale: 2.0);

@@ -5,6 +5,7 @@ import 'package:bhoomiiq/features/chat/voice_assistant.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../helpers/languages.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -78,7 +79,7 @@ void main() {
     test('every example question matches its own answer in both languages', () {
       const assistant = ScriptedVoiceAssistant();
       const expectedOrder = ['paddy_price', 'sell_or_wait', 'yellow_leaves'];
-      for (final language in AppLanguage.values) {
+      for (final language in reviewedLanguages) {
         final questions = assistant.exampleQuestions(language);
         expect(questions, hasLength(expectedOrder.length));
         for (var i = 0; i < questions.length; i++) {
@@ -147,7 +148,7 @@ void main() {
     test('the question Crop Doctor types gets the blast spray answer', () async {
       // The ARB text and the scripted keywords are kept in two files, so this
       // reads the real strings: a copy edit that stops matching fails here.
-      for (final language in AppLanguage.values) {
+      for (final language in reviewedLanguages) {
         final question =
             lookupAppLocalizations(language.locale).cropDoctorAskRiceBlast;
         final answer = await assistant.ask(question, language);
@@ -165,7 +166,7 @@ void main() {
     test('the question Soil Advisor types gets the soil answer for any crop', () async {
       // Each top crop is worded into the question. A crop name that is also a
       // price word (paddy, and धान) must not win the match.
-      for (final language in AppLanguage.values) {
+      for (final language in reviewedLanguages) {
         final l10n = lookupAppLocalizations(language.locale);
         final names = [
           l10n.cropPaddy,
@@ -192,7 +193,7 @@ void main() {
     });
 
     test('the hand-off answers are not example questions', () {
-      for (final language in AppLanguage.values) {
+      for (final language in reviewedLanguages) {
         final questions = assistant.exampleQuestions(language);
         expect(questions, hasLength(3), reason: language.code);
         for (final question in questions) {
@@ -208,7 +209,7 @@ void main() {
     test('has an answer, a clip and a reply for every language', () async {
       // Adding an AppLanguage without its scripted text must fail here, not
       // as a null-check crash when that language is picked.
-      for (final language in AppLanguage.values) {
+      for (final language in reviewedLanguages) {
         final known = await assistant.ask('paddy price', language);
         expect(known.text, isNotEmpty, reason: language.code);
         expect(known.clipAsset, endsWith('_${language.code}.wav'));

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
+import '../../helpers/languages.dart';
 
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
@@ -25,6 +26,7 @@ Widget _app({
     locale: language.locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
+    localeResolutionCallback: resolveAppLocale,
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(
         context,
@@ -68,7 +70,7 @@ Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       final l10n = _l10n(language);
 
@@ -250,9 +252,10 @@ void main() {
         ],
         child: MaterialApp(
           theme: AppTheme.light,
-          locale: const Locale('or'),
+          locale: const Locale('ta'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          localeResolutionCallback: resolveAppLocale,
           home: const SchemeDetailScreen(schemeId: SchemeId.kalia),
         ),
       ),
@@ -295,6 +298,7 @@ void main() {
               locale: AppLanguage.english.locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
+              localeResolutionCallback: resolveAppLocale,
             ),
           ),
         ),

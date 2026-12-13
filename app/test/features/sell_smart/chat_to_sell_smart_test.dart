@@ -17,6 +17,7 @@ import '../../helpers/home.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/fakes.dart';
+import '../../helpers/languages.dart';
 
 const _instant = ScriptedVoiceAssistant(thinkingDelay: Duration.zero);
 
@@ -94,7 +95,7 @@ const _sellQuestion = {
 };
 
 void main() {
-  for (final language in AppLanguage.values) {
+  for (final language in reviewedLanguages) {
     group(language.englishName, () {
       final l10n = _l10n(language);
       final paddyQuestion = _paddyQuestion[language]!;

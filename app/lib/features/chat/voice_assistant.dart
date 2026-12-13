@@ -71,8 +71,19 @@ class _Entry {
   final Map<AppLanguage, String> questions;
   final Map<AppLanguage, String> answers;
 
+  /// The language this entry answers [language] in: [language] itself when it
+  /// has a scripted answer, otherwise English. The text and the audio clip
+  /// always come from the same language.
+  AppLanguage _answeredIn(AppLanguage language) =>
+      answers.containsKey(language) ? language : AppLanguage.english;
+
+  String questionFor(AppLanguage language) =>
+      questions[language] ?? questions[AppLanguage.english]!;
+
+  String answerFor(AppLanguage language) => answers[_answeredIn(language)]!;
+
   String clipAsset(AppLanguage language) =>
-      'assets/audio/${id}_${language.code}.wav';
+      'assets/audio/${id}_${_answeredIn(language).code}.wav';
 }
 
 // Sample answers for the demo. The prices are not real market data.
@@ -188,7 +199,8 @@ const _entries = <_Entry>[
 
 const _tryOneOfThese = <AppLanguage, String>{
   AppLanguage.english: "Sorry, I didn't understand that. Try one of these:",
-  AppLanguage.hindi: 'माफ़ कीजिए, मैं यह समझ नहीं पाया। इनमें से कोई एक पूछकर देखें:',
+  AppLanguage.hindi:
+      'माफ़ कीजिए, मैं यह समझ नहीं पाया। इनमें से कोई एक पूछकर देखें:',
 };
 
 /// Lower-cases and folds the Devanagari spellings that differ only in
@@ -209,7 +221,10 @@ bool _isLatin(String keyword) => keyword.codeUnits.every((c) => c < 128);
 String? matchScriptedQuestion(String text) {
   final normal = _normalise(text).trim();
   if (normal.isEmpty) return null;
-  final words = normal.split(_wordSeparators).where((w) => w.isNotEmpty).toSet();
+  final words = normal
+      .split(_wordSeparators)
+      .where((w) => w.isNotEmpty)
+      .toSet();
 
   String? bestId;
   var bestScore = 0;
@@ -217,8 +232,7 @@ String? matchScriptedQuestion(String text) {
       _isLatin(keyword) ? words.contains(keyword) : normal.contains(keyword);
 
   for (final entry in _entries) {
-    if (entry.mustMatchOneOf.isNotEmpty &&
-        !entry.mustMatchOneOf.any(matches)) {
+    if (entry.mustMatchOneOf.isNotEmpty && !entry.mustMatchOneOf.any(matches)) {
       continue;
     }
     var score = 0;
@@ -244,15 +258,15 @@ class ScriptedVoiceAssistant implements VoiceAssistant {
 
   /// Every clip a scripted answer can play. The clip test checks that each of
   /// these is bundled, so a renamed id cannot silently lose its audio.
-  static List<String> get clipAssets => [
+  static List<String> get clipAssets => {
     for (final entry in _entries)
       for (final language in AppLanguage.values) entry.clipAsset(language),
-  ];
+  }.toList();
 
   @override
   List<String> exampleQuestions(AppLanguage language) => [
     for (final entry in _entries)
-      if (entry.questions.isNotEmpty) entry.questions[language]!,
+      if (entry.questions.isNotEmpty) entry.questionFor(language),
   ];
 
   @override
@@ -261,13 +275,13 @@ class ScriptedVoiceAssistant implements VoiceAssistant {
     final id = matchScriptedQuestion(question);
     if (id == null) {
       return VoiceAnswer(
-        text: _tryOneOfThese[language]!,
+        text: _tryOneOfThese[language] ?? _tryOneOfThese[AppLanguage.english]!,
         suggestions: exampleQuestions(language),
       );
     }
     final entry = _entries.firstWhere((e) => e.id == id);
     return VoiceAnswer(
-      text: entry.answers[language]!,
+      text: entry.answerFor(language),
       clipAsset: entry.clipAsset(language),
       verdictCrop: entry.verdictCrop,
     );

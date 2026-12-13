@@ -18,6 +18,21 @@ flutter run
 
 Run `flutter analyze` and `flutter test` before each commit.
 
+## Languages
+
+Hindi and English are fully supported and reviewed.
+
+Odia, Bengali, Telugu and Marathi are **drafts**. They were translated without
+a native speaker and have strings for the demo screens only: the language
+screen, Home, Sell Smart, Scheme Finder and the voice chat. The language
+screen marks them as drafts. Any text that is not translated, and every
+scripted voice answer and audio clip, shows in English. A native speaker should
+review them before anyone outside the demo sees them.
+
+The draft languages rely on the fonts already on the phone. They are not
+bundled, so a phone without Odia, Bengali or Telugu fonts may show blanks for
+those scripts.
+
 ## Demo mode
 
 This build runs in **demo mode**. Nothing is live, and nothing a farmer does
