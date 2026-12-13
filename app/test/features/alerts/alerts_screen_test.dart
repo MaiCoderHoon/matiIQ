@@ -2,6 +2,11 @@ import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
+import 'package:bhoomiiq/features/calendar/calendar_controller.dart';
+import 'package:bhoomiiq/features/calendar/calendar_strings.dart';
+import 'package:bhoomiiq/features/calendar/crop_calendar.dart';
+import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
+import 'package:bhoomiiq/shared/widgets/choice_pill.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +22,7 @@ Future<void> _pump(
   WidgetTester tester, {
   AppLanguage language = AppLanguage.english,
   double textScale = 1,
+  List<CalendarEntry> due = const [],
 }) async {
   tester.view.physicalSize = const Size(360, 640);
   tester.view.devicePixelRatio = 1.0;
@@ -31,13 +37,22 @@ Future<void> _pump(
         path: AppRoutes.sellSmart,
         builder: (_, _) => const Scaffold(body: Text('sell smart page')),
       ),
+      GoRoute(
+        path: AppRoutes.calendar,
+        builder: (_, _) => const Scaffold(body: Text('calendar page')),
+      ),
     ],
   );
   addTearDown(router.dispose);
 
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [selectedLanguageProvider.overrideWith((ref) => language)],
+      overrides: [
+        selectedLanguageProvider.overrideWith((ref) => language),
+        // No calendar reminders unless a test asks for them, so the demo
+        // alerts do not depend on the day the tests run.
+        calendarDueProvider.overrideWithValue(due),
+      ],
       child: MaterialApp.router(
         theme: AppTheme.light,
         routerConfig: router,
@@ -188,5 +203,65 @@ void main() {
       findsOneWidget,
     );
     handle.dispose();
+  });
+
+  group('crop calendar reminders', () {
+    final due = [
+      CalendarEntry(
+        demoCalendar.firstWhere(
+          (w) => w.crop == Crop.wheat && w.task == CalendarTask.sow,
+        ),
+        CalendarStatus.now,
+      ),
+    ];
+
+    // Value: protects=a farmer sees this month's crop job in Alerts, in both languages, ahead of the news; fails_when=the reminder is missing, last, or in the wrong language; why_new=the crop calendar is new; seam=none; no_claim=real seasons (sample data)
+    for (final language in [AppLanguage.hindi, AppLanguage.english]) {
+      final l10n = _l10n(language);
+      testWidgets(
+        'lists the job first and opens the calendar (${language.englishName})',
+        (tester) async {
+          await _pump(tester, language: language, due: due);
+
+          final title = calendarTaskTitle(l10n, CalendarTask.sow, Crop.wheat);
+          expect(find.text(title), findsOneWidget);
+          expect(
+            tester.getTopLeft(find.text(title)).dy,
+            lessThan(tester.getTopLeft(find.text(l10n.alertRainTitle)).dy),
+          );
+          expect(find.text(l10n.alertsFilterCalendar), findsWidgets);
+
+          await tester.tap(find.text(l10n.alertsOpenCalendar));
+          await tester.pumpAndSettle();
+          expect(find.text('calendar page'), findsOneWidget);
+        },
+      );
+    }
+
+    testWidgets('the calendar filter keeps only the reminders', (tester) async {
+      await _pump(tester, due: due);
+      final l10n = _l10n(AppLanguage.english);
+      await tester.tap(
+        find.widgetWithText(ChoicePill, l10n.alertsFilterCalendar),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.alertRainTitle), findsNothing);
+      expect(
+        find.text(calendarTaskTitle(l10n, CalendarTask.sow, Crop.wheat)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('with nothing due there is no calendar filter', (tester) async {
+      await _pump(tester);
+      final l10n = _l10n(AppLanguage.english);
+      expect(find.text(l10n.alertsFilterCalendar), findsNothing);
+    });
+
+    testWidgets('the reminder fits at 2x text in Hindi', (tester) async {
+      await _pump(tester, language: AppLanguage.hindi, textScale: 2, due: due);
+      expect(tester.takeException(), isNull);
+    });
   });
 }
