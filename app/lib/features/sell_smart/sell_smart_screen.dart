@@ -162,7 +162,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             key: sellPoolCropKey,
             onPressed: () =>
                 context.push(AppRoutes.villagePoolFor(market.crop)),
-            icon: const Icon(Icons.groups_outlined),
+            icon: const AppIcon(AppIcons.villagePool),
             label: Text(l10n.sellPoolCrop),
           ),
           const SizedBox(height: AppSpacing.lg),

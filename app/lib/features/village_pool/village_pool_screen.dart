@@ -8,6 +8,7 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
 import '../sell_smart/mandi_repository.dart' show Crop;
@@ -47,7 +48,7 @@ class VillagePoolScreen extends ConsumerWidget {
             ? PoolMessage(
                 text: l10n.poolsEmptyTitle,
                 hint: l10n.poolsEmptyHint,
-                icon: Icons.groups_outlined,
+                icon: const AppIcon(AppIcons.villagePool, size: 64),
                 // With no pool at all, starting one is the way forward.
                 action: OutlinedButton.icon(
                   key: PoolKeys.create,
@@ -453,19 +454,19 @@ class PoolFacts extends StatelessWidget {
       children: [
         if (sale != null)
           _FactRow(
-            icon: Icons.currency_rupee,
+            icon: const AppIcon(AppIcons.sellSmart),
             label: l10n.poolExpectedSale,
             value: formatRupees(l10n, sale),
           ),
         if (extra != null)
           _FactRow(
-            icon: Icons.trending_up,
+            icon: const AppIcon(AppIcons.mandiPrices),
             label: l10n.poolBetterPrice,
             value: l10n.poolBetterPriceValue(formatOfferPerKg(l10n, extra)),
           ),
         if (pool.buyerCount > 0)
           _FactRow(
-            icon: Icons.storefront_outlined,
+            icon: const AppIcon(AppIcons.buyers),
             label: l10n.poolBuyers,
             value: l10n.poolBuyerCount(pool.buyerCount),
           ),
@@ -481,7 +482,7 @@ class _FactRow extends StatelessWidget {
     required this.value,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final String value;
 
@@ -494,7 +495,10 @@ class _FactRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: AppColors.primary),
+            IconTheme(
+              data: const IconThemeData(color: AppColors.primary, size: 28),
+              child: icon,
+            ),
             const SizedBox(width: AppSpacing.sm),
             // Label above value: at 200% text the two do not fit side by side.
             Expanded(
@@ -572,8 +576,8 @@ class _PoolCard extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.xs),
                     Row(
                       children: [
-                        const Icon(
-                          Icons.place_outlined,
+                        const AppIcon(
+                          AppIcons.location,
                           size: 20,
                           color: AppColors.inkSecondary,
                         ),
@@ -756,7 +760,7 @@ class PoolMessage extends StatelessWidget {
 
   final String text;
   final String? hint;
-  final IconData? icon;
+  final Widget? icon;
   final Widget? action;
 
   @override
@@ -768,10 +772,7 @@ class PoolMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[
-              Icon(icon, size: 48, color: AppColors.inkSecondary),
-              const SizedBox(height: AppSpacing.md),
-            ],
+            if (icon != null) ...[icon!, const SizedBox(height: AppSpacing.md)],
             Text(text, textAlign: TextAlign.center, style: theme.titleMedium),
             if (hint != null) ...[
               const SizedBox(height: AppSpacing.sm),
