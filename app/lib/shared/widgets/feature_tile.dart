@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
 
-/// A Home service tile: the icon in a sage circle above its label. Grows with
+/// A Home service tile: the [icon] in a sage circle above its label. Grows with
 /// its label, so at large text the row gets taller instead of overflowing.
 class FeatureTile extends StatelessWidget {
   const FeatureTile({
@@ -12,7 +12,7 @@ class FeatureTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final VoidCallback onTap;
 
@@ -44,7 +44,13 @@ class FeatureTile extends StatelessWidget {
                     color: AppColors.sage,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, color: AppColors.secondary),
+                  child: IconTheme(
+                    data: const IconThemeData(
+                      size: 32,
+                      color: AppColors.secondary,
+                    ),
+                    child: icon,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(

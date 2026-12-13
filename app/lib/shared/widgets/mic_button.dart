@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
+import 'app_icon.dart';
 
 /// What the mic is doing. A chat controller owns it; the button only shows it.
 enum MicState { idle, listening, thinking, speaking }
@@ -74,23 +75,23 @@ class _MicButtonState extends State<MicButton>
   Color get _mark =>
       widget.state == MicState.thinking ? AppColors.ink : AppColors.onPrimary;
 
-  static IconData _staticIcon(MicState state) => switch (state) {
-    MicState.idle => Icons.mic,
-    MicState.listening => Icons.graphic_eq,
-    MicState.thinking => Icons.more_horiz,
-    MicState.speaking => Icons.volume_up,
+  Widget _staticIcon(MicState state) => switch (state) {
+    MicState.idle => AppIcon(AppIcons.voiceChat, color: _mark, size: 32),
+    MicState.listening => Icon(Icons.graphic_eq, color: _mark, size: 32),
+    MicState.thinking => Icon(Icons.more_horiz, color: _mark, size: 32),
+    MicState.speaking => Icon(Icons.volume_up, color: _mark, size: 32),
   };
 
   Widget _face(bool reduceMotion) {
     if (reduceMotion || widget.state == MicState.idle) {
-      return Icon(_staticIcon(widget.state), color: _mark, size: 32);
+      return _staticIcon(widget.state);
     }
     return AnimatedBuilder(
       animation: _clock,
       builder: (context, _) => switch (widget.state) {
         MicState.thinking => _Dots(t: _clock.value, color: _mark),
         MicState.speaking => _Bars(t: _clock.value, color: _mark),
-        _ => Icon(Icons.mic, color: _mark, size: 32),
+        _ => _staticIcon(MicState.idle),
       },
     );
   }

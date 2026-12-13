@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
 import 'scheme_repository.dart';
@@ -137,7 +138,7 @@ class SchemeDetailScreen extends ConsumerWidget {
         OutlinedButton.icon(
           key: SchemeDetailKeys.askByVoice,
           onPressed: () => context.push(AppRoutes.chatWith(question)),
-          icon: const Icon(Icons.mic),
+          icon: const AppIcon(AppIcons.voiceChat),
           label: Text(l10n.schemesAskByVoice),
         ),
       ],
@@ -145,7 +146,7 @@ class SchemeDetailScreen extends ConsumerWidget {
       FilledButton.icon(
         key: SchemeDetailKeys.share,
         onPressed: () => _share(context, ref, scheme),
-        icon: const Icon(Icons.share_outlined),
+        icon: const AppIcon(AppIcons.share),
         label: Text(l10n.schemeShare),
       ),
       const SizedBox(height: AppSpacing.md),

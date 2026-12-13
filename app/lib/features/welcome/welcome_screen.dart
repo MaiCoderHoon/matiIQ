@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/art.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 
@@ -46,9 +47,21 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     final l10n = AppLocalizations.of(context);
     final last = _page == _count - 1;
     final pages = [
-      (Icons.mic, l10n.welcomeSpeakTitle, l10n.welcomeSpeakBody),
-      (Icons.storefront_outlined, l10n.welcomeSellTitle, l10n.welcomeSellBody),
-      (Icons.groups_outlined, l10n.welcomePoolTitle, l10n.welcomePoolBody),
+      (
+        const AppIcon(AppIcons.voiceChat),
+        l10n.welcomeSpeakTitle,
+        l10n.welcomeSpeakBody,
+      ),
+      (
+        const AppIcon(AppIcons.sellSmart),
+        l10n.welcomeSellTitle,
+        l10n.welcomeSellBody,
+      ),
+      (
+        const AppIcon(AppIcons.villagePool),
+        l10n.welcomePoolTitle,
+        l10n.welcomePoolBody,
+      ),
     ];
 
     return Scaffold(
@@ -138,7 +151,7 @@ class _WelcomePage extends StatelessWidget {
   });
 
   final int index;
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String body;
 
@@ -171,10 +184,16 @@ class _WelcomePage extends StatelessWidget {
                     width: 56,
                     height: 56,
                     decoration: const BoxDecoration(
-                      color: AppColors.primary,
+                      color: AppColors.surface,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(icon, color: AppColors.onPrimary),
+                    child: IconTheme(
+                      data: const IconThemeData(
+                        color: AppColors.primary,
+                        size: 32,
+                      ),
+                      child: icon,
+                    ),
                   ),
                 ),
               ],

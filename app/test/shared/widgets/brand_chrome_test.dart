@@ -3,6 +3,7 @@ import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/core/theme/tokens.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
+import 'package:bhoomiiq/shared/widgets/app_icon.dart';
 import 'package:bhoomiiq/shared/widgets/app_nav_bar.dart';
 import 'package:bhoomiiq/shared/widgets/brand_app_bar.dart';
 import 'package:bhoomiiq/shared/widgets/hero_banner.dart';
@@ -32,7 +33,7 @@ class _TabScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: HeroBanner(
-              icon: Icons.grass,
+              icon: const AppIcon(AppIcons.mandiPrices),
               title: 'Sell now at Bargarh',
               amount: '₹20,900',
               caption: 'after transport',

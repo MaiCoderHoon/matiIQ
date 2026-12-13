@@ -4,6 +4,7 @@ import 'package:bhoomiiq/features/chat/chat_controller.dart';
 import 'package:bhoomiiq/features/chat/chat_screen.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
+import 'package:bhoomiiq/shared/widgets/app_icon.dart';
 import 'package:bhoomiiq/shared/widgets/mic_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -12,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
+import '../../helpers/app_icon.dart';
 import '../../helpers/languages.dart';
 
 const _instant = ScriptedVoiceAssistant(thinkingDelay: Duration.zero);
@@ -335,7 +337,7 @@ void main() {
       );
 
       expect(micLabel(l10n.micIdle), findsOneWidget);
-      expect(find.byIcon(Icons.mic), findsOneWidget);
+      expect(findAppIcon(AppIcons.voiceChat), findsOneWidget);
 
       await tester.tap(find.byType(MicButton));
       await tester.pumpAndSettle();
@@ -356,7 +358,7 @@ void main() {
       player.finish();
       await tester.pumpAndSettle();
       expect(micLabel(l10n.micIdle), findsOneWidget);
-      expect(find.byIcon(Icons.mic), findsOneWidget);
+      expect(findAppIcon(AppIcons.voiceChat), findsOneWidget);
     });
 
     testWidgets('a screen reader can activate it: label plus a tap action',

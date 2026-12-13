@@ -6,6 +6,7 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import 'app_icon.dart';
 import 'art.dart';
 import 'language_option.dart';
 
@@ -77,14 +78,14 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
         const LanguageButton(),
         if (showBell)
           IconButton(
-            icon: const Icon(Icons.notifications_outlined),
+            icon: const AppIcon(AppIcons.alerts),
             tooltip: l10n.alertsTitle,
             onPressed: () => context.push(AppRoutes.alerts),
           ),
         if (showSettings)
           IconButton(
             key: const Key('settings-button'),
-            icon: const Icon(Icons.settings_outlined),
+            icon: const AppIcon(AppIcons.settings),
             tooltip: l10n.settingsTitle,
             onPressed: () => context.push(AppRoutes.settings),
           ),

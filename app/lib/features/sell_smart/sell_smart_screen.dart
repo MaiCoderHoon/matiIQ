@@ -13,6 +13,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
@@ -134,7 +135,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
         ],
         if (best != null) ...[
           HeroBanner(
-            icon: Icons.storefront_outlined,
+            icon: const AppIcon(AppIcons.sellSmart),
             title: l10n.sellBestNetTitle,
             amount: formatRupees(l10n, best.netPrice),
             caption: l10n.sellBestNetCaption(
@@ -161,7 +162,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             key: sellPoolCropKey,
             onPressed: () =>
                 context.push(AppRoutes.villagePoolFor(market.crop)),
-            icon: const Icon(Icons.groups_outlined),
+            icon: const AppIcon(AppIcons.villagePool),
             label: Text(l10n.sellPoolCrop),
           ),
           const SizedBox(height: AppSpacing.lg),

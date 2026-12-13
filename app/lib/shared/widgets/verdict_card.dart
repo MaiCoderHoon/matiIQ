@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../core/theme/tokens.dart';
 import '../../features/sell_smart/mandi_repository.dart';
 import '../../l10n/app_localizations.dart';
+import 'app_icon.dart';
 
 /// A crop's name in the current language.
 extension CropLabel on Crop {
@@ -157,7 +158,7 @@ class VerdictCard extends StatelessWidget {
               ),
               child: FilledButton.icon(
                 onPressed: onSeeMandiList,
-                icon: const Icon(Icons.arrow_forward),
+                icon: const AppIcon(AppIcons.forward),
                 iconAlignment: IconAlignment.end,
                 label: Text(l10n.seeMandiList),
               ),
