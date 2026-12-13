@@ -14,6 +14,7 @@ enum AppIcons {
   schemes('schemes', tintable: true),
   alerts('alerts'),
   weather('weather'),
+  calendar('calendar'),
   mandiPrices('mandi_prices'),
   buyers('buyers_fpo', tintable: true),
   voiceChat('voice_chat', tintable: true),

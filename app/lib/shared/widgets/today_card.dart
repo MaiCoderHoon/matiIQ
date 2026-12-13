@@ -75,8 +75,7 @@ class TodayCard extends ConsumerWidget {
             if (job != null)
               _TodayRow(
                 key: TodayKeys.calendar,
-                // The icon set has no calendar icon yet.
-                icon: const Icon(Icons.event_outlined),
+                icon: const AppIcon(AppIcons.calendar),
                 title: l10n.homeTodayCalendar(
                   calendarTaskTitle(l10n, job.task, job.crop),
                 ),

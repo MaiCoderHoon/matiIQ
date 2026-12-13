@@ -195,10 +195,9 @@ class _AlertCard extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: switch (alert.kind) {
-                      // The icon set has no calendar icon yet.
-                      AlertKind.calendar => const Icon(
-                        Icons.event_outlined,
-                        color: AppColors.secondary,
+                      AlertKind.calendar => const AppIcon(
+                        AppIcons.calendar,
+                        size: 28,
                       ),
                       AlertKind.price => const AppIcon(
                         AppIcons.mandiPrices,
