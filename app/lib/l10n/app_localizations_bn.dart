@@ -1147,6 +1147,122 @@ class AppLocalizationsBn extends AppLocalizations {
   String get languageDraftLabel => 'খসড়া অনুবাদ, এখনও যাচাই করা হয়নি';
 
   @override
+  String get cropDoctorDiseaseBrownSpot => 'বাদামি দাগ রোগ';
+
+  @override
+  String get cropDoctorDiseaseLeafBlight => 'ব্যাকটেরিয়াজনিত পাতা ঝলসানো রোগ';
+
+  @override
+  String get cropDoctorHealthy => 'পাতা সুস্থ দেখাচ্ছে';
+
+  @override
+  String get cropDoctorUnknown => 'এই ছবি থেকে পরিষ্কার বোঝা যাচ্ছে না';
+
+  @override
+  String get cropDoctorResultPlainLabel => 'ফলাফল';
+
+  @override
+  String get cropDoctorAiNote =>
+      'ধানের পাতার একটি ছবি দেখে AI এটি যাচাই করেছে। এটি ভুল হতে পারে।';
+
+  @override
+  String get cropDoctorRetakeStep =>
+      'দিনের আলোয় আরেকটি ছবি তুলুন, ফ্রেমে ধানের একটি পাতা পুরোটা রাখুন।';
+
+  @override
+  String get cropDoctorStillSickStep =>
+      'ফসল অসুস্থ মনে হলে KVK-কে পাতা দেখান। আন্দাজে স্প্রে করবেন না।';
+
+  @override
+  String get cropDoctorHealthyStep =>
+      'স্প্রে করার দরকার নেই। কয়েক দিন পরপর পাতা দেখতে থাকুন।';
+
+  @override
+  String get cropDoctorAskKvkStep =>
+      'কিছু স্প্রে করার আগে কোন ওষুধ কতটা লাগবে তা KVK-কে জিজ্ঞাসা করুন।';
+
+  @override
+  String get cropDoctorAskBrownSpot =>
+      'আমার ধানে বাদামি দাগ রোগ হয়েছে। আমি কী করব?';
+
+  @override
+  String get cropDoctorAskLeafBlight =>
+      'আমার ধানে ব্যাকটেরিয়াজনিত পাতা ঝলসানো রোগ হয়েছে। আমি কী করব?';
+
+  @override
+  String get cropDoctorAskHealthy => 'আমার ধান রোগমুক্ত রাখব কীভাবে?';
+
+  @override
+  String get cropDoctorAskUnknown =>
+      'আমার ধানের পাতা অসুস্থ মনে হচ্ছে। আমি কী করব?';
+
+  @override
+  String get chatNotHeard => 'আমি শুনতে পাইনি। মাইক চেপে ফোনের কাছে আবার বলুন।';
+
+  @override
+  String get chatMicBlocked =>
+      'মাইকের অনুমতি নেই। ফোনের সেটিংসে অনুমতি দিন, অথবা আপনার প্রশ্ন লিখুন।';
+
+  @override
+  String get chatVoiceDown =>
+      'এখন ভয়েস কাজ করছে না। অনুগ্রহ করে আপনার প্রশ্ন লিখুন।';
+
+  @override
+  String get chatOffline => 'সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get micRecording => 'শুনছি। বলা শেষ হলে চাপুন।';
+
+  @override
+  String get alertsEmpty =>
+      'এখন কোনো সতর্কতা নেই। আবহাওয়া ঠিক আছে এবং দাম স্থির।';
+
+  @override
+  String get alertsFilterEmpty => 'এখন এখানে কিছু নেই।';
+
+  @override
+  String get alertsError => 'সতর্কতা লোড করা যায়নি।';
+
+  @override
+  String get serverSampleNote => 'দেখানো দাম, পুল ও মাটির মান নমুনা তথ্য।';
+
+  @override
+  String get settingsServerTitle => 'সার্ভার';
+
+  @override
+  String get settingsServerLive =>
+      'সংযুক্ত। দাম, পুল ও উত্তর সার্ভার থেকে আসছে।';
+
+  @override
+  String get settingsServerSample => 'সংযুক্ত। সার্ভার নমুনা তথ্য দেখাচ্ছে।';
+
+  @override
+  String get settingsServerOffline => 'সংযুক্ত নয়। আবার চেষ্টা করছি।';
+
+  @override
+  String get settingsServerChecking => 'সংযোগ হচ্ছে';
+
+  @override
+  String get skyClear => 'পরিষ্কার';
+
+  @override
+  String get skyCloudy => 'মেঘলা';
+
+  @override
+  String get skyFog => 'কুয়াশা';
+
+  @override
+  String get skyRain => 'বৃষ্টি';
+
+  @override
+  String get skyStorm => 'বজ্রসহ বৃষ্টি';
+
+  @override
+  String homeWeatherNow(int temp, String sky, String place) {
+    return '$temp°C, $sky · $place';
+  }
+
+  @override
   String get sellPoolCrop => 'প্রতিবেশীদের সঙ্গে এই ফসল পুল করুন';
 
   @override

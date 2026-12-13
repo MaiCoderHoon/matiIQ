@@ -191,7 +191,7 @@ void main() {
         expect(find.byType(VerdictCard), findsNothing);
       });
 
-      // Value: protects=the card survives a clip that cannot play; fails_when=ChatMessage.withoutClip forgets the verdict field; why_new=withoutClip copies every field by hand; seam=none; no_claim=real audio playback
+      // Value: protects=the card survives a clip that cannot play; fails_when=ChatMessage.withoutSound forgets the verdict field; why_new=withoutSound copies every field by hand; seam=none; no_claim=real audio playback
       testWidgets('a clip that cannot play keeps the card but hides replay',
           (tester) async {
         final player = FakeAnswerPlayer()..playResult = false;

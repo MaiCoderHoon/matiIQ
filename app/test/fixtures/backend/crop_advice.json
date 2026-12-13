@@ -1,0 +1,218 @@
+{
+ "bargarh_kharif": {
+  "season": "kharif",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "paddy",
+    "score": 1.0,
+    "reason": null,
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "maize",
+    "score": 0.9166666666666666,
+    "reason": {
+     "factor": "texture",
+     "miss": "notSuited"
+    },
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "groundnut",
+    "score": 0.875,
+    "reason": {
+     "factor": "texture",
+     "miss": "notSuited"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "bargarh_rabi": {
+  "season": "rabi",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "wheat",
+    "score": 1.0,
+    "reason": null,
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "mustard",
+    "score": 0.9166666666666666,
+    "reason": {
+     "factor": "texture",
+     "miss": "notSuited"
+    },
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "chickpea",
+    "score": 0.9166666666666666,
+    "reason": {
+     "factor": "nitrogen",
+     "miss": "high"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "bargarh_zaid": {
+  "season": "zaid",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "moong",
+    "score": 0.8928571428571429,
+    "reason": {
+     "factor": "texture",
+     "miss": "notSuited"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "sambalpur_kharif": {
+  "season": "kharif",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "groundnut",
+    "score": 1.0,
+    "reason": null,
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "paddy",
+    "score": 0.9637254901960784,
+    "reason": {
+     "factor": "nitrogen",
+     "miss": "low"
+    },
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "maize",
+    "score": 0.8833333333333333,
+    "reason": {
+     "factor": "nitrogen",
+     "miss": "low"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "sambalpur_rabi": {
+  "season": "rabi",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "mustard",
+    "score": 1.0,
+    "reason": null,
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "chickpea",
+    "score": 1.0,
+    "reason": null,
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "wheat",
+    "score": 0.8595238095238096,
+    "reason": {
+     "factor": "nitrogen",
+     "miss": "low"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "sambalpur_zaid": {
+  "season": "zaid",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "moong",
+    "score": 1.0,
+    "reason": null,
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "koraput_kharif": {
+  "season": "kharif",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "groundnut",
+    "score": 0.9111111111111111,
+    "reason": {
+     "factor": "ph",
+     "miss": "low"
+    },
+    "forecastFit": "unknown"
+   },
+   {
+    "crop": "paddy",
+    "score": 0.8462962962962962,
+    "reason": {
+     "factor": "texture",
+     "miss": "notSuited"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "koraput_rabi": {
+  "season": "rabi",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "mustard",
+    "score": 0.8481481481481481,
+    "reason": {
+     "factor": "ph",
+     "miss": "low"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ },
+ "koraput_zaid": {
+  "season": "zaid",
+  "isCurrentSeason": false,
+  "status": "ranked",
+  "matches": [
+   {
+    "crop": "moong",
+    "score": 0.726984126984127,
+    "reason": {
+     "factor": "ph",
+     "miss": "low"
+    },
+    "forecastFit": "unknown"
+   }
+  ],
+  "forecast": null
+ }
+}

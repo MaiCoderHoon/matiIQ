@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import '../../core/app_language.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
@@ -10,9 +11,18 @@ class VoiceAnswer {
     this.clipAsset,
     this.suggestions = const [],
     this.verdictCrop,
+    this.heard,
+    this.readAloudIn,
   });
 
   final String text;
+
+  /// The words heard in a recorded question, or null for a typed one.
+  final String? heard;
+
+  /// Set when the phone should read [text] aloud in this language, because
+  /// there is no [clipAsset].
+  final AppLanguage? readAloudIn;
 
   /// Asset path of the pre-recorded clip, or null when the answer is text only.
   final String? clipAsset;
@@ -25,15 +35,47 @@ class VoiceAnswer {
   final Crop? verdictCrop;
 }
 
+/// Why a question got no answer. The chat has words for each.
+enum VoiceProblem {
+  failed,
+
+  /// The server cannot be reached.
+  offline,
+
+  /// The recording had no words in it.
+  notHeard,
+
+  /// The farmer did not allow the microphone.
+  micBlocked,
+
+  /// The server cannot turn speech into text at the moment. Typing works.
+  voiceDown,
+}
+
+class VoiceException implements Exception {
+  const VoiceException(this.problem);
+
+  final VoiceProblem problem;
+
+  @override
+  String toString() => 'VoiceException(${problem.name})';
+}
+
 /// The single source of assistant answers. The demo uses
-/// [ScriptedVoiceAssistant]; the real backend replaces it with one provider
-/// override (see TODOS.md).
+/// [ScriptedVoiceAssistant]; with a backend it is `ApiVoiceAssistant`.
 abstract interface class VoiceAssistant {
   /// Questions the scripted set can answer, in [language]. Shown as chips and
   /// used as the "heard" question when the mic is tapped.
   List<String> exampleQuestions(AppLanguage language);
 
   Future<VoiceAnswer> ask(String question, AppLanguage language);
+}
+
+/// An assistant that can also listen to a recorded question.
+abstract interface class SpokenAssistant implements VoiceAssistant {
+  /// Answers the question spoken in [wav]. The answer says what was heard.
+  /// Throws [VoiceException].
+  Future<VoiceAnswer> askAloud(Uint8List wav, AppLanguage language);
 }
 
 /// One scripted question with its keywords and its answer in every language.

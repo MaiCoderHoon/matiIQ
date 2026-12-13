@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 import 'pool_repository.dart';
 
@@ -24,11 +27,27 @@ class JoinResult {
   bool get joined => failure == null;
 }
 
+/// How often the pools of a real backend are read again.
+const poolRefresh = Duration(minutes: 1);
+
 /// The pools on screen. The repository owns the pools; this keeps what it
 /// last returned so the list and the detail view read the same thing.
 class PoolsController extends AsyncNotifier<List<Pool>> {
+  /// Counts the changes made to the list, so a slow reload never puts an
+  /// older list over a newer one.
+  int _version = 0;
+
   @override
-  Future<List<Pool>> build() => ref.watch(poolRepositoryProvider).pools();
+  Future<List<Pool>> build() {
+    final repository = ref.watch(poolRepositoryProvider);
+    ref.onDispose(() => _version++);
+    // Neighbours join from their own phones. In the demo nobody else can.
+    if (ref.watch(apiClientProvider) != null) {
+      final timer = Timer.periodic(poolRefresh, (_) => _reload(repository));
+      ref.onDispose(timer.cancel);
+    }
+    return repository.pools();
+  }
 
   /// Joins the farmer, with their lot, to the pool [poolId].
   ///
@@ -43,6 +62,7 @@ class PoolsController extends AsyncNotifier<List<Pool>> {
         quantityKg: ref.read(farmerLotKgProvider),
       );
       final current = state.valueOrNull ?? const <Pool>[];
+      _version++;
       state = AsyncData([
         for (final pool in current) pool.id == updated.id ? updated : pool,
       ]);
@@ -68,6 +88,7 @@ class PoolsController extends AsyncNotifier<List<Pool>> {
       final pool = await ref
           .read(poolRepositoryProvider)
           .create(crop, quantityKg: quantityKg);
+      _version++;
       state = AsyncData([pool, ...?state.valueOrNull]);
       return pool;
     } on Exception catch (error) {
@@ -79,8 +100,10 @@ class PoolsController extends AsyncNotifier<List<Pool>> {
   /// Replaces the list with the repository's. When that fails too, the list
   /// stays as it was.
   Future<void> _reload(PoolRepository repository) async {
+    final version = _version;
     try {
-      state = AsyncData(await repository.pools());
+      final pools = await repository.pools();
+      if (version == _version) state = AsyncData(pools);
     } on Exception catch (error) {
       debugPrint('PoolsController: reload failed: $error');
     }

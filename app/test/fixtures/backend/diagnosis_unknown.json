@@ -1,0 +1,13 @@
+{
+ "disease": "unknown",
+ "confidence": 0.9,
+ "treatment": null,
+ "kvk": {
+  "names": {
+   "english": "KVK Bargarh",
+   "hindi": "KVK बरगढ़"
+  },
+  "phone": "06682-235238",
+  "distanceKm": 24
+ }
+}

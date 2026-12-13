@@ -1154,6 +1154,124 @@ class AppLocalizationsOr extends AppLocalizations {
   String get languageDraftLabel => 'ଖସଡ଼ା ଅନୁବାଦ, ଏପର୍ଯ୍ୟନ୍ତ ଯାଞ୍ଚ ହୋଇନାହିଁ';
 
   @override
+  String get cropDoctorDiseaseBrownSpot => 'ବାଦାମୀ ଦାଗ ରୋଗ';
+
+  @override
+  String get cropDoctorDiseaseLeafBlight => 'ଜୀବାଣୁ ପତ୍ର ଝୁଲସା ରୋଗ';
+
+  @override
+  String get cropDoctorHealthy => 'ପତ୍ର ସୁସ୍ଥ ଦେଖାଯାଉଛି';
+
+  @override
+  String get cropDoctorUnknown => 'ଏହି ଫଟୋରୁ ସ୍ପଷ୍ଟ ଜଣାପଡୁନାହିଁ';
+
+  @override
+  String get cropDoctorResultPlainLabel => 'ଫଳାଫଳ';
+
+  @override
+  String get cropDoctorAiNote =>
+      'ଏହା ଧାନ ପତ୍ରର ଗୋଟିଏ ଫଟୋ ଦେଖି AI ଦ୍ୱାରା ଯାଞ୍ଚ ହୋଇଛି। ଏହା ଭୁଲ ହୋଇପାରେ।';
+
+  @override
+  String get cropDoctorRetakeStep =>
+      'ଦିନ ଆଲୋକରେ ଆଉ ଏକ ଫଟୋ ନିଅନ୍ତୁ, ଫ୍ରେମ୍‌ରେ ଧାନର ଗୋଟିଏ ପତ୍ର ପୂରା ଆସୁ।';
+
+  @override
+  String get cropDoctorStillSickStep =>
+      'ଫସଲ ରୋଗୀ ଦେଖାଗଲେ KVK ରେ ପତ୍ର ଦେଖାନ୍ତୁ। ଅନୁମାନରେ ସ୍ପ୍ରେ କରନ୍ତୁ ନାହିଁ।';
+
+  @override
+  String get cropDoctorHealthyStep =>
+      'ସ୍ପ୍ରେ ଦରକାର ନାହିଁ। କିଛି ଦିନ ଅନ୍ତରରେ ପତ୍ର ଦେଖୁଥାଆନ୍ତୁ।';
+
+  @override
+  String get cropDoctorAskKvkStep =>
+      'କିଛି ସ୍ପ୍ରେ କରିବା ପୂର୍ବରୁ କେଉଁ ଔଷଧ ଓ କେତେ ପରିମାଣ ଦରକାର ତାହା KVK କୁ ପଚାରନ୍ତୁ।';
+
+  @override
+  String get cropDoctorAskBrownSpot =>
+      'ମୋ ଧାନରେ ବାଦାମୀ ଦାଗ ରୋଗ ହୋଇଛି। ମୁଁ କଣ କରିବି?';
+
+  @override
+  String get cropDoctorAskLeafBlight =>
+      'ମୋ ଧାନରେ ଜୀବାଣୁ ପତ୍ର ଝୁଲସା ରୋଗ ହୋଇଛି। ମୁଁ କଣ କରିବି?';
+
+  @override
+  String get cropDoctorAskHealthy => 'ମୋ ଧାନକୁ ରୋଗମୁକ୍ତ କିପରି ରଖିବି?';
+
+  @override
+  String get cropDoctorAskUnknown =>
+      'ମୋ ଧାନ ପତ୍ର ରୋଗୀ ଦେଖାଯାଉଛି। ମୁଁ କଣ କରିବି?';
+
+  @override
+  String get chatNotHeard =>
+      'ମୁଁ ଶୁଣି ପାରିଲି ନାହିଁ। ମାଇକ୍ ଦାବନ୍ତୁ ଏବଂ ଫୋନ୍ ପାଖରେ ପୁଣି କୁହନ୍ତୁ।';
+
+  @override
+  String get chatMicBlocked =>
+      'ମାଇକ୍ ଅନୁମତି ନାହିଁ। ଫୋନ୍ ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ।';
+
+  @override
+  String get chatVoiceDown =>
+      'ଏବେ ଭଏସ୍ କାମ କରୁନାହିଁ। ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ।';
+
+  @override
+  String get chatOffline =>
+      'ସଂଯୋଗ ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get micRecording => 'ଶୁଣୁଛି। କହିସାରିଲେ ଦାବନ୍ତୁ।';
+
+  @override
+  String get alertsEmpty =>
+      'ଏବେ କୌଣସି ଆଲର୍ଟ ନାହିଁ। ପାଣିପାଗ ଠିକ୍ ଅଛି ଓ ଦର ସ୍ଥିର।';
+
+  @override
+  String get alertsFilterEmpty => 'ଏବେ ଏଠାରେ କିଛି ନାହିଁ।';
+
+  @override
+  String get alertsError => 'ଆଲର୍ଟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।';
+
+  @override
+  String get serverSampleNote =>
+      'ଦେଖାଯାଇଥିବା ଦର, ପୁଲ୍ ଓ ମାଟି ମୂଲ୍ୟ ନମୁନା ତଥ୍ୟ।';
+
+  @override
+  String get settingsServerTitle => 'ସର୍ଭର୍';
+
+  @override
+  String get settingsServerLive => 'ସଂଯୁକ୍ତ। ଦର, ପୁଲ୍ ଓ ଉତ୍ତର ସର୍ଭରରୁ ଆସୁଛି।';
+
+  @override
+  String get settingsServerSample => 'ସଂଯୁକ୍ତ। ସର୍ଭର୍ ନମୁନା ତଥ୍ୟ ଦେଖାଉଛି।';
+
+  @override
+  String get settingsServerOffline => 'ସଂଯୁକ୍ତ ନୁହେଁ। ପୁଣି ଚେଷ୍ଟା କରୁଛି।';
+
+  @override
+  String get settingsServerChecking => 'ସଂଯୋଗ ହେଉଛି';
+
+  @override
+  String get skyClear => 'ସଫା';
+
+  @override
+  String get skyCloudy => 'ମେଘୁଆ';
+
+  @override
+  String get skyFog => 'କୁହୁଡ଼ି';
+
+  @override
+  String get skyRain => 'ବର୍ଷା';
+
+  @override
+  String get skyStorm => 'ବଜ୍ରପାତ';
+
+  @override
+  String homeWeatherNow(int temp, String sky, String place) {
+    return '$temp°C, $sky · $place';
+  }
+
+  @override
   String get sellPoolCrop => 'ପଡ଼ୋଶୀମାନଙ୍କ ସହ ଏହି ଫସଲ ପୁଲ୍ କରନ୍ତୁ';
 
   @override

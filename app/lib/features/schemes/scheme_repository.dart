@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/last_known_cache.dart';
 
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
@@ -63,8 +64,8 @@ class SchemeDataException implements Exception {
   String toString() => 'SchemeDataException: $message';
 }
 
-/// The single source of schemes. The demo uses [ScriptedSchemeRepository]; the
-/// real backend replaces it with one provider override. The app never calls a
+/// The single source of schemes. The demo uses [ScriptedSchemeRepository]; with
+/// a backend it is [ApiSchemeRepository]. The app never calls a
 /// live scheme API.
 abstract interface class SchemeRepository {
   /// Every scheme in the catalogue, in the order they should be offered.
@@ -155,6 +156,52 @@ class ScriptedSchemeRepository implements SchemeRepository {
   }
 }
 
+/// The catalogue from the backend's `GET /schemes`. The backend holds the
+/// rules; the words for each scheme are in the app, so a scheme this version
+/// of the app has no words for is left out.
+class ApiSchemeRepository implements SchemeRepository {
+  const ApiSchemeRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<List<Scheme>> allSchemes() async {
+    final rows = await _api.getList('/schemes');
+    return [
+      for (final id in SchemeId.values)
+        for (final row in rows)
+          if (row['code'] == id.name) ?_scheme(id, row),
+    ];
+  }
+
+  /// Null when the scheme is only for states or crops the finder does not
+  /// offer. Dropping just the unknown part would open it to everyone.
+  static Scheme? _scheme(SchemeId id, Map<String, dynamic> json) {
+    final state = json['state'] as String;
+    final states = {
+      for (final value in IndiaState.values)
+        if (value.name.toLowerCase() == state.replaceAll(' ', '')) value,
+    };
+    if (states.isEmpty && state != 'all') return null;
+    final names = (json['crops'] as List<dynamic>).cast<String>();
+    final crops = {
+      for (final name in names) ?SoilCrop.values.asNameMap()[name],
+    };
+    if (crops.isEmpty && names.isNotEmpty) return null;
+    return Scheme(
+      id: id,
+      states: states,
+      crops: crops,
+      maxLandHectares: (json['maxLandHectares'] as num?)?.toDouble(),
+      // The backend holds the rules, not the paper list: that is in the app.
+      documents: [
+        for (final demo in _demoSchemes)
+          if (demo.id == id) ...demo.documents,
+      ],
+    );
+  }
+}
+
 /// [scheme] as JSON the cache can keep. Round-trips with [schemeFromJson].
 Object? schemeToJson(Scheme scheme) => {
   'id': scheme.id.name,
@@ -216,12 +263,16 @@ class CachingSchemeRepository implements SchemeRepository {
   );
 }
 
-final schemeRepositoryProvider = Provider<SchemeRepository>(
-  (ref) => CachingSchemeRepository(
+/// Demo mode keeps its saved copy and offline switch; with a backend, reads
+/// go to the server.
+final schemeRepositoryProvider = Provider<SchemeRepository>((ref) {
+  final api = ref.watch(apiClientProvider);
+  if (api != null) return ApiSchemeRepository(api);
+  return CachingSchemeRepository(
     DemoOfflineSchemeRepository(
       const ScriptedSchemeRepository(),
       isOffline: () => ref.read(demoOfflineProvider),
     ),
     ref.watch(lastKnownCacheProvider),
-  ),
-);
+  );
+});

@@ -1,0 +1,108 @@
+{
+ "crop": "paddy",
+ "referenceMandi": {
+  "id": "45d02e47-739a-534a-a6e7-d2a1db7b08fc",
+  "names": {
+   "english": "Bargarh",
+   "hindi": "बरगढ़"
+  },
+  "distanceKm": 42,
+  "transportCostPerKm": 1.0
+ },
+ "history": [
+  2036,
+  2040,
+  2044,
+  2048,
+  2046,
+  2050,
+  2054,
+  2052,
+  2058,
+  2062,
+  2060,
+  2066,
+  2064,
+  2070,
+  2068,
+  2072,
+  2076,
+  2074,
+  2078,
+  2080,
+  2078,
+  2082,
+  2084,
+  2080,
+  2086,
+  2084,
+  2088,
+  2086,
+  2090,
+  2088,
+  2090
+ ],
+ "quotes": [
+  {
+   "mandi": {
+    "id": "45d02e47-739a-534a-a6e7-d2a1db7b08fc",
+    "names": {
+     "english": "Bargarh",
+     "hindi": "बरगढ़"
+    },
+    "distanceKm": 42,
+    "transportCostPerKm": 1.0
+   },
+   "price": 2090
+  },
+  {
+   "mandi": {
+    "id": "5922aa4d-8234-51d1-8336-49e63f096ffa",
+    "names": {
+     "english": "Jharsuguda",
+     "hindi": "झारसुगुड़ा"
+    },
+    "distanceKm": 96,
+    "transportCostPerKm": 1.5
+   },
+   "price": 2100
+  },
+  {
+   "mandi": {
+    "id": "0ec76d17-2c16-5140-810f-c489bd29b74f",
+    "names": {
+     "english": "Sambalpur",
+     "hindi": "संबलपुर"
+    },
+    "distanceKm": 80,
+    "transportCostPerKm": 1.25
+   },
+   "price": 2120
+  },
+  {
+   "mandi": {
+    "id": "7a4455b2-47b2-5e8e-8b78-77fb654f6ac9",
+    "names": {
+     "english": "Padampur",
+     "hindi": "पद्मपुर"
+    },
+    "distanceKm": 64,
+    "transportCostPerKm": 1.25
+   },
+   "price": 2085
+  },
+  {
+   "mandi": {
+    "id": "80aa2ffe-b456-5d0c-ad8f-52c948c5407f",
+    "names": {
+     "english": "Attabira",
+     "hindi": "अटाबिरा"
+    },
+    "distanceKm": 18,
+    "transportCostPerKm": 1.0
+   },
+   "price": 2055
+  }
+ ],
+ "asOf": "2026-12-13"
+}

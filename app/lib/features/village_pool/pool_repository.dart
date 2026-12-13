@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 
@@ -162,8 +164,7 @@ class PoolJoinException implements Exception {
 }
 
 /// The single source of village pools. The demo uses
-/// [ScriptedPoolRepository]; the real backend replaces it with one provider
-/// override (see TODOS.md). The repository owns the pools: callers keep only
+/// [ScriptedPoolRepository]; with a backend it is [ApiPoolRepository]. The repository owns the pools: callers keep only
 /// what it last returned.
 abstract interface class PoolRepository {
   Future<List<Pool>> pools();
@@ -355,6 +356,74 @@ class ScriptedPoolRepository implements PoolRepository {
       Future.error(PoolJoinException(failure));
 }
 
-final poolRepositoryProvider = Provider<PoolRepository>(
-  (ref) => ScriptedPoolRepository(),
-);
+/// Pools shared by every farmer, from the backend's `/pools`.
+class ApiPoolRepository implements PoolRepository {
+  const ApiPoolRepository(this._api);
+
+  final ApiClient _api;
+
+  /// Farmers join with a random id and no name, so others see this.
+  static const _unnamed = {
+    AppLanguage.english: 'Farmer',
+    AppLanguage.hindi: 'किसान',
+  };
+
+  @override
+  Future<List<Pool>> pools() async => [
+    for (final json in await _api.getList('/pools')) _pool(json),
+  ];
+
+  @override
+  Future<Pool> join(String poolId, {required int quantityKg}) => _send(
+    '/pools/${Uri.encodeComponent(poolId)}/join',
+    {'quantityKg': quantityKg},
+  );
+
+  @override
+  Future<Pool> create(Crop crop, {required int quantityKg}) =>
+      _send('/pools', {'crop': crop.name, 'quantityKg': quantityKg});
+
+  Future<Pool> _send(String path, Map<String, Object> body) async {
+    try {
+      return _pool(await _api.post(path, body));
+    } on DioException catch (error) {
+      final answer = error.response?.data;
+      final failure = answer is Map
+          ? PoolJoinFailure.values.asNameMap()[answer['error']]
+          : null;
+      if (failure == null) rethrow;
+      throw PoolJoinException(failure);
+    }
+  }
+
+  static Pool _pool(Map<String, dynamic> json) => Pool(
+    id: json['id'] as String,
+    crop: Crop.values.byName(json['crop'] as String),
+    villageNames: namesFromJson(json['villageNames']),
+    targetKg: json['targetKg'] as int,
+    offerPaisePerKg: json['offerPaisePerKg'] as int?,
+    mandiPaisePerKg: json['mandiPaisePerKg'] as int?,
+    buyerCount: json['buyerCount'] as int,
+    distanceKm: json['distanceKm'] as int,
+    members: [
+      for (final member
+          in (json['members'] as List<dynamic>).cast<Map<String, dynamic>>())
+        _member(member),
+    ],
+  );
+
+  static PoolMember _member(Map<String, dynamic> json) {
+    final names = namesFromJson(json['names']);
+    return PoolMember(
+      id: json['id'] as String,
+      quantityKg: json['quantityKg'] as int,
+      names: names.isEmpty ? _unnamed : names,
+      isYou: json['isYou'] as bool,
+    );
+  }
+}
+
+final poolRepositoryProvider = Provider<PoolRepository>((ref) {
+  final api = ref.watch(apiClientProvider);
+  return api == null ? ScriptedPoolRepository() : ApiPoolRepository(api);
+});

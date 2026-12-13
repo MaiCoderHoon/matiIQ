@@ -1146,6 +1146,125 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageDraftLabel => 'Draft translation, not yet reviewed';
 
   @override
+  String get cropDoctorDiseaseBrownSpot => 'Brown spot';
+
+  @override
+  String get cropDoctorDiseaseLeafBlight => 'Bacterial leaf blight';
+
+  @override
+  String get cropDoctorHealthy => 'The leaf looks healthy';
+
+  @override
+  String get cropDoctorUnknown => 'Not clear from this photo';
+
+  @override
+  String get cropDoctorResultPlainLabel => 'Result';
+
+  @override
+  String get cropDoctorAiNote =>
+      'Checked by AI from one photo of a rice leaf. It can be wrong.';
+
+  @override
+  String get cropDoctorRetakeStep =>
+      'Take another photo in daylight, with one rice leaf filling the frame.';
+
+  @override
+  String get cropDoctorStillSickStep =>
+      'If the crop looks sick, show a leaf to your KVK. Do not spray on a guess.';
+
+  @override
+  String get cropDoctorHealthyStep =>
+      'No spray is needed. Keep checking the leaves every few days.';
+
+  @override
+  String get cropDoctorAskKvkStep =>
+      'Ask your KVK which medicine to use and how much, before you spray anything.';
+
+  @override
+  String get cropDoctorAskBrownSpot =>
+      'My paddy has brown spot disease. What should I do?';
+
+  @override
+  String get cropDoctorAskLeafBlight =>
+      'My paddy has bacterial leaf blight. What should I do?';
+
+  @override
+  String get cropDoctorAskHealthy => 'How do I keep my paddy free of disease?';
+
+  @override
+  String get cropDoctorAskUnknown =>
+      'My paddy leaves look sick. What should I do?';
+
+  @override
+  String get chatNotHeard =>
+      'I could not hear that. Tap the mic and speak again, close to the phone.';
+
+  @override
+  String get chatMicBlocked =>
+      'The microphone is not allowed. Allow it in your phone\'s settings, or type your question.';
+
+  @override
+  String get chatVoiceDown =>
+      'Voice is not working right now. Please type your question.';
+
+  @override
+  String get chatOffline => 'No connection. Check your internet and try again.';
+
+  @override
+  String get micRecording => 'Listening. Tap when you finish.';
+
+  @override
+  String get alertsEmpty =>
+      'No alerts right now. Your weather looks fine and prices are steady.';
+
+  @override
+  String get alertsFilterEmpty => 'Nothing here right now.';
+
+  @override
+  String get alertsError => 'Alerts could not be loaded.';
+
+  @override
+  String get serverSampleNote =>
+      'The prices, pools and soil values shown are sample data.';
+
+  @override
+  String get settingsServerTitle => 'Server';
+
+  @override
+  String get settingsServerLive =>
+      'Connected. Prices, pools and answers come from the server.';
+
+  @override
+  String get settingsServerSample =>
+      'Connected. The server is showing sample data.';
+
+  @override
+  String get settingsServerOffline => 'Not connected. Trying again.';
+
+  @override
+  String get settingsServerChecking => 'Connecting';
+
+  @override
+  String get skyClear => 'clear';
+
+  @override
+  String get skyCloudy => 'cloudy';
+
+  @override
+  String get skyFog => 'fog';
+
+  @override
+  String get skyRain => 'rain';
+
+  @override
+  String get skyStorm => 'thunderstorm';
+
+  @override
+  String homeWeatherNow(int temp, String sky, String place) {
+    return '$temp°C, $sky · $place';
+  }
+
+  @override
   String get sellPoolCrop => 'Pool this crop with neighbours';
 
   @override

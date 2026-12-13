@@ -1148,6 +1148,126 @@ class AppLocalizationsTe extends AppLocalizations {
   String get languageDraftLabel => 'ముసాయిదా అనువాదం, ఇంకా సమీక్షించలేదు';
 
   @override
+  String get cropDoctorDiseaseBrownSpot => 'గోధుమ రంగు మచ్చ తెగులు';
+
+  @override
+  String get cropDoctorDiseaseLeafBlight => 'బ్యాక్టీరియా ఆకు ఎండు తెగులు';
+
+  @override
+  String get cropDoctorHealthy => 'ఆకు ఆరోగ్యంగా కనిపిస్తోంది';
+
+  @override
+  String get cropDoctorUnknown => 'ఈ ఫోటో నుండి స్పష్టంగా తెలియడం లేదు';
+
+  @override
+  String get cropDoctorResultPlainLabel => 'ఫలితం';
+
+  @override
+  String get cropDoctorAiNote =>
+      'వరి ఆకు ఒక ఫోటో చూసి AI దీన్ని పరిశీలించింది. ఇది తప్పు కూడా కావచ్చు.';
+
+  @override
+  String get cropDoctorRetakeStep =>
+      'పగటి వెలుగులో మరో ఫోటో తీయండి, ఫ్రేమ్‌లో వరి ఆకు ఒక్కటి పూర్తిగా ఉండాలి.';
+
+  @override
+  String get cropDoctorStillSickStep =>
+      'పంట అనారోగ్యంగా కనిపిస్తే KVKకి ఆకును చూపించండి. ఊహతో పిచికారీ చేయవద్దు.';
+
+  @override
+  String get cropDoctorHealthyStep =>
+      'పిచికారీ అవసరం లేదు. కొన్ని రోజులకు ఒకసారి ఆకులను చూస్తూ ఉండండి.';
+
+  @override
+  String get cropDoctorAskKvkStep =>
+      'ఏదైనా పిచికారీ చేసే ముందు ఏ మందు, ఎంత వాడాలో KVKని అడగండి.';
+
+  @override
+  String get cropDoctorAskBrownSpot =>
+      'నా వరిలో గోధుమ రంగు మచ్చ తెగులు ఉంది. నేను ఏమి చేయాలి?';
+
+  @override
+  String get cropDoctorAskLeafBlight =>
+      'నా వరిలో బ్యాక్టీరియా ఆకు ఎండు తెగులు ఉంది. నేను ఏమి చేయాలి?';
+
+  @override
+  String get cropDoctorAskHealthy => 'నా వరిని తెగుళ్లు లేకుండా ఎలా ఉంచాలి?';
+
+  @override
+  String get cropDoctorAskUnknown =>
+      'నా వరి ఆకులు అనారోగ్యంగా కనిపిస్తున్నాయి. నేను ఏమి చేయాలి?';
+
+  @override
+  String get chatNotHeard =>
+      'నాకు వినిపించలేదు. మైక్ నొక్కి ఫోన్ దగ్గర మళ్లీ మాట్లాడండి.';
+
+  @override
+  String get chatMicBlocked =>
+      'మైక్ అనుమతి లేదు. ఫోన్ సెట్టింగ్స్‌లో అనుమతించండి, లేదా మీ ప్రశ్నను టైప్ చేయండి.';
+
+  @override
+  String get chatVoiceDown =>
+      'ఇప్పుడు వాయిస్ పని చేయడం లేదు. దయచేసి మీ ప్రశ్నను టైప్ చేయండి.';
+
+  @override
+  String get chatOffline =>
+      'కనెక్షన్ లేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get micRecording => 'వింటున్నాను. చెప్పడం అయ్యాక నొక్కండి.';
+
+  @override
+  String get alertsEmpty =>
+      'ఇప్పుడు హెచ్చరికలు లేవు. వాతావరణం బాగుంది, ధరలు స్థిరంగా ఉన్నాయి.';
+
+  @override
+  String get alertsFilterEmpty => 'ఇప్పుడు ఇక్కడ ఏమీ లేదు.';
+
+  @override
+  String get alertsError => 'హెచ్చరికలు లోడ్ కాలేదు.';
+
+  @override
+  String get serverSampleNote =>
+      'చూపిస్తున్న ధరలు, పూల్స్, నేల విలువలు నమూనా సమాచారం.';
+
+  @override
+  String get settingsServerTitle => 'సర్వర్';
+
+  @override
+  String get settingsServerLive =>
+      'కనెక్ట్ అయింది. ధరలు, పూల్స్, సమాధానాలు సర్వర్ నుండి వస్తున్నాయి.';
+
+  @override
+  String get settingsServerSample =>
+      'కనెక్ట్ అయింది. సర్వర్ నమూనా సమాచారం చూపిస్తోంది.';
+
+  @override
+  String get settingsServerOffline => 'కనెక్ట్ కాలేదు. మళ్లీ ప్రయత్నిస్తోంది.';
+
+  @override
+  String get settingsServerChecking => 'కనెక్ట్ అవుతోంది';
+
+  @override
+  String get skyClear => 'నిర్మలం';
+
+  @override
+  String get skyCloudy => 'మేఘావృతం';
+
+  @override
+  String get skyFog => 'పొగమంచు';
+
+  @override
+  String get skyRain => 'వర్షం';
+
+  @override
+  String get skyStorm => 'ఉరుములతో వర్షం';
+
+  @override
+  String homeWeatherNow(int temp, String sky, String place) {
+    return '$temp°C, $sky · $place';
+  }
+
+  @override
   String get sellPoolCrop => 'ఈ పంటను పొరుగువారితో పూల్ చేయండి';
 
   @override

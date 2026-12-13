@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
@@ -19,8 +20,8 @@ import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
 
 /// Village Pool: farmers in one village pool small lots of one crop to fill a
-/// truck for one buyer. Pools, members and offers are scripted sample data
-/// (demo mode).
+/// truck for one buyer. In demo mode the pools, members and offers are
+/// scripted sample data.
 class VillagePoolScreen extends ConsumerWidget {
   const VillagePoolScreen({super.key, this.initialCrop});
 
@@ -74,17 +75,17 @@ abstract final class PoolKeys {
 
 enum _PoolTab { mine, nearby }
 
-class _PoolList extends StatefulWidget {
+class _PoolList extends ConsumerStatefulWidget {
   const _PoolList({required this.pools, this.initialCrop});
 
   final List<Pool> pools;
   final Crop? initialCrop;
 
   @override
-  State<_PoolList> createState() => _PoolListState();
+  ConsumerState<_PoolList> createState() => _PoolListState();
 }
 
-class _PoolListState extends State<_PoolList> {
+class _PoolListState extends ConsumerState<_PoolList> {
   _PoolTab _tab = _PoolTab.mine;
 
   @override
@@ -163,7 +164,13 @@ class _PoolListState extends State<_PoolList> {
             gap(Text(l10n.poolNearbyEmpty, style: text.bodyLarge)),
           for (final pool in nearby) gap(_PoolCard(pool: pool)),
         ],
-        gap(Text(l10n.poolDemoNote, style: text.bodySmall)),
+        if (switch (ref.watch(dataSourceProvider).valueOrNull) {
+              DataSource.scripted => l10n.poolDemoNote,
+              DataSource.sampleServer => l10n.serverSampleNote,
+              _ => null,
+            }
+            case final note?)
+          gap(Text(note, style: text.bodySmall)),
       ],
     );
   }

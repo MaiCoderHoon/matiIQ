@@ -1,0 +1,25 @@
+{
+ "latitude": 21.3347,
+ "longitude": 83.6194,
+ "timezone": "Asia/Kolkata",
+ "names": {
+  "english": "Bargarh",
+  "hindi": "बरगढ़"
+ },
+ "current": {
+  "temperature_2m": 23.6,
+  "weather_code": 2
+ },
+ "daily": {
+  "precipitation_sum": [
+   0,
+   70.5,
+   0
+  ],
+  "temperature_2m_max": [
+   28,
+   29,
+   30
+  ]
+ }
+}

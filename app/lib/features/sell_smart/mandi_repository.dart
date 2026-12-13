@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/last_known_cache.dart';
 
@@ -223,8 +225,7 @@ SellAdvice adviseSale(CropMarket market) => SellAdvice(
 );
 
 /// The single source of mandi prices. The demo uses
-/// [ScriptedMandiRepository]; the real backend replaces it with one provider
-/// override (see TODOS.md).
+/// [ScriptedMandiRepository]; with a backend it is [ApiMandiRepository].
 abstract interface class MandiRepository {
   Future<CropMarket> market(Crop crop);
 }
@@ -339,6 +340,55 @@ class ScriptedMandiRepository implements MandiRepository {
   Future<CropMarket> market(Crop crop) => Future.value(_markets[crop]!);
 }
 
+/// Prices from the backend's `GET /mandis/prices`.
+class ApiMandiRepository implements MandiRepository {
+  const ApiMandiRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<CropMarket> market(Crop crop) async {
+    final Map<String, dynamic> json;
+    try {
+      json = await _api.getMap('/mandis/prices', {'crop': crop.name});
+    } on DioException catch (error) {
+      if (error.response?.statusCode != 404) rethrow;
+      // No prices for this crop yet. The screen has words for an empty market.
+      return CropMarket(
+        crop: crop,
+        referenceMandi: const Mandi(
+          id: '',
+          names: {},
+          distanceKm: 0,
+          transportCostPerKm: 0,
+        ),
+        history: const [],
+        quotes: const [],
+      );
+    }
+    return CropMarket(
+      crop: crop,
+      referenceMandi: _mandi(json['referenceMandi'] as Map<String, dynamic>),
+      history: (json['history'] as List<dynamic>).cast<int>(),
+      quotes: [
+        for (final quote
+            in (json['quotes'] as List<dynamic>).cast<Map<String, dynamic>>())
+          MandiQuote(
+            mandi: _mandi(quote['mandi'] as Map<String, dynamic>),
+            price: quote['price'] as int,
+          ),
+      ],
+    );
+  }
+
+  static Mandi _mandi(Map<String, dynamic> json) => Mandi(
+    id: json['id'] as String,
+    names: namesFromJson(json['names']),
+    distanceKm: json['distanceKm'] as int,
+    transportCostPerKm: (json['transportCostPerKm'] as num).toDouble(),
+  );
+}
+
 /// Fails like a lost connection while the demo's "no internet" switch is on,
 /// and otherwise passes every read to [inner]. Demo mode only: a real client
 /// fails by itself.
@@ -375,21 +425,28 @@ class CachingMandiRepository implements MandiRepository {
   }
 }
 
-final mandiRepositoryProvider = Provider<MandiRepository>(
-  (ref) => CachingMandiRepository(
+/// Demo mode keeps its saved copy and offline switch; with a backend, reads
+/// go to the server.
+final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
+  final api = ref.watch(apiClientProvider);
+  if (api != null) return ApiMandiRepository(api);
+  return CachingMandiRepository(
     DemoOfflineMandiRepository(
       const ScriptedMandiRepository(),
       isOffline: () => ref.read(demoOfflineProvider),
     ),
     ref.watch(lastKnownCacheProvider),
-  ),
-);
+  );
+});
 
 /// One crop's market. Kept alive on purpose (three crops, tiny): a chat card
 /// that scrolls off screen and back must not reload and jump in height, and
 /// the Sell Smart screen asks for all three at once so switching crops is
-/// instant. Scripted prices never change; when a real API replaces them,
-/// give this a refresh policy or prices will go stale for the app's lifetime.
-final cropMarketProvider = FutureProvider.family<CropMarket, Crop>(
-  (ref, crop) => ref.watch(mandiRepositoryProvider).market(crop),
-);
+/// instant. Scripted prices never change; live ones are read again every
+/// [liveRefresh].
+final cropMarketProvider = FutureProvider.family<CropMarket, Crop>((ref, crop) {
+  final repository = ref.watch(mandiRepositoryProvider);
+  return ref.watch(apiClientProvider) == null
+      ? repository.market(crop)
+      : readLive(ref, () => repository.market(crop));
+});

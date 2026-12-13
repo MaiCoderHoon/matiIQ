@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/last_known_cache.dart';
 import '../../core/profile.dart';
@@ -14,7 +15,7 @@ import '../../shared/widgets/title_band.dart';
 import '../sell_smart/mandi_repository.dart' show cropMarketProvider;
 import '../schemes/schemes_controller.dart' show schemeCatalogueProvider;
 
-/// Language, farm profile, account and a note on demo mode.
+/// Language, farm profile, account and where the data comes from.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -25,6 +26,7 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final profile = ref.watch(farmerProfileProvider);
     final phone = ref.watch(signedInPhoneProvider);
+    final source = ref.watch(dataSourceProvider).valueOrNull;
     final offline = ref.watch(demoOfflineProvider);
 
     return Scaffold(
@@ -67,8 +69,16 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             icon: const Icon(Icons.info_outline),
-            title: l10n.settingsDemoTitle,
-            value: l10n.settingsDemoBody,
+            title: source == DataSource.scripted
+                ? l10n.settingsDemoTitle
+                : l10n.settingsServerTitle,
+            value: switch (source) {
+              DataSource.scripted => l10n.settingsDemoBody,
+              DataSource.sampleServer => l10n.settingsServerSample,
+              DataSource.liveServer => l10n.settingsServerLive,
+              DataSource.offline => l10n.settingsServerOffline,
+              null => l10n.settingsServerChecking,
+            },
           ),
           _SettingsRow(
             icon: const Icon(Icons.eco_outlined),

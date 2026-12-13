@@ -1143,6 +1143,125 @@ class AppLocalizationsHi extends AppLocalizations {
   String get languageDraftLabel => 'मसौदा अनुवाद, अभी जाँचा नहीं गया';
 
   @override
+  String get cropDoctorDiseaseBrownSpot => 'भूरा धब्बा रोग';
+
+  @override
+  String get cropDoctorDiseaseLeafBlight => 'जीवाणु झुलसा रोग';
+
+  @override
+  String get cropDoctorHealthy => 'पत्ता स्वस्थ दिखता है';
+
+  @override
+  String get cropDoctorUnknown => 'इस फ़ोटो से साफ़ पता नहीं चला';
+
+  @override
+  String get cropDoctorResultPlainLabel => 'नतीजा';
+
+  @override
+  String get cropDoctorAiNote =>
+      'यह AI ने धान के पत्ते की एक फ़ोटो देखकर बताया है। यह गलत भी हो सकता है।';
+
+  @override
+  String get cropDoctorRetakeStep =>
+      'दिन की रोशनी में एक और फ़ोटो लें, जिसमें धान का एक ही पत्ता पूरे फ़्रेम में हो।';
+
+  @override
+  String get cropDoctorStillSickStep =>
+      'फसल बीमार लगे तो KVK को पत्ता दिखाएँ। अंदाज़े से छिड़काव न करें।';
+
+  @override
+  String get cropDoctorHealthyStep =>
+      'छिड़काव की ज़रूरत नहीं है। हर कुछ दिन में पत्ते देखते रहें।';
+
+  @override
+  String get cropDoctorAskKvkStep =>
+      'कुछ भी छिड़कने से पहले KVK से पूछें कि कौन सी दवा और कितनी डालनी है।';
+
+  @override
+  String get cropDoctorAskBrownSpot =>
+      'मेरे धान में भूरा धब्बा रोग है। मैं क्या करूँ?';
+
+  @override
+  String get cropDoctorAskLeafBlight =>
+      'मेरे धान में झुलसा रोग है। मैं क्या करूँ?';
+
+  @override
+  String get cropDoctorAskHealthy => 'धान को रोग से कैसे बचाऊँ?';
+
+  @override
+  String get cropDoctorAskUnknown =>
+      'मेरे धान के पत्ते बीमार लगते हैं। मैं क्या करूँ?';
+
+  @override
+  String get chatNotHeard =>
+      'मैं सुन नहीं पाया। माइक दबाकर फ़ोन के पास फिर से बोलें।';
+
+  @override
+  String get chatMicBlocked =>
+      'माइक की अनुमति नहीं है। फ़ोन की सेटिंग में अनुमति दें, या अपना सवाल लिखें।';
+
+  @override
+  String get chatVoiceDown =>
+      'अभी आवाज़ काम नहीं कर रही है। कृपया अपना सवाल लिखें।';
+
+  @override
+  String get chatOffline => 'कनेक्शन नहीं है। इंटरनेट देखें और फिर कोशिश करें।';
+
+  @override
+  String get micRecording => 'सुन रहा हूँ। बोलने के बाद दबाएँ।';
+
+  @override
+  String get alertsEmpty =>
+      'अभी कोई सूचना नहीं है। मौसम ठीक है और दाम स्थिर हैं।';
+
+  @override
+  String get alertsFilterEmpty => 'अभी यहाँ कुछ नहीं है।';
+
+  @override
+  String get alertsError => 'सूचनाएँ नहीं आ सकीं।';
+
+  @override
+  String get serverSampleNote =>
+      'दिखाए गए दाम, पूल और मिट्टी के आँकड़े नमूना हैं।';
+
+  @override
+  String get settingsServerTitle => 'सर्वर';
+
+  @override
+  String get settingsServerLive =>
+      'जुड़ा हुआ है। दाम, पूल और जवाब सर्वर से आते हैं।';
+
+  @override
+  String get settingsServerSample =>
+      'जुड़ा हुआ है। सर्वर नमूना डेटा दिखा रहा है।';
+
+  @override
+  String get settingsServerOffline => 'जुड़ा नहीं है। फिर कोशिश हो रही है।';
+
+  @override
+  String get settingsServerChecking => 'जुड़ रहा है';
+
+  @override
+  String get skyClear => 'साफ़';
+
+  @override
+  String get skyCloudy => 'बादल';
+
+  @override
+  String get skyFog => 'कोहरा';
+
+  @override
+  String get skyRain => 'बारिश';
+
+  @override
+  String get skyStorm => 'आँधी-तूफ़ान';
+
+  @override
+  String homeWeatherNow(int temp, String sky, String place) {
+    return '$temp°C · $sky · $place';
+  }
+
+  @override
   String get sellPoolCrop => 'इस फ़सल का पड़ोसियों के साथ पूल बनाएँ';
 
   @override

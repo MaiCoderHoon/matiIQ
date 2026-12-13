@@ -1,0 +1,16 @@
+{
+ "disease": "riceBlast",
+ "confidence": 0.9,
+ "treatment": {
+  "product": "isoprothiolane40Ec",
+  "mlPerLitre": 1.5
+ },
+ "kvk": {
+  "names": {
+   "english": "KVK Bargarh",
+   "hindi": "KVK बरगढ़"
+  },
+  "phone": "06682-235238",
+  "distanceKm": 24
+ }
+}

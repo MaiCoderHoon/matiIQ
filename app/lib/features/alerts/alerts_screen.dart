@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
+import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -18,8 +21,8 @@ const alertsCalendarButtonKey = Key('alerts-open-calendar');
 /// What an alert is about. It sets the icon and the filter it falls under.
 enum AlertKind { weather, price, calendar }
 
-/// One alert in the list. The demo alerts are scripted, so their words come
-/// from the app's translations rather than from a server.
+/// One alert in the list. The words of the demo alerts come from the app's
+/// translations; live alerts bring their own in every language.
 class FarmAlert {
   const FarmAlert({
     required this.kind,
@@ -69,13 +72,43 @@ final List<FarmAlert> demoAlerts = [
   ),
 ];
 
+/// Reads one alert of the backend's `GET /alerts`.
+FarmAlert alertFromJson(Map<String, dynamic> json) {
+  String Function(AppLocalizations) words(Object? names) {
+    final byLanguage = namesFromJson(names);
+    return (l10n) =>
+        byLanguage[AppLanguage.values
+            .where((language) => language.code == l10n.localeName)
+            .firstOrNull] ??
+        byLanguage[AppLanguage.english] ??
+        '';
+  }
+
+  return FarmAlert(
+    kind: AlertKind.values.byName(json['kind'] as String),
+    title: words(json['titles']),
+    body: words(json['bodies']),
+    hoursAgo: json['hoursAgo'] as int,
+  );
+}
+
+/// The alerts on screen: worked out by the backend from the forecast and the
+/// prices, or the demo alerts in demo mode.
+final alertsProvider = FutureProvider<List<FarmAlert>>((ref) {
+  final api = ref.watch(apiClientProvider);
+  if (api == null) return SynchronousFuture(demoAlerts);
+  return readLive(
+    ref,
+    () async => [
+      for (final json in await api.getList('/alerts')) alertFromJson(json),
+    ],
+  );
+});
+
 /// Weather and price alerts, with a filter for each kind. A price alert
 /// leads to Sell Smart.
 class AlertsScreen extends ConsumerStatefulWidget {
-  const AlertsScreen({super.key, this.alerts});
-
-  /// The alerts to show; the demo alerts when null.
-  final List<FarmAlert>? alerts;
+  const AlertsScreen({super.key});
 
   @override
   ConsumerState<AlertsScreen> createState() => _AlertsScreenState();
@@ -88,23 +121,16 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
     // Crop calendar reminders come first, since they are the ones to act on.
-    // They are left out when a caller passes its own alerts.
-    final reminders = widget.alerts == null
-        ? [
-            for (final entry in ref.watch(calendarDueProvider))
-              FarmAlert(
-                kind: AlertKind.calendar,
-                title: (l10n) =>
-                    calendarTaskTitle(l10n, entry.task, entry.crop),
-                body: (l10n) => calendarMonthsText(l10n, entry.window),
-                whenLabel: (l10n) => calendarStatusLabel(l10n, entry.status),
-              ),
-          ]
-        : const <FarmAlert>[];
-    final alerts = [
-      for (final alert in [...reminders, ...(widget.alerts ?? demoAlerts)])
-        if (_filter == null || alert.kind == _filter) alert,
+    final reminders = [
+      for (final entry in ref.watch(calendarDueProvider))
+        FarmAlert(
+          kind: AlertKind.calendar,
+          title: (l10n) => calendarTaskTitle(l10n, entry.task, entry.crop),
+          body: (l10n) => calendarMonthsText(l10n, entry.window),
+          whenLabel: (l10n) => calendarStatusLabel(l10n, entry.status),
+        ),
     ];
 
     return Scaffold(
@@ -151,11 +177,40 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          for (final alert in alerts)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: _AlertCard(alert: alert),
-            ),
+          ...ref
+              .watch(alertsProvider)
+              .when(
+                loading: () => [
+                  const Center(child: CircularProgressIndicator()),
+                ],
+                error: (_, _) => [
+                  Text(l10n.alertsError, style: text.bodyLarge),
+                  const SizedBox(height: AppSpacing.md),
+                  FilledButton(
+                    onPressed: () => ref.invalidate(alertsProvider),
+                    child: Text(l10n.retry),
+                  ),
+                ],
+                data: (fromServer) {
+                  final all = [...reminders, ...fromServer];
+                  final shown = [
+                    for (final alert in all)
+                      if (_filter == null || alert.kind == _filter) alert,
+                  ];
+                  return [
+                    if (shown.isEmpty)
+                      Text(
+                        all.isEmpty ? l10n.alertsEmpty : l10n.alertsFilterEmpty,
+                        style: text.bodyLarge,
+                      ),
+                    for (final alert in shown)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                        child: _AlertCard(alert: alert),
+                      ),
+                  ];
+                },
+              ),
         ],
       ),
     );
