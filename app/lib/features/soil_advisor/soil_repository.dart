@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
+
 /// The sample districts the demo has soil data for. The screen words each one
 /// from the ARB files, so a new value here needs a new string there (the
 /// switch in the screen stops compiling until it has one).
@@ -51,9 +53,8 @@ class SoilDataException implements Exception {
 }
 
 /// The single source of soil profiles. The demo uses
-/// [ScriptedSoilRepository]; the real backend replaces it with one provider
-/// override (see TODOS.md). SoilGrids is never called from the app: its live
-/// limit is 5 calls a minute and it is paused, so the backend would hold
+/// [ScriptedSoilRepository]; with a backend it is [ApiSoilRepository]. SoilGrids is never called from the app: its live
+/// limit is 5 calls a minute and it is paused, so the backend holds
 /// pre-extracted values.
 abstract interface class SoilRepository {
   /// The soil profile of [district]. Throws [SoilDataException] when there is
@@ -112,6 +113,34 @@ class ScriptedSoilRepository implements SoilRepository {
   }
 }
 
-final soilRepositoryProvider = Provider<SoilRepository>(
-  (ref) => const ScriptedSoilRepository(),
-);
+/// Soil profiles from the backend's `GET /soil/profile`.
+class ApiSoilRepository implements SoilRepository {
+  const ApiSoilRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<SoilProfile> profileFor(District district) async {
+    final json = await _api.getMap('/soil/profile', {
+      'district': district.name,
+    });
+    double number(String key) => (json[key] as num).toDouble();
+    final texture = SoilTexture.values.asNameMap()[json['texture']];
+    if (texture == null) {
+      throw SoilDataException('unknown soil texture ${json['texture']}');
+    }
+    return SoilProfile(
+      ph: number('ph'),
+      organicCarbonPercent: number('organicCarbonPercent'),
+      texture: texture,
+      nitrogenKgHa: number('nitrogenKgHa'),
+      phosphorusKgHa: number('phosphorusKgHa'),
+      potassiumKgHa: number('potassiumKgHa'),
+    );
+  }
+}
+
+final soilRepositoryProvider = Provider<SoilRepository>((ref) {
+  final api = ref.watch(apiClientProvider);
+  return api == null ? const ScriptedSoilRepository() : ApiSoilRepository(api);
+});
