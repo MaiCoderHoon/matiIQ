@@ -26,6 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Crop Doctor takes a photo of a sick leaf to check it.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Ask your farming questions by voice.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Crop Doctor can check a leaf photo you already have.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,4 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Used only when the app is built with an API_BASE_URL. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- A phone without a microphone can still type and read. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
     <application
         android:label="bhoomiiq"
         android:name="${applicationName}"
@@ -45,6 +50,10 @@
         <intent>
             <action android:name="android.intent.action.DIAL"/>
             <data android:scheme="tel"/>
+        </intent>
+        <!-- Reads the voice chat's answers aloud (flutter_tts). -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
     </queries>
 </manifest>
