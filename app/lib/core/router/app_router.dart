@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/alerts/alerts_screen.dart';
+import '../../features/calendar/calendar_screen.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/crop_doctor/crop_doctor_screen.dart';
 import '../../features/language/language_screen.dart';
@@ -53,6 +54,7 @@ class AppRoutes {
   /// The detail view of the scheme [id].
   static String schemeDetail(SchemeId id) => '$schemes/${id.name}';
   static const alerts = '/alerts';
+  static const calendar = '/calendar';
   static const welcome = '/welcome';
   static const signIn = '/sign-in';
   static const profile = '/profile';
@@ -134,6 +136,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.alerts,
         builder: (context, state) => const AlertsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.calendar,
+        builder: (context, state) => const CalendarScreen(),
       ),
       GoRoute(
         path: AppRoutes.welcome,
