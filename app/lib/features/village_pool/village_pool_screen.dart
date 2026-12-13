@@ -45,6 +45,13 @@ class VillagePoolScreen extends ConsumerWidget {
                 text: l10n.poolsEmptyTitle,
                 hint: l10n.poolsEmptyHint,
                 icon: Icons.groups_outlined,
+                // With no pool at all, starting one is the way forward.
+                action: OutlinedButton.icon(
+                  key: PoolKeys.create,
+                  onPressed: () => _showCreateSheet(context, Crop.values),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.poolCreate),
+                ),
               )
             : _PoolList(pools: pools),
       ),

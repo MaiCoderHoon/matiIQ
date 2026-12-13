@@ -607,6 +607,35 @@ void main() {
         });
       }
 
+      // Value: protects=a village with no pools at all still has a way to start one; fails_when=the empty state has no create button or offers too few crops; why_new=the empty-state button is new; seam=none; no_claim=none
+      testWidgets('with no pools at all, the empty state can start one', (
+        tester,
+      ) async {
+        await _pumpApp(
+          tester,
+          language: language,
+          repository: ScriptedPoolRepository(pools: []),
+        );
+        await _openPools(tester);
+        expect(find.text(l10n.poolsEmptyTitle), findsOneWidget);
+
+        await tester.tap(find.byKey(PoolKeys.create));
+        await tester.pumpAndSettle();
+        final sheet = find.byType(BottomSheet);
+        // No pool exists, so every crop can have one, paddy included.
+        for (final label in [l10n.cropPaddy, l10n.cropWheat, l10n.cropMaize]) {
+          expect(
+            find.descendant(of: sheet, matching: find.text(label)),
+            findsOneWidget,
+          );
+        }
+        await tester.tap(find.byKey(PoolKeys.createStart));
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.poolsEmptyTitle), findsNothing);
+        expect(find.text(l10n.poolMineEmpty), findsNothing);
+      });
+
       testWidgets('the create button goes once every crop has a pool', (
         tester,
       ) async {
