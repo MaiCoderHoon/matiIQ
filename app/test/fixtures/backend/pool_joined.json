@@ -1,0 +1,66 @@
+{
+ "id": "36977970-525c-5dce-9526-651ea2506c78",
+ "crop": "paddy",
+ "villageNames": {
+  "english": "Bheden",
+  "hindi": "भेडेन"
+ },
+ "targetKg": 10000,
+ "offerPaisePerKg": 2150,
+ "mandiPaisePerKg": 2010,
+ "buyerCount": 3,
+ "distanceKm": 0,
+ "members": [
+  {
+   "id": "0a020ccb-cf81-5c18-a027-8b1cc8935035",
+   "quantityKg": 1800,
+   "names": {
+    "english": "Ramesh Sahu",
+    "hindi": "रमेश साहू"
+   },
+   "isYou": false
+  },
+  {
+   "id": "ed19a569-aaa2-5f07-a2f2-a4351324eafd",
+   "quantityKg": 1200,
+   "names": {
+    "english": "Sunita Bhoi",
+    "hindi": "सुनीता भोई"
+   },
+   "isYou": false
+  },
+  {
+   "id": "15c3cecd-ddd4-53f0-a8e2-7c9595e64989",
+   "quantityKg": 900,
+   "names": {
+    "english": "Kishore Nayak",
+    "hindi": "किशोर नायक"
+   },
+   "isYou": false
+  },
+  {
+   "id": "51f439ef-c34a-5d90-a362-f70c6647bebb",
+   "quantityKg": 1500,
+   "names": {
+    "english": "Laxmi Pradhan",
+    "hindi": "लक्ष्मी प्रधान"
+   },
+   "isYou": false
+  },
+  {
+   "id": "fcedca54-380b-52a6-ac29-1355bf36ca56",
+   "quantityKg": 1000,
+   "names": {
+    "english": "Dibakar Meher",
+    "hindi": "दिवाकर मेहर"
+   },
+   "isYou": false
+  },
+  {
+   "id": "16f098fd-82cd-4aad-ae07-d48cb2119330",
+   "quantityKg": 200,
+   "names": {},
+   "isYou": true
+  }
+ ]
+}

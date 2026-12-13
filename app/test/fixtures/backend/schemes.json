@@ -1,0 +1,77 @@
+[
+ {
+  "id": "427dfafd-b4c9-5191-bf7b-a55f7c79e86c",
+  "code": "pmfby",
+  "name": "Crop insurance (PMFBY)",
+  "description": "Pays when a notified crop is lost to weather, pests or disease.",
+  "benefit": "Covers crop loss from drought, flood, pests and disease. Low premium.",
+  "eligibility": "Farmers growing a notified crop in a notified area.",
+  "state": "all",
+  "crops": [],
+  "maxLandHectares": null,
+  "url": "https://pmfby.gov.in"
+ },
+ {
+  "id": "dbd01927-25aa-5215-a85c-297328f62245",
+  "code": "kalia",
+  "name": "KALIA (Odisha)",
+  "description": "Helps small and marginal farmers in Odisha with farming costs.",
+  "benefit": "Cash help for seed, fertiliser and other farm costs.",
+  "eligibility": "Small and marginal farmers in Odisha, up to 2 hectares.",
+  "state": "odisha",
+  "crops": [],
+  "maxLandHectares": 2.0,
+  "url": "https://kalia.odisha.gov.in"
+ },
+ {
+  "id": "ef96fbc8-c3e8-5dd4-93fe-d845b757837d",
+  "code": "kcc",
+  "name": "Kisan Credit Card",
+  "description": "A credit card for low-interest farm loans.",
+  "benefit": "Farm loans at low interest. Apply at your bank.",
+  "eligibility": "Farmers, tenant farmers and sharecroppers.",
+  "state": "all",
+  "crops": [],
+  "maxLandHectares": null,
+  "url": null
+ },
+ {
+  "id": "d7199c5f-d39a-5c76-b23f-5fa42b89e157",
+  "code": "oilseedsMission",
+  "name": "Oilseeds Mission",
+  "description": "Supports farmers who grow oilseed crops.",
+  "benefit": "Help with good seed and farm inputs for groundnut and mustard.",
+  "eligibility": "Farmers growing groundnut or mustard.",
+  "state": "all",
+  "crops": [
+   "groundnut",
+   "mustard"
+  ],
+  "maxLandHectares": null,
+  "url": null
+ },
+ {
+  "id": "7ef677ec-ad9b-5afb-9d80-bdbac5ddc1d1",
+  "code": "pmKisan",
+  "name": "PM-KISAN",
+  "description": "Income support for farmer families who own farmland.",
+  "benefit": "₹6,000 a year, paid in three parts to your bank account.",
+  "eligibility": "Farmer families with farmland in their name.",
+  "state": "all",
+  "crops": [],
+  "maxLandHectares": null,
+  "url": "https://pmkisan.gov.in"
+ },
+ {
+  "id": "47cb4f6c-9725-59db-bea6-a8dc808d929e",
+  "code": "soilHealthCard",
+  "name": "Soil Health Card",
+  "description": "A free report on the nutrients in your soil.",
+  "benefit": "Free soil test with advice on fertiliser for your field.",
+  "eligibility": "Every farmer.",
+  "state": "all",
+  "crops": [],
+  "maxLandHectares": null,
+  "url": "https://soilhealth.dac.gov.in"
+ }
+]

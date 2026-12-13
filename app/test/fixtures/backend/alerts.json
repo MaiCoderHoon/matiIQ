@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "weather",
+  "titles": {
+   "english": "Heavy rain likely tomorrow",
+   "hindi": "कल भारी बारिश की संभावना"
+  },
+  "bodies": {
+   "english": "About 70.5 mm is forecast. Keep harvested crop covered and put off spraying.",
+   "hindi": "लगभग 70.5 मिमी बारिश का अनुमान है। कटी फ़सल ढककर रखें और छिड़काव टाल दें।"
+  },
+  "hoursAgo": 0
+ },
+ {
+  "kind": "price",
+  "titles": {
+   "english": "Wheat price is rising",
+   "hindi": "गेहूं का दाम बढ़ रहा है"
+  },
+  "bodies": {
+   "english": "Up 3% this week to ₹2,450 per quintal at Bargarh. Waiting a few days may pay more.",
+   "hindi": "इस हफ़्ते 3% बढ़कर बरगढ़ में ₹2,450 प्रति क्विंटल। कुछ दिन रुकना फ़ायदेमंद हो सकता है।"
+  },
+  "hoursAgo": 0
+ },
+ {
+  "kind": "price",
+  "titles": {
+   "english": "Maize price is falling",
+   "hindi": "मक्का का दाम गिर रहा है"
+  },
+  "bodies": {
+   "english": "Down 4% this week to ₹1,860 per quintal at Bargarh. Selling now is safer than waiting.",
+   "hindi": "इस हफ़्ते 4% गिरकर बरगढ़ में ₹1,860 प्रति क्विंटल। रुकने से अभी बेचना बेहतर है।"
+  },
+  "hoursAgo": 0
+ }
+]

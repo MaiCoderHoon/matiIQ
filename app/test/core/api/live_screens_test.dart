@@ -1,0 +1,268 @@
+import 'package:bhoomiiq/core/api/api_client.dart';
+import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
+import 'package:bhoomiiq/features/crop_doctor/crop_doctor_controller.dart';
+import 'package:bhoomiiq/features/crop_doctor/crop_doctor_screen.dart';
+import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
+import 'package:bhoomiiq/features/language/language_screen.dart';
+import 'package:bhoomiiq/features/settings/settings_screen.dart';
+import 'package:bhoomiiq/features/village_pool/pool_controller.dart';
+import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
+import 'package:bhoomiiq/l10n/app_localizations.dart';
+import 'package:bhoomiiq/shared/widgets/home_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../features/crop_doctor/fakes.dart';
+import '../../helpers/fake_backend.dart';
+import '../../helpers/screen.dart';
+
+void main() {
+  late FakeBackend backend;
+
+  setUp(() {
+    backend = FakeBackend()
+      ..fixture('/status', 'status')
+      ..fixture('/alerts', 'alerts')
+      ..fixture('/weather', 'weather')
+      ..fixture('/pools', 'pools')
+      ..fixture('/mandis/prices', 'mandi_paddy');
+  });
+
+  Future<void> pump(
+    WidgetTester tester,
+    Widget screen, {
+    AppLanguage language = AppLanguage.english,
+    double textScale = 1,
+  }) async {
+    tester.view.physicalSize = Size(360, textScale == 1 ? 1600 : 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          apiClientProvider.overrideWithValue(backend.client),
+          selectedLanguageProvider.overrideWith((ref) => language),
+          photoPickerProvider.overrideWithValue(FakePhotoPicker()),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          locale: language.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: screen,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Stops the timers that read live data again.
+  Future<void> close(WidgetTester tester) =>
+      tester.pumpWidget(const SizedBox());
+
+  AppLocalizations words(AppLanguage language) =>
+      lookupAppLocalizations(language.locale);
+  final l10n = words(AppLanguage.english);
+
+  testWidgets('Home shows the live weather and price', (tester) async {
+    await pump(tester, const HomeScreen());
+    expect(find.text('24°C, cloudy · Bargarh'), findsOneWidget);
+    expect(find.textContaining('2,090'), findsOneWidget);
+    expect(find.text(l10n.homeWeather), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('Home recovers by itself once the phone is online', (
+    tester,
+  ) async {
+    backend.offline = true;
+    await pump(tester, const HomeScreen());
+    expect(find.textContaining('2,090'), findsNothing);
+    expect(find.text(l10n.homeWeather), findsNothing);
+    backend.offline = false;
+    await tester.pump(retryRefresh);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2,090'), findsOneWidget);
+    expect(find.text('24°C, cloudy · Bargarh'), findsOneWidget);
+    await close(tester);
+  });
+
+  group('Alerts', () {
+    testWidgets('shows what the server worked out', (tester) async {
+      await pump(tester, const AlertsScreen(), language: AppLanguage.hindi);
+      expect(find.text('कल भारी बारिश की संभावना'), findsOneWidget);
+      expect(find.text('मक्का का दाम गिर रहा है'), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('says so when there are none', (tester) async {
+      backend.json('/alerts', []);
+      await pump(tester, const AlertsScreen());
+      expect(find.text(l10n.alertsEmpty), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('an error can be retried', (tester) async {
+      backend.offline = true;
+      await pump(tester, const AlertsScreen());
+      expect(find.text(l10n.alertsError), findsOneWidget);
+      backend.offline = false;
+      await tester.tap(find.text(l10n.retry));
+      await tester.pumpAndSettle();
+      expect(find.text('Heavy rain likely tomorrow'), findsOneWidget);
+      await close(tester);
+    });
+  });
+
+  group('Village Pool shows what neighbours did', () {
+    testWidgets('by itself, and keeps the list while offline', (tester) async {
+      backend.json('/pools', []);
+      await pump(tester, const VillagePoolScreen());
+      expect(find.textContaining('Bheden'), findsNothing);
+      backend.fixture('/pools', 'pools');
+      await tester.pump(poolRefresh);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Bheden'), findsWidgets);
+      backend.offline = true;
+      await tester.pump(poolRefresh);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Bheden'), findsWidgets);
+      await close(tester);
+    });
+  });
+
+  group('sample data is labelled, live data is not', () {
+    testWidgets('Village Pool', (tester) async {
+      await pump(tester, const VillagePoolScreen());
+      expect(find.text(l10n.serverSampleNote), findsOneWidget);
+      expect(find.text(l10n.poolDemoNote), findsNothing);
+      await close(tester);
+
+      backend.json('/status', {'data': 'supabase'});
+      await pump(tester, const VillagePoolScreen());
+      expect(find.text(l10n.serverSampleNote), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('Settings and the language screen', (tester) async {
+      await pump(tester, const SettingsScreen());
+      expect(find.text(l10n.settingsServerSample), findsOneWidget);
+      expect(find.text(l10n.settingsDemoBody), findsNothing);
+      await close(tester);
+
+      await pump(tester, const LanguageScreen());
+      final hindi = words(AppLanguage.hindi);
+      expect(find.text(hindi.serverSampleNote), findsOneWidget);
+      expect(find.text(hindi.demoNotice), findsNothing);
+      await close(tester);
+    });
+  });
+
+  group('Crop Doctor', () {
+    Future<void> check(
+      WidgetTester tester,
+      Map<String, Object?> result, {
+      AppLanguage language = AppLanguage.english,
+      double textScale = 1,
+    }) async {
+      backend.json('/diagnose', {
+        'confidence': 0.9,
+        'treatment': null,
+        'kvk': {
+          'names': {'english': 'KVK Bargarh', 'hindi': 'KVK बरगढ़'},
+          'phone': '06682-235238',
+          'distanceKm': 24,
+        },
+        ...result,
+      });
+      await pump(
+        tester,
+        const CropDoctorScreen(),
+        language: language,
+        textScale: textScale,
+      );
+      await tapVisible(tester, find.text(words(language).cropDoctorTakePhoto));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+
+    Finder spray() => find.byIcon(Icons.water_drop_outlined);
+
+    testWidgets('rice blast names the reviewed spray', (tester) async {
+      await check(tester, {
+        'disease': 'riceBlast',
+        'treatment': {'product': 'isoprothiolane40Ec', 'mlPerLitre': 1.5},
+      });
+      expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
+      expect(spray(), findsOneWidget);
+      expect(find.text(l10n.cropDoctorAiNote), findsOneWidget);
+      expect(find.text(l10n.cropDoctorDemoNote), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('a disease with no reviewed spray sends to the KVK', (
+      tester,
+    ) async {
+      await check(tester, {'disease': 'brownSpot'});
+      expect(find.text(l10n.cropDoctorDiseaseBrownSpot), findsOneWidget);
+      expect(find.text(l10n.cropDoctorAskKvkStep), findsOneWidget);
+      expect(spray(), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('a spray the app cannot name is not half shown', (
+      tester,
+    ) async {
+      await check(tester, {
+        'disease': 'riceBlast',
+        'treatment': {'product': 'somethingNew', 'mlPerLitre': 3},
+      });
+      expect(find.text(l10n.cropDoctorAskKvkStep), findsOneWidget);
+      expect(spray(), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('an unclear photo asks for another and claims nothing', (
+      tester,
+    ) async {
+      await check(tester, {'disease': 'unknown', 'confidence': 0.4});
+      expect(find.text(l10n.cropDoctorUnknown), findsOneWidget);
+      expect(find.text(l10n.cropDoctorRetakeStep), findsOneWidget);
+      expect(find.text(l10n.cropDoctorConfidence(40)), findsNothing);
+      expect(spray(), findsNothing);
+      await close(tester);
+    });
+
+    testWidgets('a healthy leaf needs no spray', (tester) async {
+      await check(tester, {'disease': 'healthy'});
+      expect(find.text(l10n.cropDoctorHealthyStep), findsOneWidget);
+      expect(find.text(l10n.cropDoctorResultLabel), findsNothing);
+      await close(tester);
+    });
+
+    for (final language in AppLanguage.values) {
+      for (final disease in Disease.values) {
+        testWidgets('${disease.name} fits at 2x text in ${language.name}', (
+          tester,
+        ) async {
+          await check(
+            tester,
+            {'disease': disease.name},
+            language: language,
+            textScale: 2,
+          );
+          await close(tester);
+        });
+      }
+    }
+  });
+}

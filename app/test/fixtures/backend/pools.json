@@ -1,0 +1,263 @@
+[
+ {
+  "id": "36977970-525c-5dce-9526-651ea2506c78",
+  "crop": "paddy",
+  "villageNames": {
+   "english": "Bheden",
+   "hindi": "भेडेन"
+  },
+  "targetKg": 10000,
+  "offerPaisePerKg": 2150,
+  "mandiPaisePerKg": 2010,
+  "buyerCount": 3,
+  "distanceKm": 0,
+  "members": [
+   {
+    "id": "0a020ccb-cf81-5c18-a027-8b1cc8935035",
+    "quantityKg": 1800,
+    "names": {
+     "english": "Ramesh Sahu",
+     "hindi": "रमेश साहू"
+    },
+    "isYou": false
+   },
+   {
+    "id": "ed19a569-aaa2-5f07-a2f2-a4351324eafd",
+    "quantityKg": 1200,
+    "names": {
+     "english": "Sunita Bhoi",
+     "hindi": "सुनीता भोई"
+    },
+    "isYou": false
+   },
+   {
+    "id": "15c3cecd-ddd4-53f0-a8e2-7c9595e64989",
+    "quantityKg": 900,
+    "names": {
+     "english": "Kishore Nayak",
+     "hindi": "किशोर नायक"
+    },
+    "isYou": false
+   },
+   {
+    "id": "51f439ef-c34a-5d90-a362-f70c6647bebb",
+    "quantityKg": 1500,
+    "names": {
+     "english": "Laxmi Pradhan",
+     "hindi": "लक्ष्मी प्रधान"
+    },
+    "isYou": false
+   },
+   {
+    "id": "fcedca54-380b-52a6-ac29-1355bf36ca56",
+    "quantityKg": 1000,
+    "names": {
+     "english": "Dibakar Meher",
+     "hindi": "दिवाकर मेहर"
+    },
+    "isYou": false
+   },
+   {
+    "id": "16f098fd-82cd-4aad-ae07-d48cb2119330",
+    "quantityKg": 200,
+    "names": {},
+    "isYou": false
+   }
+  ]
+ },
+ {
+  "id": "b44cc8b8-c43a-5f2b-ab60-d16e9f039379",
+  "crop": "maize",
+  "villageNames": {
+   "english": "Sohela",
+   "hindi": "सोहेला"
+  },
+  "targetKg": 8000,
+  "offerPaisePerKg": 1900,
+  "mandiPaisePerKg": 1820,
+  "buyerCount": 2,
+  "distanceKm": 12,
+  "members": [
+   {
+    "id": "2e1ae0f6-3ef9-5fe9-97dd-b8a3716b1ad2",
+    "quantityKg": 1400,
+    "names": {
+     "english": "Pramod Behera",
+     "hindi": "प्रमोद बेहरा"
+    },
+    "isYou": false
+   },
+   {
+    "id": "e70d0216-a652-52b9-827a-786ce961f217",
+    "quantityKg": 900,
+    "names": {
+     "english": "Gita Naik",
+     "hindi": "गीता नाइक"
+    },
+    "isYou": false
+   },
+   {
+    "id": "5bc7bbdb-375f-5c80-a286-a8240e5e25de",
+    "quantityKg": 1100,
+    "names": {
+     "english": "Santosh Bag",
+     "hindi": "संतोष बाग"
+    },
+    "isYou": false
+   },
+   {
+    "id": "3998d979-57b5-5a96-b374-5d9957d3e18e",
+    "quantityKg": 700,
+    "names": {
+     "english": "Mamata Sahu",
+     "hindi": "ममता साहू"
+    },
+    "isYou": false
+   }
+  ]
+ },
+ {
+  "id": "b42fa539-3e77-587d-a95f-9e99490c8c34",
+  "crop": "wheat",
+  "villageNames": {
+   "english": "Bijepur",
+   "hindi": "बिजेपुर"
+  },
+  "targetKg": 6000,
+  "offerPaisePerKg": null,
+  "mandiPaisePerKg": null,
+  "buyerCount": 0,
+  "distanceKm": 9,
+  "members": [
+   {
+    "id": "43748d33-eec6-5a45-8ac1-f70df6af3af0",
+    "quantityKg": 800,
+    "names": {
+     "english": "Harihar Panda",
+     "hindi": "हरिहर पंडा"
+    },
+    "isYou": false
+   },
+   {
+    "id": "32010ad7-2fea-5a07-9d2b-a0f1e1544455",
+    "quantityKg": 600,
+    "names": {
+     "english": "Rina Meher",
+     "hindi": "रीना मेहर"
+    },
+    "isYou": false
+   },
+   {
+    "id": "973d7f3d-ac26-583e-aa04-c11e894caebe",
+    "quantityKg": 500,
+    "names": {
+     "english": "Bhagaban Sahu",
+     "hindi": "भगवान साहू"
+    },
+    "isYou": false
+   }
+  ]
+ },
+ {
+  "id": "8930c797-2665-51a7-8e94-5862bb2247d0",
+  "crop": "paddy",
+  "villageNames": {
+   "english": "Attabira",
+   "hindi": "अटाबिरा"
+  },
+  "targetKg": 10000,
+  "offerPaisePerKg": 2140,
+  "mandiPaisePerKg": 2010,
+  "buyerCount": 2,
+  "distanceKm": 6,
+  "members": [
+   {
+    "id": "2ce83c9d-3629-544a-9f4d-7d8d8986b090",
+    "quantityKg": 3200,
+    "names": {
+     "english": "Surendra Barik",
+     "hindi": "सुरेंद्र बारिक"
+    },
+    "isYou": false
+   },
+   {
+    "id": "64f2beb3-251f-5894-adee-daaa44603be2",
+    "quantityKg": 2600,
+    "names": {
+     "english": "Kamala Dash",
+     "hindi": "कमला दास"
+    },
+    "isYou": false
+   },
+   {
+    "id": "d419c385-451e-5273-98bd-01564d73da73",
+    "quantityKg": 2400,
+    "names": {
+     "english": "Trilochan Sahu",
+     "hindi": "त्रिलोचन साहू"
+    },
+    "isYou": false
+   },
+   {
+    "id": "4b578f73-6ae8-5da6-a21b-c478a8aa0b40",
+    "quantityKg": 1600,
+    "names": {
+     "english": "Anita Majhi",
+     "hindi": "अनीता माझी"
+    },
+    "isYou": false
+   }
+  ]
+ },
+ {
+  "id": "f37bf1ea-4222-5d43-a362-aaf546108de7",
+  "crop": "maize",
+  "villageNames": {
+   "english": "Bhatli",
+   "hindi": "भटली"
+  },
+  "targetKg": 5000,
+  "offerPaisePerKg": 1920,
+  "mandiPaisePerKg": 1850,
+  "buyerCount": 1,
+  "distanceKm": 15,
+  "members": [
+   {
+    "id": "f4e3a2e1-324c-5573-b970-adff20b96f83",
+    "quantityKg": 1500,
+    "names": {
+     "english": "Pitambar Das",
+     "hindi": "पीतांबर दास"
+    },
+    "isYou": false
+   },
+   {
+    "id": "e4d50893-850d-5670-b6b3-85b75b85cd1b",
+    "quantityKg": 1200,
+    "names": {
+     "english": "Basanti Nag",
+     "hindi": "बसंती नाग"
+    },
+    "isYou": false
+   },
+   {
+    "id": "53adf87a-abda-5ba1-b25c-f34f099adca8",
+    "quantityKg": 1300,
+    "names": {
+     "english": "Jagannath Sahu",
+     "hindi": "जगन्नाथ साहू"
+    },
+    "isYou": false
+   },
+   {
+    "id": "064a9441-d15e-5986-a4ab-a5b410289e8e",
+    "quantityKg": 1000,
+    "names": {
+     "english": "Parbati Behera",
+     "hindi": "पार्वती बेहरा"
+    },
+    "isYou": false
+   }
+  ]
+ }
+]
