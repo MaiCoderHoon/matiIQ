@@ -4,8 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 import 'pool_repository.dart';
 
-/// The farmer's own lot, in kilograms: what "Join pool" adds. A fixed demo
-/// value; a real app would read it from the farmer's profile.
+/// The farmer's own lot, in kilograms: what "Join pool" adds, and what the
+/// create sheet starts with. A fixed demo value; a real app would read it
+/// from the farmer's profile.
 final farmerLotKgProvider = Provider<int>((ref) => 200);
 
 /// What a join did: either [addedKg] went into the pool, or it was refused
@@ -59,14 +60,14 @@ class PoolsController extends AsyncNotifier<List<Pool>> {
     }
   }
 
-  /// Starts a pool of [crop] in the farmer's village with their lot, and
-  /// returns it, or null when the repository could not create it. The new
-  /// pool goes to the top of the list.
-  Future<Pool?> create(Crop crop) async {
+  /// Starts a pool of [crop] in the farmer's village with [quantityKg] as
+  /// their lot, and returns it, or null when the repository could not create
+  /// it. The new pool goes to the top of the list.
+  Future<Pool?> create(Crop crop, {required int quantityKg}) async {
     try {
       final pool = await ref
           .read(poolRepositoryProvider)
-          .create(crop, quantityKg: ref.read(farmerLotKgProvider));
+          .create(crop, quantityKg: quantityKg);
       state = AsyncData([pool, ...?state.valueOrNull]);
       return pool;
     } on Exception catch (error) {

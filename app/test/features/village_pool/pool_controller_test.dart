@@ -97,6 +97,32 @@ void main() {
     expect(container.read(poolsProvider).hasError, isFalse);
   });
 
+  group('create', () {
+    test('starts a pool with the lot it is given, at the top', () async {
+      final container = _container();
+      await container.read(poolsProvider.future);
+
+      final pool = await container
+          .read(poolsProvider.notifier)
+          .create(Crop.maize, quantityKg: 640);
+
+      expect(pool?.members.single.quantityKg, 640);
+      expect(container.read(poolsProvider).value?.first.id, pool?.id);
+    });
+
+    test('a lot of zero is refused and the list is left alone', () async {
+      final container = _container();
+      final before = await container.read(poolsProvider.future);
+
+      final pool = await container
+          .read(poolsProvider.notifier)
+          .create(Crop.maize, quantityKg: 0);
+
+      expect(pool, isNull);
+      expect(container.read(poolsProvider).value, before);
+    });
+  });
+
   group('join', () {
     test('adds the farmer lot and updates only that pool', () async {
       final container = _container();

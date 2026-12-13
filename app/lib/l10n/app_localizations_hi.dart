@@ -923,9 +923,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get poolCreateTitle => 'अपने गाँव में पूल शुरू करें';
 
   @override
-  String poolCreateHint(int kg) {
-    return 'फ़सल चुनें। आपका $kg किलो पहला लॉट होगा, और पड़ोसी इसमें जुड़ सकते हैं।';
+  String get poolCreateHint =>
+      'फ़सल चुनें और बताएँ आपके पास कितनी है। वही पहला लॉट होगा, और पड़ोसी इसमें जुड़ सकते हैं।';
+
+  @override
+  String get poolCreateQuantityLabel => 'आपका लॉट';
+
+  @override
+  String poolCreateQuantityError(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '1 से $maxString किलो के बीच पूरी संख्या लिखें।';
   }
+
+  @override
+  String get poolKgUnit => 'किलो';
 
   @override
   String get poolCreateStart => 'पूल शुरू करें';

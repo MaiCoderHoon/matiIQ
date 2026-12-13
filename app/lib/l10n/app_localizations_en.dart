@@ -926,9 +926,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get poolCreateTitle => 'Start a pool in your village';
 
   @override
-  String poolCreateHint(int kg) {
-    return 'Pick a crop. Your $kg kg is the first lot, and neighbours can join it.';
+  String get poolCreateHint =>
+      'Pick a crop and say how much you have. That is the first lot, and neighbours can join it.';
+
+  @override
+  String get poolCreateQuantityLabel => 'Your lot';
+
+  @override
+  String poolCreateQuantityError(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Enter a whole number from 1 to $maxString kg.';
   }
+
+  @override
+  String get poolKgUnit => 'kg';
 
   @override
   String get poolCreateStart => 'Start pool';

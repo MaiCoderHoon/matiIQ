@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -57,6 +58,7 @@ abstract final class PoolKeys {
   static const nearbyTab = Key('pool-tab-nearby');
   static const create = Key('pool-create');
   static const createStart = Key('pool-create-start');
+  static const createQuantity = Key('pool-create-quantity');
 }
 
 enum _PoolTab { mine, nearby }
@@ -172,14 +174,32 @@ class _CreateSheet extends ConsumerStatefulWidget {
 
 class _CreateSheetState extends ConsumerState<_CreateSheet> {
   late Crop _crop = widget.crops.first;
+  late final TextEditingController _quantity = TextEditingController(
+    text: '${ref.read(farmerLotKgProvider)}',
+  );
   bool _creating = false;
+  bool _quantityInvalid = false;
+
+  @override
+  void dispose() {
+    _quantity.dispose();
+    super.dispose();
+  }
 
   Future<void> _create() async {
+    // A whole number of kilograms from 1 to what one truck holds.
+    final kg = int.tryParse(_quantity.text.trim());
+    if (kg == null || kg < 1 || kg > maxNewLotKg) {
+      setState(() => _quantityInvalid = true);
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final l10n = AppLocalizations.of(context);
     setState(() => _creating = true);
-    final pool = await ref.read(poolsProvider.notifier).create(_crop);
+    final pool = await ref
+        .read(poolsProvider.notifier)
+        .create(_crop, quantityKg: kg);
     if (mounted) navigator.pop();
     messenger.showSnackBar(
       SnackBar(
@@ -198,11 +218,12 @@ class _CreateSheetState extends ConsumerState<_CreateSheet> {
     final text = Theme.of(context).textTheme;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
+        // The keyboard covers the bottom of a sheet unless it is added here.
+        padding: EdgeInsets.fromLTRB(
           AppSpacing.md,
           0,
           AppSpacing.md,
-          AppSpacing.lg,
+          AppSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,10 +231,7 @@ class _CreateSheetState extends ConsumerState<_CreateSheet> {
           children: [
             Text(l10n.poolCreateTitle, style: text.titleLarge),
             const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.poolCreateHint(ref.watch(farmerLotKgProvider)),
-              style: text.bodyLarge,
-            ),
+            Text(l10n.poolCreateHint, style: text.bodyLarge),
             const SizedBox(height: AppSpacing.md),
             Wrap(
               spacing: AppSpacing.sm,
@@ -226,6 +244,26 @@ class _CreateSheetState extends ConsumerState<_CreateSheet> {
                     onTap: () => setState(() => _crop = crop),
                   ),
               ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            TextField(
+              key: PoolKeys.createQuantity,
+              controller: _quantity,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              textInputAction: TextInputAction.done,
+              style: text.bodyLarge,
+              onChanged: (_) {
+                if (_quantityInvalid) setState(() => _quantityInvalid = false);
+              },
+              onSubmitted: (_) => _creating ? null : _create(),
+              decoration: InputDecoration(
+                labelText: l10n.poolCreateQuantityLabel,
+                suffixText: l10n.poolKgUnit,
+                errorText: _quantityInvalid
+                    ? l10n.poolCreateQuantityError(maxNewLotKg)
+                    : null,
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             FilledButton(

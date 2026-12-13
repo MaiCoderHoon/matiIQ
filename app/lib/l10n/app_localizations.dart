@@ -1584,8 +1584,26 @@ abstract class AppLocalizations {
   /// Explains what starting a pool does.
   ///
   /// In en, this message translates to:
-  /// **'Pick a crop. Your {kg} kg is the first lot, and neighbours can join it.'**
-  String poolCreateHint(int kg);
+  /// **'Pick a crop and say how much you have. That is the first lot, and neighbours can join it.'**
+  String get poolCreateHint;
+
+  /// Label of the field where the farmer enters how many kilograms they are putting into a new pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lot'**
+  String get poolCreateQuantityLabel;
+
+  /// Shown when the lot is empty, zero or more than one truck holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to {max} kg.'**
+  String poolCreateQuantityError(int max);
+
+  /// Unit shown after a weight the farmer types.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get poolKgUnit;
 
   /// Button: creates the pool.
   ///
