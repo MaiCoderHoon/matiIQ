@@ -9,9 +9,8 @@ Map<String, dynamic> _arb(String path) =>
 Set<String> _messageKeys(String path) =>
     _arb(path).keys.where((k) => !k.startsWith('@')).toSet();
 
-/// The languages a native speaker has not reviewed. Their files may leave a
-/// message out (it then shows in English), but never add one the template
-/// does not have.
+/// The languages a native speaker has not reviewed. Their files carry every
+/// message of the template, and never one the template does not have.
 const _draftLocales = ['or', 'bn', 'te', 'mr'];
 
 void main() {
@@ -44,14 +43,26 @@ void main() {
       expect(extra, isEmpty, reason: 'only in $locale');
     });
 
+    test('the $locale draft has every message of the template', () {
+      if (!exists) return;
+      final missing = _messageKeys(
+        'lib/l10n/app_en.arb',
+      ).difference(_messageKeys(path));
+      expect(missing, isEmpty, reason: 'missing from $locale');
+    });
+
     test('the $locale draft keeps every placeholder of the template', () {
       if (!exists) return;
       final en = _arb('lib/l10n/app_en.arb');
       final draft = _arb(path);
       final holder = RegExp(r'\{(\w+)\}');
+      // A plural branch such as =1{Yesterday} holds words, not a placeholder.
+      final branch = RegExp(r'=\d+\{[^{}]*\}');
       for (final key in _messageKeys(path)) {
-        Set<String> names(Object? text) =>
-            holder.allMatches('$text').map((m) => m.group(1)!).toSet();
+        Set<String> names(Object? text) => holder
+            .allMatches('$text'.replaceAll(branch, ''))
+            .map((m) => m.group(1)!)
+            .toSet();
         expect(
           names(draft[key]),
           names(en[key]),

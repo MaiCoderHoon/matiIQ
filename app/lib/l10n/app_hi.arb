@@ -356,5 +356,19 @@
   "settingsOfflineOff": "बंद। भाव और योजनाएँ हमेशा की तरह आती हैं।",
   "settingsOfflineOn": "चालू। भाव और योजनाएँ वही दिखती हैं जो आख़िरी बार सहेजी गई थीं।",
   "settingsTurnOn": "चालू करें",
-  "settingsTurnOff": "बंद करें"
+  "settingsTurnOff": "बंद करें",
+  "calendarTitle": "फसल कैलेंडर",
+  "calendarSubtitle": "आपके खेत में महीने-दर-महीने क्या करना है",
+  "calendarSow": "{crop} बोएं",
+  "calendarCare": "{crop} में पानी और खाद दें",
+  "calendarHarvest": "{crop} की कटाई करें",
+  "calendarNow": "इस महीने",
+  "calendarSoon": "अगले महीने",
+  "calendarLater": "आगे",
+  "calendarMonths": "{start} से {end}",
+  "calendarEntrySemantics": "{title}। {status}। {months}",
+  "calendarDemoNote": "डेमो के लिए नमूना मौसम। असली तारीखें आपके ज़िले और मानसून के हिसाब से बदलती हैं।",
+  "alertsFilterCalendar": "कैलेंडर",
+  "alertsOpenCalendar": "फसल कैलेंडर खोलें",
+  "homeTodayCalendar": "फसल कैलेंडर: {task}"
 }

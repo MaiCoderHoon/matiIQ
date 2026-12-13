@@ -2083,6 +2083,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn off'**
   String get settingsTurnOff;
+
+  /// Title of the crop calendar screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop calendar'**
+  String get calendarTitle;
+
+  /// Line under the crop calendar title.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do on your farm, month by month'**
+  String get calendarSubtitle;
+
+  /// A calendar job: sowing. crop is the crop name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sow {crop}'**
+  String calendarSow(String crop);
+
+  /// A calendar job: watering and feeding. crop is the crop name.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and feed {crop}'**
+  String calendarCare(String crop);
+
+  /// A calendar job: harvesting. crop is the crop name.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest {crop}'**
+  String calendarHarvest(String crop);
+
+  /// Status of a calendar job that is under way.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get calendarNow;
+
+  /// Status of a calendar job that starts next month.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarSoon;
+
+  /// Status of a calendar job that is more than a month away.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get calendarLater;
+
+  /// The months a job runs, such as November to December.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String calendarMonths(String start, String end);
+
+  /// Screen reader line for a calendar job.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. {status}. {months}'**
+  String calendarEntrySemantics(String title, String status, String months);
+
+  /// Note on the crop calendar that its dates are demo data.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample seasons for the demo. Real dates change with your district and the monsoon.'**
+  String get calendarDemoNote;
+
+  /// Alerts filter and label: crop calendar reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get alertsFilterCalendar;
+
+  /// Button on a calendar reminder that opens the crop calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open crop calendar'**
+  String get alertsOpenCalendar;
+
+  /// Row on the Home card for a calendar job. task is the job, such as Sow wheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop calendar: {task}'**
+  String homeTodayCalendar(String task);
 }
 
 class _AppLocalizationsDelegate

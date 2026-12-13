@@ -173,48 +173,48 @@ class AppLocalizationsTe extends AppLocalizations {
   String get trendUnavailable => 'ధోరణి అందుబాటులో లేదు';
 
   @override
-  String get cropDoctorTitle => 'Crop Doctor';
+  String get cropDoctorTitle => 'పంట వైద్యుడు';
 
   @override
-  String get cropDoctorGuideTitle => 'Take a clear photo of the leaf';
+  String get cropDoctorGuideTitle => 'ఆకు స్పష్టమైన ఫోటో తీయండి';
 
   @override
   String get cropDoctorGuideHint =>
-      'Hold the camera close. Put one sick leaf inside the frame, in daylight.';
+      'కెమెరాను దగ్గరగా పట్టుకోండి. పగటి వెలుగులో ఒక జబ్బు ఆకును ఫ్రేమ్ లోపల ఉంచండి.';
 
   @override
   String get cropDoctorGuideSemantics =>
-      'Framing guide: place one leaf inside the frame';
+      'ఫ్రేమ్ మార్గదర్శి: ఒక ఆకును ఫ్రేమ్ లోపల ఉంచండి';
 
   @override
-  String get cropDoctorTakePhoto => 'Take photo';
+  String get cropDoctorTakePhoto => 'ఫోటో తీయండి';
 
   @override
-  String get cropDoctorChooseGallery => 'Choose from gallery';
+  String get cropDoctorChooseGallery => 'గ్యాలరీ నుండి ఎంచుకోండి';
 
   @override
-  String get cropDoctorPhotoSemantics => 'Your leaf photo';
+  String get cropDoctorPhotoSemantics => 'మీ ఆకు ఫోటో';
 
   @override
-  String get cropDoctorAnalysing => 'Analysing';
+  String get cropDoctorAnalysing => 'పరిశీలిస్తోంది';
 
   @override
   String get cropDoctorError =>
-      'We could not check this photo. Please try again.';
+      'ఈ ఫోటోను తనిఖీ చేయలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get cropDoctorDiseaseRiceBlast => 'Rice blast';
+  String get cropDoctorDiseaseRiceBlast => 'వరి అగ్గి తెగులు';
 
   @override
   String cropDoctorConfidence(int percent) {
-    return '$percent% sure';
+    return '$percent% ఖచ్చితం';
   }
 
   @override
-  String get cropDoctorWhatToDo => 'What to do';
+  String get cropDoctorWhatToDo => 'ఏం చేయాలి';
 
   @override
-  String get cropDoctorProductIsoprothiolane => 'Isoprothiolane 40% EC';
+  String get cropDoctorProductIsoprothiolane => 'ఐసోప్రోథియోలేన్ 40% EC';
 
   @override
   String cropDoctorSprayStep(String product, double ml) {
@@ -223,61 +223,61 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     final String mlString = mlNumberFormat.format(ml);
 
-    return 'Spray $product: $mlString ml in every litre of water.';
+    return '$product పిచికారీ చేయండి: ప్రతి లీటరు నీటికి $mlString మి.లీ.';
   }
 
   @override
   String get cropDoctorSprayTiming =>
-      'Spray in the evening or early morning, when there is no wind or rain.';
+      'గాలి, వాన లేని సాయంత్రం లేదా ఉదయాన్నే పిచికారీ చేయండి.';
 
   @override
-  String get cropDoctorConfirmKvk => 'Check with your KVK before you spray.';
+  String get cropDoctorConfirmKvk => 'పిచికారీ చేసే ముందు మీ KVKని అడగండి.';
 
   @override
-  String get cropDoctorKvkTitle => 'Nearest KVK';
+  String get cropDoctorKvkTitle => 'దగ్గరి KVK';
 
   @override
   String cropDoctorKvkDistance(int km) {
-    return '$km km away';
+    return '$km కి.మీ దూరంలో';
   }
 
   @override
-  String get cropDoctorCallKvk => 'Call KVK';
+  String get cropDoctorCallKvk => 'KVKకి కాల్ చేయండి';
 
   @override
   String cropDoctorCallFailed(String phone) {
-    return 'The phone could not be opened. Please dial $phone.';
+    return 'ఫోన్ తెరవలేకపోయాము. దయచేసి $phone కు డయల్ చేయండి.';
   }
 
   @override
-  String get cropDoctorAskByVoice => 'Ask by voice';
+  String get cropDoctorAskByVoice => 'వాయిస్ ద్వారా అడగండి';
 
   @override
   String get cropDoctorAskRiceBlast =>
-      'My crop has rice blast. Which medicine should I spray?';
+      'నా పంటకు అగ్గి తెగులు వచ్చింది. ఏ మందు పిచికారీ చేయాలి?';
 
   @override
-  String get cropDoctorCheckAnother => 'Check another photo';
+  String get cropDoctorCheckAnother => 'మరో ఫోటో తనిఖీ చేయండి';
 
   @override
-  String get poolTitle => 'Village Pool';
+  String get poolTitle => 'గ్రామ పూల్';
 
   @override
   String get poolIntro =>
-      'Join farmers in your village to fill one truck and get a better price.';
+      'ఒక ట్రక్కు నింపి మంచి ధర పొందడానికి మీ గ్రామంలోని రైతులతో చేరండి.';
 
   @override
-  String get poolsEmptyTitle => 'No pools yet';
+  String get poolsEmptyTitle => 'ఇంకా పూల్‌లు లేవు';
 
   @override
-  String get poolsEmptyHint => 'Pools in your village will show up here.';
+  String get poolsEmptyHint => 'మీ గ్రామంలోని పూల్‌లు ఇక్కడ కనిపిస్తాయి.';
 
   @override
-  String get poolsError => 'Something went wrong loading pools.';
+  String get poolsError => 'పూల్‌లను లోడ్ చేయడంలో ఏదో తప్పు జరిగింది.';
 
   @override
   String poolCardTitle(String crop, String village) {
-    return '$crop in $village';
+    return '$villageలో $crop';
   }
 
   @override
@@ -289,12 +289,12 @@ class AppLocalizationsTe extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String targetString = targetNumberFormat.format(target);
 
-    return '$totalString of $targetString kg';
+    return '$targetString కిలోలలో $totalString';
   }
 
   @override
   String poolPercentFull(int percent) {
-    return '$percent% full';
+    return '$percent% నిండింది';
   }
 
   @override
@@ -312,25 +312,25 @@ class AppLocalizationsTe extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String targetString = targetNumberFormat.format(target);
 
-    return '$crop pool in $village: $percent percent full, $totalString of $targetString kilograms';
+    return '$villageలో $crop పూల్: $percent శాతం నిండింది, $targetString కిలోలలో $totalString';
   }
 
   @override
   String poolOfferPerKg(String price) {
-    return 'Buyer offer: $price per kg';
+    return 'కొనుగోలుదారు ఆఫర్: కిలోకు $price';
   }
 
   @override
-  String get poolNoOffer => 'No buyer offer yet';
+  String get poolNoOffer => 'ఇంకా కొనుగోలుదారు ఆఫర్ లేదు';
 
   @override
-  String get poolJoin => 'Join pool';
+  String get poolJoin => 'పూల్‌లో చేరండి';
 
   @override
-  String get poolJoinedLabel => 'Joined';
+  String get poolJoinedLabel => 'చేరారు';
 
   @override
-  String get poolFullLabel => 'Pool full';
+  String get poolFullLabel => 'పూల్ నిండింది';
 
   @override
   String poolJoinedSnack(int kg) {
@@ -339,20 +339,21 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     final String kgString = kgNumberFormat.format(kg);
 
-    return 'You added $kgString kg to the pool.';
+    return 'మీరు పూల్‌కు $kgString కిలోలు జోడించారు.';
   }
 
   @override
-  String get poolJoinFull => 'This pool is full. No one else can join.';
+  String get poolJoinFull => 'ఈ పూల్ నిండిపోయింది. ఇంకెవరూ చేరలేరు.';
 
   @override
-  String get poolJoinAlready => 'You are already in this pool.';
+  String get poolJoinAlready => 'మీరు ఇప్పటికే ఈ పూల్‌లో ఉన్నారు.';
 
   @override
-  String get poolJoinFailed => 'Could not join the pool. Please try again.';
+  String get poolJoinFailed =>
+      'పూల్‌లో చేరలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get poolDetailTitle => 'Pool details';
+  String get poolDetailTitle => 'పూల్ వివరాలు';
 
   @override
   String poolRemaining(int kg) {
@@ -361,21 +362,21 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     final String kgString = kgNumberFormat.format(kg);
 
-    return '$kgString kg more to fill the truck';
+    return 'ట్రక్కు నిండడానికి ఇంకా $kgString కిలోలు కావాలి';
   }
 
   @override
-  String get poolTruckFull => 'The truck is full';
+  String get poolTruckFull => 'ట్రక్కు నిండింది';
 
   @override
   String get poolNoOfferHint =>
-      'Each farmer\'s share will show here once a buyer makes an offer.';
+      'కొనుగోలుదారు ఆఫర్ ఇచ్చాక ప్రతి రైతు వాటా ఇక్కడ కనిపిస్తుంది.';
 
   @override
-  String get poolMembersHeading => 'Farmers in this pool';
+  String get poolMembersHeading => 'ఈ పూల్‌లోని రైతులు';
 
   @override
-  String get poolMemberYou => 'You';
+  String get poolMemberYou => 'మీరు';
 
   @override
   String poolMemberKg(int kg) {
@@ -384,43 +385,43 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     final String kgString = kgNumberFormat.format(kg);
 
-    return '$kgString kg';
+    return '$kgString కిలోలు';
   }
 
   @override
   String poolMemberShare(String amount) {
-    return 'Share: $amount';
+    return 'వాటా: $amount';
   }
 
   @override
-  String get poolNotFound => 'This pool is not available any more.';
+  String get poolNotFound => 'ఈ పూల్ ఇప్పుడు అందుబాటులో లేదు.';
 
   @override
-  String get soilAdvisorTitle => 'Soil & Crop Advisor';
+  String get soilAdvisorTitle => 'నేల & పంట సలహా';
 
   @override
-  String get soilAdvisorDistrictLabel => 'Your district';
+  String get soilAdvisorDistrictLabel => 'మీ జిల్లా';
 
   @override
-  String get soilAdvisorSeasonLabel => 'Season';
+  String get soilAdvisorSeasonLabel => 'సీజన్';
 
   @override
-  String get districtBargarh => 'Bargarh';
+  String get districtBargarh => 'బర్గఢ్';
 
   @override
-  String get districtSambalpur => 'Sambalpur';
+  String get districtSambalpur => 'సంబల్‌పూర్';
 
   @override
-  String get districtKoraput => 'Koraput';
+  String get districtKoraput => 'కోరాపుట్';
 
   @override
-  String get seasonKharif => 'Kharif (monsoon)';
+  String get seasonKharif => 'ఖరీఫ్ (వర్షాకాలం)';
 
   @override
-  String get seasonRabi => 'Rabi (winter)';
+  String get seasonRabi => 'రబీ (శీతాకాలం)';
 
   @override
-  String get seasonZaid => 'Zaid (summer)';
+  String get seasonZaid => 'జైద్ (వేసవి)';
 
   @override
   String get cropGroundnut => 'వేరుశనగ';
@@ -436,67 +437,67 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get soilAdvisorDemoNote =>
-      'Sample soil values for the demo, not a soil test.';
+      'డెమో కోసం నమూనా నేల విలువలు, ఇది నేల పరీక్ష కాదు.';
 
   @override
-  String get soilAdvisorLoading => 'Reading the soil';
+  String get soilAdvisorLoading => 'నేలను చదువుతోంది';
 
   @override
-  String get soilAdvisorBestCrops => 'Best crops for your soil';
+  String get soilAdvisorBestCrops => 'మీ నేలకు ఉత్తమ పంటలు';
 
   @override
   String soilAdvisorSuitability(int percent) {
-    return '$percent% suitable';
+    return '$percent% అనుకూలం';
   }
 
   @override
-  String get soilFactorPh => 'Soil pH';
+  String get soilFactorPh => 'నేల pH';
 
   @override
-  String get soilFactorOrganicCarbon => 'Organic carbon';
+  String get soilFactorOrganicCarbon => 'సేంద్రియ కర్బనం';
 
   @override
-  String get soilFactorNitrogen => 'Nitrogen';
+  String get soilFactorNitrogen => 'నత్రజని';
 
   @override
-  String get soilFactorPhosphorus => 'Phosphorus';
+  String get soilFactorPhosphorus => 'భాస్వరం';
 
   @override
-  String get soilFactorPotassium => 'Potassium';
+  String get soilFactorPotassium => 'పొటాషియం';
 
   @override
-  String get soilReasonFitsWell => 'All your soil values suit it.';
+  String get soilReasonFitsWell => 'మీ నేల విలువలన్నీ దీనికి అనుకూలం.';
 
   @override
   String soilReasonLow(String factor) {
-    return '$factor is low for it.';
+    return 'దీనికి $factor తక్కువగా ఉంది.';
   }
 
   @override
   String soilReasonHigh(String factor) {
-    return '$factor is high for it.';
+    return 'దీనికి $factor ఎక్కువగా ఉంది.';
   }
 
   @override
-  String get soilReasonTexture => 'Your soil texture is not the best for it.';
+  String get soilReasonTexture => 'మీ నేల స్వభావం దీనికి అంత మంచిది కాదు.';
 
   @override
-  String get soilAdvisorNoSeason => 'No crops are listed for this season yet.';
+  String get soilAdvisorNoSeason => 'ఈ సీజన్‌కు ఇంకా పంటలు జాబితా చేయలేదు.';
 
   @override
   String get soilAdvisorNoMatch =>
-      'No crop in this season suits this soil well. Ask your KVK for advice.';
+      'ఈ సీజన్‌లో ఏ పంటా ఈ నేలకు బాగా సరిపోదు. మీ KVKని సలహా అడగండి.';
 
   @override
   String get soilAdvisorError =>
-      'We could not read the soil. Please try again.';
+      'నేలను చదవలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get soilAdvisorAskByVoice => 'Ask by voice';
+  String get soilAdvisorAskByVoice => 'వాయిస్ ద్వారా అడగండి';
 
   @override
   String soilAdvisorAskTopCrop(String crop) {
-    return 'Which crop should I grow in my soil? My soil suits $crop.';
+    return 'నా నేలలో ఏ పంట వేయాలి? నా నేలకు $crop సరిపోతుంది.';
   }
 
   @override
@@ -515,7 +516,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get languageChange => 'భాష మార్చండి';
 
   @override
-  String get alertsTitle => 'Alerts';
+  String get alertsTitle => 'హెచ్చరికలు';
 
   @override
   String get schemesTitle => 'పథకాల అన్వేషణ';
@@ -590,13 +591,14 @@ class AppLocalizationsTe extends AppLocalizations {
   String get sellSmartSubtitle => 'మీ పంటకు ఉత్తమ ధర పొందండి';
 
   @override
-  String get poolSubtitle => 'Join or create a pool with nearby farmers';
+  String get poolSubtitle =>
+      'దగ్గరి రైతులతో పూల్‌లో చేరండి లేదా కొత్తది ప్రారంభించండి';
 
   @override
-  String get cropDoctorSubtitle => 'Identify crop problems and get solutions';
+  String get cropDoctorSubtitle => 'పంట సమస్యలను గుర్తించి పరిష్కారాలు పొందండి';
 
   @override
-  String get soilAdvisorSubtitle => 'Crops that suit your soil this season';
+  String get soilAdvisorSubtitle => 'ఈ సీజన్‌లో మీ నేలకు సరిపోయే పంటలు';
 
   @override
   String get sellBestNetTitle => 'రవాణా తర్వాత ఉత్తమ ధర';
@@ -612,24 +614,24 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get alertsSubtitle => 'Weather and price news for your farm';
+  String get alertsSubtitle => 'మీ పొలానికి వాతావరణం, ధరల వార్తలు';
 
   @override
-  String get alertsFilterAll => 'All';
+  String get alertsFilterAll => 'అన్నీ';
 
   @override
-  String get alertsFilterWeather => 'Weather';
+  String get alertsFilterWeather => 'వాతావరణం';
 
   @override
-  String get alertsFilterPrice => 'Price';
+  String get alertsFilterPrice => 'ధర';
 
   @override
   String alertsHoursAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hours ago',
-      one: '1 hour ago',
+      other: '$count గంటల క్రితం',
+      one: '1 గంట క్రితం',
     );
     return '$_temp0';
   }
@@ -639,46 +641,45 @@ class AppLocalizationsTe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days ago',
-      one: 'Yesterday',
+      other: '$count రోజుల క్రితం',
+      one: 'నిన్న',
     );
     return '$_temp0';
   }
 
   @override
-  String get alertsOpenSellSmart => 'See prices';
+  String get alertsOpenSellSmart => 'ధరలు చూడండి';
 
   @override
-  String get alertRainTitle => 'Heavy rain likely tomorrow';
+  String get alertRainTitle => 'రేపు భారీ వర్షం వచ్చే అవకాశం';
 
   @override
   String get alertRainBody =>
-      'Keep harvested paddy covered and put off spraying.';
+      'కోసిన వరిని కప్పి ఉంచండి, పిచికారీని వాయిదా వేయండి.';
 
   @override
-  String get alertPaddyTitle => 'Paddy price is steady';
+  String get alertPaddyTitle => 'వరి ధర స్థిరంగా ఉంది';
 
   @override
   String get alertPaddyBody =>
-      'A good week to sell. See which mandi pays most after transport.';
+      'అమ్మడానికి మంచి వారం. రవాణా తర్వాత ఏ మండి ఎక్కువ ఇస్తుందో చూడండి.';
 
   @override
-  String get alertHeatTitle => 'Hot afternoons this week';
+  String get alertHeatTitle => 'ఈ వారం మధ్యాహ్నాలు వేడిగా ఉంటాయి';
 
   @override
-  String get alertHeatBody =>
-      'Water your crops early in the morning or in the evening.';
+  String get alertHeatBody => 'ఉదయాన్నే లేదా సాయంత్రం మీ పంటలకు నీరు పెట్టండి.';
 
   @override
-  String get alertWheatTitle => 'Wheat price is falling';
+  String get alertWheatTitle => 'గోధుమ ధర తగ్గుతోంది';
 
   @override
   String get alertWheatBody =>
-      'If you can store it, waiting may pay more. Check the trend first.';
+      'నిల్వ చేయగలిగితే, ఆగితే ఎక్కువ రావచ్చు. ముందు ధోరణిని చూడండి.';
 
   @override
   String alertSemantics(String kind, String time, String title, String body) {
-    return '$kind alert, $time. $title. $body';
+    return '$kind హెచ్చరిక, $time. $title. $body';
   }
 
   @override
@@ -721,163 +722,163 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఉచిత భూసార పరీక్ష, మీ పొలానికి ఎరువుల సలహా.';
 
   @override
-  String get welcomeSpeakTitle => 'Just speak';
+  String get welcomeSpeakTitle => 'మాట్లాడండి చాలు';
 
   @override
-  String get welcomeSpeakBody =>
-      'Ask about prices, crops and schemes in your own language.';
+  String get welcomeSpeakBody => 'మీ భాషలో ధరలు, పంటలు, పథకాల గురించి అడగండి.';
 
   @override
-  String get welcomeSellTitle => 'Sell at the best price';
+  String get welcomeSellTitle => 'ఉత్తమ ధరకు అమ్మండి';
 
   @override
   String get welcomeSellBody =>
-      'See which mandi pays you most after transport.';
+      'రవాణా తర్వాత ఏ మండి మీకు ఎక్కువ ఇస్తుందో చూడండి.';
 
   @override
-  String get welcomePoolTitle => 'Grow together';
+  String get welcomePoolTitle => 'కలిసి ఎదగండి';
 
   @override
   String get welcomePoolBody =>
-      'Pool your harvest with neighbours to get a better price.';
+      'మంచి ధర కోసం పొరుగువారితో కలిసి మీ పంటను పూల్ చేయండి.';
 
   @override
   String welcomePage(int page, int total) {
-    return 'Page $page of $total';
+    return '$total లో $pageవ పేజీ';
   }
 
   @override
-  String get welcomeNext => 'Next';
+  String get welcomeNext => 'తదుపరి';
 
   @override
-  String get welcomeSkip => 'Skip';
+  String get welcomeSkip => 'దాటవేయండి';
 
   @override
-  String get welcomeStart => 'Get started';
+  String get welcomeStart => 'ప్రారంభించండి';
 
   @override
-  String get signInTitle => 'Sign in';
+  String get signInTitle => 'సైన్ ఇన్';
 
   @override
-  String get signInSubtitle => 'We will send a code to your phone';
+  String get signInSubtitle => 'మీ ఫోన్‌కు కోడ్ పంపుతాము';
 
   @override
-  String get signInPhoneLabel => 'Mobile number';
+  String get signInPhoneLabel => 'మొబైల్ నంబర్';
 
   @override
-  String get signInPhoneError => 'Enter a 10-digit mobile number';
+  String get signInPhoneError => '10 అంకెల మొబైల్ నంబర్ ఇవ్వండి';
 
   @override
-  String get signInSendCode => 'Send code';
+  String get signInSendCode => 'కోడ్ పంపండి';
 
   @override
-  String get signInCodeLabel => '4-digit code';
+  String get signInCodeLabel => '4 అంకెల కోడ్';
 
   @override
   String signInCodeSent(String phone) {
-    return 'Code sent to +91 $phone';
+    return '+91 $phone కు కోడ్ పంపాము';
   }
 
   @override
-  String get signInDemoHint => 'Demo mode: no message is sent. Enter 1234.';
+  String get signInDemoHint => 'డెమో మోడ్: సందేశం పంపము. 1234 ఇవ్వండి.';
 
   @override
-  String get signInVerify => 'Verify';
+  String get signInVerify => 'ధృవీకరించండి';
 
   @override
-  String get signInCodeError => 'That code is wrong. Enter 1234.';
+  String get signInCodeError => 'ఆ కోడ్ తప్పు. 1234 ఇవ్వండి.';
 
   @override
-  String get signInChangeNumber => 'Change number';
+  String get signInChangeNumber => 'నంబర్ మార్చండి';
 
   @override
-  String get signInGuest => 'Continue as guest';
+  String get signInGuest => 'అతిథిగా కొనసాగండి';
 
   @override
-  String get profileTitle => 'Your farm';
+  String get profileTitle => 'మీ వ్యవసాయం';
 
   @override
-  String get profileSubtitle => 'This helps us give advice for your farm';
+  String get profileSubtitle => 'ఇది మీ పొలానికి సలహా ఇవ్వడానికి సహాయపడుతుంది';
 
   @override
-  String get profileName => 'Your name';
+  String get profileName => 'మీ పేరు';
 
   @override
-  String get profileNameError => 'Enter your name';
+  String get profileNameError => 'మీ పేరు ఇవ్వండి';
 
   @override
-  String get profileVillage => 'Village';
+  String get profileVillage => 'గ్రామం';
 
   @override
-  String get profileDistrict => 'District';
+  String get profileDistrict => 'జిల్లా';
 
   @override
-  String get profileLand => 'Land in acres';
+  String get profileLand => 'భూమి ఎకరాల్లో';
 
   @override
-  String get profileCrops => 'Main crops';
+  String get profileCrops => 'ప్రధాన పంటలు';
 
   @override
-  String get profileSave => 'Save';
+  String get profileSave => 'సేవ్ చేయండి';
 
   @override
-  String get profileSkip => 'Skip for now';
+  String get profileSkip => 'ప్రస్తుతానికి దాటవేయండి';
 
   @override
-  String get settingsTitle => 'Settings';
+  String get settingsTitle => 'సెట్టింగ్‌లు';
 
   @override
-  String get settingsSubtitle => 'Language, profile and app details';
+  String get settingsSubtitle => 'భాష, ప్రొఫైల్, యాప్ వివరాలు';
 
   @override
-  String get settingsLanguage => 'Language';
+  String get settingsLanguage => 'భాష';
 
   @override
-  String get settingsProfile => 'My farm profile';
+  String get settingsProfile => 'నా వ్యవసాయ ప్రొఫైల్';
 
   @override
-  String get settingsProfileEmpty => 'Not filled in yet';
+  String get settingsProfileEmpty => 'ఇంకా నింపలేదు';
 
   @override
-  String get settingsAccount => 'Account';
+  String get settingsAccount => 'ఖాతా';
 
   @override
-  String get settingsGuest => 'Guest';
+  String get settingsGuest => 'అతిథి';
 
   @override
-  String get settingsSignIn => 'Sign in';
+  String get settingsSignIn => 'సైన్ ఇన్';
 
   @override
-  String get settingsSignOut => 'Sign out';
+  String get settingsSignOut => 'సైన్ అవుట్';
 
   @override
-  String get settingsDemoTitle => 'Demo mode';
+  String get settingsDemoTitle => 'డెమో మోడ్';
 
   @override
   String get settingsDemoBody =>
-      'Prices, answers and voice clips are sample data for this demo.';
+      'ఈ డెమోలో ధరలు, సమాధానాలు, వాయిస్ క్లిప్‌లు నమూనా సమాచారం.';
 
   @override
-  String get settingsAboutTitle => 'About BhoomiIQ';
+  String get settingsAboutTitle => 'BhoomiIQ గురించి';
 
   @override
-  String get settingsAboutBody => 'A voice-first helper for small farmers.';
+  String get settingsAboutBody => 'చిన్న రైతుల కోసం వాయిస్ ఆధారిత సహాయకుడు.';
 
   @override
-  String get poolTabMine => 'My village';
+  String get poolTabMine => 'నా గ్రామం';
 
   @override
-  String get poolTabNearby => 'Nearby';
+  String get poolTabNearby => 'దగ్గరలో';
 
   @override
-  String get poolMineEmpty => 'No pool in your village yet. Start one below.';
+  String get poolMineEmpty =>
+      'మీ గ్రామంలో ఇంకా పూల్ లేదు. కింద ఒకటి ప్రారంభించండి.';
 
   @override
-  String get poolNearbyEmpty => 'No pools nearby right now.';
+  String get poolNearbyEmpty => 'ప్రస్తుతం దగ్గరలో పూల్‌లు లేవు.';
 
   @override
   String poolDistance(int km) {
-    return '$km km away';
+    return '$km కి.మీ దూరంలో';
   }
 
   @override
@@ -885,52 +886,52 @@ class AppLocalizationsTe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count farmers',
-      one: '1 farmer',
+      other: '$count రైతులు',
+      one: '1 రైతు',
     );
     return '$_temp0';
   }
 
   @override
-  String get poolExpectedSale => 'Expected sale';
+  String get poolExpectedSale => 'అంచనా అమ్మకం';
 
   @override
-  String get poolBetterPrice => 'Better price';
+  String get poolBetterPrice => 'మెరుగైన ధర';
 
   @override
   String poolBetterPriceValue(String amount) {
-    return '$amount per kg more than the mandi';
+    return 'మండి కంటే కిలోకు $amount ఎక్కువ';
   }
 
   @override
-  String get poolBuyers => 'Buyers';
+  String get poolBuyers => 'కొనుగోలుదారులు';
 
   @override
   String poolBuyerCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count buyers interested',
-      one: '1 buyer interested',
+      other: '$count కొనుగోలుదారులు ఆసక్తిగా ఉన్నారు',
+      one: '1 కొనుగోలుదారు ఆసక్తిగా ఉన్నారు',
     );
     return '$_temp0';
   }
 
   @override
-  String get poolViewDetails => 'View pool details';
+  String get poolViewDetails => 'పూల్ వివరాలు చూడండి';
 
   @override
-  String get poolCreate => 'Create a new lot';
+  String get poolCreate => 'కొత్త లాట్ సృష్టించండి';
 
   @override
-  String get poolCreateTitle => 'Start a pool in your village';
+  String get poolCreateTitle => 'మీ గ్రామంలో పూల్ ప్రారంభించండి';
 
   @override
   String get poolCreateHint =>
-      'Pick a crop and say how much you have. That is the first lot, and neighbours can join it.';
+      'ఒక పంటను ఎంచుకుని మీ దగ్గర ఎంత ఉందో చెప్పండి. అది మొదటి లాట్, పొరుగువారు అందులో చేరవచ్చు.';
 
   @override
-  String get poolCreateQuantityLabel => 'Your lot';
+  String get poolCreateQuantityLabel => 'మీ లాట్';
 
   @override
   String poolCreateQuantityError(int max) {
@@ -939,33 +940,34 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     final String maxString = maxNumberFormat.format(max);
 
-    return 'Enter a whole number from 1 to $maxString kg.';
+    return '1 నుండి $maxString కిలోల మధ్య పూర్ణ సంఖ్య ఇవ్వండి.';
   }
 
   @override
-  String get poolKgUnit => 'kg';
+  String get poolKgUnit => 'కిలోలు';
 
   @override
-  String get poolCreateStart => 'Start pool';
+  String get poolCreateStart => 'పూల్ ప్రారంభించండి';
 
   @override
   String poolCreatedSnack(String crop) {
-    return 'Your $crop pool has started.';
+    return 'మీ $crop పూల్ ప్రారంభమైంది.';
   }
 
   @override
-  String get poolCreateFailed => 'Could not start the pool. Please try again.';
+  String get poolCreateFailed =>
+      'పూల్ ప్రారంభించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
   String get poolDemoNote =>
-      'Demo mode: the pools, buyers and prices are sample data.';
+      'డెమో మోడ్: పూల్‌లు, కొనుగోలుదారులు, ధరలు నమూనా సమాచారం.';
 
   @override
-  String get cropDoctorResultLabel => 'Likely problem';
+  String get cropDoctorResultLabel => 'ఉండే అవకాశమున్న సమస్య';
 
   @override
   String get cropDoctorDemoNote =>
-      'Demo mode: every photo gets this sample result.';
+      'డెమో మోడ్: ప్రతి ఫోటోకు ఈ నమూనా ఫలితమే వస్తుంది.';
 
   @override
   String get languageSubtitle =>
@@ -1146,34 +1148,35 @@ class AppLocalizationsTe extends AppLocalizations {
   String get languageDraftLabel => 'ముసాయిదా అనువాదం, ఇంకా సమీక్షించలేదు';
 
   @override
-  String get sellPoolCrop => 'Pool this crop with neighbours';
+  String get sellPoolCrop => 'ఈ పంటను పొరుగువారితో పూల్ చేయండి';
 
   @override
-  String get schemeDetailDocuments => 'Documents to keep ready';
+  String get schemeDetailDocuments => 'సిద్ధంగా ఉంచుకోవాల్సిన పత్రాలు';
 
   @override
-  String get schemeDocumentsHint => 'Tap each one when you have it.';
+  String get schemeDocumentsHint =>
+      'ప్రతి పత్రం మీ దగ్గర ఉన్నప్పుడు దాన్ని నొక్కండి.';
 
   @override
-  String get schemeDocAadhaar => 'Aadhaar card';
+  String get schemeDocAadhaar => 'ఆధార్ కార్డు';
 
   @override
-  String get schemeDocBank => 'Bank passbook with account number';
+  String get schemeDocBank => 'ఖాతా నంబర్ ఉన్న బ్యాంకు పాస్‌బుక్';
 
   @override
-  String get schemeDocLand => 'Land record (khata or patta)';
+  String get schemeDocLand => 'భూమి రికార్డు (ఖాతా లేదా పట్టా)';
 
   @override
-  String get schemeDocPhoto => 'Passport size photo';
+  String get schemeDocPhoto => 'పాస్‌పోర్ట్ సైజు ఫోటో';
 
   @override
-  String get schemeDocMobile => 'Mobile number linked to Aadhaar';
+  String get schemeDocMobile => 'ఆధార్‌కు లింక్ అయిన మొబైల్ నంబర్';
 
   @override
-  String get schemeDocSowing => 'Proof of sowing, with your crop details';
+  String get schemeDocSowing => 'విత్తిన రుజువు, మీ పంట వివరాలతో';
 
   @override
-  String get schemeShare => 'Share this scheme';
+  String get schemeShare => 'ఈ పథకాన్ని షేర్ చేయండి';
 
   @override
   String schemeShareMessage(
@@ -1182,55 +1185,111 @@ class AppLocalizationsTe extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nYou get: $benefit\n\nHow to apply: $apply\n\nKeep ready: $documents\n\nSample information from the BhoomiIQ demo, not checked against the current rules.';
+    return '$name\n\nమీకు లభించేది: $benefit\n\nఎలా దరఖాస్తు చేయాలి: $apply\n\nసిద్ధంగా ఉంచండి: $documents\n\nBhoomiIQ డెమో నుండి నమూనా సమాచారం, ప్రస్తుత నియమాలతో సరిచూడలేదు.';
   }
 
   @override
-  String get schemeShareFailed => 'Could not open sharing. Please try again.';
+  String get schemeShareFailed =>
+      'షేరింగ్ తెరవలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.';
 
   @override
-  String get homeTodayTitle => 'Today for you';
+  String get homeTodayTitle => 'ఈ రోజు మీకు';
 
   @override
   String homeTodayAlert(String title) {
-    return 'Alert: $title';
+    return 'హెచ్చరిక: $title';
   }
 
   @override
   String homeTodayScheme(String name) {
-    return 'Scheme: $name';
+    return 'పథకం: $name';
   }
 
   @override
-  String get schemesAskByVoice => 'Ask by voice';
+  String get schemesAskByVoice => 'వాయిస్ ద్వారా అడగండి';
 
   @override
-  String get schemesAskQuestion => 'Which government schemes can I get?';
+  String get schemesAskQuestion => 'నాకు ఏ ప్రభుత్వ పథకాలు లభిస్తాయి?';
 
   @override
-  String get schemePmKisanAskQuestion => 'How do I apply for PM-KISAN?';
+  String get schemePmKisanAskQuestion => 'PM-KISAN కోసం ఎలా దరఖాస్తు చేయాలి?';
 
   @override
   String offlineNotice(String when) {
-    return 'Offline. Showing what was saved on $when.';
+    return 'ఆఫ్‌లైన్. $when న సేవ్ చేసినది చూపిస్తోంది.';
   }
 
   @override
-  String get offlineSavedPrices => 'Offline, saved prices';
+  String get offlineSavedPrices => 'ఆఫ్‌లైన్, సేవ్ చేసిన ధరలు';
 
   @override
-  String get settingsOfflineTitle => 'Demo: pretend there is no internet';
+  String get settingsOfflineTitle => 'డెమో: ఇంటర్నెట్ లేనట్లు నటించండి';
 
   @override
-  String get settingsOfflineOff => 'Off. Prices and schemes load as usual.';
+  String get settingsOfflineOff => 'ఆఫ్. ధరలు, పథకాలు ఎప్పటిలా లోడ్ అవుతాయి.';
 
   @override
   String get settingsOfflineOn =>
-      'On. Prices and schemes show what was saved last.';
+      'ఆన్. ధరలు, పథకాలు చివరిగా సేవ్ చేసినవి చూపిస్తాయి.';
 
   @override
-  String get settingsTurnOn => 'Turn on';
+  String get settingsTurnOn => 'ఆన్ చేయండి';
 
   @override
-  String get settingsTurnOff => 'Turn off';
+  String get settingsTurnOff => 'ఆఫ్ చేయండి';
+
+  @override
+  String get calendarTitle => 'పంట క్యాలెండర్';
+
+  @override
+  String get calendarSubtitle => 'మీ పొలంలో నెల వారీగా ఏం చేయాలి';
+
+  @override
+  String calendarSow(String crop) {
+    return '$crop విత్తండి';
+  }
+
+  @override
+  String calendarCare(String crop) {
+    return '$cropకు నీరు, ఎరువు ఇవ్వండి';
+  }
+
+  @override
+  String calendarHarvest(String crop) {
+    return '$crop కోత కోయండి';
+  }
+
+  @override
+  String get calendarNow => 'ఈ నెల';
+
+  @override
+  String get calendarSoon => 'వచ్చే నెల';
+
+  @override
+  String get calendarLater => 'తర్వాత';
+
+  @override
+  String calendarMonths(String start, String end) {
+    return '$start నుండి $end';
+  }
+
+  @override
+  String calendarEntrySemantics(String title, String status, String months) {
+    return '$title. $status. $months';
+  }
+
+  @override
+  String get calendarDemoNote =>
+      'డెమో కోసం నమూనా సీజన్లు. అసలు తేదీలు మీ జిల్లా, వర్షాకాలాన్ని బట్టి మారతాయి.';
+
+  @override
+  String get alertsFilterCalendar => 'క్యాలెండర్';
+
+  @override
+  String get alertsOpenCalendar => 'పంట క్యాలెండర్ తెరవండి';
+
+  @override
+  String homeTodayCalendar(String task) {
+    return 'పంట క్యాలెండర్: $task';
+  }
 }

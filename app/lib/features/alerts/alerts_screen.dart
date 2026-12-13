@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
@@ -8,9 +9,11 @@ import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
+import '../calendar/calendar_controller.dart';
+import '../calendar/calendar_strings.dart';
 
 /// What an alert is about. It sets the icon and the filter it falls under.
-enum AlertKind { weather, price }
+enum AlertKind { weather, price, calendar }
 
 /// One alert in the list. The demo alerts are scripted, so their words come
 /// from the app's translations rather than from a server.
@@ -19,7 +22,8 @@ class FarmAlert {
     required this.kind,
     required this.title,
     required this.body,
-    required this.hoursAgo,
+    this.hoursAgo = 0,
+    this.whenLabel,
   }) : assert(hoursAgo >= 0);
 
   final AlertKind kind;
@@ -28,6 +32,10 @@ class FarmAlert {
 
   /// How long ago it came. Under a day shows in hours, then in days.
   final int hoursAgo;
+
+  /// Replaces the "hours ago" text. A calendar reminder has no arrival time,
+  /// so it says "This month" or "Next month" instead.
+  final String Function(AppLocalizations)? whenLabel;
 }
 
 /// The demo alerts, newest first.
@@ -60,25 +68,39 @@ final List<FarmAlert> demoAlerts = [
 
 /// Weather and price alerts, with a filter for each kind. A price alert
 /// leads to Sell Smart.
-class AlertsScreen extends StatefulWidget {
+class AlertsScreen extends ConsumerStatefulWidget {
   const AlertsScreen({super.key, this.alerts});
 
   /// The alerts to show; the demo alerts when null.
   final List<FarmAlert>? alerts;
 
   @override
-  State<AlertsScreen> createState() => _AlertsScreenState();
+  ConsumerState<AlertsScreen> createState() => _AlertsScreenState();
 }
 
-class _AlertsScreenState extends State<AlertsScreen> {
+class _AlertsScreenState extends ConsumerState<AlertsScreen> {
   /// The kind shown, or null for all.
   AlertKind? _filter;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // Crop calendar reminders come first, since they are the ones to act on.
+    // They are left out when a caller passes its own alerts.
+    final reminders = widget.alerts == null
+        ? [
+            for (final entry in ref.watch(calendarDueProvider))
+              FarmAlert(
+                kind: AlertKind.calendar,
+                title: (l10n) =>
+                    calendarTaskTitle(l10n, entry.task, entry.crop),
+                body: (l10n) => calendarMonthsText(l10n, entry.window),
+                whenLabel: (l10n) => calendarStatusLabel(l10n, entry.status),
+              ),
+          ]
+        : const <FarmAlert>[];
     final alerts = [
-      for (final alert in widget.alerts ?? demoAlerts)
+      for (final alert in [...reminders, ...(widget.alerts ?? demoAlerts)])
         if (_filter == null || alert.kind == _filter) alert,
     ];
 
@@ -99,6 +121,8 @@ class _AlertsScreenState extends State<AlertsScreen> {
                 (null, l10n.alertsFilterAll),
                 (AlertKind.weather, l10n.alertsFilterWeather),
                 (AlertKind.price, l10n.alertsFilterPrice),
+                if (reminders.isNotEmpty)
+                  (AlertKind.calendar, l10n.alertsFilterCalendar),
               ])
                 ChoicePill(
                   label: label,
@@ -122,6 +146,7 @@ class _AlertsScreenState extends State<AlertsScreen> {
 String _kindLabel(AppLocalizations l10n, AlertKind kind) => switch (kind) {
   AlertKind.weather => l10n.alertsFilterWeather,
   AlertKind.price => l10n.alertsFilterPrice,
+  AlertKind.calendar => l10n.alertsFilterCalendar,
 };
 
 String _when(AppLocalizations l10n, int hoursAgo) => hoursAgo < 24
@@ -138,10 +163,11 @@ class _AlertCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final kind = _kindLabel(l10n, alert.kind);
-    final when = _when(l10n, alert.hoursAgo);
+    final when = alert.whenLabel?.call(l10n) ?? _when(l10n, alert.hoursAgo);
     final title = alert.title(l10n);
     final body = alert.body(l10n);
     final isPrice = alert.kind == AlertKind.price;
+    final isCalendar = alert.kind == AlertKind.calendar;
 
     return Material(
       color: AppColors.surface,
@@ -168,10 +194,21 @@ class _AlertCard extends StatelessWidget {
                       color: AppColors.sage,
                       shape: BoxShape.circle,
                     ),
-                    child: AppIcon(
-                      isPrice ? AppIcons.mandiPrices : AppIcons.weather,
-                      size: 28,
-                    ),
+                    child: switch (alert.kind) {
+                      // The icon set has no calendar icon yet.
+                      AlertKind.calendar => const Icon(
+                        Icons.event_outlined,
+                        color: AppColors.secondary,
+                      ),
+                      AlertKind.price => const AppIcon(
+                        AppIcons.mandiPrices,
+                        size: 28,
+                      ),
+                      AlertKind.weather => const AppIcon(
+                        AppIcons.weather,
+                        size: 28,
+                      ),
+                    },
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -194,7 +231,7 @@ class _AlertCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (isPrice) ...[
+            if (isPrice || isCalendar) ...[
               const SizedBox(height: AppSpacing.sm),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
@@ -205,9 +242,15 @@ class _AlertCard extends StatelessWidget {
                       AppSizes.primaryControl,
                     ),
                   ),
-                  onPressed: () => context.push(AppRoutes.sellSmart),
+                  onPressed: () => context.push(
+                    isCalendar ? AppRoutes.calendar : AppRoutes.sellSmart,
+                  ),
                   icon: const AppIcon(AppIcons.forward),
-                  label: Text(l10n.alertsOpenSellSmart),
+                  label: Text(
+                    isCalendar
+                        ? l10n.alertsOpenCalendar
+                        : l10n.alertsOpenSellSmart,
+                  ),
                 ),
               ),
             ],
