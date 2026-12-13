@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
@@ -71,7 +72,13 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
                           const SizedBox(height: AppSpacing.sm),
                         ],
                         const SizedBox(height: AppSpacing.md),
-                        _DemoNotice(text: l10n.demoNotice),
+                        if (switch (ref.watch(dataSourceProvider).valueOrNull) {
+                          DataSource.scripted => l10n.demoNotice,
+                          DataSource.sampleServer => l10n.serverSampleNote,
+                          _ => null,
+                        }
+                            case final notice?)
+                          _DemoNotice(text: notice),
                       ],
                     ),
                   ),

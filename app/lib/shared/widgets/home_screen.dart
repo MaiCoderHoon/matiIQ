@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
+import '../../core/api/weather_now.dart';
 import '../../core/app_language.dart';
 import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
@@ -41,6 +43,8 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final name = ref.watch(farmerProfileProvider)?.name;
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     return Scaffold(
       appBar: const BrandAppBar(showSettings: true),
       body: ListView(
@@ -50,7 +54,9 @@ class HomeScreen extends ConsumerWidget {
             title: name == null || name.isEmpty
                 ? l10n.homeGreeting
                 : l10n.homeGreetingName(name),
-            subtitle: l10n.homeWeather,
+            subtitle: ref.watch(apiClientProvider) == null
+                ? l10n.homeWeather
+                : ref.watch(weatherNowProvider).valueOrNull?.words(l10n, language),
           ),
           const _PriceBanner(),
           const _VoiceCard(),
