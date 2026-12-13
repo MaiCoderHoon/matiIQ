@@ -13,9 +13,11 @@ import '../../shared/widgets/title_band.dart';
 import '../../shared/widgets/verdict_card.dart';
 import '../sell_smart/mandi_repository.dart';
 import 'chat_controller.dart';
+import 'voice_assistant.dart';
+import 'voice_recorder.dart';
 
-/// Voice chat: scripted answers, spoken from pre-recorded clips. The typed
-/// field is the fallback when the user would rather not use the mic.
+/// Voice chat. With a backend the question is recorded and the answer is read
+/// aloud; in demo mode both are scripted and pre-recorded. The typed field is the fallback when the user would rather not use the mic.
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key, this.initialQuestion});
 
@@ -73,13 +75,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (accepted) _text.clear();
   }
 
-  static String _micLabel(AppLocalizations l10n, MicState state) =>
-      switch (state) {
-        MicState.idle => l10n.micIdle,
-        MicState.listening => l10n.micListening,
-        MicState.thinking => l10n.micThinking,
-        MicState.speaking => l10n.micSpeaking,
+  static String _problemText(AppLocalizations l10n, VoiceProblem problem) =>
+      switch (problem) {
+        VoiceProblem.failed => l10n.chatError,
+        VoiceProblem.offline => l10n.chatOffline,
+        VoiceProblem.notHeard => l10n.chatNotHeard,
+        VoiceProblem.micBlocked => l10n.chatMicBlocked,
+        VoiceProblem.voiceDown => l10n.chatVoiceDown,
       };
+
+  String _micLabel(AppLocalizations l10n, MicState state) => switch (state) {
+    MicState.idle => l10n.micIdle,
+    MicState.listening =>
+      ref.read(voiceRecorderProvider) == null
+          ? l10n.micListening
+          : l10n.micRecording,
+    MicState.thinking => l10n.micThinking,
+    MicState.speaking => l10n.micSpeaking,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +137,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     chat.speakingMessageId == message.id;
                 return _Bubble(
                   role: message.role,
-                  text: message.isError ? l10n.chatError : message.text,
+                  text: switch (message.problem) {
+                    null => message.text,
+                    final problem => _problemText(l10n, problem),
+                  },
                   suggestions: message.suggestions,
                   onSuggestion: _submit,
                   verdictCrop: message.verdictCrop,
@@ -133,7 +149,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   onVerdictResolved: index == chat.messages.length
                       ? _scrollToEnd
                       : null,
-                  replay: message.clipAsset == null
+                  replay: !message.hasSound
                       ? null
                       : _Replay(
                           playing: speaking,

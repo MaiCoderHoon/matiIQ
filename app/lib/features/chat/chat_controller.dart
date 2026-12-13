@@ -5,10 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/profile.dart';
 import '../../shared/widgets/mic_button.dart' show MicState;
 import '../sell_smart/mandi_repository.dart' show Crop;
+import 'answer_speaker.dart';
+import 'api_voice_assistant.dart';
 import 'voice_assistant.dart';
+import 'voice_recorder.dart';
 
 enum ChatRole { user, assistant }
 
@@ -19,8 +24,9 @@ class ChatMessage {
     this.text = '',
     this.clipAsset,
     this.suggestions = const [],
-    this.isError = false,
+    this.problem,
     this.verdictCrop,
+    this.readAloudIn,
   });
 
   final int id;
@@ -31,20 +37,27 @@ class ChatMessage {
   final String? clipAsset;
   final List<String> suggestions;
 
-  /// The assistant failed; the screen shows its own localized error text.
-  final bool isError;
+  /// The assistant failed; the screen shows its own localized text for it.
+  final VoiceProblem? problem;
+  bool get isError => problem != null;
 
   /// The crop whose verdict card goes under this answer, or null for none.
   final Crop? verdictCrop;
 
-  /// Every field is copied by hand, so a new field must be added here too, or
+  /// The language the phone reads [text] aloud in, when there is no clip.
+  final AppLanguage? readAloudIn;
+
+  /// Whether the answer can be heard again.
+  bool get hasSound => clipAsset != null || readAloudIn != null;
+
+  /// The same answer once its sound has turned out not to work. Every field is copied by hand, so a new field must be added here too, or
   /// it is lost when a clip cannot play (see the clip-failure chat test).
-  ChatMessage withoutClip() => ChatMessage(
+  ChatMessage withoutSound() => ChatMessage(
     id: id,
     role: role,
     text: text,
     suggestions: suggestions,
-    isError: isError,
+    problem: problem,
     verdictCrop: verdictCrop,
   );
 }
@@ -123,9 +136,14 @@ class JustAudioAnswerPlayer implements AnswerPlayer {
   }
 }
 
-final voiceAssistantProvider = Provider<VoiceAssistant>(
-  (ref) => const ScriptedVoiceAssistant(),
-);
+final voiceAssistantProvider = Provider<VoiceAssistant>((ref) {
+  final api = ref.watch(apiClientProvider);
+  if (api == null) return const ScriptedVoiceAssistant();
+  return ApiVoiceAssistant(
+    api,
+    district: ref.watch(farmerProfileProvider)?.district,
+  );
+});
 
 final answerPlayerProvider = Provider<AnswerPlayer>((ref) {
   final player = JustAudioAnswerPlayer();
@@ -139,12 +157,17 @@ final listeningDurationProvider = Provider<Duration>(
 );
 
 final chatControllerProvider =
-    NotifierProvider.autoDispose<ChatController, ChatState>(
-      ChatController.new,
-    );
+    NotifierProvider.autoDispose<ChatController, ChatState>(ChatController.new);
 
 class ChatController extends AutoDisposeNotifier<ChatState> {
   late AnswerPlayer _player;
+  late AnswerSpeaker _speaker;
+
+  /// Null in demo mode, where the mic only pretends to listen.
+  VoiceRecorder? _recorder;
+
+  /// True from the moment sound is really being recorded.
+  bool _recording = false;
 
   /// Bumped by every action that starts or cancels work, and on dispose. A
   /// pending answer or clip that finds a newer token drops its result.
@@ -156,10 +179,13 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
   @override
   ChatState build() {
     _player = ref.read(answerPlayerProvider);
+    _speaker = ref.read(answerSpeakerProvider);
+    _recorder = ref.read(voiceRecorderProvider);
     ref.onDispose(() {
       _token++;
       _listenTimer?.cancel();
-      unawaited(_player.stop());
+      _silence();
+      _recorder?.cancel().ignore();
     });
     return const ChatState();
   }
@@ -209,68 +235,152 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
     }
     final index = state.messages.indexWhere((m) => m.id == messageId);
     if (index < 0) return;
-    final clip = state.messages[index].clipAsset;
-    if (clip == null) return;
+    if (!state.messages[index].hasSound) return;
     unawaited(_play(state.messages[index], ++_token));
   }
 
   void _startListening() {
     _haptic();
     state = state.copyWith(mic: MicState.listening);
+    final recorder = _recorder;
+    if (recorder != null) {
+      unawaited(_startRecording(recorder));
+      return;
+    }
     _listenTimer = Timer(ref.read(listeningDurationProvider), _finishListening);
+  }
+
+  Future<void> _startRecording(VoiceRecorder recorder) async {
+    final token = ++_token;
+    VoiceProblem? problem;
+    try {
+      if (!await recorder.start()) problem = VoiceProblem.micBlocked;
+    } catch (error) {
+      debugPrint('ChatController: could not record: $error');
+      problem = VoiceProblem.micBlocked;
+    }
+    if (token != _token) {
+      // Tapped again, or left, while the phone was still asking for the mic.
+      recorder.cancel().ignore();
+      return;
+    }
+    if (problem != null) {
+      _addProblem(problem);
+      state = state.copyWith(mic: MicState.idle);
+      return;
+    }
+    _recording = true;
+    _listenTimer = Timer(ref.read(longestQuestionProvider), _finishListening);
+  }
+
+  Future<void> _finishRecording(VoiceRecorder recorder) async {
+    final token = ++_token;
+    if (!_recording) {
+      state = state.copyWith(mic: MicState.idle);
+      return;
+    }
+    _recording = false;
+    state = state.copyWith(mic: MicState.thinking);
+    Uint8List? wav;
+    try {
+      wav = await recorder.stop();
+    } catch (error) {
+      debugPrint('ChatController: the recording was lost: $error');
+    }
+    if (token != _token) return;
+
+    final assistant = ref.read(voiceAssistantProvider);
+    await _receive(
+      wav == null || assistant is! SpokenAssistant
+          ? Future.error(const VoiceException(VoiceProblem.notHeard))
+          : assistant.askAloud(wav, _language),
+      token,
+    );
   }
 
   void _finishListening() {
     _listenTimer?.cancel();
     _haptic();
-    final questions = ref.read(voiceAssistantProvider).exampleQuestions(
-      _language,
-    );
-    // Nothing is recorded: the demo "hears" the next scripted question.
+    final recorder = _recorder;
+    if (recorder != null) {
+      unawaited(_finishRecording(recorder));
+      return;
+    }
+    final questions = ref
+        .read(voiceAssistantProvider)
+        .exampleQuestions(_language);
+    // Demo mode records nothing: it "hears" the next scripted question.
     final heard = questions[_demoIndex++ % questions.length];
     unawaited(_ask(heard));
   }
 
   void _stopSpeaking() {
     _token++;
-    unawaited(_player.stop());
+    _silence();
     state = state.copyWith(mic: MicState.idle, speakingMessageId: () => null);
+  }
+
+  void _silence() {
+    unawaited(_player.stop());
+    unawaited(_speaker.stop());
   }
 
   void _addMessage(ChatMessage message) {
     state = state.copyWith(messages: [...state.messages, message]);
   }
 
+  void _addProblem(VoiceProblem problem) => _addMessage(
+    ChatMessage(id: _nextId++, role: ChatRole.assistant, problem: problem),
+  );
+
   Future<void> _ask(String text) async {
     _listenTimer?.cancel();
     final token = ++_token;
-    unawaited(_player.stop());
+    _silence();
     _addMessage(ChatMessage(id: _nextId++, role: ChatRole.user, text: text));
-    state = state.copyWith(mic: MicState.thinking, speakingMessageId: () => null);
+    state = state.copyWith(
+      mic: MicState.thinking,
+      speakingMessageId: () => null,
+    );
+    await _receive(
+      ref.read(voiceAssistantProvider).ask(text, _language),
+      token,
+    );
+  }
 
-    ChatMessage reply;
+  /// Shows the [pending] answer when it comes, and plays it.
+  Future<void> _receive(Future<VoiceAnswer> pending, int token) async {
+    final VoiceAnswer answer;
     try {
-      final answer = await ref.read(voiceAssistantProvider).ask(text, _language);
-      reply = ChatMessage(
-        id: _nextId++,
-        role: ChatRole.assistant,
-        text: answer.text,
-        clipAsset: answer.clipAsset,
-        suggestions: answer.suggestions,
-        verdictCrop: answer.verdictCrop,
+      answer = await pending;
+    } catch (error) {
+      debugPrint('ChatController: no answer: $error');
+      if (token != _token) return;
+      _addProblem(
+        error is VoiceException ? error.problem : VoiceProblem.failed,
       );
-    } catch (_) {
-      reply = ChatMessage(
-        id: _nextId++,
-        role: ChatRole.assistant,
-        isError: true,
-      );
+      _haptic();
+      state = state.copyWith(mic: MicState.idle);
+      return;
     }
     if (token != _token) return;
 
+    final heard = answer.heard;
+    if (heard != null) {
+      _addMessage(ChatMessage(id: _nextId++, role: ChatRole.user, text: heard));
+    }
+    final reply = ChatMessage(
+      id: _nextId++,
+      role: ChatRole.assistant,
+      text: answer.text,
+      clipAsset: answer.clipAsset,
+      suggestions: answer.suggestions,
+      verdictCrop: answer.verdictCrop,
+      readAloudIn: answer.readAloudIn,
+    );
     _addMessage(reply);
     _haptic();
-    if (reply.clipAsset == null) {
+    if (!reply.hasSound) {
       state = state.copyWith(mic: MicState.idle);
       return;
     }
@@ -282,18 +392,22 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
       mic: MicState.speaking,
       speakingMessageId: () => message.id,
     );
-    final played = await _player.play(message.clipAsset!);
+    final clip = message.clipAsset;
+    final played = clip != null
+        ? await _player.play(clip)
+        : await _speaker.speak(message.text, message.readAloudIn!);
     if (token != _token) return;
 
     state = state.copyWith(
       mic: MicState.idle,
       speakingMessageId: () => null,
-      // A clip that could not play loses its replay button; the text stays.
+      // An answer that could not be heard loses its replay button; the text
+      // stays.
       messages: played
           ? null
           : [
               for (final m in state.messages)
-                if (m.id == message.id) m.withoutClip() else m,
+                if (m.id == message.id) m.withoutSound() else m,
             ],
     );
   }
