@@ -16,7 +16,25 @@ flutter pub get
 flutter run
 ```
 
-Run `flutter analyze` and `flutter test` before each commit.
+Run `flutter analyze` and `flutter test` before each commit. What is done and
+what is left is in [Progress.md](Progress.md).
+
+## Connect it to the backend
+
+Start the [backend](https://github.com/MaiCoderHoon/matiIQ-backend), then give
+the app its address:
+
+```sh
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
+```
+
+`10.0.2.2` is how the Android emulator reaches your computer. In a browser use
+`http://127.0.0.1:8000`. For a released app, use the `https://` address of the
+deployed server.
+
+Every feature below then uses the server, except sign in. The mic records the
+question and sends it to the server, and a leaf photo is sent there too. If the
+server itself holds sample data, the app says so on screen.
 
 ## Languages
 
@@ -35,8 +53,8 @@ those scripts.
 
 ## Demo mode
 
-This build runs in **demo mode**. Nothing is live, and nothing a farmer does
-leaves the phone:
+Without an address the app runs in **demo mode**. Nothing is live, and nothing a
+farmer does leaves the phone:
 
 - **Voice chat:** the questions have scripted answers, spoken from pre-recorded
   clips. The mic does not record; each tap "hears" the next sample question.
