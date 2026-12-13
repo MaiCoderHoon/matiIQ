@@ -10,6 +10,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import 'crop_doctor_controller.dart';
 import 'diagnosis_repository.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
@@ -37,13 +38,13 @@ class CropDoctorScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.lg),
         FilledButton.icon(
           onPressed: () => controller.pick(PhotoSource.camera),
-          icon: const Icon(Icons.photo_camera),
+          icon: const AppIcon(AppIcons.camera),
           label: Text(l10n.cropDoctorTakePhoto),
         ),
         const SizedBox(height: AppSpacing.md),
         OutlinedButton.icon(
           onPressed: () => controller.pick(PhotoSource.gallery),
-          icon: const Icon(Icons.photo_library_outlined),
+          icon: const AppIcon(AppIcons.gallery),
           label: Text(l10n.cropDoctorChooseGallery),
         ),
       ],
@@ -156,7 +157,7 @@ class _FramingGuide extends StatelessWidget {
                   border: Border.all(color: AppColors.primary, width: 3),
                 ),
                 child: const Center(
-                  child: Icon(Icons.eco, size: 96, color: AppColors.secondary),
+                  child: AppIcon(AppIcons.cropDoctor, size: 96),
                 ),
               ),
             ),
@@ -306,7 +307,7 @@ class _Result extends ConsumerWidget {
                   child: CircleAvatar(
                     radius: 24,
                     backgroundColor: AppColors.surface,
-                    child: Icon(Icons.eco, color: AppColors.primary),
+                    child: AppIcon(AppIcons.cropDoctor, size: 28),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -391,7 +392,7 @@ class _Result extends ConsumerWidget {
             const SizedBox(height: AppSpacing.md),
             FilledButton.icon(
               onPressed: onCall,
-              icon: const Icon(Icons.call),
+              icon: const AppIcon(AppIcons.call),
               label: Text(l10n.cropDoctorCallKvk),
             ),
           ],
@@ -399,7 +400,7 @@ class _Result extends ConsumerWidget {
         const SizedBox(height: AppSpacing.lg),
         OutlinedButton.icon(
           onPressed: onAskByVoice,
-          icon: const Icon(Icons.mic),
+          icon: const AppIcon(AppIcons.voiceChat),
           label: Text(l10n.cropDoctorAskByVoice),
         ),
         const SizedBox(height: AppSpacing.md),
