@@ -2005,6 +2005,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open sharing. Please try again.'**
   String get schemeShareFailed;
+
+  /// Heading of the Home card with today's alert and a scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Today for you'**
+  String get homeTodayTitle;
+
+  /// Row on the Home card showing the newest alert. title is the alert's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert: {title}'**
+  String homeTodayAlert(String title);
+
+  /// Row on the Home card suggesting a scheme. name is the scheme's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheme: {name}'**
+  String homeTodayScheme(String name);
 }
 
 class _AppLocalizationsDelegate

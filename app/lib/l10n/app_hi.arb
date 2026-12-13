@@ -343,5 +343,8 @@
   "schemeDocSowing": "बुवाई का प्रमाण, फ़सल के ब्योरे के साथ",
   "schemeShare": "यह योजना साझा करें",
   "schemeShareMessage": "{name}\n\nआपको मिलेगा: {benefit}\n\nआवेदन कैसे करें: {apply}\n\nतैयार रखें: {documents}\n\nयह BhoomiIQ डेमो की नमूना जानकारी है, मौजूदा नियमों से जाँची नहीं गई है।",
-  "schemeShareFailed": "साझा करना नहीं खुल सका। कृपया फिर से कोशिश करें।"
+  "schemeShareFailed": "साझा करना नहीं खुल सका। कृपया फिर से कोशिश करें।",
+  "homeTodayTitle": "आज आपके लिए",
+  "homeTodayAlert": "अलर्ट: {title}",
+  "homeTodayScheme": "योजना: {name}"
 }

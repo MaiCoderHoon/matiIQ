@@ -1,4 +1,8 @@
+import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
 import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
+import 'package:bhoomiiq/features/schemes/scheme_detail_screen.dart';
+import 'package:bhoomiiq/shared/widgets/today_card.dart';
 import 'package:bhoomiiq/core/profile.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
@@ -13,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../features/chat/fakes.dart';
+import '../../features/schemes/fakes.dart';
 import '../../helpers/languages.dart';
 
 /// The five original English tile labels (eng review D10) plus Alerts.
@@ -40,6 +45,7 @@ Future<void> _pump(
   AppLanguage language = AppLanguage.english,
   double textScale = 1,
   FarmerProfile? profile,
+  SchemeRepository? schemes,
 }) async {
   tester.view.physicalSize = const Size(360, 720);
   tester.view.devicePixelRatio = 1.0;
@@ -51,6 +57,9 @@ Future<void> _pump(
       overrides: [
         selectedLanguageProvider.overrideWith((ref) => language),
         farmerProfileProvider.overrideWith((ref) => profile),
+        schemeRepositoryProvider.overrideWithValue(
+          schemes ?? const ScriptedSchemeRepository(delay: Duration.zero),
+        ),
         // The real player needs a platform plugin that tests do not have.
         answerPlayerProvider.overrideWithValue(FakeAnswerPlayer()),
       ],
@@ -134,6 +143,107 @@ void main() {
     await tester.tap(find.byKey(const Key('home-price')));
     await tester.pumpAndSettle();
     expect(find.byType(SellSmartScreen), findsOneWidget);
+  });
+
+  group('Today card', () {
+    // Value: protects=Home leads with the newest alert and the scheme made for this farmer, in both languages; fails_when=the card is missing, shows a scheme the farmer cannot get or the generic one; why_new=the Today card is new; seam=none; no_claim=real alerts or scheme data (sample data)
+    for (final language in reviewedLanguages) {
+      final l10n = lookupAppLocalizations(language.locale);
+
+      testWidgets(
+        'shows the newest alert and the most specific scheme (\${language.englishName})',
+        (tester) async {
+          await _pump(tester, language: language);
+          await _reveal(tester, find.byKey(TodayKeys.scheme));
+
+          expect(find.text(l10n.homeTodayTitle), findsOneWidget);
+          expect(
+            find.text(l10n.homeTodayAlert(l10n.alertRainTitle)),
+            findsOneWidget,
+          );
+          // Odisha, paddy and no land on the profile: the state scheme.
+          expect(
+            find.text(l10n.homeTodayScheme(l10n.schemeKaliaName)),
+            findsOneWidget,
+          );
+          expect(find.text(l10n.schemeKaliaBenefit), findsOneWidget);
+        },
+      );
+    }
+
+    testWidgets('a row opens its own screen', (tester) async {
+      await _pump(tester);
+      await _reveal(tester, find.byKey(TodayKeys.alert));
+      await tester.tap(find.byKey(TodayKeys.alert));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertsScreen), findsOneWidget);
+
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      await _reveal(tester, find.byKey(TodayKeys.scheme));
+      await tester.tap(find.byKey(TodayKeys.scheme));
+      await tester.pumpAndSettle();
+      expect(find.byType(SchemeDetailScreen), findsOneWidget);
+    });
+
+    // Value: protects=a farmer with more land than the state scheme allows is not pointed at it; fails_when=the card ignores the profile land; why_new=the Today card is new; seam=none; no_claim=none
+    testWidgets('does not suggest a scheme the profile land rules out', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        profile: const FarmerProfile(
+          name: 'Ravi',
+          village: 'Bheden',
+          district: 'Bargarh',
+          landAcres: 10,
+          crops: {'paddy'},
+        ),
+      );
+      await _reveal(tester, find.byKey(TodayKeys.scheme));
+      final l10n = lookupAppLocalizations(AppLanguage.english.locale);
+
+      expect(
+        find.text(l10n.homeTodayScheme(l10n.schemeKaliaName)),
+        findsNothing,
+      );
+      expect(
+        find.text(l10n.homeTodayScheme(l10n.schemePmKisanName)),
+        findsOneWidget,
+      );
+    });
+
+    // Value: protects=a catalogue that cannot be read never breaks Home; fails_when=Home throws, the alert row goes too or the card shows an error; why_new=the Today card is new; seam=FakeSchemeRepository fails the read; no_claim=none
+    testWidgets('leaves the scheme row out when the catalogue fails', (
+      tester,
+    ) async {
+      await _pump(tester, schemes: FakeSchemeRepository()..fail = true);
+      await _reveal(tester, find.byKey(TodayKeys.alert));
+
+      expect(find.byKey(TodayKeys.alert), findsOneWidget);
+      expect(find.byKey(TodayKeys.scheme), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('leaves the scheme row out when no scheme fits', (
+      tester,
+    ) async {
+      await _pump(tester, schemes: FakeSchemeRepository());
+      await _reveal(tester, find.byKey(TodayKeys.alert));
+
+      expect(find.byKey(TodayKeys.scheme), findsNothing);
+    });
+
+    testWidgets('both rows are at least 56 dp tall', (tester) async {
+      await _pump(tester);
+      for (final key in [TodayKeys.alert, TodayKeys.scheme]) {
+        await _reveal(tester, find.byKey(key));
+        expect(
+          tester.getSize(find.byKey(key)).height,
+          greaterThanOrEqualTo(56),
+        );
+      }
+    });
   });
 
   testWidgets('the mic opens the voice chat', (tester) async {

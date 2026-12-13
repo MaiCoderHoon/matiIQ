@@ -1185,4 +1185,17 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get schemeShareFailed =>
       'साझा करना नहीं खुल सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get homeTodayTitle => 'आज आपके लिए';
+
+  @override
+  String homeTodayAlert(String title) {
+    return 'अलर्ट: $title';
+  }
+
+  @override
+  String homeTodayScheme(String name) {
+    return 'योजना: $name';
+  }
 }

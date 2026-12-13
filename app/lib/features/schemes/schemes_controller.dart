@@ -5,10 +5,14 @@ import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import 'eligibility.dart';
 import 'scheme_repository.dart';
 
-/// The state the farmer picked. Odisha, the demo's home state, is preselected
-/// so the screen opens on a list.
+/// The demo farmer's home state. The profile has no state, so anything that
+/// needs one before the farmer picks uses this.
+const IndiaState demoHomeState = IndiaState.odisha;
+
+/// The state the farmer picked. The home state is preselected so the screen
+/// opens on a list.
 final selectedStateProvider = StateProvider.autoDispose<IndiaState>(
-  (ref) => IndiaState.odisha,
+  (ref) => demoHomeState,
 );
 
 /// The crop the farmer picked. Paddy is preselected, the demo's main crop.
@@ -107,3 +111,32 @@ final schemeProvider = Provider.autoDispose
             (all) => all.where((scheme) => scheme.id == id).firstOrNull,
           ),
     );
+
+/// The one scheme Home suggests today: of the schemes this farmer can get, in
+/// the home state, for their first crop and their profile land, the most
+/// specific one. Null while the catalogue loads, if it cannot be read, or when
+/// no scheme fits, so Home just leaves the row out.
+final todaySchemeProvider = Provider.autoDispose<Scheme?>((ref) {
+  final catalogue = ref.watch(schemeCatalogueProvider).valueOrNull;
+  if (catalogue == null) return null;
+  final names = ref.watch(farmerProfileProvider)?.crops ?? const <String>{};
+  return mostSpecificScheme(
+    eligibleSchemes(
+      catalogue,
+      state: demoHomeState,
+      crop: _firstKnownCrop(names),
+      landHectares: ref.watch(profileLandHectaresProvider),
+    ),
+  );
+});
+
+/// The first of the profile's crops the schemes know, or paddy, the demo's
+/// main crop, when the profile names none of them.
+SoilCrop _firstKnownCrop(Set<String> names) {
+  final known = SoilCrop.values.asNameMap();
+  for (final name in names) {
+    final crop = known[name];
+    if (crop != null) return crop;
+  }
+  return SoilCrop.paddy;
+}

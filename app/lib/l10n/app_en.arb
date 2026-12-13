@@ -689,5 +689,11 @@
   "schemeShareMessage": "{name}\n\nYou get: {benefit}\n\nHow to apply: {apply}\n\nKeep ready: {documents}\n\nSample information from the BhoomiIQ demo, not checked against the current rules.",
   "@schemeShareMessage": {"description": "The text shared from a scheme. name is the scheme, benefit what it gives, apply how to apply, documents the papers to keep ready.", "placeholders": {"name": {"type": "String"}, "benefit": {"type": "String"}, "apply": {"type": "String"}, "documents": {"type": "String"}}},
   "schemeShareFailed": "Could not open sharing. Please try again.",
-  "@schemeShareFailed": {"description": "Shown when the share sheet cannot be opened."}
+  "@schemeShareFailed": {"description": "Shown when the share sheet cannot be opened."},
+  "homeTodayTitle": "Today for you",
+  "@homeTodayTitle": {"description": "Heading of the Home card with today's alert and a scheme."},
+  "homeTodayAlert": "Alert: {title}",
+  "@homeTodayAlert": {"description": "Row on the Home card showing the newest alert. title is the alert's title.", "placeholders": {"title": {"type": "String"}}},
+  "homeTodayScheme": "Scheme: {name}",
+  "@homeTodayScheme": {"description": "Row on the Home card suggesting a scheme. name is the scheme's name.", "placeholders": {"name": {"type": "String"}}}
 }

@@ -1,5 +1,6 @@
 import 'dart:async' show unawaited;
 
+import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
@@ -42,6 +43,9 @@ Future<FakeAnswerPlayer> _pumpApp(
       overrides: [
         soilRepositoryProvider.overrideWithValue(
           const ScriptedSoilRepository(delay: Duration.zero),
+        ),
+        schemeRepositoryProvider.overrideWithValue(
+          const ScriptedSchemeRepository(delay: Duration.zero),
         ),
         voiceAssistantProvider.overrideWithValue(
           const ScriptedVoiceAssistant(thinkingDelay: Duration.zero),

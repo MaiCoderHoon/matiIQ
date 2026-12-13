@@ -1189,4 +1189,17 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get schemeShareFailed => 'Could not open sharing. Please try again.';
+
+  @override
+  String get homeTodayTitle => 'Today for you';
+
+  @override
+  String homeTodayAlert(String title) {
+    return 'Alert: $title';
+  }
+
+  @override
+  String homeTodayScheme(String name) {
+    return 'Scheme: $name';
+  }
 }
