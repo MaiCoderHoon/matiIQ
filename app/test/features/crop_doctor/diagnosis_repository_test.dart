@@ -16,8 +16,8 @@ void main() {
       expect(second, same(first));
       expect(first.disease, Disease.riceBlast);
       expect(first.confidencePercent, 92);
-      expect(first.treatment.mlPerLitre, 1.5);
-      expect(first.treatment.product, SprayProduct.isoprothiolane40Ec);
+      expect(first.treatment!.mlPerLitre, 1.5);
+      expect(first.treatment!.product, SprayProduct.isoprothiolane40Ec);
     });
 
     test(

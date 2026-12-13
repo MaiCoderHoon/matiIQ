@@ -1,13 +1,25 @@
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 
-/// Diseases Crop Doctor can name. The screen words each one from the ARB
-/// files, so a new value here needs a new string there (the switch in the
-/// screen stops compiling until it has one).
-enum Disease { riceBlast }
+/// What Crop Doctor can find. The screen words each one from the ARB files, so
+/// a new value here needs a new string there (the switch in the screen stops
+/// compiling until it has one).
+enum Disease {
+  riceBlast,
+  brownSpot,
+  bacterialLeafBlight,
+
+  /// A leaf with no sign of disease.
+  healthy,
+
+  /// Not a rice leaf, not a clear photo, or the check was not sure enough.
+  unknown,
+}
 
 /// Spray products, named on screen as written on the bottle.
 enum SprayProduct { isoprothiolane40Ec }
@@ -59,7 +71,9 @@ class Diagnosis {
 
   /// How sure the diagnosis is, from 0 to 1.
   final double confidence;
-  final Treatment treatment;
+
+  /// What to spray, or null when there is no reviewed spray to name.
+  final Treatment? treatment;
   final Kvk kvk;
 
   /// [confidence] in whole percent, for display.
@@ -77,8 +91,8 @@ class DiagnosisException implements Exception {
 }
 
 /// The single source of diagnoses. The demo uses
-/// [ScriptedDiagnosisRepository]; the real backend replaces it with one
-/// provider override (see TODOS.md).
+/// [ScriptedDiagnosisRepository]; with a backend it is
+/// [ApiDiagnosisRepository].
 abstract interface class DiagnosisRepository {
   /// Diagnoses the leaf in [photo], the bytes of a JPEG or PNG. Throws
   /// [DiagnosisException] when there is nothing to diagnose.
@@ -121,6 +135,55 @@ class ScriptedDiagnosisRepository implements DiagnosisRepository {
   }
 }
 
-final diagnosisRepositoryProvider = Provider<DiagnosisRepository>(
-  (ref) => const ScriptedDiagnosisRepository(),
-);
+/// Diagnoses from the backend's `POST /diagnose`, which shows the photo to an
+/// AI model. The sprays come from the backend's reviewed list, not the model.
+class ApiDiagnosisRepository implements DiagnosisRepository {
+  const ApiDiagnosisRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<Diagnosis> diagnose(Uint8List photo) async {
+    if (photo.isEmpty) throw const DiagnosisException('the photo is empty');
+    final isPng = photo.length > 1 && photo[0] == 0x89 && photo[1] == 0x50;
+    final json = await _api.post(
+      '/diagnose',
+      FormData.fromMap({
+        'photo': MultipartFile.fromBytes(
+          photo,
+          filename: isPng ? 'leaf.png' : 'leaf.jpg',
+          contentType: DioMediaType('image', isPng ? 'png' : 'jpeg'),
+        ),
+      }),
+    );
+    final kvk = json['kvk'] as Map<String, dynamic>;
+    return Diagnosis(
+      disease: Disease.values.asNameMap()[json['disease']] ?? Disease.unknown,
+      confidence: (json['confidence'] as num).toDouble(),
+      treatment: _treatment(json['treatment'] as Map<String, dynamic>?),
+      kvk: Kvk(
+        names: namesFromJson(kvk['names']),
+        phone: kvk['phone'] as String,
+        distanceKm: kvk['distanceKm'] as int,
+      ),
+    );
+  }
+
+  /// Null for a product this version of the app cannot name: no spray advice
+  /// is safer than half of it.
+  static Treatment? _treatment(Map<String, dynamic>? json) {
+    final product = SprayProduct.values.asNameMap()[json?['product']];
+    if (json == null || product == null) return null;
+    return Treatment(
+      product: product,
+      mlPerLitre: (json['mlPerLitre'] as num).toDouble(),
+    );
+  }
+}
+
+final diagnosisRepositoryProvider = Provider<DiagnosisRepository>((ref) {
+  final api = ref.watch(apiClientProvider);
+  return api == null
+      ? const ScriptedDiagnosisRepository()
+      : ApiDiagnosisRepository(api);
+});

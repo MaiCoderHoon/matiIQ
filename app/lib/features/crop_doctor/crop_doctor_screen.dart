@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
@@ -15,7 +16,7 @@ import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
 
 /// Crop Doctor: take or choose a photo of a sick leaf and get a diagnosis with
-/// what to spray. Demo mode: every photo gets the same sample result.
+/// what to do. In demo mode every photo gets the same sample result.
 class CropDoctorScreen extends ConsumerWidget {
   const CropDoctorScreen({super.key});
 
@@ -118,6 +119,10 @@ class CropDoctorScreen extends ConsumerWidget {
 String _diseaseName(AppLocalizations l10n, Disease disease) =>
     switch (disease) {
       Disease.riceBlast => l10n.cropDoctorDiseaseRiceBlast,
+      Disease.brownSpot => l10n.cropDoctorDiseaseBrownSpot,
+      Disease.bacterialLeafBlight => l10n.cropDoctorDiseaseLeafBlight,
+      Disease.healthy => l10n.cropDoctorHealthy,
+      Disease.unknown => l10n.cropDoctorUnknown,
     };
 
 String _productName(AppLocalizations l10n, SprayProduct product) =>
@@ -129,6 +134,10 @@ String _productName(AppLocalizations l10n, SprayProduct product) =>
 String _askQuestion(AppLocalizations l10n, Disease disease) =>
     switch (disease) {
       Disease.riceBlast => l10n.cropDoctorAskRiceBlast,
+      Disease.brownSpot => l10n.cropDoctorAskBrownSpot,
+      Disease.bacterialLeafBlight => l10n.cropDoctorAskLeafBlight,
+      Disease.healthy => l10n.cropDoctorAskHealthy,
+      Disease.unknown => l10n.cropDoctorAskUnknown,
     };
 
 /// What the farmer sees before a photo: where to put the leaf.
@@ -287,6 +296,8 @@ class _Result extends ConsumerWidget {
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final treatment = diagnosis.treatment;
     final kvk = diagnosis.kvk;
+    final unknown = diagnosis.disease == Disease.unknown;
+    final healthy = diagnosis.disease == Disease.healthy;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -315,7 +326,9 @@ class _Result extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.cropDoctorResultLabel,
+                        unknown || healthy
+                            ? l10n.cropDoctorResultPlainLabel
+                            : l10n.cropDoctorResultLabel,
                         style: text.bodySmall?.copyWith(
                           color: AppColors.inkSecondary,
                         ),
@@ -327,27 +340,29 @@ class _Result extends ConsumerWidget {
                           style: text.headlineSmall,
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.sm),
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.md,
-                            vertical: AppSpacing.sm,
+                      if (!unknown) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
                           ),
-                          child: Text(
-                            l10n.cropDoctorConfidence(
-                              diagnosis.confidencePercent,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: AppSpacing.sm,
                             ),
-                            style: text.labelLarge?.copyWith(
-                              color: AppColors.onPrimary,
+                            child: Text(
+                              l10n.cropDoctorConfidence(
+                                diagnosis.confidencePercent,
+                              ),
+                              style: text.labelLarge?.copyWith(
+                                color: AppColors.onPrimary,
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
@@ -356,25 +371,51 @@ class _Result extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(l10n.cropDoctorDemoNote, style: text.bodySmall),
+        Text(
+          ref.watch(apiClientProvider) == null
+              ? l10n.cropDoctorDemoNote
+              : l10n.cropDoctorAiNote,
+          style: text.bodySmall,
+        ),
         const SizedBox(height: AppSpacing.lg),
         Semantics(
           header: true,
           child: Text(l10n.cropDoctorWhatToDo, style: text.titleLarge),
         ),
         const SizedBox(height: AppSpacing.sm),
-        _Step(
-          icon: Icons.water_drop_outlined,
-          text: l10n.cropDoctorSprayStep(
-            _productName(l10n, treatment.product),
-            treatment.mlPerLitre,
+        if (unknown) ...[
+          _Step(
+            icon: Icons.photo_camera_outlined,
+            text: l10n.cropDoctorRetakeStep,
           ),
-        ),
-        _Step(icon: Icons.schedule, text: l10n.cropDoctorSprayTiming),
-        _Step(
-          icon: Icons.verified_user_outlined,
-          text: l10n.cropDoctorConfirmKvk,
-        ),
+          _Step(
+            icon: Icons.verified_user_outlined,
+            text: l10n.cropDoctorStillSickStep,
+          ),
+        ] else if (healthy)
+          _Step(
+            icon: Icons.visibility_outlined,
+            text: l10n.cropDoctorHealthyStep,
+          )
+        else if (treatment == null)
+          _Step(
+            icon: Icons.verified_user_outlined,
+            text: l10n.cropDoctorAskKvkStep,
+          )
+        else ...[
+          _Step(
+            icon: Icons.water_drop_outlined,
+            text: l10n.cropDoctorSprayStep(
+              _productName(l10n, treatment.product),
+              treatment.mlPerLitre,
+            ),
+          ),
+          _Step(icon: Icons.schedule, text: l10n.cropDoctorSprayTiming),
+          _Step(
+            icon: Icons.verified_user_outlined,
+            text: l10n.cropDoctorConfirmKvk,
+          ),
+        ],
         const SizedBox(height: AppSpacing.md),
         _Card(
           children: [
