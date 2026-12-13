@@ -9,6 +9,7 @@ import '../../features/schemes/scheme_strings.dart';
 import '../../features/schemes/scheme_widgets.dart';
 import '../../features/schemes/schemes_controller.dart';
 import '../../l10n/app_localizations.dart';
+import 'app_icon.dart';
 
 /// Keys for the Today card's rows, so tests reach them in any language.
 abstract final class TodayKeys {
@@ -56,16 +57,18 @@ class TodayCard extends ConsumerWidget {
             if (alert != null)
               _TodayRow(
                 key: TodayKeys.alert,
-                icon: alert.kind == AlertKind.weather
-                    ? Icons.cloud_outlined
-                    : Icons.trending_up,
+                icon: AppIcon(
+                  alert.kind == AlertKind.weather
+                      ? AppIcons.weather
+                      : AppIcons.mandiPrices,
+                ),
                 title: l10n.homeTodayAlert(alert.title(l10n)),
                 onTap: () => context.push(AppRoutes.alerts),
               ),
             if (scheme != null)
               _TodayRow(
                 key: TodayKeys.scheme,
-                icon: Icons.account_balance_outlined,
+                icon: const AppIcon(AppIcons.schemes),
                 title: l10n.homeTodayScheme(schemeName(l10n, scheme.id)),
                 detail: schemeBenefit(l10n, scheme.id),
                 onTap: () => context.push(AppRoutes.schemeDetail(scheme.id)),
@@ -86,7 +89,7 @@ class _TodayRow extends StatelessWidget {
     this.detail,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String? detail;
   final VoidCallback onTap;
@@ -107,10 +110,12 @@ class _TodayRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Row(
               children: [
-                Icon(
-                  icon,
-                  color: AppColors.primary,
-                  size: MediaQuery.textScalerOf(context).scale(24),
+                IconTheme(
+                  data: IconThemeData(
+                    color: AppColors.primary,
+                    size: MediaQuery.textScalerOf(context).scale(24),
+                  ),
+                  child: icon,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
