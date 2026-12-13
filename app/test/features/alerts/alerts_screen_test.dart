@@ -135,6 +135,7 @@ void main() {
       testWidgets('a price alert opens Sell Smart', (tester) async {
         await _pump(tester, language: language);
 
+        await _scrollToEnd(tester);
         await tapVisible(tester, find.text(l10n.alertsOpenSellSmart).first);
         await tester.pumpAndSettle();
 
@@ -231,7 +232,8 @@ void main() {
           );
           expect(find.text(l10n.alertsFilterCalendar), findsWidgets);
 
-          await tester.tap(find.text(l10n.alertsOpenCalendar));
+          // The reminder's own button, below the always-visible one.
+          await tester.tap(find.text(l10n.alertsOpenCalendar).last);
           await tester.pumpAndSettle();
           expect(find.text('calendar page'), findsOneWidget);
         },
@@ -252,6 +254,25 @@ void main() {
         findsOneWidget,
       );
     });
+
+    // Value: protects=the calendar can always be opened from Alerts, even with no job due, in both languages; fails_when=the button is missing or only shows with a reminder; why_new=the calendar was only reachable from a reminder; seam=none; no_claim=real seasons (sample data)
+    for (final language in [AppLanguage.hindi, AppLanguage.english]) {
+      testWidgets(
+        'the calendar button opens it with nothing due (${language.englishName})',
+        (tester) async {
+          await _pump(tester, language: language);
+
+          expect(find.byKey(alertsCalendarButtonKey), findsOneWidget);
+          expect(
+            tester.getSize(find.byKey(alertsCalendarButtonKey)).height,
+            greaterThanOrEqualTo(56),
+          );
+          await tester.tap(find.byKey(alertsCalendarButtonKey));
+          await tester.pumpAndSettle();
+          expect(find.text('calendar page'), findsOneWidget);
+        },
+      );
+    }
 
     testWidgets('with nothing due there is no calendar filter', (tester) async {
       await _pump(tester);
