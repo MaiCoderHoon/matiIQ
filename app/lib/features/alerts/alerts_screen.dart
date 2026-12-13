@@ -12,6 +12,9 @@ import '../../shared/widgets/title_band.dart';
 import '../calendar/calendar_controller.dart';
 import '../calendar/calendar_strings.dart';
 
+/// The always-visible button that opens the crop calendar.
+const alertsCalendarButtonKey = Key('alerts-open-calendar');
+
 /// What an alert is about. It sets the icon and the filter it falls under.
 enum AlertKind { weather, price, calendar }
 
@@ -113,6 +116,22 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
           art: BandArt.none,
         ),
         children: [
+          // Always here, so the calendar can be opened with no job due.
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: alertsCalendarButtonKey,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(
+                  AppSizes.tapTarget,
+                  AppSizes.primaryControl,
+                ),
+              ),
+              onPressed: () => context.push(AppRoutes.calendar),
+              icon: const AppIcon(AppIcons.calendar),
+              label: Text(l10n.alertsOpenCalendar),
+            ),
+          ),
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
