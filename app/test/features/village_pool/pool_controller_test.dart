@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
 import 'package:bhoomiiq/features/village_pool/pool_controller.dart';
@@ -79,7 +81,37 @@ class _OfflineRepository extends ScriptedPoolRepository {
   }
 }
 
+/// Refuses a join, and then takes its time to read the list again.
+class _SlowReload extends ScriptedPoolRepository {
+  final slow = Completer<List<Pool>>();
+  bool _joined = false;
+
+  @override
+  Future<List<Pool>> pools() => _joined ? slow.future : super.pools();
+
+  @override
+  Future<Pool> join(String poolId, {required int quantityKg}) {
+    _joined = true;
+    return Future.error(const PoolJoinException(PoolJoinFailure.full));
+  }
+}
+
 void main() {
+  test('a slow reload never hides a pool started meanwhile', () async {
+    final repository = _SlowReload();
+    final container = _container(repository: repository);
+    final old = await container.read(poolsProvider.future);
+    final controller = container.read(poolsProvider.notifier);
+
+    final refused = controller.join('x');
+    await pumpEventQueue();
+    final started = await controller.create(Crop.wheat);
+    repository.slow.complete(old);
+    await refused;
+
+    expect(container.read(poolsProvider).requireValue.first.id, started!.id);
+  });
+
   test('loads the pools from the repository', () async {
     final container = _container();
 
