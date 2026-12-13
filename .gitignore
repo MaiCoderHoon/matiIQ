@@ -2,3 +2,11 @@ DESIGN.md
 TODOS.md
 docs/
 app/test/theme/design_md_sync_test.dart
+
+# Environment: every kind of .env file, anywhere. Only the example is shared.
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+!.env.example
