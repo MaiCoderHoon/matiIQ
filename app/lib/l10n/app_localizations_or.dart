@@ -1144,4 +1144,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get languageDraftLabel => 'ଖସଡ଼ା ଅନୁବାଦ, ଏପର୍ଯ୍ୟନ୍ତ ଯାଞ୍ଚ ହୋଇନାହିଁ';
+
+  @override
+  String get sellPoolCrop => 'Pool this crop with neighbours';
 }

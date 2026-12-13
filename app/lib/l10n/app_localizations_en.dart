@@ -1144,4 +1144,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageDraftLabel => 'Draft translation, not yet reviewed';
+
+  @override
+  String get sellPoolCrop => 'Pool this crop with neighbours';
 }

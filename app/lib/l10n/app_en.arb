@@ -665,5 +665,7 @@
   "schemesLandLarge": "More than {hectares} hectares",
   "@schemesLandLarge": { "description": "Land size choice: larger farms. hectares is like 2.","placeholders": {"hectares": {"type": "String"}} },
   "languageDraftLabel": "Draft translation, not yet reviewed",
-  "@languageDraftLabel": { "description": "Small label on a language that a native speaker has not reviewed yet." }
+  "@languageDraftLabel": { "description": "Small label on a language that a native speaker has not reviewed yet." },
+  "sellPoolCrop": "Pool this crop with neighbours",
+  "@sellPoolCrop": {"description": "Button under the Sell Smart verdict that opens Village Pool for the same crop."}
 }

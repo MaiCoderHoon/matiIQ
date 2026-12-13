@@ -1141,4 +1141,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageDraftLabel => 'मसौदा अनुवाद, अभी जाँचा नहीं गया';
+
+  @override
+  String get sellPoolCrop => 'इस फ़सल का पड़ोसियों के साथ पूल बनाएँ';
 }

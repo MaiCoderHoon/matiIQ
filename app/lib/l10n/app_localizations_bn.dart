@@ -1142,4 +1142,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get languageDraftLabel => 'খসড়া অনুবাদ, এখনও যাচাই করা হয়নি';
+
+  @override
+  String get sellPoolCrop => 'Pool this crop with neighbours';
 }

@@ -2,6 +2,8 @@ import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
+import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart'
+    show sellPoolCropKey;
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
@@ -634,6 +636,57 @@ void main() {
 
         expect(find.text(l10n.poolsEmptyTitle), findsNothing);
         expect(find.text(l10n.poolMineEmpty), findsNothing);
+      });
+
+      // Value: protects=Sell Smart hands the farmer to the pools for the crop they were just looking at; fails_when=the button is missing or opens another crop; why_new=the button is new; seam=none; no_claim=none
+      testWidgets('Sell Smart opens the pools for the same crop', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        _router(tester).go(AppRoutes.sellSmartFor(Crop.maize));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(sellPoolCropKey));
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.poolTitle), findsWidgets);
+        // Maize has no pool, so the new-pool sheet starts on it.
+        await tester.tap(find.byKey(PoolKeys.create));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(PoolKeys.createStart));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(l10n.poolCreatedSnack(l10n.cropMaize)),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('a crop link puts the pool of that crop first', (
+        tester,
+      ) async {
+        Pool local(String id, Crop crop) => Pool(
+          id: id,
+          crop: crop,
+          villageNames: const {AppLanguage.english: 'Home'},
+          targetKg: 1000,
+          members: const [PoolMember(id: 'a', quantityKg: 100)],
+        );
+        await _pumpApp(
+          tester,
+          language: language,
+          repository: ScriptedPoolRepository(
+            pools: [local('p', Crop.paddy), local('w', Crop.wheat)],
+          ),
+        );
+        _router(tester).go(AppRoutes.villagePoolFor(Crop.wheat));
+        await tester.pumpAndSettle();
+
+        final wheat = _title(l10n, l10n.cropWheat, 'Home');
+        final paddy = _title(l10n, l10n.cropPaddy, 'Home');
+        expect(
+          tester.getTopLeft(find.text(wheat)).dy,
+          lessThan(tester.getTopLeft(find.text(paddy)).dy),
+        );
       });
 
       testWidgets('the create button goes once every crop has a pool', (

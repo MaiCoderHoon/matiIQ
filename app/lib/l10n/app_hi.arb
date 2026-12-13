@@ -331,5 +331,6 @@
   "schemesLandNotSure": "पता नहीं",
   "schemesLandSmall": "{hectares} हेक्टेयर तक (लगभग {acres} एकड़)",
   "schemesLandLarge": "{hectares} हेक्टेयर से ज़्यादा",
-  "languageDraftLabel": "मसौदा अनुवाद, अभी जाँचा नहीं गया"
+  "languageDraftLabel": "मसौदा अनुवाद, अभी जाँचा नहीं गया",
+  "sellPoolCrop": "इस फ़सल का पड़ोसियों के साथ पूल बनाएँ"
 }

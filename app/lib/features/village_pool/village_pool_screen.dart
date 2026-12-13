@@ -21,7 +21,10 @@ import '../../shared/widgets/title_band.dart';
 /// truck for one buyer. Pools, members and offers are scripted sample data
 /// (demo mode).
 class VillagePoolScreen extends ConsumerWidget {
-  const VillagePoolScreen({super.key});
+  const VillagePoolScreen({super.key, this.initialCrop});
+
+  /// The crop a link asked for, if any.
+  final Crop? initialCrop;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,7 +56,7 @@ class VillagePoolScreen extends ConsumerWidget {
                   label: Text(l10n.poolCreate),
                 ),
               )
-            : _PoolList(pools: pools),
+            : _PoolList(pools: pools, initialCrop: initialCrop),
       ),
     );
   }
@@ -71,9 +74,10 @@ abstract final class PoolKeys {
 enum _PoolTab { mine, nearby }
 
 class _PoolList extends StatefulWidget {
-  const _PoolList({required this.pools});
+  const _PoolList({required this.pools, this.initialCrop});
 
   final List<Pool> pools;
+  final Crop? initialCrop;
 
   @override
   State<_PoolList> createState() => _PoolListState();
@@ -86,7 +90,11 @@ class _PoolListState extends State<_PoolList> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final local = widget.pools.where((p) => p.isLocal).toList();
+    final asked = widget.initialCrop;
+    // The crop a link asked for goes first; the sort is stable, so the rest
+    // keep their order.
+    final local = widget.pools.where((p) => p.isLocal).toList()
+      ..sort((a, b) => (b.crop == asked ? 1 : 0) - (a.crop == asked ? 1 : 0));
     final nearby = widget.pools.where((p) => !p.isLocal).toList()
       ..sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
     // A crop can get a new pool only when the village has no open one for it.
@@ -144,7 +152,7 @@ class _PoolListState extends State<_PoolList> {
             gap(
               OutlinedButton.icon(
                 key: PoolKeys.create,
-                onPressed: () => _showCreateSheet(context, newCrops),
+                onPressed: () => _showCreateSheet(context, newCrops, asked),
                 icon: const Icon(Icons.add),
                 label: Text(l10n.poolCreate),
               ),
@@ -161,26 +169,35 @@ class _PoolListState extends State<_PoolList> {
 }
 
 /// The sheet that starts a pool in the farmer's village with their own lot.
-Future<void> _showCreateSheet(BuildContext context, List<Crop> crops) {
+Future<void> _showCreateSheet(
+  BuildContext context,
+  List<Crop> crops, [
+  Crop? preferred,
+]) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (context) => _CreateSheet(crops: crops),
+    builder: (context) => _CreateSheet(crops: crops, preferred: preferred),
   );
 }
 
 class _CreateSheet extends ConsumerStatefulWidget {
-  const _CreateSheet({required this.crops});
+  const _CreateSheet({required this.crops, this.preferred});
 
   final List<Crop> crops;
+
+  /// The crop to start on, when it is one of [crops].
+  final Crop? preferred;
 
   @override
   ConsumerState<_CreateSheet> createState() => _CreateSheetState();
 }
 
 class _CreateSheetState extends ConsumerState<_CreateSheet> {
-  late Crop _crop = widget.crops.first;
+  late Crop _crop = widget.crops.contains(widget.preferred)
+      ? widget.preferred!
+      : widget.crops.first;
   late final TextEditingController _quantity = TextEditingController(
     text: '${ref.read(farmerLotKgProvider)}',
   );

@@ -1928,6 +1928,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft translation, not yet reviewed'**
   String get languageDraftLabel;
+
+  /// Button under the Sell Smart verdict that opens Village Pool for the same crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool this crop with neighbours'**
+  String get sellPoolCrop;
 }
 
 class _AppLocalizationsDelegate
