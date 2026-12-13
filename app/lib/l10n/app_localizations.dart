@@ -1910,6 +1910,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft translation, not yet reviewed'**
   String get languageDraftLabel;
+
+  /// Disease name: brown spot of paddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown spot'**
+  String get cropDoctorDiseaseBrownSpot;
+
+  /// Disease name: bacterial leaf blight of paddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Bacterial leaf blight'**
+  String get cropDoctorDiseaseLeafBlight;
+
+  /// Result when no disease is seen.
+  ///
+  /// In en, this message translates to:
+  /// **'The leaf looks healthy'**
+  String get cropDoctorHealthy;
+
+  /// Result when the photo cannot be judged, or is not a rice leaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Not clear from this photo'**
+  String get cropDoctorUnknown;
+
+  /// Label above a result that is not a disease.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get cropDoctorResultPlainLabel;
+
+  /// Small note under a real diagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked by AI from one photo of a rice leaf. It can be wrong.'**
+  String get cropDoctorAiNote;
+
+  /// Advice step when the photo was not clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Take another photo in daylight, with one rice leaf filling the frame.'**
+  String get cropDoctorRetakeStep;
+
+  /// Advice step when the photo was not clear.
+  ///
+  /// In en, this message translates to:
+  /// **'If the crop looks sick, show a leaf to your KVK. Do not spray on a guess.'**
+  String get cropDoctorStillSickStep;
+
+  /// Advice step for a healthy leaf.
+  ///
+  /// In en, this message translates to:
+  /// **'No spray is needed. Keep checking the leaves every few days.'**
+  String get cropDoctorHealthyStep;
+
+  /// Advice step for a disease the app has no reviewed spray for.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your KVK which medicine to use and how much, before you spray anything.'**
+  String get cropDoctorAskKvkStep;
+
+  /// Question typed into the voice chat from a brown spot result.
+  ///
+  /// In en, this message translates to:
+  /// **'My paddy has brown spot disease. What should I do?'**
+  String get cropDoctorAskBrownSpot;
+
+  /// Question typed into the voice chat from a leaf blight result.
+  ///
+  /// In en, this message translates to:
+  /// **'My paddy has bacterial leaf blight. What should I do?'**
+  String get cropDoctorAskLeafBlight;
+
+  /// Question typed into the voice chat from a healthy result.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I keep my paddy free of disease?'**
+  String get cropDoctorAskHealthy;
+
+  /// Question typed into the voice chat when the photo was not clear.
+  ///
+  /// In en, this message translates to:
+  /// **'My paddy leaves look sick. What should I do?'**
+  String get cropDoctorAskUnknown;
+
+  /// Answer bubble when the recording had no words in it.
+  ///
+  /// In en, this message translates to:
+  /// **'I could not hear that. Tap the mic and speak again, close to the phone.'**
+  String get chatNotHeard;
+
+  /// Answer bubble when the farmer did not allow the microphone.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not allowed. Allow it in your phone\'s settings, or type your question.'**
+  String get chatMicBlocked;
+
+  /// Answer bubble when the server cannot turn speech into text.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice is not working right now. Please type your question.'**
+  String get chatVoiceDown;
+
+  /// Answer bubble when the server cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get chatOffline;
+
+  /// Mic label while a real recording runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening. Tap when you finish.'**
+  String get micRecording;
+
+  /// Shown when there is nothing to warn about.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts right now. Your weather looks fine and prices are steady.'**
+  String get alertsEmpty;
+
+  /// Shown when the picked filter has no alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here right now.'**
+  String get alertsFilterEmpty;
+
+  /// Shown when the alerts cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts could not be loaded.'**
+  String get alertsError;
+
+  /// Notice when the server says it serves sample data.
+  ///
+  /// In en, this message translates to:
+  /// **'The prices, pools and soil values shown are sample data.'**
+  String get serverSampleNote;
+
+  /// Settings row title when the app uses a backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get settingsServerTitle;
+
+  /// Settings row when the server has its own data.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected. Prices, pools and answers come from the server.'**
+  String get settingsServerLive;
+
+  /// Settings row when the server serves sample data.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected. The server is showing sample data.'**
+  String get settingsServerSample;
+
+  /// Settings row when the server cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected. Trying again.'**
+  String get settingsServerOffline;
+
+  /// Settings row until the server answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get settingsServerChecking;
+
+  /// Sky in the Home weather line.
+  ///
+  /// In en, this message translates to:
+  /// **'clear'**
+  String get skyClear;
+
+  /// Sky in the Home weather line.
+  ///
+  /// In en, this message translates to:
+  /// **'cloudy'**
+  String get skyCloudy;
+
+  /// Sky in the Home weather line.
+  ///
+  /// In en, this message translates to:
+  /// **'fog'**
+  String get skyFog;
+
+  /// Sky in the Home weather line.
+  ///
+  /// In en, this message translates to:
+  /// **'rain'**
+  String get skyRain;
+
+  /// Sky in the Home weather line.
+  ///
+  /// In en, this message translates to:
+  /// **'thunderstorm'**
+  String get skyStorm;
+
+  /// Home subtitle: the weather now.
+  ///
+  /// In en, this message translates to:
+  /// **'{temp}°C, {sky} · {place}'**
+  String homeWeatherNow(int temp, String sky, String place);
 }
 
 class _AppLocalizationsDelegate
