@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/offline_notice.dart';
@@ -56,7 +57,7 @@ class SchemesScreen extends ConsumerWidget {
             key: SchemesKeys.askByVoice,
             onPressed: () =>
                 context.push(AppRoutes.chatWith(l10n.schemesAskQuestion)),
-            icon: const Icon(Icons.mic),
+            icon: const AppIcon(AppIcons.voiceChat),
             label: Text(l10n.schemesAskByVoice),
           ),
           const SizedBox(height: AppSpacing.md),

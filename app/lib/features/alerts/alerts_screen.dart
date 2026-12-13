@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
@@ -167,9 +168,9 @@ class _AlertCard extends StatelessWidget {
                       color: AppColors.sage,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      isPrice ? Icons.currency_rupee : Icons.cloud_outlined,
-                      color: AppColors.secondary,
+                    child: AppIcon(
+                      isPrice ? AppIcons.mandiPrices : AppIcons.weather,
+                      size: 28,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
@@ -205,7 +206,7 @@ class _AlertCard extends StatelessWidget {
                     ),
                   ),
                   onPressed: () => context.push(AppRoutes.sellSmart),
-                  icon: const Icon(Icons.arrow_forward),
+                  icon: const AppIcon(AppIcons.forward),
                   label: Text(l10n.alertsOpenSellSmart),
                 ),
               ),
