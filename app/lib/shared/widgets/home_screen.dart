@@ -122,12 +122,15 @@ class _PriceBanner extends ConsumerWidget {
             : word.isEmpty
             ? null
             : l10n.homePriceCaption(mandi, word),
-        semanticsLabel: l10n.homePriceSemantics(
-          crop,
-          formatRupees(l10n, price, symbol: false),
-          mandi,
-          word,
-        ),
+        semanticsLabel: [
+          l10n.homePriceSemantics(
+            crop,
+            formatRupees(l10n, price, symbol: false),
+            mandi,
+            word,
+          ),
+          if (market.cachedAt != null) l10n.offlineSavedPrices,
+        ].join('. '),
         onTap: () => context.push(AppRoutes.sellSmartFor(market.crop)),
       ),
     );

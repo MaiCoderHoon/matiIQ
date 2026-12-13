@@ -116,6 +116,11 @@ void main() {
 
         await _go(tester, AppRoutes.home);
         expect(find.text(l10n.offlineSavedPrices), findsOneWidget);
+        // A screen reader is told too, not only shown the caption.
+        expect(
+          tester.getSemantics(find.byKey(HomeKeys.price)).label,
+          contains(l10n.offlineSavedPrices),
+        );
 
         await _toggleOffline(tester);
         expect(find.text(l10n.settingsOfflineOff), findsOneWidget);

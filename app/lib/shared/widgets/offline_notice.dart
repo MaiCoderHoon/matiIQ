@@ -21,6 +21,7 @@ class OfflineNotice extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final when = DateFormat.MMMd(locale).add_jm().format(savedAt);
     return Semantics(
+      container: true,
       liveRegion: true,
       child: DecoratedBox(
         key: offlineNoticeKey,
