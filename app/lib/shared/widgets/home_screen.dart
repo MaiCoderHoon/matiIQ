@@ -117,7 +117,11 @@ class _PriceBanner extends ConsumerWidget {
         icon: Icons.grass,
         title: l10n.homeBestPrice(crop),
         amount: l10n.homePriceAmount(formatRupees(l10n, price)),
-        caption: word.isEmpty ? null : l10n.homePriceCaption(mandi, word),
+        caption: market.cachedAt != null
+            ? l10n.offlineSavedPrices
+            : word.isEmpty
+            ? null
+            : l10n.homePriceCaption(mandi, word),
         semanticsLabel: l10n.homePriceSemantics(
           crop,
           formatRupees(l10n, price, symbol: false),

@@ -349,5 +349,12 @@
   "homeTodayScheme": "योजना: {name}",
   "schemesAskByVoice": "आवाज़ से पूछें",
   "schemesAskQuestion": "मुझे कौन सी सरकारी योजनाएँ मिल सकती हैं?",
-  "schemePmKisanAskQuestion": "पीएम-किसान के लिए आवेदन कैसे करें?"
+  "schemePmKisanAskQuestion": "पीएम-किसान के लिए आवेदन कैसे करें?",
+  "offlineNotice": "इंटरनेट नहीं है। {when} को सहेजी गई जानकारी दिख रही है।",
+  "offlineSavedPrices": "इंटरनेट नहीं, सहेजे गए भाव",
+  "settingsOfflineTitle": "डेमो: मान लें इंटरनेट नहीं है",
+  "settingsOfflineOff": "बंद। भाव और योजनाएँ हमेशा की तरह आती हैं।",
+  "settingsOfflineOn": "चालू। भाव और योजनाएँ वही दिखती हैं जो आख़िरी बार सहेजी गई थीं।",
+  "settingsTurnOn": "चालू करें",
+  "settingsTurnOff": "बंद करें"
 }

@@ -1207,4 +1207,28 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get schemePmKisanAskQuestion => 'पीएम-किसान के लिए आवेदन कैसे करें?';
+
+  @override
+  String offlineNotice(String when) {
+    return 'इंटरनेट नहीं है। $when को सहेजी गई जानकारी दिख रही है।';
+  }
+
+  @override
+  String get offlineSavedPrices => 'इंटरनेट नहीं, सहेजे गए भाव';
+
+  @override
+  String get settingsOfflineTitle => 'डेमो: मान लें इंटरनेट नहीं है';
+
+  @override
+  String get settingsOfflineOff => 'बंद। भाव और योजनाएँ हमेशा की तरह आती हैं।';
+
+  @override
+  String get settingsOfflineOn =>
+      'चालू। भाव और योजनाएँ वही दिखती हैं जो आख़िरी बार सहेजी गई थीं।';
+
+  @override
+  String get settingsTurnOn => 'चालू करें';
+
+  @override
+  String get settingsTurnOff => 'बंद करें';
 }

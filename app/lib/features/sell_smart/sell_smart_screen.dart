@@ -17,6 +17,7 @@ import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/hero_banner.dart';
+import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
 
 /// The button under the verdict that opens Village Pool for the same crop.
@@ -127,6 +128,10 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (market.cachedAt case final savedAt?) ...[
+          OfflineNotice(savedAt: savedAt),
+          const SizedBox(height: AppSpacing.md),
+        ],
         if (best != null) ...[
           HeroBanner(
             icon: Icons.storefront_outlined,

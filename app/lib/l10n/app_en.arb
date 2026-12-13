@@ -701,5 +701,19 @@
   "schemesAskQuestion": "Which government schemes can I get?",
   "@schemesAskQuestion": {"description": "Question typed into the voice chat from Scheme Finder. The scripted assistant matches it on the words scheme and government, so keep them."},
   "schemePmKisanAskQuestion": "How do I apply for PM-KISAN?",
-  "@schemePmKisanAskQuestion": {"description": "Question typed into the voice chat from the PM-KISAN page. The scripted assistant matches it on the words PM, kisan and apply, so keep them."}
+  "@schemePmKisanAskQuestion": {"description": "Question typed into the voice chat from the PM-KISAN page. The scripted assistant matches it on the words PM, kisan and apply, so keep them."},
+  "offlineNotice": "Offline. Showing what was saved on {when}.",
+  "@offlineNotice": {"description": "Notice shown when the app has no connection and shows the last saved data. when is a date and time.", "placeholders": {"when": {"type": "String"}}},
+  "offlineSavedPrices": "Offline, saved prices",
+  "@offlineSavedPrices": {"description": "Short caption on the Home price when it is the last saved price."},
+  "settingsOfflineTitle": "Demo: pretend there is no internet",
+  "@settingsOfflineTitle": {"description": "Settings row that switches the demo's offline mode."},
+  "settingsOfflineOff": "Off. Prices and schemes load as usual.",
+  "@settingsOfflineOff": {"description": "Value of the offline row when it is off."},
+  "settingsOfflineOn": "On. Prices and schemes show what was saved last.",
+  "@settingsOfflineOn": {"description": "Value of the offline row when it is on."},
+  "settingsTurnOn": "Turn on",
+  "@settingsTurnOn": {"description": "Action text under a settings row that is off."},
+  "settingsTurnOff": "Turn off",
+  "@settingsTurnOff": {"description": "Action text under a settings row that is on."}
 }

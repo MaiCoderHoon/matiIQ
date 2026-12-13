@@ -7,6 +7,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
+import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import '../soil_advisor/soil_crop_name.dart';
@@ -120,6 +121,11 @@ class SchemesScreen extends ConsumerWidget {
           const _LandNote(),
           Text(l10n.schemesResultHint, style: text.bodySmall),
           const SizedBox(height: AppSpacing.lg),
+          if (ref.watch(schemeCatalogueSavedAtProvider)
+              case final savedAt?) ...[
+            OfflineNotice(savedAt: savedAt),
+            const SizedBox(height: AppSpacing.md),
+          ],
           matches.when(
             loading: () => const SchemeLoading(),
             error: (_, _) => SchemeError(

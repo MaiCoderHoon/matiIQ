@@ -1209,4 +1209,28 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get schemePmKisanAskQuestion => 'How do I apply for PM-KISAN?';
+
+  @override
+  String offlineNotice(String when) {
+    return 'Offline. Showing what was saved on $when.';
+  }
+
+  @override
+  String get offlineSavedPrices => 'Offline, saved prices';
+
+  @override
+  String get settingsOfflineTitle => 'Demo: pretend there is no internet';
+
+  @override
+  String get settingsOfflineOff => 'Off. Prices and schemes load as usual.';
+
+  @override
+  String get settingsOfflineOn =>
+      'On. Prices and schemes show what was saved last.';
+
+  @override
+  String get settingsTurnOn => 'Turn on';
+
+  @override
+  String get settingsTurnOff => 'Turn off';
 }

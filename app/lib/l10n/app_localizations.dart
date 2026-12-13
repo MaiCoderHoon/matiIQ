@@ -2041,6 +2041,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How do I apply for PM-KISAN?'**
   String get schemePmKisanAskQuestion;
+
+  /// Notice shown when the app has no connection and shows the last saved data. when is a date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Showing what was saved on {when}.'**
+  String offlineNotice(String when);
+
+  /// Short caption on the Home price when it is the last saved price.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, saved prices'**
+  String get offlineSavedPrices;
+
+  /// Settings row that switches the demo's offline mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo: pretend there is no internet'**
+  String get settingsOfflineTitle;
+
+  /// Value of the offline row when it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Prices and schemes load as usual.'**
+  String get settingsOfflineOff;
+
+  /// Value of the offline row when it is on.
+  ///
+  /// In en, this message translates to:
+  /// **'On. Prices and schemes show what was saved last.'**
+  String get settingsOfflineOn;
+
+  /// Action text under a settings row that is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get settingsTurnOn;
+
+  /// Action text under a settings row that is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get settingsTurnOff;
 }
 
 class _AppLocalizationsDelegate
