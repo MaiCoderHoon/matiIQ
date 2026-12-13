@@ -1202,4 +1202,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String homeTodayScheme(String name) {
     return 'Scheme: $name';
   }
+
+  @override
+  String get schemesAskByVoice => 'Ask by voice';
+
+  @override
+  String get schemesAskQuestion => 'Which government schemes can I get?';
+
+  @override
+  String get schemePmKisanAskQuestion => 'How do I apply for PM-KISAN?';
 }

@@ -2,6 +2,9 @@ import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/profile.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/features/chat/chat_controller.dart';
+import 'package:bhoomiiq/features/chat/chat_screen.dart';
+import 'package:bhoomiiq/features/schemes/scheme_detail_screen.dart';
 import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
 import 'package:bhoomiiq/features/schemes/scheme_widgets.dart';
 import 'package:bhoomiiq/features/schemes/schemes_screen.dart';
@@ -13,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screen.dart';
+import '../chat/fakes.dart' show FakeAnswerPlayer;
 import 'fakes.dart';
 import '../../helpers/languages.dart';
 
@@ -82,6 +86,8 @@ Future<void> _pumpApp(
         schemeRepositoryProvider.overrideWithValue(
           repository ?? const ScriptedSchemeRepository(delay: Duration.zero),
         ),
+        // The real player needs a platform plugin that tests do not have.
+        answerPlayerProvider.overrideWithValue(FakeAnswerPlayer()),
       ],
       child: Consumer(
         builder: (context, ref, _) => MaterialApp.router(
@@ -352,6 +358,42 @@ void main() {
         expect(find.text(l10n.schemesError), findsNothing);
         expect(find.text(l10n.schemePmKisanName), findsOneWidget);
         expect(repository.reads, 2);
+      });
+
+      // Value: protects=Scheme Finder has a voice path that types the question into the chat; fails_when=the button is missing or types another question; why_new=the Ask by voice button is new; seam=none; no_claim=the assistant's answer (see the voice assistant tests)
+      testWidgets('Ask by voice opens the chat with the schemes question', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+
+        await tapVisible(tester, find.byKey(SchemesKeys.askByVoice));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ChatScreen), findsOneWidget);
+        final field = tester.widget<TextField>(find.byType(TextField));
+        expect(field.controller!.text, l10n.schemesAskQuestion);
+      });
+
+      testWidgets('only PM-KISAN, which has an answer, offers Ask by voice', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        final router = ProviderScope.containerOf(
+          tester.element(find.byType(MaterialApp)),
+        ).read(routerProvider);
+
+        router.go(AppRoutes.schemeDetail(SchemeId.kalia));
+        await tester.pumpAndSettle();
+        expect(find.byKey(SchemeDetailKeys.askByVoice), findsNothing);
+
+        router.go(AppRoutes.schemeDetail(SchemeId.pmKisan));
+        await tester.pumpAndSettle();
+        await tapVisible(tester, find.byKey(SchemeDetailKeys.askByVoice));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ChatScreen), findsOneWidget);
+        final field = tester.widget<TextField>(find.byType(TextField));
+        expect(field.controller!.text, l10n.schemePmKisanAskQuestion);
       });
 
       testWidgets('a card opens the detail view, and Back returns', (

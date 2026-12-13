@@ -1198,4 +1198,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String homeTodayScheme(String name) {
     return 'योजना: $name';
   }
+
+  @override
+  String get schemesAskByVoice => 'आवाज़ से पूछें';
+
+  @override
+  String get schemesAskQuestion => 'मुझे कौन सी सरकारी योजनाएँ मिल सकती हैं?';
+
+  @override
+  String get schemePmKisanAskQuestion => 'पीएम-किसान के लिए आवेदन कैसे करें?';
 }

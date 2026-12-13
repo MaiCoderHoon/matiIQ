@@ -346,5 +346,8 @@
   "schemeShareFailed": "साझा करना नहीं खुल सका। कृपया फिर से कोशिश करें।",
   "homeTodayTitle": "आज आपके लिए",
   "homeTodayAlert": "अलर्ट: {title}",
-  "homeTodayScheme": "योजना: {name}"
+  "homeTodayScheme": "योजना: {name}",
+  "schemesAskByVoice": "आवाज़ से पूछें",
+  "schemesAskQuestion": "मुझे कौन सी सरकारी योजनाएँ मिल सकती हैं?",
+  "schemePmKisanAskQuestion": "पीएम-किसान के लिए आवेदन कैसे करें?"
 }

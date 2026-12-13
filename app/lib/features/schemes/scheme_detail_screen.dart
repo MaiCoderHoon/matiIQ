@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/brand_app_bar.dart';
@@ -130,6 +132,15 @@ class SchemeDetailScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         _DocumentChecklist(documents: scheme.documents),
       ],
+      if (schemeVoiceQuestion(l10n, scheme.id) case final question?) ...[
+        const SizedBox(height: AppSpacing.md),
+        OutlinedButton.icon(
+          key: SchemeDetailKeys.askByVoice,
+          onPressed: () => context.push(AppRoutes.chatWith(question)),
+          icon: const Icon(Icons.mic),
+          label: Text(l10n.schemesAskByVoice),
+        ),
+      ],
       const SizedBox(height: AppSpacing.md),
       FilledButton.icon(
         key: SchemeDetailKeys.share,
@@ -146,6 +157,7 @@ class SchemeDetailScreen extends ConsumerWidget {
 /// Keys for the scheme detail controls that tests tap.
 abstract final class SchemeDetailKeys {
   static const share = Key('scheme-share');
+  static const askByVoice = Key('scheme-ask-by-voice');
   static Key document(SchemeDocument document) =>
       Key('scheme-doc-${document.name}');
 }

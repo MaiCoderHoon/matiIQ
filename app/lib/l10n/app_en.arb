@@ -695,5 +695,11 @@
   "homeTodayAlert": "Alert: {title}",
   "@homeTodayAlert": {"description": "Row on the Home card showing the newest alert. title is the alert's title.", "placeholders": {"title": {"type": "String"}}},
   "homeTodayScheme": "Scheme: {name}",
-  "@homeTodayScheme": {"description": "Row on the Home card suggesting a scheme. name is the scheme's name.", "placeholders": {"name": {"type": "String"}}}
+  "@homeTodayScheme": {"description": "Row on the Home card suggesting a scheme. name is the scheme's name.", "placeholders": {"name": {"type": "String"}}},
+  "schemesAskByVoice": "Ask by voice",
+  "@schemesAskByVoice": {"description": "Button that opens the voice chat to ask about schemes."},
+  "schemesAskQuestion": "Which government schemes can I get?",
+  "@schemesAskQuestion": {"description": "Question typed into the voice chat from Scheme Finder. The scripted assistant matches it on the words scheme and government, so keep them."},
+  "schemePmKisanAskQuestion": "How do I apply for PM-KISAN?",
+  "@schemePmKisanAskQuestion": {"description": "Question typed into the voice chat from the PM-KISAN page. The scripted assistant matches it on the words PM, kisan and apply, so keep them."}
 }

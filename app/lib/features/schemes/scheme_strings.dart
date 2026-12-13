@@ -66,6 +66,14 @@ String schemeHowToApply(AppLocalizations l10n, SchemeId id) => switch (id) {
   SchemeId.oilseedsMission => l10n.schemeOilseedsApply,
 };
 
+/// The question the "Ask by voice" button on a scheme types into the voice
+/// chat, or null for a scheme the scripted assistant has no answer about.
+String? schemeVoiceQuestion(AppLocalizations l10n, SchemeId id) =>
+    switch (id) {
+      SchemeId.pmKisan => l10n.schemePmKisanAskQuestion,
+      _ => null,
+    };
+
 String schemeDocumentName(AppLocalizations l10n, SchemeDocument document) =>
     switch (document) {
       SchemeDocument.aadhaar => l10n.schemeDocAadhaar,

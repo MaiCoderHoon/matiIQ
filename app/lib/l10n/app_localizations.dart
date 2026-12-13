@@ -2023,6 +2023,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheme: {name}'**
   String homeTodayScheme(String name);
+
+  /// Button that opens the voice chat to ask about schemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get schemesAskByVoice;
+
+  /// Question typed into the voice chat from Scheme Finder. The scripted assistant matches it on the words scheme and government, so keep them.
+  ///
+  /// In en, this message translates to:
+  /// **'Which government schemes can I get?'**
+  String get schemesAskQuestion;
+
+  /// Question typed into the voice chat from the PM-KISAN page. The scripted assistant matches it on the words PM, kisan and apply, so keep them.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I apply for PM-KISAN?'**
+  String get schemePmKisanAskQuestion;
 }
 
 class _AppLocalizationsDelegate

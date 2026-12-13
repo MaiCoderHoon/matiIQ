@@ -15,6 +15,11 @@ import 'scheme_strings.dart';
 import 'scheme_widgets.dart';
 import 'schemes_controller.dart';
 
+/// Keys for Scheme Finder's controls that tests tap.
+abstract final class SchemesKeys {
+  static const askByVoice = Key('schemes-ask-by-voice');
+}
+
 /// Scheme Finder: pick a state and a crop and see the government schemes the
 /// farmer can get, the benefit first. Each scheme opens a detail view. Demo
 /// mode: the schemes are sample data.
@@ -46,6 +51,14 @@ class SchemesScreen extends ConsumerWidget {
           AppSpacing.md + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
+          OutlinedButton.icon(
+            key: SchemesKeys.askByVoice,
+            onPressed: () =>
+                context.push(AppRoutes.chatWith(l10n.schemesAskQuestion)),
+            icon: const Icon(Icons.mic),
+            label: Text(l10n.schemesAskByVoice),
+          ),
+          const SizedBox(height: AppSpacing.md),
           Semantics(
             header: true,
             child: Text(l10n.schemesStateLabel, style: text.titleSmall),
