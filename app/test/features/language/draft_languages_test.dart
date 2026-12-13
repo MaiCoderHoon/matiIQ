@@ -105,12 +105,19 @@ void main() {
         }
       });
 
-      test('${language.englishName} falls back to English elsewhere', () {
+      test('${language.englishName} has its own words for every screen', () {
         final l10n = _l10n(language);
 
-        // Soil Advisor has no draft strings yet.
-        expect(l10n.soilAdvisorTitle, en.soilAdvisorTitle);
-        expect(l10n.poolTitle, en.poolTitle);
+        for (final (draft, english) in [
+          (l10n.soilAdvisorTitle, en.soilAdvisorTitle),
+          (l10n.poolTitle, en.poolTitle),
+          (l10n.cropDoctorTitle, en.cropDoctorTitle),
+          (l10n.alertsTitle, en.alertsTitle),
+          (l10n.settingsTitle, en.settingsTitle),
+          (l10n.calendarTitle, en.calendarTitle),
+        ]) {
+          expect(draft, isNot(english));
+        }
       });
     }
   });
@@ -143,6 +150,44 @@ void main() {
           },
         );
       }
+    }
+  });
+
+  group('the other screens', () {
+    for (final language in _drafts) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets(
+          '${language.englishName} at $scale x text: Village Pool, Crop Doctor, '
+          'Soil Advisor, Alerts, the calendar and Settings lay out',
+          (tester) async {
+            await _pumpApp(tester, language: language, textScale: scale);
+            final l10n = _l10n(language);
+
+            for (final (route, title) in [
+              (AppRoutes.villagePool, l10n.poolTitle),
+              (AppRoutes.cropDoctor, l10n.cropDoctorTitle),
+              (AppRoutes.soilAdvisor, l10n.soilAdvisorTitle),
+              (AppRoutes.alerts, l10n.alertsTitle),
+              (AppRoutes.calendar, l10n.calendarTitle),
+              (AppRoutes.settings, l10n.settingsTitle),
+            ]) {
+              await _go(tester, route);
+              expect(tester.takeException(), isNull, reason: route);
+              expect(find.text(title), findsWidgets, reason: route);
+            }
+          },
+        );
+      }
+    }
+  });
+
+  test('a language the app does not have falls back to English', () {
+    for (final code in ['gu', 'pa', 'ta', 'kn']) {
+      expect(
+        resolveAppLocale(Locale(code), AppLocalizations.supportedLocales),
+        const Locale('en'),
+        reason: code,
+      );
     }
   });
 
