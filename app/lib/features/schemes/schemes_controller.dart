@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/last_known_cache.dart';
 import '../../core/profile.dart';
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import 'eligibility.dart';
@@ -84,6 +85,13 @@ final landHectaresProvider = Provider.autoDispose<double?>((ref) {
 final schemeCatalogueProvider = FutureProvider.autoDispose<List<Scheme>>(
   (ref) => ref.watch(schemeRepositoryProvider).allSchemes(),
 );
+
+/// When the catalogue now showing was saved, when the latest read failed and
+/// the last saved copy is what is on screen. Null for a fresh catalogue.
+final schemeCatalogueSavedAtProvider = Provider.autoDispose<DateTime?>((ref) {
+  ref.watch(schemeCatalogueProvider);
+  return ref.watch(lastKnownCacheProvider).staleSince(schemeCatalogueCacheKey);
+});
 
 /// The schemes that fit the picked state and crop and the farmer's land: the
 /// catalogue is read first (loading, or an error to retry), then filtered.
