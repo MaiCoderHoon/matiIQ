@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../features/alerts/alerts_screen.dart';
+import '../../features/calendar/calendar_controller.dart';
+import '../../features/calendar/calendar_strings.dart';
 import '../../features/schemes/scheme_strings.dart';
 import '../../features/schemes/scheme_widgets.dart';
 import '../../features/schemes/schemes_controller.dart';
@@ -15,6 +17,7 @@ abstract final class TodayKeys {
   static const card = Key('home-today');
   static const alert = Key('home-today-alert');
   static const scheme = Key('home-today-scheme');
+  static const calendar = Key('home-today-calendar');
 }
 
 /// Home's "Today for you" card: the newest alert and one scheme the farmer may
@@ -33,7 +36,11 @@ class TodayCard extends ConsumerWidget {
     final list = alerts ?? demoAlerts;
     final alert = list.isEmpty ? null : list.first;
     final scheme = ref.watch(todaySchemeProvider);
-    if (alert == null && scheme == null) return const SizedBox.shrink();
+    final due = ref.watch(calendarDueProvider);
+    final job = due.isEmpty ? null : due.first;
+    if (alert == null && scheme == null && job == null) {
+      return const SizedBox.shrink();
+    }
 
     final text = Theme.of(context).textTheme;
     return Padding(
@@ -61,6 +68,17 @@ class TodayCard extends ConsumerWidget {
                     : Icons.trending_up,
                 title: l10n.homeTodayAlert(alert.title(l10n)),
                 onTap: () => context.push(AppRoutes.alerts),
+              ),
+            if (job != null)
+              _TodayRow(
+                key: TodayKeys.calendar,
+                icon: Icons.event_outlined,
+                title: l10n.homeTodayCalendar(
+                  calendarTaskTitle(l10n, job.task, job.crop),
+                ),
+                detail:
+                    '${calendarStatusLabel(l10n, job.status)} · ${calendarMonthsText(l10n, job.window)}',
+                onTap: () => context.push(AppRoutes.calendar),
               ),
             if (scheme != null)
               _TodayRow(

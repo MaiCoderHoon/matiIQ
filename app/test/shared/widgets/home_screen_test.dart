@@ -1,6 +1,11 @@
 import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
+import 'package:bhoomiiq/features/calendar/calendar_controller.dart';
+import 'package:bhoomiiq/features/calendar/calendar_screen.dart';
+import 'package:bhoomiiq/features/calendar/crop_calendar.dart';
+import 'package:bhoomiiq/features/calendar/calendar_strings.dart';
+import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
 import 'package:bhoomiiq/features/schemes/scheme_detail_screen.dart';
 import 'package:bhoomiiq/shared/widgets/today_card.dart';
 import 'package:bhoomiiq/core/profile.dart';
@@ -46,6 +51,7 @@ Future<void> _pump(
   double textScale = 1,
   FarmerProfile? profile,
   SchemeRepository? schemes,
+  List<CalendarEntry>? due,
 }) async {
   tester.view.physicalSize = const Size(360, 720);
   tester.view.devicePixelRatio = 1.0;
@@ -57,6 +63,9 @@ Future<void> _pump(
       overrides: [
         selectedLanguageProvider.overrideWith((ref) => language),
         farmerProfileProvider.overrideWith((ref) => profile),
+        // Pin the day so the calendar row does not depend on the test date.
+        calendarTodayProvider.overrideWithValue(DateTime(2026, 12, 13)),
+        if (due != null) calendarDueProvider.overrideWithValue(due),
         schemeRepositoryProvider.overrideWithValue(
           schemes ?? const ScriptedSchemeRepository(delay: Duration.zero),
         ),
@@ -184,6 +193,37 @@ void main() {
       await tester.tap(find.byKey(TodayKeys.scheme));
       await tester.pumpAndSettle();
       expect(find.byType(SchemeDetailScreen), findsOneWidget);
+    });
+
+    // Value: protects=the Today card names this month's first crop job in both languages and opens the calendar; fails_when=the row is missing, names the wrong job or opens another screen; why_new=the crop calendar is new; seam=none; no_claim=real seasons (sample data)
+    for (final language in reviewedLanguages) {
+      final l10n = lookupAppLocalizations(language.locale);
+
+      testWidgets(
+        'shows the first crop job and opens the calendar (\${language.englishName})',
+        (tester) async {
+          await _pump(tester, language: language);
+          await _reveal(tester, find.byKey(TodayKeys.calendar));
+
+          final job = l10n.homeTodayCalendar(
+            calendarTaskTitle(l10n, CalendarTask.sow, Crop.wheat),
+          );
+          expect(find.text(job), findsOneWidget);
+
+          await tester.tap(find.byKey(TodayKeys.calendar));
+          await tester.pumpAndSettle();
+          expect(find.byType(CalendarScreen), findsOneWidget);
+        },
+      );
+    }
+
+    // Value: protects=no empty calendar row when nothing is due; fails_when=the row shows with no job; why_new=the crop calendar is new; seam=none; no_claim=none
+    testWidgets('leaves the calendar row out when nothing is due', (
+      tester,
+    ) async {
+      await _pump(tester, due: const []);
+      await _reveal(tester, find.byKey(TodayKeys.alert));
+      expect(find.byKey(TodayKeys.calendar), findsNothing);
     });
 
     // Value: protects=a farmer with more land than the state scheme allows is not pointed at it; fails_when=the card ignores the profile land; why_new=the Today card is new; seam=none; no_claim=none
