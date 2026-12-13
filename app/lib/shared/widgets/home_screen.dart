@@ -11,11 +11,13 @@ import '../../core/theme/tokens.dart';
 import '../../features/chat/chat_controller.dart';
 import '../../features/sell_smart/mandi_repository.dart';
 import '../../l10n/app_localizations.dart';
+import 'app_icon.dart';
 import 'app_nav_bar.dart';
 import 'brand_app_bar.dart';
 import 'feature_tile.dart';
 import 'hero_banner.dart';
 import 'title_band.dart';
+import 'today_card.dart';
 import 'verdict_card.dart';
 
 /// Keys for Home's controls, so tests reach them in any language.
@@ -35,7 +37,8 @@ const double _twoColumnScale = 1.3;
 
 /// App home, top to bottom: greeting and weather, today's price (shown with
 /// no tap, design decision 1A), the voice card with the mic and three example
-/// questions, then the six service tiles.
+/// questions, the Today card (the newest alert and one scheme), then the six
+/// service tiles.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -60,6 +63,8 @@ class HomeScreen extends ConsumerWidget {
           ),
           const _PriceBanner(),
           const _VoiceCard(),
+          // Below the mic: Home is voice first, so nothing pushes it down.
+          const TodayCard(),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.md,
@@ -116,16 +121,23 @@ class _PriceBanner extends ConsumerWidget {
       ),
       child: HeroBanner(
         key: HomeKeys.price,
-        icon: Icons.grass,
+        icon: const AppIcon(AppIcons.mandiPrices),
         title: l10n.homeBestPrice(crop),
         amount: l10n.homePriceAmount(formatRupees(l10n, price)),
-        caption: word.isEmpty ? null : l10n.homePriceCaption(mandi, word),
-        semanticsLabel: l10n.homePriceSemantics(
-          crop,
-          formatRupees(l10n, price, symbol: false),
-          mandi,
-          word,
-        ),
+        caption: market.cachedAt != null
+            ? l10n.offlineSavedPrices
+            : word.isEmpty
+            ? null
+            : l10n.homePriceCaption(mandi, word),
+        semanticsLabel: [
+          l10n.homePriceSemantics(
+            crop,
+            formatRupees(l10n, price, symbol: false),
+            mandi,
+            word,
+          ),
+          if (market.cachedAt != null) l10n.offlineSavedPrices,
+        ].join('. '),
         onTap: () => context.push(AppRoutes.sellSmartFor(market.crop)),
       ),
     );
@@ -191,7 +203,7 @@ class _VoiceCard extends ConsumerWidget {
                       elevation: AppElevation.high,
                       shadowColor: AppColors.shadow,
                     ),
-                    child: const Icon(Icons.mic, size: 32),
+                    child: const AppIcon(AppIcons.voiceChat, size: 32),
                   ),
                 ),
               ),
@@ -224,37 +236,37 @@ class _ServiceGrid extends StatelessWidget {
     final tiles = [
       FeatureTile(
         key: HomeKeys.sellSmart,
-        icon: Icons.sell_outlined,
+        icon: const AppIcon(AppIcons.sellSmart),
         label: l10n.tileSellSmart,
         onTap: () => context.push(AppRoutes.sellSmart),
       ),
       FeatureTile(
         key: HomeKeys.villagePool,
-        icon: Icons.groups_outlined,
+        icon: const AppIcon(AppIcons.villagePool),
         label: l10n.tileVillagePool,
         onTap: () => context.push(AppRoutes.villagePool),
       ),
       FeatureTile(
         key: HomeKeys.cropDoctor,
-        icon: Icons.eco_outlined,
+        icon: const AppIcon(AppIcons.cropDoctor),
         label: l10n.tileCropDoctor,
         onTap: () => context.push(AppRoutes.cropDoctor),
       ),
       FeatureTile(
         key: HomeKeys.soilAdvisor,
-        icon: Icons.terrain_outlined,
+        icon: const AppIcon(AppIcons.soilAdvisor),
         label: l10n.tileSoilAdvisor,
         onTap: () => context.push(AppRoutes.soilAdvisor),
       ),
       FeatureTile(
         key: HomeKeys.schemes,
-        icon: Icons.account_balance_outlined,
+        icon: const AppIcon(AppIcons.schemes),
         label: l10n.tileSchemes,
         onTap: () => context.push(AppRoutes.schemes),
       ),
       FeatureTile(
         key: HomeKeys.alerts,
-        icon: Icons.notifications_outlined,
+        icon: const AppIcon(AppIcons.alerts),
         label: l10n.alertsTitle,
         onTap: () => context.push(AppRoutes.alerts),
       ),

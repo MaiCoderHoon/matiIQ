@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 
 /// Crops that have sample prices in the demo.
 enum Crop {
@@ -132,6 +133,7 @@ class CropMarket {
     required this.referenceMandi,
     required this.history,
     required this.quotes,
+    this.cachedAt,
   });
 
   final Crop crop;
@@ -144,6 +146,67 @@ class CropMarket {
 
   /// Today's price at each nearby mandi.
   final List<MandiQuote> quotes;
+
+  /// When these prices were saved, when they are the last saved copy because
+  /// the latest read failed. Null for fresh prices.
+  final DateTime? cachedAt;
+
+  /// The same market marked as a saved copy from [savedAt].
+  CropMarket asSavedCopy(DateTime savedAt) => CropMarket(
+    crop: crop,
+    referenceMandi: referenceMandi,
+    history: history,
+    quotes: quotes,
+    cachedAt: savedAt,
+  );
+}
+
+/// [market] as JSON the cache can keep. Round-trips with [cropMarketFromJson].
+Object? cropMarketToJson(CropMarket market) => {
+  'crop': market.crop.name,
+  'referenceMandi': _mandiToJson(market.referenceMandi),
+  'history': market.history,
+  'quotes': [
+    for (final q in market.quotes)
+      {'mandi': _mandiToJson(q.mandi), 'price': q.price},
+  ],
+};
+
+CropMarket cropMarketFromJson(Object? json) {
+  final map = json! as Map<String, dynamic>;
+  return CropMarket(
+    crop: Crop.values.byName(map['crop'] as String),
+    referenceMandi: _mandiFromJson(map['referenceMandi']),
+    history: [for (final p in map['history'] as List) p as int],
+    quotes: [
+      for (final q in map['quotes'] as List)
+        MandiQuote(
+          mandi: _mandiFromJson((q as Map<String, dynamic>)['mandi']),
+          price: q['price'] as int,
+        ),
+    ],
+  );
+}
+
+Map<String, Object?> _mandiToJson(Mandi mandi) => {
+  'id': mandi.id,
+  'names': {for (final e in mandi.names.entries) e.key.code: e.value},
+  'distanceKm': mandi.distanceKm,
+  'transportCostPerKm': mandi.transportCostPerKm,
+};
+
+Mandi _mandiFromJson(Object? json) {
+  final map = json! as Map<String, dynamic>;
+  final byCode = {for (final l in AppLanguage.values) l.code: l};
+  return Mandi(
+    id: map['id'] as String,
+    names: {
+      for (final e in (map['names'] as Map<String, dynamic>).entries)
+        ?byCode[e.key]: e.value as String,
+    },
+    distanceKm: map['distanceKm'] as int,
+    transportCostPerKm: (map['transportCostPerKm'] as num).toDouble(),
+  );
 }
 
 /// The verdict and the ranked mandi list for one crop. The single place the
@@ -326,9 +389,54 @@ class ApiMandiRepository implements MandiRepository {
   );
 }
 
+/// Fails like a lost connection while the demo's "no internet" switch is on,
+/// and otherwise passes every read to [inner]. Demo mode only: a real client
+/// fails by itself.
+class DemoOfflineMandiRepository implements MandiRepository {
+  const DemoOfflineMandiRepository(this.inner, {required this.isOffline});
+
+  final MandiRepository inner;
+  final bool Function() isOffline;
+
+  @override
+  Future<CropMarket> market(Crop crop) =>
+      isOffline() ? Future.error(const OfflineException()) : inner.market(crop);
+}
+
+/// Keeps the last good prices. When a read fails and prices were saved, gives
+/// them back marked with when they were saved ([CropMarket.cachedAt]).
+class CachingMandiRepository implements MandiRepository {
+  const CachingMandiRepository(this.inner, this.cache);
+
+  final MandiRepository inner;
+  final LastKnownCache cache;
+
+  @override
+  Future<CropMarket> market(Crop crop) async {
+    final key = 'mandi-${crop.name}';
+    final market = await cache.fetch(
+      key,
+      () => inner.market(crop),
+      encode: cropMarketToJson,
+      decode: cropMarketFromJson,
+    );
+    final savedAt = cache.staleSince(key);
+    return savedAt == null ? market : market.asSavedCopy(savedAt);
+  }
+}
+
+/// Demo mode keeps its saved copy and offline switch; with a backend, reads
+/// go to the server.
 final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  return api == null ? const ScriptedMandiRepository() : ApiMandiRepository(api);
+  if (api != null) return ApiMandiRepository(api);
+  return CachingMandiRepository(
+    DemoOfflineMandiRepository(
+      const ScriptedMandiRepository(),
+      isOffline: () => ref.read(demoOfflineProvider),
+    ),
+    ref.watch(lastKnownCacheProvider),
+  );
 });
 
 /// One crop's market. Kept alive on purpose (three crops, tiny): a chat card

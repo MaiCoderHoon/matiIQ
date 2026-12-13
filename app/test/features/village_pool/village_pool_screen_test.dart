@@ -2,6 +2,8 @@ import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart' show Crop;
+import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart'
+    show sellPoolCropKey;
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
@@ -504,7 +506,15 @@ void main() {
         await tester.tap(find.byKey(PoolKeys.create));
         await tester.pumpAndSettle();
         expect(find.text(l10n.poolCreateTitle), findsOneWidget);
-        expect(find.text(l10n.poolCreateHint(200)), findsOneWidget);
+        expect(find.text(l10n.poolCreateHint), findsOneWidget);
+        // The lot starts at the farmer's usual 200 kg and can be changed.
+        expect(
+          tester
+              .widget<TextField>(find.byKey(PoolKeys.createQuantity))
+              .controller!
+              .text,
+          '200',
+        );
         // Bheden already has an open paddy pool, so paddy is not offered.
         final sheet = find.byType(BottomSheet);
         expect(
@@ -538,6 +548,144 @@ void main() {
         expect(
           find.descendant(of: card, matching: find.text(l10n.poolNoOffer)),
           findsOneWidget,
+        );
+      });
+
+      // Value: protects=the farmer's own quantity, not a fixed 200 kg, goes into the new pool; fails_when=the typed lot is ignored or a pool starts with the default; why_new=the quantity field is new; seam=none; no_claim=a real backend write (in-memory)
+      testWidgets('the typed lot is the first lot of the new pool', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        await _openPools(tester);
+
+        await tester.tap(find.byKey(PoolKeys.create));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(PoolKeys.createQuantity), '1250');
+        await tester.tap(find.byKey(PoolKeys.createStart));
+        await tester.pumpAndSettle();
+
+        final card = _card(_title(l10n, l10n.cropWheat, home));
+        expect(
+          find.descendant(
+            of: card,
+            matching: find.text(l10n.poolProgress(1250, 10000)),
+          ),
+          findsOneWidget,
+        );
+      });
+
+      // Value: protects=an empty, zero or oversize lot is never sent to the repository; fails_when=the sheet closes or a pool appears for a bad quantity; why_new=the quantity field is new; seam=none; no_claim=none
+      for (final bad in ['', '0', '10001']) {
+        testWidgets('a lot of "$bad" kg is refused and the sheet stays', (
+          tester,
+        ) async {
+          await _pumpApp(tester, language: language);
+          await _openPools(tester);
+          final pools = find.byKey(PoolKeys.create);
+
+          await tester.tap(pools);
+          await tester.pumpAndSettle();
+          await tester.enterText(find.byKey(PoolKeys.createQuantity), bad);
+          await tester.tap(find.byKey(PoolKeys.createStart));
+          await tester.pumpAndSettle();
+
+          expect(
+            find.text(l10n.poolCreateQuantityError(10000)),
+            findsOneWidget,
+          );
+          expect(find.byType(BottomSheet), findsOneWidget);
+          expect(
+            find.text(l10n.poolCreatedSnack(l10n.cropWheat)),
+            findsNothing,
+          );
+
+          // Typing again clears the message, and a good lot goes through.
+          await tester.enterText(find.byKey(PoolKeys.createQuantity), '300');
+          await tester.pump();
+          expect(find.text(l10n.poolCreateQuantityError(10000)), findsNothing);
+          await tester.tap(find.byKey(PoolKeys.createStart));
+          await tester.pumpAndSettle();
+          expect(find.byType(BottomSheet), findsNothing);
+        });
+      }
+
+      // Value: protects=a village with no pools at all still has a way to start one; fails_when=the empty state has no create button or offers too few crops; why_new=the empty-state button is new; seam=none; no_claim=none
+      testWidgets('with no pools at all, the empty state can start one', (
+        tester,
+      ) async {
+        await _pumpApp(
+          tester,
+          language: language,
+          repository: ScriptedPoolRepository(pools: []),
+        );
+        await _openPools(tester);
+        expect(find.text(l10n.poolsEmptyTitle), findsOneWidget);
+
+        await tester.tap(find.byKey(PoolKeys.create));
+        await tester.pumpAndSettle();
+        final sheet = find.byType(BottomSheet);
+        // No pool exists, so every crop can have one, paddy included.
+        for (final label in [l10n.cropPaddy, l10n.cropWheat, l10n.cropMaize]) {
+          expect(
+            find.descendant(of: sheet, matching: find.text(label)),
+            findsOneWidget,
+          );
+        }
+        await tester.tap(find.byKey(PoolKeys.createStart));
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.poolsEmptyTitle), findsNothing);
+        expect(find.text(l10n.poolMineEmpty), findsNothing);
+      });
+
+      // Value: protects=Sell Smart hands the farmer to the pools for the crop they were just looking at; fails_when=the button is missing or opens another crop; why_new=the button is new; seam=none; no_claim=none
+      testWidgets('Sell Smart opens the pools for the same crop', (
+        tester,
+      ) async {
+        await _pumpApp(tester, language: language);
+        _router(tester).go(AppRoutes.sellSmartFor(Crop.maize));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(sellPoolCropKey));
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.poolTitle), findsWidgets);
+        // Maize has no pool, so the new-pool sheet starts on it.
+        await tester.tap(find.byKey(PoolKeys.create));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(PoolKeys.createStart));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(l10n.poolCreatedSnack(l10n.cropMaize)),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('a crop link puts the pool of that crop first', (
+        tester,
+      ) async {
+        Pool local(String id, Crop crop) => Pool(
+          id: id,
+          crop: crop,
+          villageNames: const {AppLanguage.english: 'Home'},
+          targetKg: 1000,
+          members: const [PoolMember(id: 'a', quantityKg: 100)],
+        );
+        await _pumpApp(
+          tester,
+          language: language,
+          repository: ScriptedPoolRepository(
+            pools: [local('p', Crop.paddy), local('w', Crop.wheat)],
+          ),
+        );
+        _router(tester).go(AppRoutes.villagePoolFor(Crop.wheat));
+        await tester.pumpAndSettle();
+
+        final wheat = _title(l10n, l10n.cropWheat, 'Home');
+        final paddy = _title(l10n, l10n.cropPaddy, 'Home');
+        expect(
+          tester.getTopLeft(find.text(wheat)).dy,
+          lessThan(tester.getTopLeft(find.text(paddy)).dy),
         );
       });
 
@@ -620,6 +768,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
           expect(find.byKey(PoolKeys.createStart), findsOneWidget);
+          expect(find.byKey(PoolKeys.createQuantity), findsOneWidget);
         });
       }
     });

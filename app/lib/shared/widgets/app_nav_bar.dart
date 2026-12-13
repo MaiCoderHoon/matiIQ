@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
+import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import 'app_icon.dart';
 
 /// The four tabs of the bottom navigation, in order.
 enum AppTab {
@@ -38,27 +40,42 @@ class AppNavBar extends StatelessWidget {
         },
         destinations: [
           NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
+            icon: const AppIcon(AppIcons.home, color: AppColors.inkSecondary),
+            selectedIcon: const AppIcon(
+              AppIcons.home,
+              color: AppColors.primaryDark,
+            ),
             label: l10n.navHome,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.sell_outlined),
-            selectedIcon: const Icon(Icons.sell),
+            icon: const _Resting(AppIcons.sellSmart),
+            selectedIcon: const AppIcon(AppIcons.sellSmart),
             label: l10n.navSell,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.groups_outlined),
-            selectedIcon: const Icon(Icons.groups),
+            icon: const _Resting(AppIcons.villagePool),
+            selectedIcon: const AppIcon(AppIcons.villagePool),
             label: l10n.navVillage,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.eco_outlined),
-            selectedIcon: const Icon(Icons.eco),
+            icon: const _Resting(AppIcons.cropDoctor),
+            selectedIcon: const AppIcon(AppIcons.cropDoctor),
             label: l10n.navDoctor,
           ),
         ],
       ),
     );
   }
+}
+
+/// A multi-colour tab icon that is not the current tab: the same drawing,
+/// faded, so the selected tab stands out without a second set of icons.
+class _Resting extends StatelessWidget {
+  const _Resting(this.icon);
+
+  final AppIcons icon;
+
+  @override
+  Widget build(BuildContext context) =>
+      Opacity(opacity: 0.6, child: AppIcon(icon));
 }

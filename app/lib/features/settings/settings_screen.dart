@@ -4,12 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
+import '../sell_smart/mandi_repository.dart' show cropMarketProvider;
+import '../schemes/schemes_controller.dart' show schemeCatalogueProvider;
 
 /// Language, farm profile, account and where the data comes from.
 class SettingsScreen extends ConsumerWidget {
@@ -23,6 +27,7 @@ class SettingsScreen extends ConsumerWidget {
     final profile = ref.watch(farmerProfileProvider);
     final phone = ref.watch(signedInPhoneProvider);
     final source = ref.watch(dataSourceProvider).valueOrNull;
+    final offline = ref.watch(demoOfflineProvider);
 
     return Scaffold(
       appBar: const BrandAppBar(showBell: false),
@@ -35,14 +40,14 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           _SettingsRow(
             key: const Key('settings-language'),
-            icon: Icons.translate,
+            icon: const Icon(Icons.translate),
             title: l10n.settingsLanguage,
             value: language.nativeName,
             onTap: () => showLanguageSheet(context),
           ),
           _SettingsRow(
             key: const Key('settings-profile'),
-            icon: Icons.agriculture_outlined,
+            icon: const AppIcon(AppIcons.profile, size: 28),
             title: l10n.settingsProfile,
             value: profile == null
                 ? l10n.settingsProfileEmpty
@@ -54,7 +59,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             key: const Key('settings-account'),
-            icon: Icons.phone_android,
+            icon: const Icon(Icons.phone_android),
             title: l10n.settingsAccount,
             value: phone == null ? l10n.settingsGuest : '+91 $phone',
             action: phone == null ? l10n.settingsSignIn : l10n.settingsSignOut,
@@ -63,7 +68,7 @@ class SettingsScreen extends ConsumerWidget {
                 : () => ref.read(signedInPhoneProvider.notifier).state = null,
           ),
           _SettingsRow(
-            icon: Icons.info_outline,
+            icon: const Icon(Icons.info_outline),
             title: source == DataSource.scripted
                 ? l10n.settingsDemoTitle
                 : l10n.settingsServerTitle,
@@ -76,9 +81,23 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           _SettingsRow(
-            icon: Icons.eco_outlined,
+            icon: const Icon(Icons.eco_outlined),
             title: l10n.settingsAboutTitle,
             value: l10n.settingsAboutBody,
+          ),
+          _SettingsRow(
+            key: const Key('settings-offline'),
+            icon: const Icon(Icons.cloud_off_outlined),
+            title: l10n.settingsOfflineTitle,
+            value: offline ? l10n.settingsOfflineOn : l10n.settingsOfflineOff,
+            action: offline ? l10n.settingsTurnOff : l10n.settingsTurnOn,
+            onTap: () {
+              ref.read(demoOfflineProvider.notifier).state = !offline;
+              // Prices and schemes are kept between reads, so read them again
+              // now, as the app would on its next visit.
+              ref.invalidate(cropMarketProvider);
+              ref.invalidate(schemeCatalogueProvider);
+            },
           ),
         ],
       ),
@@ -98,7 +117,7 @@ class _SettingsRow extends StatelessWidget {
     this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String value;
   final String? action;
@@ -137,7 +156,10 @@ class _SettingsRow extends StatelessWidget {
                           color: AppColors.sage,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(icon, color: AppColors.secondary),
+                        child: IconTheme(
+                          data: const IconThemeData(color: AppColors.secondary),
+                          child: icon,
+                        ),
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(

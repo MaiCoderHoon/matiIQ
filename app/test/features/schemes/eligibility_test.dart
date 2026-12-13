@@ -120,4 +120,30 @@ void main() {
       expect(_ids(schemes), [SchemeId.pmKisan, SchemeId.kalia]);
     });
   });
+
+  group('mostSpecificScheme', () {
+    test('picks the scheme with the most conditions', () {
+      const both = Scheme(
+        id: SchemeId.kcc,
+        states: {IndiaState.odisha},
+        maxLandHectares: 2,
+      );
+      expect(
+        mostSpecificScheme([_open, _odishaOnly, both, _oilseedsOnly])?.id,
+        SchemeId.kcc,
+      );
+    });
+
+    test('keeps the first on a tie', () {
+      expect(
+        mostSpecificScheme([_odishaOnly, _smallFarms])?.id,
+        SchemeId.kalia,
+      );
+      expect(mostSpecificScheme([_open, _open])?.id, SchemeId.pmKisan);
+    });
+
+    test('is null for no schemes', () {
+      expect(mostSpecificScheme(const []), isNull);
+    });
+  });
 }

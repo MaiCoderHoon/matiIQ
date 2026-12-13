@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
 import 'scheme_repository.dart';
+import 'scheme_share.dart';
 import 'scheme_strings.dart';
 import 'scheme_widgets.dart';
 import 'schemes_controller.dart';
@@ -62,12 +66,12 @@ class SchemeDetailScreen extends ConsumerWidget {
           : _Page(
               title: schemeName(l10n, id),
               padding: padding,
-              children: _sections(context, scheme),
+              children: _sections(context, ref, scheme),
             ),
     );
   }
 
-  List<Widget> _sections(BuildContext context, Scheme scheme) {
+  List<Widget> _sections(BuildContext context, WidgetRef ref, Scheme scheme) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     // The tick grows with the text and is centred on the line's first row.
@@ -125,9 +129,133 @@ class SchemeDetailScreen extends ConsumerWidget {
         heading: l10n.schemeDetailHowToApply,
         child: Text(schemeHowToApply(l10n, scheme.id), style: text.bodyLarge),
       ),
+      if (scheme.documents.isNotEmpty) ...[
+        const SizedBox(height: AppSpacing.sm),
+        _DocumentChecklist(documents: scheme.documents),
+      ],
+      if (schemeVoiceQuestion(l10n, scheme.id) case final question?) ...[
+        const SizedBox(height: AppSpacing.md),
+        OutlinedButton.icon(
+          key: SchemeDetailKeys.askByVoice,
+          onPressed: () => context.push(AppRoutes.chatWith(question)),
+          icon: const AppIcon(AppIcons.voiceChat),
+          label: Text(l10n.schemesAskByVoice),
+        ),
+      ],
+      const SizedBox(height: AppSpacing.md),
+      FilledButton.icon(
+        key: SchemeDetailKeys.share,
+        onPressed: () => _share(context, ref, scheme),
+        icon: const AppIcon(AppIcons.share),
+        label: Text(l10n.schemeShare),
+      ),
       const SizedBox(height: AppSpacing.md),
       Text(l10n.schemesResultHint, style: text.bodySmall),
     ];
+  }
+}
+
+/// Keys for the scheme detail controls that tests tap.
+abstract final class SchemeDetailKeys {
+  static const share = Key('scheme-share');
+  static const askByVoice = Key('scheme-ask-by-voice');
+  static Key document(SchemeDocument document) =>
+      Key('scheme-doc-${document.name}');
+}
+
+Future<void> _share(BuildContext context, WidgetRef ref, Scheme scheme) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final message = schemeShareText(l10n, scheme);
+  try {
+    await ref.read(schemeSharerProvider)(message);
+  } on Exception catch (error) {
+    debugPrint('SchemeDetailScreen: share failed: $error');
+    messenger.showSnackBar(SnackBar(content: Text(l10n.schemeShareFailed)));
+  }
+}
+
+/// The papers to keep ready. Each row ticks when tapped, so a farmer can keep
+/// track of what they have collected. The ticks are not saved.
+class _DocumentChecklist extends StatefulWidget {
+  const _DocumentChecklist({required this.documents});
+
+  final List<SchemeDocument> documents;
+
+  @override
+  State<_DocumentChecklist> createState() => _DocumentChecklistState();
+}
+
+class _DocumentChecklistState extends State<_DocumentChecklist> {
+  final Set<SchemeDocument> _ready = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return _Section(
+      heading: l10n.schemeDetailDocuments,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.schemeDocumentsHint, style: text.bodySmall),
+          const SizedBox(height: AppSpacing.xs),
+          for (final document in widget.documents)
+            _DocumentRow(
+              key: SchemeDetailKeys.document(document),
+              label: schemeDocumentName(l10n, document),
+              ready: _ready.contains(document),
+              onTap: () => setState(
+                () => _ready.contains(document)
+                    ? _ready.remove(document)
+                    : _ready.add(document),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DocumentRow extends StatelessWidget {
+  const _DocumentRow({
+    super.key,
+    required this.label,
+    required this.ready,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool ready;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Semantics(
+      checked: ready,
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.primaryControl),
+          child: Row(
+            children: [
+              Icon(
+                ready ? Icons.check_box : Icons.check_box_outline_blank,
+                color: ready ? AppColors.primary : AppColors.inkSecondary,
+                size: MediaQuery.textScalerOf(context).scale(24),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text(label, style: text.bodyLarge)),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 

@@ -35,8 +35,15 @@ void main() {
       'my soil suits paddy': 'soil_crop',
       'which crop should I grow': null,
       'what is the price of paddy in my soil': 'paddy_price',
+      // Scheme Finder's hand-offs. A loose crop or price question stays out.
+      'which government schemes can I get': 'schemes_list',
+      'any scheme for farmers': 'schemes_list',
+      'how do I apply for PM-KISAN': 'pm_kisan_apply',
+      'which crop should I apply for': null,
       // Hindi
       'आज धान का भाव क्या है?': 'paddy_price',
+      'मुझे कौन सी सरकारी योजनाएँ मिल सकती हैं?': 'schemes_list',
+      'पीएम-किसान के लिए आवेदन कैसे करें?': 'pm_kisan_apply',
       'धान का भाव?': 'paddy_price',
       'क्या मुझे अभी धान बेचना चाहिए?': 'sell_or_wait',
       'धान के पत्ते पीले क्यों हो रहे हैं?': 'yellow_leaves',
@@ -199,7 +206,7 @@ void main() {
         for (final question in questions) {
           expect(
             matchScriptedQuestion(question),
-            isNot(anyOf('blast_spray', 'soil_crop')),
+            isNot(anyOf('blast_spray', 'soil_crop', 'schemes_list', 'pm_kisan_apply')),
             reason: question,
           );
         }
@@ -220,9 +227,38 @@ void main() {
     });
   });
 
+  // Value: protects=the PM-KISAN voice answer says what the scheme page says; fails_when=the amount or where to register in the answer differs from the scripted scheme; why_new=the answer is new; seam=none; no_claim=real scheme rules (sample data)
+  test('the PM-KISAN answer agrees with the scripted scheme', () async {
+    const assistant = ScriptedVoiceAssistant(thinkingDelay: Duration.zero);
+    const places = {
+      AppLanguage.english: 'Common Service Centre',
+      AppLanguage.hindi: 'जन सेवा केंद्र',
+    };
+    for (final language in reviewedLanguages) {
+      final l10n = lookupAppLocalizations(language.locale);
+      final answer = await assistant.ask(
+        l10n.schemePmKisanAskQuestion,
+        language,
+      );
+
+      expect(
+        answer.clipAsset,
+        'assets/audio/pm_kisan_apply_${language.code}.wav',
+      );
+      for (final fact in ['₹6,000', places[language]!]) {
+        expect(answer.text, contains(fact), reason: language.code);
+        expect(
+          '${l10n.schemePmKisanBenefit} ${l10n.schemePmKisanApply}',
+          contains(fact),
+          reason: language.code,
+        );
+      }
+    }
+  });
+
   test('every clip a scripted answer can play is bundled', () async {
     final clips = ScriptedVoiceAssistant.clipAssets;
-    expect(clips, hasLength(10)); // 5 answers x 2 languages
+    expect(clips, hasLength(14)); // 7 answers x 2 languages
     expect(clips.toSet(), hasLength(clips.length), reason: 'no duplicates');
     for (final clip in clips) {
       final data = await rootBundle.load(clip);

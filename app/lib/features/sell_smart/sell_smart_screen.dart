@@ -4,18 +4,25 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../core/app_language.dart';
+import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/hero_banner.dart';
+import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
+
+/// The button under the verdict that opens Village Pool for the same crop.
+const sellPoolCropKey = Key('sell-pool-crop');
 
 /// Sell Smart: should the farmer sell or hold, how the price has moved, and
 /// which nearby mandi pays the most once the cost of getting there is taken
@@ -122,9 +129,13 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (market.cachedAt case final savedAt?) ...[
+          OfflineNotice(savedAt: savedAt),
+          const SizedBox(height: AppSpacing.md),
+        ],
         if (best != null) ...[
           HeroBanner(
-            icon: Icons.storefront_outlined,
+            icon: const AppIcon(AppIcons.sellSmart),
             title: l10n.sellBestNetTitle,
             amount: formatRupees(l10n, best.netPrice),
             caption: l10n.sellBestNetCaption(
@@ -145,6 +156,14 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             price: market.history.last,
             mandiName: mandiName,
             verdict: verdict,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          OutlinedButton.icon(
+            key: sellPoolCropKey,
+            onPressed: () =>
+                context.push(AppRoutes.villagePoolFor(market.crop)),
+            icon: const AppIcon(AppIcons.villagePool),
+            label: Text(l10n.sellPoolCrop),
           ),
           const SizedBox(height: AppSpacing.lg),
           _ChartCard(

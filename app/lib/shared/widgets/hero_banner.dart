@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
+import 'app_icon.dart';
 
 /// The solid green banner that carries one key number: an icon tile, a title,
 /// the number and an optional caption, with an arrow when it can be tapped.
@@ -17,7 +18,7 @@ class HeroBanner extends StatelessWidget {
     this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String amount;
   final String? caption;
@@ -52,7 +53,13 @@ class HeroBanner extends StatelessWidget {
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(AppRadius.input),
                   ),
-                  child: Icon(icon, size: 32, color: AppColors.secondary),
+                  child: IconTheme(
+                    data: const IconThemeData(
+                      size: 32,
+                      color: AppColors.secondary,
+                    ),
+                    child: icon,
+                  ),
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
@@ -84,8 +91,8 @@ class HeroBanner extends StatelessWidget {
                       color: AppColors.onPrimary,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.arrow_forward,
+                    child: const AppIcon(
+                      AppIcons.forward,
                       color: AppColors.primary,
                     ),
                   ),

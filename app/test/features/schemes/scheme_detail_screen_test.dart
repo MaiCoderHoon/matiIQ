@@ -3,6 +3,8 @@ import 'package:bhoomiiq/core/router/app_router.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/schemes/scheme_detail_screen.dart';
 import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
+import 'package:bhoomiiq/features/schemes/scheme_share.dart';
+import 'package:bhoomiiq/features/schemes/scheme_strings.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,8 +21,12 @@ Widget _app({
   required AppLanguage language,
   required SchemeRepository repository,
   double textScale = 1,
+  List<Override> overrides = const [],
 }) => ProviderScope(
-  overrides: [schemeRepositoryProvider.overrideWithValue(repository)],
+  overrides: [
+    schemeRepositoryProvider.overrideWithValue(repository),
+    ...overrides,
+  ],
   child: MaterialApp(
     theme: AppTheme.light,
     locale: language.locale,
@@ -43,6 +49,7 @@ Future<void> _pump(
   AppLanguage language = AppLanguage.english,
   SchemeRepository? repository,
   double textScale = 1,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(360, 640);
   tester.view.devicePixelRatio = 1.0;
@@ -56,6 +63,7 @@ Future<void> _pump(
       repository:
           repository ?? const ScriptedSchemeRepository(delay: Duration.zero),
       textScale: textScale,
+      overrides: overrides,
     ),
   );
   await tester.pumpAndSettle();
@@ -87,6 +95,102 @@ void main() {
         expect(find.text(l10n.schemeKaliaApply), findsOneWidget);
         await _scrollTo(tester, find.text(l10n.schemeDetailEligibility));
         expect(find.text(l10n.schemeDetailEligibility), findsOneWidget);
+      });
+
+      // Value: protects=a farmer sees which papers to collect and can tick them off; fails_when=a document is missing, a row is under 56 dp or a tap does not tick it; why_new=the checklist is new; seam=none; no_claim=the ticks being saved
+      testWidgets('the checklist lists the papers and ticks on a tap', (
+        tester,
+      ) async {
+        await _pump(tester, language: language);
+        await _scrollTo(tester, find.text(l10n.schemeDetailDocuments));
+
+        for (final document in [
+          SchemeDocument.aadhaar,
+          SchemeDocument.bankPassbook,
+          SchemeDocument.landRecord,
+          SchemeDocument.mobile,
+        ]) {
+          final row = find.byKey(SchemeDetailKeys.document(document));
+          await _scrollTo(tester, row);
+          expect(
+            find.descendant(
+              of: row,
+              matching: find.text(schemeDocumentName(l10n, document)),
+            ),
+            findsOneWidget,
+          );
+          expect(tester.getSize(row).height, greaterThanOrEqualTo(56));
+        }
+
+        final row = find.byKey(
+          SchemeDetailKeys.document(SchemeDocument.aadhaar),
+        );
+        await tester.ensureVisible(row);
+        await tester.pump();
+        expect(
+          find.descendant(of: row, matching: find.byIcon(Icons.check_box)),
+          findsNothing,
+        );
+        await tester.tap(row);
+        await tester.pump();
+        expect(
+          find.descendant(of: row, matching: find.byIcon(Icons.check_box)),
+          findsOneWidget,
+        );
+        await tester.tap(row);
+        await tester.pump();
+        expect(
+          find.descendant(of: row, matching: find.byIcon(Icons.check_box)),
+          findsNothing,
+        );
+      });
+
+      // Value: protects=the shared text names the scheme, what it gives, how to apply and the papers, and says it is demo data; fails_when=a part is missing or the demo note is dropped; why_new=sharing is new; seam=schemeSharerProvider replaces the share sheet; no_claim=the real Android share sheet
+      testWidgets('Share hands the scheme details to the share sheet', (
+        tester,
+      ) async {
+        final shared = <String>[];
+        await _pump(
+          tester,
+          language: language,
+          overrides: [
+            schemeSharerProvider.overrideWithValue((text) async {
+              shared.add(text);
+            }),
+          ],
+        );
+        await _scrollTo(tester, find.byKey(SchemeDetailKeys.share));
+        await tester.tap(find.byKey(SchemeDetailKeys.share));
+        await tester.pump();
+
+        expect(shared, hasLength(1));
+        for (final part in [
+          l10n.schemeKaliaName,
+          l10n.schemeKaliaBenefit,
+          l10n.schemeKaliaApply,
+          l10n.schemeDocAadhaar,
+          l10n.schemeDocLand,
+        ]) {
+          expect(shared.single, contains(part));
+        }
+        expect(shared.single, contains('BhoomiIQ'));
+      });
+
+      testWidgets('a share sheet that cannot open says so', (tester) async {
+        await _pump(
+          tester,
+          language: language,
+          overrides: [
+            schemeSharerProvider.overrideWithValue(
+              (text) async => throw Exception('no share sheet'),
+            ),
+          ],
+        );
+        await _scrollTo(tester, find.byKey(SchemeDetailKeys.share));
+        await tester.tap(find.byKey(SchemeDetailKeys.share));
+        await tester.pump();
+
+        expect(find.text(l10n.schemeShareFailed), findsOneWidget);
       });
 
       testWidgets('the eligibility lines come from the scheme rule', (

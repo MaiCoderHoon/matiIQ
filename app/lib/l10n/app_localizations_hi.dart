@@ -923,9 +923,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get poolCreateTitle => 'अपने गाँव में पूल शुरू करें';
 
   @override
-  String poolCreateHint(int kg) {
-    return 'फ़सल चुनें। आपका $kg किलो पहला लॉट होगा, और पड़ोसी इसमें जुड़ सकते हैं।';
+  String get poolCreateHint =>
+      'फ़सल चुनें और बताएँ आपके पास कितनी है। वही पहला लॉट होगा, और पड़ोसी इसमें जुड़ सकते हैं।';
+
+  @override
+  String get poolCreateQuantityLabel => 'आपका लॉट';
+
+  @override
+  String poolCreateQuantityError(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '1 से $maxString किलो के बीच पूरी संख्या लिखें।';
   }
+
+  @override
+  String get poolKgUnit => 'किलो';
 
   @override
   String get poolCreateStart => 'पूल शुरू करें';
@@ -1244,5 +1259,150 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String homeWeatherNow(int temp, String sky, String place) {
     return '$temp°C · $sky · $place';
+  }
+
+  @override
+  String get sellPoolCrop => 'इस फ़सल का पड़ोसियों के साथ पूल बनाएँ';
+
+  @override
+  String get schemeDetailDocuments => 'तैयार रखने के कागज़ात';
+
+  @override
+  String get schemeDocumentsHint => 'हर कागज़ मिलने पर उसे दबाएँ।';
+
+  @override
+  String get schemeDocAadhaar => 'आधार कार्ड';
+
+  @override
+  String get schemeDocBank => 'खाता संख्या वाली बैंक पासबुक';
+
+  @override
+  String get schemeDocLand => 'ज़मीन का रिकॉर्ड (खाता या पट्टा)';
+
+  @override
+  String get schemeDocPhoto => 'पासपोर्ट साइज़ फ़ोटो';
+
+  @override
+  String get schemeDocMobile => 'आधार से जुड़ा मोबाइल नंबर';
+
+  @override
+  String get schemeDocSowing => 'बुवाई का प्रमाण, फ़सल के ब्योरे के साथ';
+
+  @override
+  String get schemeShare => 'यह योजना साझा करें';
+
+  @override
+  String schemeShareMessage(
+    String name,
+    String benefit,
+    String apply,
+    String documents,
+  ) {
+    return '$name\n\nआपको मिलेगा: $benefit\n\nआवेदन कैसे करें: $apply\n\nतैयार रखें: $documents\n\nयह BhoomiIQ डेमो की नमूना जानकारी है, मौजूदा नियमों से जाँची नहीं गई है।';
+  }
+
+  @override
+  String get schemeShareFailed =>
+      'साझा करना नहीं खुल सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get homeTodayTitle => 'आज आपके लिए';
+
+  @override
+  String homeTodayAlert(String title) {
+    return 'अलर्ट: $title';
+  }
+
+  @override
+  String homeTodayScheme(String name) {
+    return 'योजना: $name';
+  }
+
+  @override
+  String get schemesAskByVoice => 'आवाज़ से पूछें';
+
+  @override
+  String get schemesAskQuestion => 'मुझे कौन सी सरकारी योजनाएँ मिल सकती हैं?';
+
+  @override
+  String get schemePmKisanAskQuestion => 'पीएम-किसान के लिए आवेदन कैसे करें?';
+
+  @override
+  String offlineNotice(String when) {
+    return 'इंटरनेट नहीं है। $when को सहेजी गई जानकारी दिख रही है।';
+  }
+
+  @override
+  String get offlineSavedPrices => 'इंटरनेट नहीं, सहेजे गए भाव';
+
+  @override
+  String get settingsOfflineTitle => 'डेमो: मान लें इंटरनेट नहीं है';
+
+  @override
+  String get settingsOfflineOff => 'बंद। भाव और योजनाएँ हमेशा की तरह आती हैं।';
+
+  @override
+  String get settingsOfflineOn =>
+      'चालू। भाव और योजनाएँ वही दिखती हैं जो आख़िरी बार सहेजी गई थीं।';
+
+  @override
+  String get settingsTurnOn => 'चालू करें';
+
+  @override
+  String get settingsTurnOff => 'बंद करें';
+
+  @override
+  String get calendarTitle => 'फसल कैलेंडर';
+
+  @override
+  String get calendarSubtitle => 'आपके खेत में महीने-दर-महीने क्या करना है';
+
+  @override
+  String calendarSow(String crop) {
+    return '$crop बोएं';
+  }
+
+  @override
+  String calendarCare(String crop) {
+    return '$crop में पानी और खाद दें';
+  }
+
+  @override
+  String calendarHarvest(String crop) {
+    return '$crop की कटाई करें';
+  }
+
+  @override
+  String get calendarNow => 'इस महीने';
+
+  @override
+  String get calendarSoon => 'अगले महीने';
+
+  @override
+  String get calendarLater => 'आगे';
+
+  @override
+  String calendarMonths(String start, String end) {
+    return '$start से $end';
+  }
+
+  @override
+  String calendarEntrySemantics(String title, String status, String months) {
+    return '$title। $status। $months';
+  }
+
+  @override
+  String get calendarDemoNote =>
+      'डेमो के लिए नमूना मौसम। असली तारीखें आपके ज़िले और मानसून के हिसाब से बदलती हैं।';
+
+  @override
+  String get alertsFilterCalendar => 'कैलेंडर';
+
+  @override
+  String get alertsOpenCalendar => 'फसल कैलेंडर खोलें';
+
+  @override
+  String homeTodayCalendar(String task) {
+    return 'फसल कैलेंडर: $task';
   }
 }

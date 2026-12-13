@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -8,6 +9,7 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
 import '../sell_smart/mandi_repository.dart' show Crop;
@@ -21,7 +23,10 @@ import '../../shared/widgets/title_band.dart';
 /// truck for one buyer. In demo mode the pools, members and offers are
 /// scripted sample data.
 class VillagePoolScreen extends ConsumerWidget {
-  const VillagePoolScreen({super.key});
+  const VillagePoolScreen({super.key, this.initialCrop});
+
+  /// The crop a link asked for, if any.
+  final Crop? initialCrop;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,9 +49,16 @@ class VillagePoolScreen extends ConsumerWidget {
             ? PoolMessage(
                 text: l10n.poolsEmptyTitle,
                 hint: l10n.poolsEmptyHint,
-                icon: Icons.groups_outlined,
+                icon: const AppIcon(AppIcons.villagePool, size: 64),
+                // With no pool at all, starting one is the way forward.
+                action: OutlinedButton.icon(
+                  key: PoolKeys.create,
+                  onPressed: () => _showCreateSheet(context, Crop.values),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.poolCreate),
+                ),
               )
-            : _PoolList(pools: pools),
+            : _PoolList(pools: pools, initialCrop: initialCrop),
       ),
     );
   }
@@ -58,14 +70,16 @@ abstract final class PoolKeys {
   static const nearbyTab = Key('pool-tab-nearby');
   static const create = Key('pool-create');
   static const createStart = Key('pool-create-start');
+  static const createQuantity = Key('pool-create-quantity');
 }
 
 enum _PoolTab { mine, nearby }
 
 class _PoolList extends ConsumerStatefulWidget {
-  const _PoolList({required this.pools});
+  const _PoolList({required this.pools, this.initialCrop});
 
   final List<Pool> pools;
+  final Crop? initialCrop;
 
   @override
   ConsumerState<_PoolList> createState() => _PoolListState();
@@ -78,7 +92,11 @@ class _PoolListState extends ConsumerState<_PoolList> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final local = widget.pools.where((p) => p.isLocal).toList();
+    final asked = widget.initialCrop;
+    // The crop a link asked for goes first; the sort is stable, so the rest
+    // keep their order.
+    final local = widget.pools.where((p) => p.isLocal).toList()
+      ..sort((a, b) => (b.crop == asked ? 1 : 0) - (a.crop == asked ? 1 : 0));
     final nearby = widget.pools.where((p) => !p.isLocal).toList()
       ..sort((a, b) => a.distanceKm.compareTo(b.distanceKm));
     // A crop can get a new pool only when the village has no open one for it.
@@ -136,7 +154,7 @@ class _PoolListState extends ConsumerState<_PoolList> {
             gap(
               OutlinedButton.icon(
                 key: PoolKeys.create,
-                onPressed: () => _showCreateSheet(context, newCrops),
+                onPressed: () => _showCreateSheet(context, newCrops, asked),
                 icon: const Icon(Icons.add),
                 label: Text(l10n.poolCreate),
               ),
@@ -159,34 +177,61 @@ class _PoolListState extends ConsumerState<_PoolList> {
 }
 
 /// The sheet that starts a pool in the farmer's village with their own lot.
-Future<void> _showCreateSheet(BuildContext context, List<Crop> crops) {
+Future<void> _showCreateSheet(
+  BuildContext context,
+  List<Crop> crops, [
+  Crop? preferred,
+]) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (context) => _CreateSheet(crops: crops),
+    builder: (context) => _CreateSheet(crops: crops, preferred: preferred),
   );
 }
 
 class _CreateSheet extends ConsumerStatefulWidget {
-  const _CreateSheet({required this.crops});
+  const _CreateSheet({required this.crops, this.preferred});
 
   final List<Crop> crops;
+
+  /// The crop to start on, when it is one of [crops].
+  final Crop? preferred;
 
   @override
   ConsumerState<_CreateSheet> createState() => _CreateSheetState();
 }
 
 class _CreateSheetState extends ConsumerState<_CreateSheet> {
-  late Crop _crop = widget.crops.first;
+  late Crop _crop = widget.crops.contains(widget.preferred)
+      ? widget.preferred!
+      : widget.crops.first;
+  late final TextEditingController _quantity = TextEditingController(
+    text: '${ref.read(farmerLotKgProvider)}',
+  );
   bool _creating = false;
+  bool _quantityInvalid = false;
+
+  @override
+  void dispose() {
+    _quantity.dispose();
+    super.dispose();
+  }
 
   Future<void> _create() async {
+    // A whole number of kilograms from 1 to what one truck holds.
+    final kg = int.tryParse(_quantity.text.trim());
+    if (kg == null || kg < 1 || kg > maxNewLotKg) {
+      setState(() => _quantityInvalid = true);
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final l10n = AppLocalizations.of(context);
     setState(() => _creating = true);
-    final pool = await ref.read(poolsProvider.notifier).create(_crop);
+    final pool = await ref
+        .read(poolsProvider.notifier)
+        .create(_crop, quantityKg: kg);
     if (mounted) navigator.pop();
     messenger.showSnackBar(
       SnackBar(
@@ -205,11 +250,12 @@ class _CreateSheetState extends ConsumerState<_CreateSheet> {
     final text = Theme.of(context).textTheme;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
+        // The keyboard covers the bottom of a sheet unless it is added here.
+        padding: EdgeInsets.fromLTRB(
           AppSpacing.md,
           0,
           AppSpacing.md,
-          AppSpacing.lg,
+          AppSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -217,10 +263,7 @@ class _CreateSheetState extends ConsumerState<_CreateSheet> {
           children: [
             Text(l10n.poolCreateTitle, style: text.titleLarge),
             const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.poolCreateHint(ref.watch(farmerLotKgProvider)),
-              style: text.bodyLarge,
-            ),
+            Text(l10n.poolCreateHint, style: text.bodyLarge),
             const SizedBox(height: AppSpacing.md),
             Wrap(
               spacing: AppSpacing.sm,
@@ -233,6 +276,26 @@ class _CreateSheetState extends ConsumerState<_CreateSheet> {
                     onTap: () => setState(() => _crop = crop),
                   ),
               ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            TextField(
+              key: PoolKeys.createQuantity,
+              controller: _quantity,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              textInputAction: TextInputAction.done,
+              style: text.bodyLarge,
+              onChanged: (_) {
+                if (_quantityInvalid) setState(() => _quantityInvalid = false);
+              },
+              onSubmitted: (_) => _creating ? null : _create(),
+              decoration: InputDecoration(
+                labelText: l10n.poolCreateQuantityLabel,
+                suffixText: l10n.poolKgUnit,
+                errorText: _quantityInvalid
+                    ? l10n.poolCreateQuantityError(maxNewLotKg)
+                    : null,
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             FilledButton(
@@ -398,19 +461,19 @@ class PoolFacts extends StatelessWidget {
       children: [
         if (sale != null)
           _FactRow(
-            icon: Icons.currency_rupee,
+            icon: const AppIcon(AppIcons.sellSmart),
             label: l10n.poolExpectedSale,
             value: formatRupees(l10n, sale),
           ),
         if (extra != null)
           _FactRow(
-            icon: Icons.trending_up,
+            icon: const AppIcon(AppIcons.mandiPrices),
             label: l10n.poolBetterPrice,
             value: l10n.poolBetterPriceValue(formatOfferPerKg(l10n, extra)),
           ),
         if (pool.buyerCount > 0)
           _FactRow(
-            icon: Icons.storefront_outlined,
+            icon: const AppIcon(AppIcons.buyers),
             label: l10n.poolBuyers,
             value: l10n.poolBuyerCount(pool.buyerCount),
           ),
@@ -426,7 +489,7 @@ class _FactRow extends StatelessWidget {
     required this.value,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final String value;
 
@@ -439,7 +502,10 @@ class _FactRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: AppColors.primary),
+            IconTheme(
+              data: const IconThemeData(color: AppColors.primary, size: 28),
+              child: icon,
+            ),
             const SizedBox(width: AppSpacing.sm),
             // Label above value: at 200% text the two do not fit side by side.
             Expanded(
@@ -517,8 +583,8 @@ class _PoolCard extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.xs),
                     Row(
                       children: [
-                        const Icon(
-                          Icons.place_outlined,
+                        const AppIcon(
+                          AppIcons.location,
                           size: 20,
                           color: AppColors.inkSecondary,
                         ),
@@ -701,7 +767,7 @@ class PoolMessage extends StatelessWidget {
 
   final String text;
   final String? hint;
-  final IconData? icon;
+  final Widget? icon;
   final Widget? action;
 
   @override
@@ -713,10 +779,7 @@ class PoolMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[
-              Icon(icon, size: 48, color: AppColors.inkSecondary),
-              const SizedBox(height: AppSpacing.md),
-            ],
+            if (icon != null) ...[icon!, const SizedBox(height: AppSpacing.md)],
             Text(text, textAlign: TextAlign.center, style: theme.titleMedium),
             if (hint != null) ...[
               const SizedBox(height: AppSpacing.sm),

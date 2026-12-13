@@ -52,7 +52,7 @@ void main() {
   test('without one the app is the demo and the mic never records', () {
     final c = ProviderContainer();
     addTearDown(c.dispose);
-    expect(c.read(mandiRepositoryProvider), isA<ScriptedMandiRepository>());
+    expect(c.read(mandiRepositoryProvider), isA<CachingMandiRepository>());
     expect(c.read(poolRepositoryProvider), isA<ScriptedPoolRepository>());
     expect(c.read(voiceAssistantProvider), isA<ScriptedVoiceAssistant>());
     expect(c.read(voiceRecorderProvider), isNull);

@@ -8,12 +8,18 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
+import '../calendar/calendar_controller.dart';
+import '../calendar/calendar_strings.dart';
+
+/// The always-visible button that opens the crop calendar.
+const alertsCalendarButtonKey = Key('alerts-open-calendar');
 
 /// What an alert is about. It sets the icon and the filter it falls under.
-enum AlertKind { weather, price }
+enum AlertKind { weather, price, calendar }
 
 /// One alert in the list. The words of the demo alerts come from the app's
 /// translations; live alerts bring their own in every language.
@@ -22,7 +28,8 @@ class FarmAlert {
     required this.kind,
     required this.title,
     required this.body,
-    required this.hoursAgo,
+    this.hoursAgo = 0,
+    this.whenLabel,
   }) : assert(hoursAgo >= 0);
 
   final AlertKind kind;
@@ -31,6 +38,10 @@ class FarmAlert {
 
   /// How long ago it came. Under a day shows in hours, then in days.
   final int hoursAgo;
+
+  /// Replaces the "hours ago" text. A calendar reminder has no arrival time,
+  /// so it says "This month" or "Next month" instead.
+  final String Function(AppLocalizations)? whenLabel;
 }
 
 /// The demo alerts, newest first.
@@ -111,6 +122,16 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+    // Crop calendar reminders come first, since they are the ones to act on.
+    final reminders = [
+      for (final entry in ref.watch(calendarDueProvider))
+        FarmAlert(
+          kind: AlertKind.calendar,
+          title: (l10n) => calendarTaskTitle(l10n, entry.task, entry.crop),
+          body: (l10n) => calendarMonthsText(l10n, entry.window),
+          whenLabel: (l10n) => calendarStatusLabel(l10n, entry.status),
+        ),
+    ];
 
     return Scaffold(
       appBar: const BrandAppBar(showBell: false),
@@ -121,6 +142,22 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
           art: BandArt.none,
         ),
         children: [
+          // Always here, so the calendar can be opened with no job due.
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: alertsCalendarButtonKey,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(
+                  AppSizes.tapTarget,
+                  AppSizes.primaryControl,
+                ),
+              ),
+              onPressed: () => context.push(AppRoutes.calendar),
+              icon: const AppIcon(AppIcons.calendar),
+              label: Text(l10n.alertsOpenCalendar),
+            ),
+          ),
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
@@ -129,6 +166,8 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
                 (null, l10n.alertsFilterAll),
                 (AlertKind.weather, l10n.alertsFilterWeather),
                 (AlertKind.price, l10n.alertsFilterPrice),
+                if (reminders.isNotEmpty)
+                  (AlertKind.calendar, l10n.alertsFilterCalendar),
               ])
                 ChoicePill(
                   label: label,
@@ -152,7 +191,8 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
                     child: Text(l10n.retry),
                   ),
                 ],
-                data: (all) {
+                data: (fromServer) {
+                  final all = [...reminders, ...fromServer];
                   final shown = [
                     for (final alert in all)
                       if (_filter == null || alert.kind == _filter) alert,
@@ -180,6 +220,7 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
 String _kindLabel(AppLocalizations l10n, AlertKind kind) => switch (kind) {
   AlertKind.weather => l10n.alertsFilterWeather,
   AlertKind.price => l10n.alertsFilterPrice,
+  AlertKind.calendar => l10n.alertsFilterCalendar,
 };
 
 String _when(AppLocalizations l10n, int hoursAgo) => hoursAgo < 24
@@ -196,10 +237,11 @@ class _AlertCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final kind = _kindLabel(l10n, alert.kind);
-    final when = _when(l10n, alert.hoursAgo);
+    final when = alert.whenLabel?.call(l10n) ?? _when(l10n, alert.hoursAgo);
     final title = alert.title(l10n);
     final body = alert.body(l10n);
     final isPrice = alert.kind == AlertKind.price;
+    final isCalendar = alert.kind == AlertKind.calendar;
 
     return Material(
       color: AppColors.surface,
@@ -226,10 +268,20 @@ class _AlertCard extends StatelessWidget {
                       color: AppColors.sage,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      isPrice ? Icons.currency_rupee : Icons.cloud_outlined,
-                      color: AppColors.secondary,
-                    ),
+                    child: switch (alert.kind) {
+                      AlertKind.calendar => const AppIcon(
+                        AppIcons.calendar,
+                        size: 28,
+                      ),
+                      AlertKind.price => const AppIcon(
+                        AppIcons.mandiPrices,
+                        size: 28,
+                      ),
+                      AlertKind.weather => const AppIcon(
+                        AppIcons.weather,
+                        size: 28,
+                      ),
+                    },
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -252,7 +304,7 @@ class _AlertCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (isPrice) ...[
+            if (isPrice || isCalendar) ...[
               const SizedBox(height: AppSpacing.sm),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
@@ -263,9 +315,15 @@ class _AlertCard extends StatelessWidget {
                       AppSizes.primaryControl,
                     ),
                   ),
-                  onPressed: () => context.push(AppRoutes.sellSmart),
-                  icon: const Icon(Icons.arrow_forward),
-                  label: Text(l10n.alertsOpenSellSmart),
+                  onPressed: () => context.push(
+                    isCalendar ? AppRoutes.calendar : AppRoutes.sellSmart,
+                  ),
+                  icon: const AppIcon(AppIcons.forward),
+                  label: Text(
+                    isCalendar
+                        ? l10n.alertsOpenCalendar
+                        : l10n.alertsOpenSellSmart,
+                  ),
                 ),
               ),
             ],

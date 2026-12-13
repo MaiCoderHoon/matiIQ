@@ -2,6 +2,7 @@ import 'package:bhoomiiq/core/api/api_client.dart';
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
+import 'package:bhoomiiq/features/calendar/calendar_controller.dart';
 import 'package:bhoomiiq/features/crop_doctor/crop_doctor_controller.dart';
 import 'package:bhoomiiq/features/crop_doctor/crop_doctor_screen.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
@@ -46,6 +47,8 @@ void main() {
           apiClientProvider.overrideWithValue(backend.client),
           selectedLanguageProvider.overrideWith((ref) => language),
           photoPickerProvider.overrideWithValue(FakePhotoPicker()),
+          // Calendar reminders depend on today's date, not on the server.
+          calendarDueProvider.overrideWithValue(const []),
         ],
         child: MaterialApp(
           theme: AppTheme.light,

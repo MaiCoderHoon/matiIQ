@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/last_known_cache.dart';
+
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 
 /// The sample states the demo has schemes for. The screen words each one from
@@ -11,6 +13,10 @@ enum IndiaState { odisha, westBengal, telangana, maharashtra }
 /// The schemes in the demo catalogue. Each value has its words in the ARB
 /// files, looked up in `scheme_strings.dart`.
 enum SchemeId { pmKisan, pmfby, kcc, soilHealthCard, kalia, oilseedsMission }
+
+/// A paper a farmer keeps ready before applying. Each value has its words in
+/// the ARB files, looked up in `scheme_strings.dart`.
+enum SchemeDocument { aadhaar, bankPassbook, landRecord, photo, mobile, sowing }
 
 /// The most land, in hectares, of a small or marginal farm. The demo's state
 /// scheme uses it as its land limit, and the finder's land size choices split
@@ -29,6 +35,7 @@ class Scheme {
     this.states = const {},
     this.crops = const {},
     this.maxLandHectares,
+    this.documents = const [],
   }) : assert(maxLandHectares == null || maxLandHectares > 0);
 
   final SchemeId id;
@@ -42,6 +49,9 @@ class Scheme {
   /// The most land, in hectares, a farmer can hold and still get the scheme.
   /// Null means there is no limit.
   final double? maxLandHectares;
+
+  /// The papers to keep ready, in the order a farmer usually collects them.
+  final List<SchemeDocument> documents;
 }
 
 /// The catalogue could not be read.
@@ -69,21 +79,63 @@ abstract interface class SchemeRepository {
 // app is used outside the demo.
 const _demoSchemes = <Scheme>[
   // Open to every farmer family with land, in every state.
-  Scheme(id: SchemeId.pmKisan),
+  Scheme(
+    id: SchemeId.pmKisan,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+      SchemeDocument.mobile,
+    ],
+  ),
   // Covers the demo's seven crops, in every state.
-  Scheme(id: SchemeId.pmfby),
-  Scheme(id: SchemeId.kcc),
-  Scheme(id: SchemeId.soilHealthCard),
+  Scheme(
+    id: SchemeId.pmfby,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+      SchemeDocument.sowing,
+    ],
+  ),
+  Scheme(
+    id: SchemeId.kcc,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.landRecord,
+      SchemeDocument.photo,
+      SchemeDocument.bankPassbook,
+    ],
+  ),
+  Scheme(
+    id: SchemeId.soilHealthCard,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.landRecord,
+      SchemeDocument.mobile,
+    ],
+  ),
   // A state scheme for small and marginal farmers.
   Scheme(
     id: SchemeId.kalia,
     states: {IndiaState.odisha},
     maxLandHectares: smallFarmMaxHectares,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+      SchemeDocument.mobile,
+    ],
   ),
   // A crop scheme: oilseeds only.
   Scheme(
     id: SchemeId.oilseedsMission,
     crops: {SoilCrop.groundnut, SoilCrop.mustard},
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+    ],
   ),
 ];
 
@@ -141,13 +193,86 @@ class ApiSchemeRepository implements SchemeRepository {
       states: states,
       crops: crops,
       maxLandHectares: (json['maxLandHectares'] as num?)?.toDouble(),
+      // The backend holds the rules, not the paper list: that is in the app.
+      documents: [
+        for (final demo in _demoSchemes)
+          if (demo.id == id) ...demo.documents,
+      ],
     );
   }
 }
 
+/// [scheme] as JSON the cache can keep. Round-trips with [schemeFromJson].
+Object? schemeToJson(Scheme scheme) => {
+  'id': scheme.id.name,
+  'states': [for (final s in scheme.states) s.name],
+  'crops': [for (final c in scheme.crops) c.name],
+  'maxLandHectares': scheme.maxLandHectares,
+  'documents': [for (final d in scheme.documents) d.name],
+};
+
+Scheme schemeFromJson(Object? json) {
+  final map = json! as Map<String, dynamic>;
+  return Scheme(
+    id: SchemeId.values.byName(map['id'] as String),
+    states: {
+      for (final s in map['states'] as List)
+        IndiaState.values.byName(s as String),
+    },
+    crops: {
+      for (final c in map['crops'] as List) SoilCrop.values.byName(c as String),
+    },
+    maxLandHectares: (map['maxLandHectares'] as num?)?.toDouble(),
+    documents: [
+      for (final d in map['documents'] as List)
+        SchemeDocument.values.byName(d as String),
+    ],
+  );
+}
+
+/// Fails like a lost connection while the demo's "no internet" switch is on,
+/// and otherwise passes every read to [inner]. Demo mode only.
+class DemoOfflineSchemeRepository implements SchemeRepository {
+  const DemoOfflineSchemeRepository(this.inner, {required this.isOffline});
+
+  final SchemeRepository inner;
+  final bool Function() isOffline;
+
+  @override
+  Future<List<Scheme>> allSchemes() =>
+      isOffline() ? Future.error(const OfflineException()) : inner.allSchemes();
+}
+
+/// The cache key of the saved scheme catalogue.
+const schemeCatalogueCacheKey = 'schemes';
+
+/// Keeps the last good catalogue. When a read fails and one was saved, gives
+/// it back; [LastKnownCache.staleSince] then says when it was saved.
+class CachingSchemeRepository implements SchemeRepository {
+  const CachingSchemeRepository(this.inner, this.cache);
+
+  final SchemeRepository inner;
+  final LastKnownCache cache;
+
+  @override
+  Future<List<Scheme>> allSchemes() => cache.fetch(
+    schemeCatalogueCacheKey,
+    inner.allSchemes,
+    encode: (schemes) => [for (final s in schemes) schemeToJson(s)],
+    decode: (json) => [for (final s in json! as List) schemeFromJson(s)],
+  );
+}
+
+/// Demo mode keeps its saved copy and offline switch; with a backend, reads
+/// go to the server.
 final schemeRepositoryProvider = Provider<SchemeRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  return api == null
-      ? const ScriptedSchemeRepository()
-      : ApiSchemeRepository(api);
+  if (api != null) return ApiSchemeRepository(api);
+  return CachingSchemeRepository(
+    DemoOfflineSchemeRepository(
+      const ScriptedSchemeRepository(),
+      isOffline: () => ref.read(demoOfflineProvider),
+    ),
+    ref.watch(lastKnownCacheProvider),
+  );
 });

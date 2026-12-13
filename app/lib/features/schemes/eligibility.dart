@@ -37,3 +37,22 @@ bool _isEligible(
   }
   return true;
 }
+
+/// The scheme in [schemes] with the most conditions on who can get it (state,
+/// crop, land limit), or the first one on a tie. A scheme made for this
+/// farmer says more than one open to everybody. Null when [schemes] is empty.
+Scheme? mostSpecificScheme(Iterable<Scheme> schemes) {
+  Scheme? best;
+  var bestScore = -1;
+  for (final scheme in schemes) {
+    final score =
+        (scheme.states.isEmpty ? 0 : 1) +
+        (scheme.crops.isEmpty ? 0 : 1) +
+        (scheme.maxLandHectares == null ? 0 : 1);
+    if (score > bestScore) {
+      best = scheme;
+      bestScore = score;
+    }
+  }
+  return best;
+}
