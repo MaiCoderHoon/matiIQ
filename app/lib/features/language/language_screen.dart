@@ -6,6 +6,7 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart' show BrandMark;
 import '../../shared/widgets/language_option.dart';
 import '../../shared/widgets/title_band.dart';
@@ -81,7 +82,7 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: _continue,
-                        icon: const Icon(Icons.arrow_forward),
+                        icon: const AppIcon(AppIcons.forward),
                         iconAlignment: IconAlignment.end,
                         label: Text(l10n.languageContinue),
                       ),

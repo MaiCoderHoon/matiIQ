@@ -8,6 +8,7 @@ import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
 import '../sell_smart/mandi_repository.dart' show cropMarketProvider;
@@ -37,14 +38,14 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           _SettingsRow(
             key: const Key('settings-language'),
-            icon: Icons.translate,
+            icon: const Icon(Icons.translate),
             title: l10n.settingsLanguage,
             value: language.nativeName,
             onTap: () => showLanguageSheet(context),
           ),
           _SettingsRow(
             key: const Key('settings-profile'),
-            icon: Icons.agriculture_outlined,
+            icon: const AppIcon(AppIcons.profile, size: 28),
             title: l10n.settingsProfile,
             value: profile == null
                 ? l10n.settingsProfileEmpty
@@ -56,7 +57,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SettingsRow(
             key: const Key('settings-account'),
-            icon: Icons.phone_android,
+            icon: const Icon(Icons.phone_android),
             title: l10n.settingsAccount,
             value: phone == null ? l10n.settingsGuest : '+91 $phone',
             action: phone == null ? l10n.settingsSignIn : l10n.settingsSignOut,
@@ -65,18 +66,18 @@ class SettingsScreen extends ConsumerWidget {
                 : () => ref.read(signedInPhoneProvider.notifier).state = null,
           ),
           _SettingsRow(
-            icon: Icons.info_outline,
+            icon: const Icon(Icons.info_outline),
             title: l10n.settingsDemoTitle,
             value: l10n.settingsDemoBody,
           ),
           _SettingsRow(
-            icon: Icons.eco_outlined,
+            icon: const Icon(Icons.eco_outlined),
             title: l10n.settingsAboutTitle,
             value: l10n.settingsAboutBody,
           ),
           _SettingsRow(
             key: const Key('settings-offline'),
-            icon: Icons.cloud_off_outlined,
+            icon: const Icon(Icons.cloud_off_outlined),
             title: l10n.settingsOfflineTitle,
             value: offline ? l10n.settingsOfflineOn : l10n.settingsOfflineOff,
             action: offline ? l10n.settingsTurnOff : l10n.settingsTurnOn,
@@ -106,7 +107,7 @@ class _SettingsRow extends StatelessWidget {
     this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String value;
   final String? action;
@@ -145,7 +146,10 @@ class _SettingsRow extends StatelessWidget {
                           color: AppColors.sage,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(icon, color: AppColors.secondary),
+                        child: IconTheme(
+                          data: const IconThemeData(color: AppColors.secondary),
+                          child: icon,
+                        ),
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
