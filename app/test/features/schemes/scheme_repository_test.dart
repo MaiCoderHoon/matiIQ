@@ -11,6 +11,20 @@ void main() {
     expect(schemes.map((scheme) => scheme.id).toSet(), SchemeId.values.toSet());
   });
 
+  test(
+    'every scheme lists the papers to keep ready, with no repeats',
+    () async {
+      for (final scheme in await repository.allSchemes()) {
+        expect(scheme.documents, isNotEmpty, reason: '${scheme.id}');
+        expect(
+          scheme.documents.toSet(),
+          hasLength(scheme.documents.length),
+          reason: '${scheme.id}',
+        );
+      }
+    },
+  );
+
   test('it gives the same catalogue every time', () async {
     final first = await repository.allSchemes();
     final second = await repository.allSchemes();

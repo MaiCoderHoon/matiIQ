@@ -1934,6 +1934,77 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pool this crop with neighbours'**
   String get sellPoolCrop;
+
+  /// Heading of the list of papers to collect before applying.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents to keep ready'**
+  String get schemeDetailDocuments;
+
+  /// Hint under the documents heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap each one when you have it.'**
+  String get schemeDocumentsHint;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar card'**
+  String get schemeDocAadhaar;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank passbook with account number'**
+  String get schemeDocBank;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Land record (khata or patta)'**
+  String get schemeDocLand;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport size photo'**
+  String get schemeDocPhoto;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number linked to Aadhaar'**
+  String get schemeDocMobile;
+
+  /// A document to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of sowing, with your crop details'**
+  String get schemeDocSowing;
+
+  /// Button that shares the scheme details, for example in WhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this scheme'**
+  String get schemeShare;
+
+  /// The text shared from a scheme. name is the scheme, benefit what it gives, apply how to apply, documents the papers to keep ready.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\n\nYou get: {benefit}\n\nHow to apply: {apply}\n\nKeep ready: {documents}\n\nSample information from the BhoomiIQ demo, not checked against the current rules.'**
+  String schemeShareMessage(
+    String name,
+    String benefit,
+    String apply,
+    String documents,
+  );
+
+  /// Shown when the share sheet cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open sharing. Please try again.'**
+  String get schemeShareFailed;
 }
 
 class _AppLocalizationsDelegate

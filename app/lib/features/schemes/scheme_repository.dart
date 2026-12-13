@@ -11,6 +11,10 @@ enum IndiaState { odisha, westBengal, telangana, maharashtra }
 /// files, looked up in `scheme_strings.dart`.
 enum SchemeId { pmKisan, pmfby, kcc, soilHealthCard, kalia, oilseedsMission }
 
+/// A paper a farmer keeps ready before applying. Each value has its words in
+/// the ARB files, looked up in `scheme_strings.dart`.
+enum SchemeDocument { aadhaar, bankPassbook, landRecord, photo, mobile, sowing }
+
 /// The most land, in hectares, of a small or marginal farm. The demo's state
 /// scheme uses it as its land limit, and the finder's land size choices split
 /// at it, so the two cannot drift apart.
@@ -28,6 +32,7 @@ class Scheme {
     this.states = const {},
     this.crops = const {},
     this.maxLandHectares,
+    this.documents = const [],
   }) : assert(maxLandHectares == null || maxLandHectares > 0);
 
   final SchemeId id;
@@ -41,6 +46,9 @@ class Scheme {
   /// The most land, in hectares, a farmer can hold and still get the scheme.
   /// Null means there is no limit.
   final double? maxLandHectares;
+
+  /// The papers to keep ready, in the order a farmer usually collects them.
+  final List<SchemeDocument> documents;
 }
 
 /// The catalogue could not be read.
@@ -68,21 +76,63 @@ abstract interface class SchemeRepository {
 // app is used outside the demo.
 const _demoSchemes = <Scheme>[
   // Open to every farmer family with land, in every state.
-  Scheme(id: SchemeId.pmKisan),
+  Scheme(
+    id: SchemeId.pmKisan,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+      SchemeDocument.mobile,
+    ],
+  ),
   // Covers the demo's seven crops, in every state.
-  Scheme(id: SchemeId.pmfby),
-  Scheme(id: SchemeId.kcc),
-  Scheme(id: SchemeId.soilHealthCard),
+  Scheme(
+    id: SchemeId.pmfby,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+      SchemeDocument.sowing,
+    ],
+  ),
+  Scheme(
+    id: SchemeId.kcc,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.landRecord,
+      SchemeDocument.photo,
+      SchemeDocument.bankPassbook,
+    ],
+  ),
+  Scheme(
+    id: SchemeId.soilHealthCard,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.landRecord,
+      SchemeDocument.mobile,
+    ],
+  ),
   // A state scheme for small and marginal farmers.
   Scheme(
     id: SchemeId.kalia,
     states: {IndiaState.odisha},
     maxLandHectares: smallFarmMaxHectares,
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+      SchemeDocument.mobile,
+    ],
   ),
   // A crop scheme: oilseeds only.
   Scheme(
     id: SchemeId.oilseedsMission,
     crops: {SoilCrop.groundnut, SoilCrop.mustard},
+    documents: [
+      SchemeDocument.aadhaar,
+      SchemeDocument.bankPassbook,
+      SchemeDocument.landRecord,
+    ],
   ),
 ];
 

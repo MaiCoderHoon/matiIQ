@@ -1144,4 +1144,45 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sellPoolCrop => 'इस फ़सल का पड़ोसियों के साथ पूल बनाएँ';
+
+  @override
+  String get schemeDetailDocuments => 'तैयार रखने के कागज़ात';
+
+  @override
+  String get schemeDocumentsHint => 'हर कागज़ मिलने पर उसे दबाएँ।';
+
+  @override
+  String get schemeDocAadhaar => 'आधार कार्ड';
+
+  @override
+  String get schemeDocBank => 'खाता संख्या वाली बैंक पासबुक';
+
+  @override
+  String get schemeDocLand => 'ज़मीन का रिकॉर्ड (खाता या पट्टा)';
+
+  @override
+  String get schemeDocPhoto => 'पासपोर्ट साइज़ फ़ोटो';
+
+  @override
+  String get schemeDocMobile => 'आधार से जुड़ा मोबाइल नंबर';
+
+  @override
+  String get schemeDocSowing => 'बुवाई का प्रमाण, फ़सल के ब्योरे के साथ';
+
+  @override
+  String get schemeShare => 'यह योजना साझा करें';
+
+  @override
+  String schemeShareMessage(
+    String name,
+    String benefit,
+    String apply,
+    String documents,
+  ) {
+    return '$name\n\nआपको मिलेगा: $benefit\n\nआवेदन कैसे करें: $apply\n\nतैयार रखें: $documents\n\nयह BhoomiIQ डेमो की नमूना जानकारी है, मौजूदा नियमों से जाँची नहीं गई है।';
+  }
+
+  @override
+  String get schemeShareFailed =>
+      'साझा करना नहीं खुल सका। कृपया फिर से कोशिश करें।';
 }

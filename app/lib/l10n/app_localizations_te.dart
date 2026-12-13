@@ -1147,4 +1147,44 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sellPoolCrop => 'Pool this crop with neighbours';
+
+  @override
+  String get schemeDetailDocuments => 'Documents to keep ready';
+
+  @override
+  String get schemeDocumentsHint => 'Tap each one when you have it.';
+
+  @override
+  String get schemeDocAadhaar => 'Aadhaar card';
+
+  @override
+  String get schemeDocBank => 'Bank passbook with account number';
+
+  @override
+  String get schemeDocLand => 'Land record (khata or patta)';
+
+  @override
+  String get schemeDocPhoto => 'Passport size photo';
+
+  @override
+  String get schemeDocMobile => 'Mobile number linked to Aadhaar';
+
+  @override
+  String get schemeDocSowing => 'Proof of sowing, with your crop details';
+
+  @override
+  String get schemeShare => 'Share this scheme';
+
+  @override
+  String schemeShareMessage(
+    String name,
+    String benefit,
+    String apply,
+    String documents,
+  ) {
+    return '$name\n\nYou get: $benefit\n\nHow to apply: $apply\n\nKeep ready: $documents\n\nSample information from the BhoomiIQ demo, not checked against the current rules.';
+  }
+
+  @override
+  String get schemeShareFailed => 'Could not open sharing. Please try again.';
 }
