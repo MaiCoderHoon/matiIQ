@@ -78,6 +78,8 @@ Future<void> _pump(
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+  // A fresh chat, even when a test pumps several languages in turn.
+  await tester.pumpWidget(const SizedBox.shrink());
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -114,6 +116,8 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));
   await tester.pump(const Duration(milliseconds: 300));
+  // A tall bubble can overshoot the end of the list; it settles back.
+  await tester.pump(const Duration(seconds: 1));
 }
 
 /// The mic's own button, found by what it is rather than by its label, which
@@ -161,6 +165,24 @@ void main() {
       await _settle(tester);
       expect(find.textContaining(' / 0:20'), findsNothing);
       expect(find.text(_l10n(AppLanguage.english).micTapToStop), findsNothing);
+    });
+
+    testWidgets('fits at 200% text in every language', (tester) async {
+      for (final language in AppLanguage.values) {
+        await _pump(
+          tester,
+          recorder: _Recorder(),
+          language: language,
+          textScale: 2,
+        );
+        await tester.tap(_mic());
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+
+        expect(find.text('0:01 / 0:20'), findsOneWidget);
+        expect(find.text(_l10n(language).micTapToStop), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: language.englishName);
+      }
     });
 
     testWidgets('starts again from zero in the next recording', (tester) async {
