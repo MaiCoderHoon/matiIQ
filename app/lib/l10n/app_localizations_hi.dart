@@ -1205,6 +1205,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी आवाज़ काम नहीं कर रही है। कृपया अपना सवाल लिखें।';
 
   @override
+  String get chatNoVoice => 'इस फ़ोन पर यह उत्तर सुनाया नहीं जा सकता।';
+
+  @override
   String get chatOffline => 'कनेक्शन नहीं है। इंटरनेट देखें और फिर कोशिश करें।';
 
   @override

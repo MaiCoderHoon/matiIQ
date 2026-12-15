@@ -2031,6 +2031,12 @@ abstract class AppLocalizations {
   /// **'Voice is not working right now. Please type your question.'**
   String get chatVoiceDown;
 
+  /// One-line note under an answer when neither the server nor the phone has a voice for the language, so the answer stays as text.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot read this answer aloud.'**
+  String get chatNoVoice;
+
   /// Answer bubble when the server cannot be reached.
   ///
   /// In en, this message translates to:

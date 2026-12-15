@@ -700,6 +700,8 @@
   "@chatMicBlocked": { "description": "Answer bubble when the farmer did not allow the microphone." },
   "chatVoiceDown": "Voice is not working right now. Please type your question.",
   "@chatVoiceDown": { "description": "Answer bubble when the server cannot turn speech into text." },
+  "chatNoVoice": "This phone cannot read this answer aloud.",
+  "@chatNoVoice": { "description": "One-line note under an answer when neither the server nor the phone has a voice for the language, so the answer stays as text." },
   "chatOffline": "No connection. Check your internet and try again.",
   "@chatOffline": { "description": "Answer bubble when the server cannot be reached." },
   "micRecording": "Listening. Tap when you finish.",
