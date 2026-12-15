@@ -208,6 +208,15 @@ void main() {
     await pumpEventQueue();
     expect(chat().messages.last.text, 'typed');
     expect(chat().messages.last.hasSound, isFalse);
+    expect(chat().messages.last.noVoice, isTrue, reason: 'the screen says so');
+  });
+
+  test('a voice that works leaves no note and keeps the replay', () async {
+    start();
+    controller().submitText('hello');
+    await pumpEventQueue();
+    expect(chat().messages.last.hasSound, isTrue);
+    expect(chat().messages.last.noVoice, isFalse);
   });
 
   test('a WAV file says what is in it', () {

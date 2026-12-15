@@ -11,8 +11,13 @@ class FakeBackend implements HttpClientAdapter {
   final requests = <RequestOptions>[];
   final _answers = <String, (int, String)>{};
 
+  final _bytes = <String, (int, Uint8List, String)>{};
+
   /// True when the phone has no connection.
   bool offline = false;
+
+  /// While set, every request waits for it before the server answers.
+  Future<void>? hold;
 
   late final ApiClient client = ApiClient.withDio(
     Dio(BaseOptions(baseUrl: 'http://backend.test'))..httpClientAdapter = this,
@@ -27,6 +32,14 @@ class FakeBackend implements HttpClientAdapter {
   void json(String path, Object body, {int status = 200}) =>
       _answers[path] = (status, jsonEncode(body));
 
+  /// [path] answers with [body] as it is, such as audio.
+  void bytes(
+    String path,
+    Uint8List body, {
+    int status = 200,
+    String contentType = 'audio/wav',
+  }) => _bytes[path] = (status, body, contentType);
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -38,6 +51,16 @@ class FakeBackend implements HttpClientAdapter {
       throw DioException.connectionError(
         requestOptions: options,
         reason: 'offline',
+      );
+    }
+    await hold;
+    if (_bytes[options.path] case (final status, final body, final type)) {
+      return ResponseBody.fromBytes(
+        body,
+        status,
+        headers: {
+          Headers.contentTypeHeader: [type],
+        },
       );
     }
     final (status, body) = _answers[options.path] ?? (404, '{}');

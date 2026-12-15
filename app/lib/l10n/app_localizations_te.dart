@@ -1210,6 +1210,9 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇప్పుడు వాయిస్ పని చేయడం లేదు. దయచేసి మీ ప్రశ్నను టైప్ చేయండి.';
 
   @override
+  String get chatNoVoice => 'ఈ ఫోన్‌లో సమాధానాన్ని వినిపించలేము.';
+
+  @override
   String get chatOffline =>
       'కనెక్షన్ లేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.';
 

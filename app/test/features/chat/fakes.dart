@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/features/chat/answer_speaker.dart';
 import 'package:bhoomiiq/features/chat/chat_controller.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
 
@@ -81,4 +82,19 @@ class FakeAnswerPlayer implements AnswerPlayer {
 
   @override
   Future<void> dispose() async {}
+}
+
+/// Speaker that reads at once, or reports that the phone has no [hasVoice].
+class FakeAnswerSpeaker implements AnswerSpeaker {
+  final spoken = <(String, AppLanguage)>[];
+  bool hasVoice = true;
+
+  @override
+  Future<bool> speak(String text, AppLanguage language) async {
+    spoken.add((text, language));
+    return hasVoice;
+  }
+
+  @override
+  Future<void> stop() async {}
 }

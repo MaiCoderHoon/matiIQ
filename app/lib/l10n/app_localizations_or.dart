@@ -1216,6 +1216,9 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଏବେ ଭଏସ୍ କାମ କରୁନାହିଁ। ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ।';
 
   @override
+  String get chatNoVoice => 'ଏହି ଫୋନରେ ଉତ୍ତର ଶୁଣାଇ ହେବ ନାହିଁ।';
+
+  @override
   String get chatOffline =>
       'ସଂଯୋଗ ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 

@@ -1,5 +1,6 @@
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
+import 'package:bhoomiiq/features/chat/answer_speaker.dart';
 import 'package:bhoomiiq/features/chat/chat_controller.dart';
 import 'package:bhoomiiq/features/chat/chat_screen.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
@@ -21,11 +22,22 @@ const _instant = ScriptedVoiceAssistant(thinkingDelay: Duration.zero);
 AppLocalizations _l10n(AppLanguage language) =>
     lookupAppLocalizations(language.locale);
 
+/// Answers with text the phone is to read aloud, since it has no clip.
+class _ReadAloudAssistant implements VoiceAssistant {
+  @override
+  List<String> exampleQuestions(AppLanguage language) => const ['q'];
+
+  @override
+  Future<VoiceAnswer> ask(String question, AppLanguage language) async =>
+      const VoiceAnswer(text: 'जवाब', readAloudIn: AppLanguage.hindi);
+}
+
 Future<void> _pumpChat(
   WidgetTester tester, {
   required AppLanguage language,
   VoiceAssistant assistant = _instant,
   AnswerPlayer? player,
+  AnswerSpeaker? speaker,
   double textScale = 1,
   bool reduceMotion = false,
   Duration listening = const Duration(hours: 1),
@@ -42,6 +54,7 @@ Future<void> _pumpChat(
       overrides: [
         voiceAssistantProvider.overrideWithValue(assistant),
         answerPlayerProvider.overrideWithValue(player ?? FakeAnswerPlayer()),
+        if (speaker != null) answerSpeakerProvider.overrideWithValue(speaker),
         listeningDurationProvider.overrideWithValue(listening),
         selectedLanguageProvider.overrideWith((ref) => language),
       ],
@@ -304,6 +317,34 @@ void main() {
       expect(find.byTooltip(_l10n(AppLanguage.english).chatStopReplay), findsNothing);
       expect(find.text(_l10n(AppLanguage.english).micIdle), findsOneWidget);
     });
+
+    for (final hasVoice in [false, true]) {
+      testWidgets(
+          hasVoice
+              ? 'an answer a voice read aloud has no text-only note'
+              : 'an answer no voice can read says it is text only',
+          (tester) async {
+        final l10n = _l10n(AppLanguage.hindi);
+        await _pumpChat(
+          tester,
+          language: AppLanguage.hindi,
+          assistant: _ReadAloudAssistant(),
+          speaker: FakeAnswerSpeaker()..hasVoice = hasVoice,
+        );
+        await _ask(tester, AppLanguage.hindi, 'कुछ भी');
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.text('जवाब'), findsOneWidget);
+        expect(
+          find.text(l10n.chatNoVoice),
+          hasVoice ? findsNothing : findsOneWidget,
+        );
+        expect(
+          find.byTooltip(l10n.chatReplay),
+          hasVoice ? findsOneWidget : findsNothing,
+        );
+      });
+    }
 
     testWidgets('an assistant failure shows the localized error text',
         (tester) async {

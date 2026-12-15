@@ -141,6 +141,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     null => message.text,
                     final problem => _problemText(l10n, problem),
                   },
+                  note: message.noVoice ? l10n.chatNoVoice : null,
                   suggestions: message.suggestions,
                   onSuggestion: _submit,
                   verdictCrop: message.verdictCrop,
@@ -254,6 +255,7 @@ class _Bubble extends StatelessWidget {
     required this.text,
     required this.suggestions,
     required this.onSuggestion,
+    this.note,
     this.replay,
     this.verdictCrop,
     this.onVerdictResolved,
@@ -261,6 +263,9 @@ class _Bubble extends StatelessWidget {
 
   final ChatRole role;
   final String text;
+
+  /// A line in small type under the text, or null for none.
+  final String? note;
   final List<String> suggestions;
   final ValueChanged<String> onSuggestion;
   final _Replay? replay;
@@ -295,6 +300,10 @@ class _Bubble extends StatelessWidget {
               color: isUser ? AppColors.onPrimary : AppColors.ink,
             ),
           ),
+          if (note != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(note!, style: theme.textTheme.bodySmall),
+          ],
           if (replay != null)
             Align(
               alignment: AlignmentDirectional.centerEnd,

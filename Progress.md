@@ -1,6 +1,6 @@
 # Progress: app
 
-Last updated: 13 December 2026. Please update this file with every change you push.
+Last updated: 15 December 2026. Please update this file with every change you push.
 
 ## Where we are
 
@@ -36,7 +36,8 @@ Also new:
 1. Set up the backend's keys and database. Its `Progress.md` has the list. Until
    then voice and Crop Doctor show "not working right now" in connected mode.
 2. **Have a native Hindi speaker read the new lines** in
-   `app/lib/l10n/app_hi.arb` (about 35).
+   `app/lib/l10n/app_hi.arb` (about 35, plus `chatNoVoice`). The same line in the
+   four draft languages needs a native review too.
 3. Build real sign in.
 4. Try it on a real phone: speak in Hindi, listen to the answer, take a leaf
    photo. The emulator's microphone only records silence.
@@ -50,8 +51,13 @@ Also new:
 - The Soil Advisor still ranks crops on the phone. The server's
   `GET /soil/advice` uses the same rules and adds the forecast, and the voice chat
   already uses it. A test checks that the two agree.
-- Spoken answers use the phone's own voice. If it has no Hindi voice, the answer
-  stays as text.
+- Spoken answers in connected mode ask the server for audio first
+  (`POST /chat/speak`, with `text` and `language`, audio in the reply) and play
+  it. If the server has no audio (404, 501, 503, no connection, a slow reply or a
+  reply that is not audio), the phone's own voice reads it instead. If neither can
+  speak the language, the answer stays as text and says so in one line. Demo mode
+  uses the phone's voice only. The server side of `/chat/speak` is not built yet,
+  so until it is, connected mode behaves like demo mode here.
 - **Windows desktop builds now need `nuget.exe`**, for the speech plugin:
   `winget install Microsoft.NuGet`, then open a new terminal. Android and web
   builds don't need it.

@@ -27,6 +27,7 @@ class ChatMessage {
     this.problem,
     this.verdictCrop,
     this.readAloudIn,
+    this.noVoice = false,
   });
 
   final int id;
@@ -47,18 +48,23 @@ class ChatMessage {
   /// The language the phone reads [text] aloud in, when there is no clip.
   final AppLanguage? readAloudIn;
 
+  /// Neither the server nor the phone had a voice to read [text] aloud, so the
+  /// screen says the answer is text only.
+  final bool noVoice;
+
   /// Whether the answer can be heard again.
   bool get hasSound => clipAsset != null || readAloudIn != null;
 
   /// The same answer once its sound has turned out not to work. Every field is copied by hand, so a new field must be added here too, or
   /// it is lost when a clip cannot play (see the clip-failure chat test).
-  ChatMessage withoutSound() => ChatMessage(
+  ChatMessage withoutSound({bool noVoice = false}) => ChatMessage(
     id: id,
     role: role,
     text: text,
     suggestions: suggestions,
     problem: problem,
     verdictCrop: verdictCrop,
+    noVoice: noVoice,
   );
 }
 
@@ -407,7 +413,11 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
           ? null
           : [
               for (final m in state.messages)
-                if (m.id == message.id) m.withoutSound() else m,
+                // Only an answer with no clip was left to a voice.
+                if (m.id == message.id)
+                  m.withoutSound(noVoice: clip == null)
+                else
+                  m,
             ],
     );
   }

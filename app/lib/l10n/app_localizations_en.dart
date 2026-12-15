@@ -1208,6 +1208,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Voice is not working right now. Please type your question.';
 
   @override
+  String get chatNoVoice => 'This phone cannot read this answer aloud.';
+
+  @override
   String get chatOffline => 'No connection. Check your internet and try again.';
 
   @override
