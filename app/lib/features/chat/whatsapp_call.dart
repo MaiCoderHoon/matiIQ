@@ -39,6 +39,8 @@ final whatsAppCallingEnabledProvider = FutureProvider<bool>((ref) async {
     return health['whatsapp_calling'] == true;
   } on Exception catch (error) {
     debugPrint('whatsAppCalling: $error');
+    // A server that was asleep may be up in a minute; ask again.
+    ref.refreshAfter(retryRefresh);
     return false;
   }
 });

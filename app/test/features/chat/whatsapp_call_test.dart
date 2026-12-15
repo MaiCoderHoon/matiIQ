@@ -107,11 +107,20 @@ void main() {
       expect(find.text(label), findsNothing);
     });
 
-    testWidgets('is hidden when the server cannot be reached', (tester) async {
+    testWidgets('is hidden when the server cannot be reached, then shows once '
+        'it answers', (tester) async {
       final backend = FakeBackend()..offline = true;
       await _pumpChat(tester, backend: backend, number: number);
 
       expect(find.text(label), findsNothing);
+
+      backend
+        ..offline = false
+        ..json('/health', {'status': 'ok', 'whatsapp_calling': true});
+      await tester.pump(retryRefresh);
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(find.text(label), findsOneWidget);
     });
 
     testWidgets('shows when the number is set and the server has calling on', (
