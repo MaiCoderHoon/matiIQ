@@ -1221,6 +1221,13 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chatOpenSettings => 'సెట్టింగ్‌లు తెరవండి';
 
   @override
+  String get chatCallWhatsApp => 'వాట్సాప్‌లో కాల్ చేయండి';
+
+  @override
+  String get chatCallWhatsAppFailed =>
+      'వాట్సాప్ తెరవలేకపోయాం. అది ఫోన్‌లో ఉందో లేదో చూడండి.';
+
+  @override
   String get micTapToStop => 'ఆపడానికి నొక్కండి';
 
   @override
