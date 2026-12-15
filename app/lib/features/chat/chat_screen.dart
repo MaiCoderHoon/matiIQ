@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -75,6 +77,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (accepted) _text.clear();
   }
 
+  Future<void> _openSettings() async {
+    try {
+      await ref.read(appSettingsOpenerProvider)();
+    } catch (error) {
+      // Nothing more to do: the farmer can still type the question.
+      debugPrint('ChatScreen: could not open settings: $error');
+    }
+  }
+
+  /// The name of [target] a farmer using [ui] can read: English in the English
+  /// app, its own script otherwise.
+  static String _languageName(AppLanguage ui, AppLanguage target) =>
+      ui == AppLanguage.english ? target.englishName : target.nativeName;
+
   static String _problemText(AppLocalizations l10n, VoiceProblem problem) =>
       switch (problem) {
         VoiceProblem.failed => l10n.chatError,
@@ -83,6 +99,31 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         VoiceProblem.micBlocked => l10n.chatMicBlocked,
         VoiceProblem.voiceDown => l10n.chatVoiceDown,
       };
+
+  /// The button under a failed answer, if one helps. Only the newest answer
+  /// has one: an older failure is history.
+  _BubbleAction? _actionFor(
+    AppLocalizations l10n,
+    ChatMessage message, {
+    required bool newest,
+    required bool idle,
+    required VoidCallback retry,
+  }) {
+    if (!newest) return null;
+    return switch (message.problem) {
+      VoiceProblem.notHeard when idle => _BubbleAction(
+        label: l10n.chatTryAgain,
+        icon: Icons.mic,
+        onPressed: retry,
+      ),
+      VoiceProblem.micBlocked => _BubbleAction(
+        label: l10n.chatOpenSettings,
+        icon: Icons.settings_outlined,
+        onPressed: _openSettings,
+      ),
+      _ => null,
+    };
+  }
 
   String _micLabel(AppLocalizations l10n, MicState state) => switch (state) {
     MicState.idle => l10n.micIdle,
@@ -141,7 +182,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     null => message.text,
                     final problem => _problemText(l10n, problem),
                   },
-                  note: message.noVoice ? l10n.chatNoVoice : null,
+                  note: switch (message.noVoiceIn) {
+                    null => null,
+                    final target => l10n.chatNoVoice(
+                      _languageName(language, target),
+                    ),
+                  },
+                  action: _actionFor(
+                    l10n,
+                    message,
+                    newest: index == chat.messages.length,
+                    idle: chat.mic == MicState.idle,
+                    retry: controller.tapMic,
+                  ),
                   suggestions: message.suggestions,
                   onSuggestion: _submit,
                   verdictCrop: message.verdictCrop,
@@ -218,11 +271,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       onPressed: controller.tapMic,
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      _micLabel(l10n, chat.mic),
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
+                    if (chat.recording)
+                      _RecordingTimer(
+                        longest: ref.watch(longestQuestionProvider),
+                        hint: l10n.micTapToStop,
+                      )
+                    else
+                      Text(
+                        _micLabel(l10n, chat.mic),
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.center,
+                      ),
                   ],
                 ),
               ),
@@ -230,6 +289,77 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A button under a bubble's text, such as "Try again".
+class _BubbleAction {
+  const _BubbleAction({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+}
+
+/// How long the recording has run, out of the longest it can run, with the
+/// hint that a tap ends it. Counts from the moment it appears, which is the
+/// moment the recording starts.
+class _RecordingTimer extends StatefulWidget {
+  const _RecordingTimer({required this.longest, required this.hint});
+
+  final Duration longest;
+  final String hint;
+
+  @override
+  State<_RecordingTimer> createState() => _RecordingTimerState();
+}
+
+class _RecordingTimerState extends State<_RecordingTimer> {
+  int _seconds = 0;
+  late final Timer _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (_seconds < widget.longest.inSeconds) setState(() => _seconds++);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick.cancel();
+    super.dispose();
+  }
+
+  static String _clock(int seconds) =>
+      '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Left out of screen readers: it changes every second, and the mic's
+        // own label already says it is recording.
+        ExcludeSemantics(
+          child: Text(
+            '${_clock(_seconds)} / ${_clock(widget.longest.inSeconds)}',
+            style: text.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        Text(widget.hint, style: text.bodySmall, textAlign: TextAlign.center),
+      ],
     );
   }
 }
@@ -256,6 +386,7 @@ class _Bubble extends StatelessWidget {
     required this.suggestions,
     required this.onSuggestion,
     this.note,
+    this.action,
     this.replay,
     this.verdictCrop,
     this.onVerdictResolved,
@@ -266,6 +397,9 @@ class _Bubble extends StatelessWidget {
 
   /// A line in small type under the text, or null for none.
   final String? note;
+
+  /// A button under the text, for an answer that failed.
+  final _BubbleAction? action;
   final List<String> suggestions;
   final ValueChanged<String> onSuggestion;
   final _Replay? replay;
@@ -303,6 +437,17 @@ class _Bubble extends StatelessWidget {
           if (note != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(note!, style: theme.textTheme.bodySmall),
+          ],
+          if (action != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.tonalIcon(
+                onPressed: action!.onPressed,
+                icon: Icon(action!.icon),
+                label: Text(action!.label),
+              ),
+            ),
           ],
           if (replay != null)
             Align(

@@ -154,6 +154,32 @@ void main() {
     expect(assistant.sounds, isEmpty);
   });
 
+  test('the timer runs only while sound is really being recorded', () async {
+    recorder.asking = Completer();
+    start();
+    controller().tapMic();
+    await pumpEventQueue();
+    expect(chat().mic, MicState.listening);
+    expect(chat().recording, isFalse, reason: 'still asking for the mic');
+
+    recorder.asking!.complete();
+    await pumpEventQueue();
+    expect(chat().recording, isTrue);
+
+    controller().tapMic();
+    expect(chat().recording, isFalse);
+    expect(chat().mic, MicState.thinking);
+    await pumpEventQueue();
+    expect(chat().recording, isFalse);
+  });
+
+  test('a long question is not still timed once it has ended', () async {
+    start(longest: Duration.zero);
+    controller().tapMic();
+    await pumpEventQueue();
+    expect(chat().recording, isFalse);
+  });
+
   test('a recording too short to hold words is not sent', () async {
     recorder.sound = null;
     start();
@@ -208,7 +234,11 @@ void main() {
     await pumpEventQueue();
     expect(chat().messages.last.text, 'typed');
     expect(chat().messages.last.hasSound, isFalse);
-    expect(chat().messages.last.noVoice, isTrue, reason: 'the screen says so');
+    expect(
+      chat().messages.last.noVoiceIn,
+      AppLanguage.english,
+      reason: 'the screen says which language had no voice',
+    );
   });
 
   test('a voice that works leaves no note and keeps the replay', () async {
@@ -216,7 +246,7 @@ void main() {
     controller().submitText('hello');
     await pumpEventQueue();
     expect(chat().messages.last.hasSound, isTrue);
-    expect(chat().messages.last.noVoice, isFalse);
+    expect(chat().messages.last.noVoiceIn, isNull);
   });
 
   test('a WAV file says what is in it', () {

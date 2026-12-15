@@ -2031,11 +2031,29 @@ abstract class AppLocalizations {
   /// **'Voice is not working right now. Please type your question.'**
   String get chatVoiceDown;
 
-  /// One-line note under an answer when neither the server nor the phone has a voice for the language, so the answer stays as text.
+  /// One-line note under an answer when neither the server nor the phone has a voice for its language, so the answer stays as text. language is the language's name, such as Hindi.
   ///
   /// In en, this message translates to:
-  /// **'This phone cannot read this answer aloud.'**
-  String get chatNoVoice;
+  /// **'This phone has no {language} voice, so this answer stays as text.'**
+  String chatNoVoice(String language);
+
+  /// Button under the not-heard answer that starts a new recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get chatTryAgain;
+
+  /// Button under the microphone-blocked answer that opens the phone's settings for this app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get chatOpenSettings;
+
+  /// Hint under the recording timer; tapping the mic ends the recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to stop'**
+  String get micTapToStop;
 
   /// Answer bubble when the server cannot be reached.
   ///

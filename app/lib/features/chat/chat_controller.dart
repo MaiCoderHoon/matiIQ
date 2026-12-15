@@ -27,7 +27,7 @@ class ChatMessage {
     this.problem,
     this.verdictCrop,
     this.readAloudIn,
-    this.noVoice = false,
+    this.noVoiceIn,
   });
 
   final int id;
@@ -48,23 +48,23 @@ class ChatMessage {
   /// The language the phone reads [text] aloud in, when there is no clip.
   final AppLanguage? readAloudIn;
 
-  /// Neither the server nor the phone had a voice to read [text] aloud, so the
-  /// screen says the answer is text only.
-  final bool noVoice;
+  /// Set when neither the server nor the phone had a voice to read [text]
+  /// aloud in this language, so the screen says the answer is text only.
+  final AppLanguage? noVoiceIn;
 
   /// Whether the answer can be heard again.
   bool get hasSound => clipAsset != null || readAloudIn != null;
 
   /// The same answer once its sound has turned out not to work. Every field is copied by hand, so a new field must be added here too, or
   /// it is lost when a clip cannot play (see the clip-failure chat test).
-  ChatMessage withoutSound({bool noVoice = false}) => ChatMessage(
+  ChatMessage withoutSound({AppLanguage? noVoiceIn}) => ChatMessage(
     id: id,
     role: role,
     text: text,
     suggestions: suggestions,
     problem: problem,
     verdictCrop: verdictCrop,
-    noVoice: noVoice,
+    noVoiceIn: noVoiceIn,
   );
 }
 
@@ -73,10 +73,15 @@ class ChatState {
     this.messages = const [],
     this.mic = MicState.idle,
     this.speakingMessageId,
+    this.recording = false,
   });
 
   final List<ChatMessage> messages;
   final MicState mic;
+
+  /// Sound is really being recorded, so the screen can show how long. False
+  /// while the phone still asks for the microphone, and in demo mode.
+  final bool recording;
 
   /// The answer whose clip is playing, while [mic] is speaking.
   final int? speakingMessageId;
@@ -85,9 +90,11 @@ class ChatState {
     List<ChatMessage>? messages,
     MicState? mic,
     int? Function()? speakingMessageId,
+    bool? recording,
   }) => ChatState(
     messages: messages ?? this.messages,
     mic: mic ?? this.mic,
+    recording: recording ?? this.recording,
     speakingMessageId: speakingMessageId != null
         ? speakingMessageId()
         : this.speakingMessageId,
@@ -276,6 +283,7 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
       return;
     }
     _recording = true;
+    state = state.copyWith(recording: true);
     _listenTimer = Timer(ref.read(longestQuestionProvider), _finishListening);
   }
 
@@ -286,7 +294,7 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
       return;
     }
     _recording = false;
-    state = state.copyWith(mic: MicState.thinking);
+    state = state.copyWith(mic: MicState.thinking, recording: false);
     Uint8List? wav;
     try {
       wav = await recorder.stop();
@@ -415,7 +423,9 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
               for (final m in state.messages)
                 // Only an answer with no clip was left to a voice.
                 if (m.id == message.id)
-                  m.withoutSound(noVoice: clip == null)
+                  m.withoutSound(
+                    noVoiceIn: clip == null ? message.readAloudIn : null,
+                  )
                 else
                   m,
             ],

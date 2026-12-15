@@ -1208,7 +1208,18 @@ class AppLocalizationsBn extends AppLocalizations {
       'এখন ভয়েস কাজ করছে না। অনুগ্রহ করে আপনার প্রশ্ন লিখুন।';
 
   @override
-  String get chatNoVoice => 'এই ফোনে উত্তরটি শোনানো যাবে না।';
+  String chatNoVoice(String language) {
+    return 'এই ফোনে $language ভাষার কণ্ঠস্বর নেই, তাই উত্তরটি শুধু লেখা থাকবে।';
+  }
+
+  @override
+  String get chatTryAgain => 'আবার চেষ্টা করুন';
+
+  @override
+  String get chatOpenSettings => 'সেটিংস খুলুন';
+
+  @override
+  String get micTapToStop => 'থামাতে ট্যাপ করুন';
 
   @override
   String get chatOffline => 'সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।';

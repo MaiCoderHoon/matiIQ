@@ -36,8 +36,9 @@ Also new:
 1. Set up the backend's keys and database. Its `Progress.md` has the list. Until
    then voice and Crop Doctor show "not working right now" in connected mode.
 2. **Have a native Hindi speaker read the new lines** in
-   `app/lib/l10n/app_hi.arb` (about 35, plus `chatNoVoice`). The same line in the
-   four draft languages needs a native review too.
+   `app/lib/l10n/app_hi.arb` (about 35, plus `chatNoVoice`, `chatTryAgain`,
+   `chatOpenSettings` and `micTapToStop`). The same lines in the four draft
+   languages need a native review too.
 3. Build real sign in.
 4. Try it on a real phone: speak in Hindi, listen to the answer, take a leaf
    photo. The emulator's microphone only records silence.
@@ -51,11 +52,19 @@ Also new:
 - The Soil Advisor still ranks crops on the phone. The server's
   `GET /soil/advice` uses the same rules and adds the forecast, and the voice chat
   already uses it. A test checks that the two agree.
+- While the mic records, the screen shows how long it has run, out of the 20
+  seconds allowed, with a "Tap to stop" hint. After a "not heard" answer there is a
+  "Try again" button that records again; typing stays available. If the microphone
+  is blocked, the answer has an "Open settings" button for the phone's settings
+  page. That button uses `permission_handler` 12: version 13 does not build on
+  Android with the current Gradle setup. Demo mode records nothing, so it shows
+  none of this.
 - Spoken answers in connected mode ask the server for audio first
   (`POST /chat/speak`, with `text` and `language`, audio in the reply) and play
   it. If the server has no audio (404, 501, 503, no connection, a slow reply or a
   reply that is not audio), the phone's own voice reads it instead. If neither can
-  speak the language, the answer stays as text and says so in one line. Demo mode
+  speak the language, the answer stays as text and one line names the language
+  that had no voice. Demo mode
   uses the phone's voice only. The server side of `/chat/speak` is not built yet,
   so until it is, connected mode behaves like demo mode here.
 - **Windows desktop builds now need `nuget.exe`**, for the speech plugin:

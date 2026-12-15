@@ -1214,7 +1214,18 @@ class AppLocalizationsMr extends AppLocalizations {
       'सध्या आवाज काम करत नाही. कृपया तुमचा प्रश्न लिहा.';
 
   @override
-  String get chatNoVoice => 'या फोनवर उत्तर ऐकवता येणार नाही.';
+  String chatNoVoice(String language) {
+    return 'या फोनमध्ये $language भाषेचा आवाज नाही, म्हणून उत्तर फक्त लिखित राहील.';
+  }
+
+  @override
+  String get chatTryAgain => 'पुन्हा प्रयत्न करा';
+
+  @override
+  String get chatOpenSettings => 'सेटिंग्ज उघडा';
+
+  @override
+  String get micTapToStop => 'थांबवण्यासाठी दाबा';
 
   @override
   String get chatOffline =>
