@@ -395,4 +395,42 @@ void main() {
       });
     });
   });
+
+  group('across a whole visit', () {
+    testWidgets('a mic that is allowed later works, and the old button goes', (
+      tester,
+    ) async {
+      final recorder = _Recorder()..allowed = false;
+      await _pump(tester, recorder: recorder);
+      final l10n = _l10n(AppLanguage.english);
+      await tester.tap(_mic());
+      await _settle(tester);
+      expect(find.text(l10n.chatOpenSettings), findsOneWidget);
+
+      recorder.allowed = true;
+      await tester.tap(_mic());
+      await tester.pump();
+      expect(find.text('0:00 / 0:20'), findsOneWidget);
+      await tester.tap(_mic());
+      await _settle(tester);
+
+      expect(find.text('the answer'), findsOneWidget);
+      expect(
+        find.text(l10n.chatOpenSettings, skipOffstage: false),
+        findsNothing,
+      );
+    });
+
+    testWidgets('leaving the chat mid-recording cancels it', (tester) async {
+      await _pump(tester, recorder: recorder);
+      await tester.tap(_mic());
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('0:02 / 0:20'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 30));
+      expect(recorder.calls, ['start', 'cancel']);
+    });
+  });
 }
