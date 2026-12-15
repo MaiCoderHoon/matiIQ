@@ -2049,6 +2049,18 @@ abstract class AppLocalizations {
   /// **'Open settings'**
   String get chatOpenSettings;
 
+  /// Button in the voice chat that opens a WhatsApp call with the business number. Shown only when calling is turned on.
+  ///
+  /// In en, this message translates to:
+  /// **'Call on WhatsApp'**
+  String get chatCallWhatsApp;
+
+  /// One-line message when WhatsApp is not installed or could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open WhatsApp. Please check that it is installed.'**
+  String get chatCallWhatsAppFailed;
+
   /// Hint under the recording timer; tapping the mic ends the recording.
   ///
   /// In en, this message translates to:

@@ -1216,6 +1216,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chatOpenSettings => 'सेटिंग खोलें';
 
   @override
+  String get chatCallWhatsApp => 'व्हाट्सऐप पर कॉल करें';
+
+  @override
+  String get chatCallWhatsAppFailed =>
+      'व्हाट्सऐप नहीं खुल सका। कृपया देखें कि वह फ़ोन में है।';
+
+  @override
   String get micTapToStop => 'रोकने के लिए दबाएँ';
 
   @override

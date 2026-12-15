@@ -1219,6 +1219,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatOpenSettings => 'সেটিংস খুলুন';
 
   @override
+  String get chatCallWhatsApp => 'হোয়াটসঅ্যাপে কল করুন';
+
+  @override
+  String get chatCallWhatsAppFailed =>
+      'হোয়াটসঅ্যাপ খোলা গেল না। অনুগ্রহ করে দেখুন সেটি ফোনে আছে কিনা।';
+
+  @override
   String get micTapToStop => 'থামাতে ট্যাপ করুন';
 
   @override

@@ -1219,6 +1219,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatOpenSettings => 'Open settings';
 
   @override
+  String get chatCallWhatsApp => 'Call on WhatsApp';
+
+  @override
+  String get chatCallWhatsAppFailed =>
+      'Could not open WhatsApp. Please check that it is installed.';
+
+  @override
   String get micTapToStop => 'Tap to stop';
 
   @override

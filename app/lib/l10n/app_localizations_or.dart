@@ -1227,6 +1227,13 @@ class AppLocalizationsOr extends AppLocalizations {
   String get chatOpenSettings => 'ସେଟିଂସ୍ ଖୋଲନ୍ତୁ';
 
   @override
+  String get chatCallWhatsApp => 'ହ୍ୱାଟସଆପରେ କଲ୍ କରନ୍ତୁ';
+
+  @override
+  String get chatCallWhatsAppFailed =>
+      'ହ୍ୱାଟସଆପ ଖୋଲିପାରିଲା ନାହିଁ। ଦୟାକରି ଏହା ଇନଷ୍ଟଲ ହୋଇଛି କି ଦେଖନ୍ତୁ।';
+
+  @override
   String get micTapToStop => 'ବନ୍ଦ କରିବାକୁ ଦବାନ୍ତୁ';
 
   @override
