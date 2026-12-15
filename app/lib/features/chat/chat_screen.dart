@@ -17,6 +17,7 @@ import '../sell_smart/mandi_repository.dart';
 import 'chat_controller.dart';
 import 'voice_assistant.dart';
 import 'voice_recorder.dart';
+import 'whatsapp_call.dart';
 
 /// Voice chat. With a backend the question is recorded and the answer is read
 /// aloud; in demo mode both are scripted and pre-recorded. The typed field is the fallback when the user would rather not use the mic.
@@ -84,6 +85,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       // Nothing more to do: the farmer can still type the question.
       debugPrint('ChatScreen: could not open settings: $error');
     }
+  }
+
+  Future<void> _callOnWhatsApp() async {
+    final link = ref.read(whatsAppCallConfigProvider).link;
+    final opened = await ref.read(whatsAppLauncherProvider).open(link);
+    if (opened || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).chatCallWhatsAppFailed),
+      ),
+    );
   }
 
   /// The name of [target] a farmer using [ui] can read: English in the English
@@ -282,6 +294,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         style: Theme.of(context).textTheme.bodySmall,
                         textAlign: TextAlign.center,
                       ),
+                    if (ref.watch(showWhatsAppCallProvider)) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      OutlinedButton.icon(
+                        onPressed: _callOnWhatsApp,
+                        icon: const Icon(Icons.call),
+                        label: Text(
+                          l10n.chatCallWhatsApp,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
