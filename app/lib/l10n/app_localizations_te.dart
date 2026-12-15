@@ -1210,7 +1210,9 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇప్పుడు వాయిస్ పని చేయడం లేదు. దయచేసి మీ ప్రశ్నను టైప్ చేయండి.';
 
   @override
-  String get chatNoVoice => 'ఈ ఫోన్‌లో సమాధానాన్ని వినిపించలేము.';
+  String chatNoVoice(String language) {
+    return 'ఈ ఫోన్‌లో $language స్వరం లేదు, కాబట్టి సమాధానం వచనంగానే ఉంటుంది.';
+  }
 
   @override
   String get chatOffline =>

@@ -24,12 +24,16 @@ AppLocalizations _l10n(AppLanguage language) =>
 
 /// Answers with text the phone is to read aloud, since it has no clip.
 class _ReadAloudAssistant implements VoiceAssistant {
+  const _ReadAloudAssistant(this.language);
+
+  final AppLanguage language;
+
   @override
   List<String> exampleQuestions(AppLanguage language) => const ['q'];
 
   @override
   Future<VoiceAnswer> ask(String question, AppLanguage language) async =>
-      const VoiceAnswer(text: 'जवाब', readAloudIn: AppLanguage.hindi);
+      VoiceAnswer(text: 'जवाब', readAloudIn: language);
 }
 
 Future<void> _pumpChat(
@@ -328,7 +332,7 @@ void main() {
         await _pumpChat(
           tester,
           language: AppLanguage.hindi,
-          assistant: _ReadAloudAssistant(),
+          assistant: const _ReadAloudAssistant(AppLanguage.hindi),
           speaker: FakeAnswerSpeaker()..hasVoice = hasVoice,
         );
         await _ask(tester, AppLanguage.hindi, 'कुछ भी');
@@ -336,13 +340,36 @@ void main() {
 
         expect(find.text('जवाब'), findsOneWidget);
         expect(
-          find.text(l10n.chatNoVoice),
+          find.text(l10n.chatNoVoice('हिन्दी')),
           hasVoice ? findsNothing : findsOneWidget,
         );
         expect(
           find.byTooltip(l10n.chatReplay),
           hasVoice ? findsOneWidget : findsNothing,
         );
+      });
+    }
+
+    // The note names the language that had no voice, in a name its reader can
+    // read: English in the English app, the language's own script otherwise.
+    for (final language in AppLanguage.values) {
+      testWidgets('${language.englishName}: the text-only note names it',
+          (tester) async {
+        await _pumpChat(
+          tester,
+          language: language,
+          assistant: _ReadAloudAssistant(language),
+          speaker: FakeAnswerSpeaker()..hasVoice = false,
+        );
+        await _ask(tester, language, 'q');
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final name = language == AppLanguage.english
+            ? language.englishName
+            : language.nativeName;
+        final note = _l10n(language).chatNoVoice(name);
+        expect(find.text(note), findsOneWidget);
+        expect(note, contains(name));
       });
     }
 

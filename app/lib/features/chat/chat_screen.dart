@@ -75,6 +75,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (accepted) _text.clear();
   }
 
+  /// The name of [target] a farmer using [ui] can read: English in the English
+  /// app, its own script otherwise.
+  static String _languageName(AppLanguage ui, AppLanguage target) =>
+      ui == AppLanguage.english ? target.englishName : target.nativeName;
+
   static String _problemText(AppLocalizations l10n, VoiceProblem problem) =>
       switch (problem) {
         VoiceProblem.failed => l10n.chatError,
@@ -141,7 +146,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     null => message.text,
                     final problem => _problemText(l10n, problem),
                   },
-                  note: message.noVoice ? l10n.chatNoVoice : null,
+                  note: switch (message.noVoiceIn) {
+                    null => null,
+                    final target => l10n.chatNoVoice(
+                      _languageName(language, target),
+                    ),
+                  },
                   suggestions: message.suggestions,
                   onSuggestion: _submit,
                   verdictCrop: message.verdictCrop,

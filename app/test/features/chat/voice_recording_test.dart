@@ -208,7 +208,11 @@ void main() {
     await pumpEventQueue();
     expect(chat().messages.last.text, 'typed');
     expect(chat().messages.last.hasSound, isFalse);
-    expect(chat().messages.last.noVoice, isTrue, reason: 'the screen says so');
+    expect(
+      chat().messages.last.noVoiceIn,
+      AppLanguage.english,
+      reason: 'the screen says which language had no voice',
+    );
   });
 
   test('a voice that works leaves no note and keeps the replay', () async {
@@ -216,7 +220,7 @@ void main() {
     controller().submitText('hello');
     await pumpEventQueue();
     expect(chat().messages.last.hasSound, isTrue);
-    expect(chat().messages.last.noVoice, isFalse);
+    expect(chat().messages.last.noVoiceIn, isNull);
   });
 
   test('a WAV file says what is in it', () {
