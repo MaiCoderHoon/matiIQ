@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show SynchronousFuture, debugPrint;
@@ -55,6 +56,29 @@ class ApiClient {
   Future<Map<String, dynamic>> post(String path, Object body) async {
     final response = await dio.post<Map<String, dynamic>>(path, data: body);
     return response.data!;
+  }
+
+  /// Posts [body] and returns the bytes the server sends back, such as audio,
+  /// with their content type. A [timeout] shorter than the default stops a
+  /// slow server from holding up a caller that has something else to try.
+  Future<({Uint8List bytes, String? contentType})> postForBytes(
+    String path,
+    Object body, {
+    Duration? timeout,
+  }) async {
+    final response = await dio.post<List<int>>(
+      path,
+      data: body,
+      options: Options(
+        responseType: ResponseType.bytes,
+        receiveTimeout: timeout,
+        sendTimeout: timeout,
+      ),
+    );
+    return (
+      bytes: Uint8List.fromList(response.data ?? const []),
+      contentType: response.headers.value(Headers.contentTypeHeader),
+    );
   }
 }
 
