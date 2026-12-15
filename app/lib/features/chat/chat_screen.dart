@@ -77,6 +77,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (accepted) _text.clear();
   }
 
+  Future<void> _openSettings() async {
+    try {
+      await ref.read(appSettingsOpenerProvider)();
+    } catch (error) {
+      // Nothing more to do: the farmer can still type the question.
+      debugPrint('ChatScreen: could not open settings: $error');
+    }
+  }
+
   /// The name of [target] a farmer using [ui] can read: English in the English
   /// app, its own script otherwise.
   static String _languageName(AppLanguage ui, AppLanguage target) =>
@@ -90,6 +99,31 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         VoiceProblem.micBlocked => l10n.chatMicBlocked,
         VoiceProblem.voiceDown => l10n.chatVoiceDown,
       };
+
+  /// The button under a failed answer, if one helps. Only the newest answer
+  /// has one: an older failure is history.
+  _BubbleAction? _actionFor(
+    AppLocalizations l10n,
+    ChatMessage message, {
+    required bool newest,
+    required bool idle,
+    required VoidCallback retry,
+  }) {
+    if (!newest) return null;
+    return switch (message.problem) {
+      VoiceProblem.notHeard when idle => _BubbleAction(
+        label: l10n.chatTryAgain,
+        icon: Icons.mic,
+        onPressed: retry,
+      ),
+      VoiceProblem.micBlocked => _BubbleAction(
+        label: l10n.chatOpenSettings,
+        icon: Icons.settings_outlined,
+        onPressed: _openSettings,
+      ),
+      _ => null,
+    };
+  }
 
   String _micLabel(AppLocalizations l10n, MicState state) => switch (state) {
     MicState.idle => l10n.micIdle,
@@ -154,6 +188,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       _languageName(language, target),
                     ),
                   },
+                  action: _actionFor(
+                    l10n,
+                    message,
+                    newest: index == chat.messages.length,
+                    idle: chat.mic == MicState.idle,
+                    retry: controller.tapMic,
+                  ),
                   suggestions: message.suggestions,
                   onSuggestion: _submit,
                   verdictCrop: message.verdictCrop,
@@ -252,6 +293,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 }
 
+/// A button under a bubble's text, such as "Try again".
+class _BubbleAction {
+  const _BubbleAction({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+}
+
 /// How long the recording has run, out of the longest it can run, with the
 /// hint that a tap ends it. Counts from the moment it appears, which is the
 /// moment the recording starts.
@@ -332,6 +386,7 @@ class _Bubble extends StatelessWidget {
     required this.suggestions,
     required this.onSuggestion,
     this.note,
+    this.action,
     this.replay,
     this.verdictCrop,
     this.onVerdictResolved,
@@ -342,6 +397,9 @@ class _Bubble extends StatelessWidget {
 
   /// A line in small type under the text, or null for none.
   final String? note;
+
+  /// A button under the text, for an answer that failed.
+  final _BubbleAction? action;
   final List<String> suggestions;
   final ValueChanged<String> onSuggestion;
   final _Replay? replay;
@@ -379,6 +437,17 @@ class _Bubble extends StatelessWidget {
           if (note != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(note!, style: theme.textTheme.bodySmall),
+          ],
+          if (action != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.tonalIcon(
+                onPressed: action!.onPressed,
+                icon: Icon(action!.icon),
+                label: Text(action!.label),
+              ),
+            ),
           ],
           if (replay != null)
             Align(

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
 import 'package:record/record.dart';
 
 import '../../core/api/api_client.dart';
@@ -123,6 +125,13 @@ final voiceRecorderProvider = Provider<VoiceRecorder?>((ref) {
   ref.onDispose(recorder.dispose);
   return recorder;
 });
+
+/// Opens the phone's settings page for this app, where the microphone can be
+/// allowed. Returns false when the phone has no such page. A provider, so
+/// tests can swap it.
+final appSettingsOpenerProvider = Provider<Future<bool> Function()>(
+  (ref) => openAppSettings,
+);
 
 /// The longest question recorded. Tapping the mic ends it sooner.
 final longestQuestionProvider = Provider<Duration>(
