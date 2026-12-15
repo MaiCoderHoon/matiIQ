@@ -1210,6 +1210,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get micTapToStop => 'रोकने के लिए दबाएँ';
+
+  @override
   String get chatOffline => 'कनेक्शन नहीं है। इंटरनेट देखें और फिर कोशिश करें।';
 
   @override

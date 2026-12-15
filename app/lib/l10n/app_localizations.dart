@@ -2037,6 +2037,12 @@ abstract class AppLocalizations {
   /// **'This phone has no {language} voice, so this answer stays as text.'**
   String chatNoVoice(String language);
 
+  /// Hint under the recording timer; tapping the mic ends the recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to stop'**
+  String get micTapToStop;
+
   /// Answer bubble when the server cannot be reached.
   ///
   /// In en, this message translates to:

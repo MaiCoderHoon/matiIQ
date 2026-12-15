@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -228,11 +230,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       onPressed: controller.tapMic,
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      _micLabel(l10n, chat.mic),
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
+                    if (chat.recording)
+                      _RecordingTimer(
+                        longest: ref.watch(longestQuestionProvider),
+                        hint: l10n.micTapToStop,
+                      )
+                    else
+                      Text(
+                        _micLabel(l10n, chat.mic),
+                        style: Theme.of(context).textTheme.bodySmall,
+                        textAlign: TextAlign.center,
+                      ),
                   ],
                 ),
               ),
@@ -240,6 +248,64 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// How long the recording has run, out of the longest it can run, with the
+/// hint that a tap ends it. Counts from the moment it appears, which is the
+/// moment the recording starts.
+class _RecordingTimer extends StatefulWidget {
+  const _RecordingTimer({required this.longest, required this.hint});
+
+  final Duration longest;
+  final String hint;
+
+  @override
+  State<_RecordingTimer> createState() => _RecordingTimerState();
+}
+
+class _RecordingTimerState extends State<_RecordingTimer> {
+  int _seconds = 0;
+  late final Timer _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (_seconds < widget.longest.inSeconds) setState(() => _seconds++);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick.cancel();
+    super.dispose();
+  }
+
+  static String _clock(int seconds) =>
+      '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Left out of screen readers: it changes every second, and the mic's
+        // own label already says it is recording.
+        ExcludeSemantics(
+          child: Text(
+            '${_clock(_seconds)} / ${_clock(widget.longest.inSeconds)}',
+            style: text.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        Text(widget.hint, style: text.bodySmall, textAlign: TextAlign.center),
+      ],
     );
   }
 }

@@ -73,10 +73,15 @@ class ChatState {
     this.messages = const [],
     this.mic = MicState.idle,
     this.speakingMessageId,
+    this.recording = false,
   });
 
   final List<ChatMessage> messages;
   final MicState mic;
+
+  /// Sound is really being recorded, so the screen can show how long. False
+  /// while the phone still asks for the microphone, and in demo mode.
+  final bool recording;
 
   /// The answer whose clip is playing, while [mic] is speaking.
   final int? speakingMessageId;
@@ -85,9 +90,11 @@ class ChatState {
     List<ChatMessage>? messages,
     MicState? mic,
     int? Function()? speakingMessageId,
+    bool? recording,
   }) => ChatState(
     messages: messages ?? this.messages,
     mic: mic ?? this.mic,
+    recording: recording ?? this.recording,
     speakingMessageId: speakingMessageId != null
         ? speakingMessageId()
         : this.speakingMessageId,
@@ -276,6 +283,7 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
       return;
     }
     _recording = true;
+    state = state.copyWith(recording: true);
     _listenTimer = Timer(ref.read(longestQuestionProvider), _finishListening);
   }
 
@@ -286,7 +294,7 @@ class ChatController extends AutoDisposeNotifier<ChatState> {
       return;
     }
     _recording = false;
-    state = state.copyWith(mic: MicState.thinking);
+    state = state.copyWith(mic: MicState.thinking, recording: false);
     Uint8List? wav;
     try {
       wav = await recorder.stop();

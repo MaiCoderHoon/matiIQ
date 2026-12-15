@@ -1221,6 +1221,9 @@ class AppLocalizationsOr extends AppLocalizations {
   }
 
   @override
+  String get micTapToStop => 'ବନ୍ଦ କରିବାକୁ ଦବାନ୍ତୁ';
+
+  @override
   String get chatOffline =>
       'ସଂଯୋଗ ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
 

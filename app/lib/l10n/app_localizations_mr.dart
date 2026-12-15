@@ -1219,6 +1219,9 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get micTapToStop => 'थांबवण्यासाठी दाबा';
+
+  @override
   String get chatOffline =>
       'कनेक्शन नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.';
 

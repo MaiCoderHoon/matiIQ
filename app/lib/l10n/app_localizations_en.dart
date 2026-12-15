@@ -1213,6 +1213,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get micTapToStop => 'Tap to stop';
+
+  @override
   String get chatOffline => 'No connection. Check your internet and try again.';
 
   @override

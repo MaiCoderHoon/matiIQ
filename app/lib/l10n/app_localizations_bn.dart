@@ -1213,6 +1213,9 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get micTapToStop => 'থামাতে ট্যাপ করুন';
+
+  @override
   String get chatOffline => 'সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
 
   @override

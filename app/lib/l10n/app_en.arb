@@ -702,6 +702,8 @@
   "@chatVoiceDown": { "description": "Answer bubble when the server cannot turn speech into text." },
   "chatNoVoice": "This phone has no {language} voice, so this answer stays as text.",
   "@chatNoVoice": { "description": "One-line note under an answer when neither the server nor the phone has a voice for its language, so the answer stays as text. language is the language's name, such as Hindi.", "placeholders": {"language": {"type": "String"}} },
+  "micTapToStop": "Tap to stop",
+  "@micTapToStop": { "description": "Hint under the recording timer; tapping the mic ends the recording." },
   "chatOffline": "No connection. Check your internet and try again.",
   "@chatOffline": { "description": "Answer bubble when the server cannot be reached." },
   "micRecording": "Listening. Tap when you finish.",
