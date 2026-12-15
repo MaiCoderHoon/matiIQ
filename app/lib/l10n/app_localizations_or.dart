@@ -1221,6 +1221,12 @@ class AppLocalizationsOr extends AppLocalizations {
   }
 
   @override
+  String get chatTryAgain => 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ';
+
+  @override
+  String get chatOpenSettings => 'ସେଟିଂସ୍ ଖୋଲନ୍ତୁ';
+
+  @override
   String get micTapToStop => 'ବନ୍ଦ କରିବାକୁ ଦବାନ୍ତୁ';
 
   @override

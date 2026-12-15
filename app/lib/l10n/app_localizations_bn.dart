@@ -1213,6 +1213,12 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get chatTryAgain => 'আবার চেষ্টা করুন';
+
+  @override
+  String get chatOpenSettings => 'সেটিংস খুলুন';
+
+  @override
   String get micTapToStop => 'থামাতে ট্যাপ করুন';
 
   @override

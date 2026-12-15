@@ -1213,6 +1213,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get chatTryAgain => 'Try again';
+
+  @override
+  String get chatOpenSettings => 'Open settings';
+
+  @override
   String get micTapToStop => 'Tap to stop';
 
   @override

@@ -1215,6 +1215,12 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
+  String get chatTryAgain => 'మళ్లీ ప్రయత్నించండి';
+
+  @override
+  String get chatOpenSettings => 'సెట్టింగ్‌లు తెరవండి';
+
+  @override
   String get micTapToStop => 'ఆపడానికి నొక్కండి';
 
   @override
