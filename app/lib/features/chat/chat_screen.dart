@@ -180,6 +180,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   return _Bubble(
                     role: ChatRole.assistant,
                     text: l10n.chatGreeting,
+                    // Under the greeting, not in the dock: the dock does not
+                    // scroll, and a second 56dp button there does not fit a
+                    // small phone at 200% text.
+                    action: ref.watch(showWhatsAppCallProvider)
+                        ? _BubbleAction(
+                            label: l10n.chatCallWhatsApp,
+                            icon: Icons.call,
+                            onPressed: _callOnWhatsApp,
+                          )
+                        : null,
                     suggestions: chat.messages.isEmpty ? examples : const [],
                     onSuggestion: _submit,
                   );
@@ -294,17 +304,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         style: Theme.of(context).textTheme.bodySmall,
                         textAlign: TextAlign.center,
                       ),
-                    if (ref.watch(showWhatsAppCallProvider)) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      OutlinedButton.icon(
-                        onPressed: _callOnWhatsApp,
-                        icon: const Icon(Icons.call),
-                        label: Text(
-                          l10n.chatCallWhatsApp,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),

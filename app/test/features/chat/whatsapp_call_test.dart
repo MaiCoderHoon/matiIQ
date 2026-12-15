@@ -36,8 +36,9 @@ Future<void> _pumpChat(
   _FakeWhatsAppLauncher? launcher,
   AppLanguage language = AppLanguage.english,
   double textScale = 1,
+  Size size = const Size(400, 800),
 }) async {
-  tester.view.physicalSize = const Size(400, 800);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
@@ -132,19 +133,44 @@ void main() {
 
       expect(find.text(label), findsOneWidget);
       expect(
-        tester.getSize(find.widgetWithText(OutlinedButton, label)).height,
+        tester
+            .getSize(
+              find.ancestor(
+                of: find.text(label),
+                matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+              ),
+            )
+            .height,
         greaterThanOrEqualTo(56),
       );
     });
 
-    testWidgets('fits at 200% text', (tester) async {
-      final backend = FakeBackend()
-        ..json('/health', {'status': 'ok', 'whatsapp_calling': true});
-      await _pumpChat(tester, backend: backend, number: number, textScale: 2);
+    for (final language in [AppLanguage.english, AppLanguage.hindi]) {
+      testWidgets(
+        'fits a small phone at 200% text in ${language.englishName}',
+        (tester) async {
+          final backend = FakeBackend()
+            ..json('/health', {'status': 'ok', 'whatsapp_calling': true});
+          await _pumpChat(
+            tester,
+            backend: backend,
+            number: number,
+            language: language,
+            textScale: 2,
+            size: const Size(360, 640),
+          );
 
-      expect(find.text(label), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+          // Large text pushes it below the fold; it is one scroll away.
+          await tester.dragUntilVisible(
+            find.text(_l10n(language).chatCallWhatsApp),
+            find.byType(Scrollable).first,
+            const Offset(0, -100),
+          );
+          expect(find.text(_l10n(language).chatCallWhatsApp), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
 
     testWidgets('opens wa.me with the digits of the number', (tester) async {
       final launcher = _FakeWhatsAppLauncher();
