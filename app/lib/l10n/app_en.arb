@@ -881,5 +881,19 @@
   "poolSavingsNote": "The truck is split by weight, as if it were full.",
   "@poolSavingsNote": {"description": "Small note under the transport card explaining how the truck cost is split."},
   "poolMemberTruck": "Truck: {share} (alone {alone})",
-  "@poolMemberTruck": {"description": "A member's transport share in the truck and what it would cost alone. Both are formatted rupee amounts.", "placeholders": {"share": {"type": "String"}, "alone": {"type": "String"}}}
+  "@poolMemberTruck": {"description": "A member's transport share in the truck and what it would cost alone. Both are formatted rupee amounts.", "placeholders": {"share": {"type": "String"}, "alone": {"type": "String"}}},
+  "cropDoctorConfHigh": "Confident",
+  "@cropDoctorConfHigh": {"description": "Label on the Crop Doctor result when the check is very sure."},
+  "cropDoctorConfMedium": "Fairly sure",
+  "@cropDoctorConfMedium": {"description": "Label on the Crop Doctor result when the check is fairly sure."},
+  "cropDoctorConfLow": "Not sure",
+  "@cropDoctorConfLow": {"description": "Label on the Crop Doctor result when the check is not sure."},
+  "cropDoctorLowTitle": "I am not sure about this photo",
+  "@cropDoctorLowTitle": {"description": "Heading of the warning shown when the Crop Doctor result is not trustworthy."},
+  "cropDoctorLowBody": "Do not spray yet. Take a clearer photo, or ask a KVK expert.",
+  "@cropDoctorLowBody": {"description": "Advice under the not-sure warning."},
+  "cropDoctorRetakePhoto": "Retake photo",
+  "@cropDoctorRetakePhoto": {"description": "Button on the not-sure warning that goes back to taking a photo."},
+  "cropDoctorAskKvk": "Ask a KVK",
+  "@cropDoctorAskKvk": {"description": "Button on the not-sure warning that calls the nearest Krishi Vigyan Kendra."}
 }

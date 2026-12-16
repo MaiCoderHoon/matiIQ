@@ -1554,4 +1554,26 @@ class AppLocalizationsBn extends AppLocalizations {
   String poolMemberTruck(String share, String alone) {
     return 'ট্রাক: $share (একা $alone)';
   }
+
+  @override
+  String get cropDoctorConfHigh => 'ভরসা বেশি';
+
+  @override
+  String get cropDoctorConfMedium => 'মোটামুটি ভরসা';
+
+  @override
+  String get cropDoctorConfLow => 'ভরসা কম';
+
+  @override
+  String get cropDoctorLowTitle => 'এই ছবি নিয়ে আমি নিশ্চিত নই';
+
+  @override
+  String get cropDoctorLowBody =>
+      'এখনই স্প্রে করবেন না। আরও পরিষ্কার ছবি তুলুন, বা KVK বিশেষজ্ঞকে জিজ্ঞাসা করুন।';
+
+  @override
+  String get cropDoctorRetakePhoto => 'ছবি আবার তুলুন';
+
+  @override
+  String get cropDoctorAskKvk => 'KVK কে জিজ্ঞাসা করুন';
 }

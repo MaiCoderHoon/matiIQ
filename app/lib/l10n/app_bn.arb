@@ -408,5 +408,12 @@
   "poolSavingsEveryone": "প্রত্যেক চাষির খরচ একা যাওয়ার চেয়ে কম।",
   "poolSavingsNotEveryone": "কিছু চাষির একা যাওয়ার চেয়ে বেশি খরচ হবে। যোগ দেওয়ার আগে জিজ্ঞাসা করুন।",
   "poolSavingsNote": "ট্রাকের খরচ ওজন অনুযায়ী ভাগ হয়, যেন ট্রাক ভরা।",
-  "poolMemberTruck": "ট্রাক: {share} (একা {alone})"
+  "poolMemberTruck": "ট্রাক: {share} (একা {alone})",
+  "cropDoctorConfHigh": "ভরসা বেশি",
+  "cropDoctorConfMedium": "মোটামুটি ভরসা",
+  "cropDoctorConfLow": "ভরসা কম",
+  "cropDoctorLowTitle": "এই ছবি নিয়ে আমি নিশ্চিত নই",
+  "cropDoctorLowBody": "এখনই স্প্রে করবেন না। আরও পরিষ্কার ছবি তুলুন, বা KVK বিশেষজ্ঞকে জিজ্ঞাসা করুন।",
+  "cropDoctorRetakePhoto": "ছবি আবার তুলুন",
+  "cropDoctorAskKvk": "KVK কে জিজ্ঞাসা করুন"
 }

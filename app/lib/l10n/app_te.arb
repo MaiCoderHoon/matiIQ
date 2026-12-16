@@ -408,5 +408,12 @@
   "poolSavingsEveryone": "ప్రతి రైతుకు ఒంటరిగా వెళ్లడం కంటే ఖర్చు తక్కువ.",
   "poolSavingsNotEveryone": "కొందరు రైతులు ఒంటరిగా వెళ్లడం కంటే ఎక్కువ చెల్లించాల్సి వస్తుంది. చేరే ముందు అడగండి.",
   "poolSavingsNote": "ట్రక్ ఖర్చు బరువు ప్రకారం పంచుతారు, ట్రక్ నిండినట్టుగా.",
-  "poolMemberTruck": "ట్రక్: {share} (ఒంటరిగా {alone})"
+  "poolMemberTruck": "ట్రక్: {share} (ఒంటరిగా {alone})",
+  "cropDoctorConfHigh": "నమ్మకం ఎక్కువ",
+  "cropDoctorConfMedium": "కొంత నమ్మకం",
+  "cropDoctorConfLow": "నమ్మకం తక్కువ",
+  "cropDoctorLowTitle": "ఈ ఫోటో గురించి నాకు నమ్మకం లేదు",
+  "cropDoctorLowBody": "ఇప్పుడే స్ప్రే చేయకండి. స్పష్టమైన ఫోటో తీయండి, లేదా KVK నిపుణుడిని అడగండి.",
+  "cropDoctorRetakePhoto": "ఫోటో మళ్లీ తీయండి",
+  "cropDoctorAskKvk": "KVK ని అడగండి"
 }

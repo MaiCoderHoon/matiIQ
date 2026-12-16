@@ -408,5 +408,12 @@
   "poolSavingsEveryone": "ପ୍ରତ୍ୟେକ ଚାଷୀ ଏକୁଟିଆ ଯିବାଠାରୁ କମ୍ ଦେବେ।",
   "poolSavingsNotEveryone": "କିଛି ଚାଷୀ ଏକୁଟିଆ ଯିବାଠାରୁ ଅଧିକ ଦେବେ। ଯୋଗ ଦେବା ପୂର୍ବରୁ ପଚାରନ୍ତୁ।",
   "poolSavingsNote": "ଟ୍ରକ ଖର୍ଚ୍ଚ ଓଜନ ଅନୁସାରେ ବଣ୍ଟାଯାଏ, ଯେପରି ଟ୍ରକ ପୂର୍ଣ୍ଣ।",
-  "poolMemberTruck": "ଟ୍ରକ: {share} (ଏକୁଟିଆ {alone})"
+  "poolMemberTruck": "ଟ୍ରକ: {share} (ଏକୁଟିଆ {alone})",
+  "cropDoctorConfHigh": "ଭରସା ଅଧିକ",
+  "cropDoctorConfMedium": "ବେଶ୍ ଭରସା",
+  "cropDoctorConfLow": "ଭରସା କମ୍",
+  "cropDoctorLowTitle": "ଏହି ଫଟୋ ବିଷୟରେ ମୋତେ ଭରସା ନାହିଁ",
+  "cropDoctorLowBody": "ଏବେ ସ୍ପ୍ରେ କରନ୍ତୁ ନାହିଁ। ଅଧିକ ସ୍ପଷ୍ଟ ଫଟୋ ନିଅନ୍ତୁ, କିମ୍ବା KVK ବିଶେଷଜ୍ଞଙ୍କୁ ପଚାରନ୍ତୁ।",
+  "cropDoctorRetakePhoto": "ଫଟୋ ପୁଣି ନିଅନ୍ତୁ",
+  "cropDoctorAskKvk": "KVK କୁ ପଚାରନ୍ତୁ"
 }

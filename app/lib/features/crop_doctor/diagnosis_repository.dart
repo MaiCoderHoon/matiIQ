@@ -78,6 +78,29 @@ class Diagnosis {
 
   /// [confidence] in whole percent, for display.
   int get confidencePercent => (confidence * 100).round();
+
+  ConfidenceLevel get level => ConfidenceLevel.of(confidence);
+
+  /// True when the farmer should not act on this result: the check could not
+  /// tell what the leaf has, or was too unsure. No spray is shown then.
+  bool get needsBetterAnswer =>
+      disease == Disease.unknown || level == ConfidenceLevel.low;
+}
+
+/// How far to trust a diagnosis, from how sure the check was.
+enum ConfidenceLevel {
+  high,
+  medium,
+
+  /// Too unsure to act on: the farmer retakes the photo or asks a KVK.
+  low;
+
+  /// 80% and over is high, 60% and over is medium, anything under is low.
+  static ConfidenceLevel of(double confidence) => confidence >= 0.8
+      ? high
+      : confidence >= 0.6
+      ? medium
+      : low;
 }
 
 /// The photo could not be diagnosed.

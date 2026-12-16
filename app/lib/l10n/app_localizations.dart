@@ -2587,6 +2587,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Truck: {share} (alone {alone})'**
   String poolMemberTruck(String share, String alone);
+
+  /// Label on the Crop Doctor result when the check is very sure.
+  ///
+  /// In en, this message translates to:
+  /// **'Confident'**
+  String get cropDoctorConfHigh;
+
+  /// Label on the Crop Doctor result when the check is fairly sure.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly sure'**
+  String get cropDoctorConfMedium;
+
+  /// Label on the Crop Doctor result when the check is not sure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get cropDoctorConfLow;
+
+  /// Heading of the warning shown when the Crop Doctor result is not trustworthy.
+  ///
+  /// In en, this message translates to:
+  /// **'I am not sure about this photo'**
+  String get cropDoctorLowTitle;
+
+  /// Advice under the not-sure warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not spray yet. Take a clearer photo, or ask a KVK expert.'**
+  String get cropDoctorLowBody;
+
+  /// Button on the not-sure warning that goes back to taking a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake photo'**
+  String get cropDoctorRetakePhoto;
+
+  /// Button on the not-sure warning that calls the nearest Krishi Vigyan Kendra.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a KVK'**
+  String get cropDoctorAskKvk;
 }
 
 class _AppLocalizationsDelegate

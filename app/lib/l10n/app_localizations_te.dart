@@ -1561,4 +1561,26 @@ class AppLocalizationsTe extends AppLocalizations {
   String poolMemberTruck(String share, String alone) {
     return 'ట్రక్: $share (ఒంటరిగా $alone)';
   }
+
+  @override
+  String get cropDoctorConfHigh => 'నమ్మకం ఎక్కువ';
+
+  @override
+  String get cropDoctorConfMedium => 'కొంత నమ్మకం';
+
+  @override
+  String get cropDoctorConfLow => 'నమ్మకం తక్కువ';
+
+  @override
+  String get cropDoctorLowTitle => 'ఈ ఫోటో గురించి నాకు నమ్మకం లేదు';
+
+  @override
+  String get cropDoctorLowBody =>
+      'ఇప్పుడే స్ప్రే చేయకండి. స్పష్టమైన ఫోటో తీయండి, లేదా KVK నిపుణుడిని అడగండి.';
+
+  @override
+  String get cropDoctorRetakePhoto => 'ఫోటో మళ్లీ తీయండి';
+
+  @override
+  String get cropDoctorAskKvk => 'KVK ని అడగండి';
 }

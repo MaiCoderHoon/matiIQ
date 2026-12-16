@@ -1565,4 +1565,26 @@ class AppLocalizationsMr extends AppLocalizations {
   String poolMemberTruck(String share, String alone) {
     return 'ट्रक: $share (एकट्याने $alone)';
   }
+
+  @override
+  String get cropDoctorConfHigh => 'खात्री जास्त';
+
+  @override
+  String get cropDoctorConfMedium => 'बऱ्यापैकी खात्री';
+
+  @override
+  String get cropDoctorConfLow => 'खात्री कमी';
+
+  @override
+  String get cropDoctorLowTitle => 'या फोटोबद्दल मला खात्री नाही';
+
+  @override
+  String get cropDoctorLowBody =>
+      'आता फवारणी करू नका. अधिक स्पष्ट फोटो घ्या, किंवा KVK तज्ज्ञांना विचारा.';
+
+  @override
+  String get cropDoctorRetakePhoto => 'फोटो पुन्हा घ्या';
+
+  @override
+  String get cropDoctorAskKvk => 'KVK ला विचारा';
 }

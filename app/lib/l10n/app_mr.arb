@@ -408,5 +408,12 @@
   "poolSavingsEveryone": "प्रत्येक शेतकऱ्याचा खर्च एकट्याने जाण्यापेक्षा कमी आहे.",
   "poolSavingsNotEveryone": "काही शेतकऱ्यांना एकट्याने जाण्यापेक्षा जास्त द्यावे लागेल. सामील होण्यापूर्वी विचारा.",
   "poolSavingsNote": "ट्रकचा खर्च वजनानुसार वाटला जातो, जणू ट्रक भरलेला आहे.",
-  "poolMemberTruck": "ट्रक: {share} (एकट्याने {alone})"
+  "poolMemberTruck": "ट्रक: {share} (एकट्याने {alone})",
+  "cropDoctorConfHigh": "खात्री जास्त",
+  "cropDoctorConfMedium": "बऱ्यापैकी खात्री",
+  "cropDoctorConfLow": "खात्री कमी",
+  "cropDoctorLowTitle": "या फोटोबद्दल मला खात्री नाही",
+  "cropDoctorLowBody": "आता फवारणी करू नका. अधिक स्पष्ट फोटो घ्या, किंवा KVK तज्ज्ञांना विचारा.",
+  "cropDoctorRetakePhoto": "फोटो पुन्हा घ्या",
+  "cropDoctorAskKvk": "KVK ला विचारा"
 }
