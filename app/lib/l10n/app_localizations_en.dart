@@ -1577,4 +1577,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cropDoctorAskKvk => 'Ask a KVK';
+
+  @override
+  String get demoTitle => 'Farmer story';
+
+  @override
+  String get demoSubtitle =>
+      '10 quintals of paddy, from the question to what to do';
+
+  @override
+  String get demoStepAsk => '1. Ask by voice';
+
+  @override
+  String get demoQuestion =>
+      'I have 10 quintals of paddy. Where should I sell it?';
+
+  @override
+  String get demoAskButton => 'Ask this by voice';
+
+  @override
+  String get demoStepSell => '2. Where to sell';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'the government procurement centre, $km km away';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name mandi, $km km away';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'Best: $place. You take home about $amount for 10 quintals.';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'That is $extra more than the best mandi.';
+  }
+
+  @override
+  String get demoStepOutlook => '3. Next week\'s price';
+
+  @override
+  String get demoOutlookFixed =>
+      'The procurement price is fixed, so waiting gains nothing there.';
+
+  @override
+  String get demoStepPool => '4. Share the truck';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return 'In $village, your lot costs $shared in the shared truck, not $alone alone. You save $saving.';
+  }
+
+  @override
+  String get demoPoolNone => 'No paddy pool is open in your village right now.';
+
+  @override
+  String get demoOpenPool => 'Open the pool';
+
+  @override
+  String get demoOpenSell => 'See every option';
+
+  @override
+  String get demoStepFinal => '5. What to do';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return 'Sell 10 quintals now at $place. You take home about $amount.';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'Wait about a week, then sell 10 quintals at $place. The price is expected near $expected.';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'Send your lot in the shared truck and save $saving on transport.';
+  }
+
+  @override
+  String get demoRetry =>
+      'The story could not be loaded. Check your connection and try again.';
+
+  @override
+  String get settingsDemoStoryTitle => 'Farmer story';
+
+  @override
+  String get settingsDemoStoryBody =>
+      'See 10 quintals of paddy from question to answer';
 }

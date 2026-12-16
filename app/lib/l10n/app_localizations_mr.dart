@@ -1587,4 +1587,102 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get cropDoctorAskKvk => 'KVK ला विचारा';
+
+  @override
+  String get demoTitle => 'शेतकऱ्याची गोष्ट';
+
+  @override
+  String get demoSubtitle =>
+      '10 क्विंटल भात, प्रश्नापासून काय करायचे येथपर्यंत';
+
+  @override
+  String get demoStepAsk => '1. आवाजाने विचारा';
+
+  @override
+  String get demoQuestion => 'माझ्याकडे 10 क्विंटल भात आहे. कुठे विकू?';
+
+  @override
+  String get demoAskButton => 'हे आवाजाने विचारा';
+
+  @override
+  String get demoStepSell => '2. कुठे विकायचे';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'सरकारी खरेदी केंद्र, $km किमी दूर';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name बाजार, $km किमी दूर';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'सर्वोत्तम: $place. 10 क्विंटलवर तुमच्या हातात सुमारे $amount येतील.';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'हे सर्वोत्तम बाजारापेक्षा $extra जास्त आहे.';
+  }
+
+  @override
+  String get demoStepOutlook => '3. पुढील आठवड्याचा भाव';
+
+  @override
+  String get demoOutlookFixed =>
+      'सरकारी खरेदीचा भाव ठरलेला आहे, त्यामुळे थांबून तिथे काही मिळत नाही.';
+
+  @override
+  String get demoStepPool => '4. ट्रक वाटून घ्या';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return '$village मध्ये तुमच्या लॉटला संयुक्त ट्रकमध्ये $shared लागतील, एकट्याने $alone नाही. तुम्ही $saving वाचवता.';
+  }
+
+  @override
+  String get demoPoolNone =>
+      'सध्या तुमच्या गावात भाताचा कोणताही पूल उघडा नाही.';
+
+  @override
+  String get demoOpenPool => 'पूल उघडा';
+
+  @override
+  String get demoOpenSell => 'सर्व पर्याय पहा';
+
+  @override
+  String get demoStepFinal => '5. काय करायचे';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return '10 क्विंटल आताच विका: $place. तुमच्या हातात सुमारे $amount येतील.';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'सुमारे एक आठवडा थांबा, मग 10 क्विंटल विका: $place. भाव $expected च्या आसपास राहण्याची अपेक्षा.';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'तुमचा लॉट संयुक्त ट्रकमध्ये पाठवा आणि वाहतुकीत $saving वाचवा.';
+  }
+
+  @override
+  String get demoRetry =>
+      'गोष्ट लोड करता आली नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get settingsDemoStoryTitle => 'शेतकऱ्याची गोष्ट';
+
+  @override
+  String get settingsDemoStoryBody =>
+      '10 क्विंटल भात, प्रश्नापासून उत्तरापर्यंत पहा';
 }

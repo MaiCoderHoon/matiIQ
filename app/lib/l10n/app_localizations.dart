@@ -2629,6 +2629,155 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask a KVK'**
   String get cropDoctorAskKvk;
+
+  /// Title of the demo screen that walks one farmer from question to answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer story'**
+  String get demoTitle;
+
+  /// Subtitle of the demo screen.
+  ///
+  /// In en, this message translates to:
+  /// **'10 quintals of paddy, from the question to what to do'**
+  String get demoSubtitle;
+
+  /// Heading of the first step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Ask by voice'**
+  String get demoStepAsk;
+
+  /// The farmer's question in the story, as they would say it.
+  ///
+  /// In en, this message translates to:
+  /// **'I have 10 quintals of paddy. Where should I sell it?'**
+  String get demoQuestion;
+
+  /// Button that opens the voice chat with the story's question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask this by voice'**
+  String get demoAskButton;
+
+  /// Heading of the second step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Where to sell'**
+  String get demoStepSell;
+
+  /// Where to sell, when it is the procurement centre. Fits after 'Sell at'.
+  ///
+  /// In en, this message translates to:
+  /// **'the government procurement centre, {km} km away'**
+  String demoPlaceMsp(int km);
+
+  /// Where to sell, when it is an ordinary mandi.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mandi, {km} km away'**
+  String demoPlaceMandi(String name, int km);
+
+  /// The best option and what 10 quintals bring home. Place comes from the place strings.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {place}. You take home about {amount} for 10 quintals.'**
+  String demoSellLine(String place, String amount);
+
+  /// How much the procurement centre beats the best mandi, for the whole lot.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {extra} more than the best mandi.'**
+  String demoSellExtra(String extra);
+
+  /// Heading of the third step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Next week\'s price'**
+  String get demoStepOutlook;
+
+  /// Line in the outlook step when procurement is best and its price does not move.
+  ///
+  /// In en, this message translates to:
+  /// **'The procurement price is fixed, so waiting gains nothing there.'**
+  String get demoOutlookFixed;
+
+  /// Heading of the fourth step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Share the truck'**
+  String get demoStepPool;
+
+  /// What the farmer's lot costs in the pool's truck against alone. Shared, alone and saving are formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'In {village}, your lot costs {shared} in the shared truck, not {alone} alone. You save {saving}.'**
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  );
+
+  /// Shown in the pool step when there is no open paddy pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No paddy pool is open in your village right now.'**
+  String get demoPoolNone;
+
+  /// Button that opens the pool's detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the pool'**
+  String get demoOpenPool;
+
+  /// Button that opens Sell Smart on paddy.
+  ///
+  /// In en, this message translates to:
+  /// **'See every option'**
+  String get demoOpenSell;
+
+  /// Heading of the last step, the recommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'5. What to do'**
+  String get demoStepFinal;
+
+  /// The final recommendation when selling now is best.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell 10 quintals now at {place}. You take home about {amount}.'**
+  String demoFinalNow(String place, String amount);
+
+  /// The final recommendation when waiting a week is better. Expected is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait about a week, then sell 10 quintals at {place}. The price is expected near {expected}.'**
+  String demoFinalWait(String place, String expected);
+
+  /// Second line of the final recommendation: use the shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your lot in the shared truck and save {saving} on transport.'**
+  String demoFinalPool(String saving);
+
+  /// Error shown when the story cannot be built.
+  ///
+  /// In en, this message translates to:
+  /// **'The story could not be loaded. Check your connection and try again.'**
+  String get demoRetry;
+
+  /// Settings row that opens the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer story'**
+  String get settingsDemoStoryTitle;
+
+  /// Value line of the farmer story settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'See 10 quintals of paddy from question to answer'**
+  String get settingsDemoStoryBody;
 }
 
 class _AppLocalizationsDelegate

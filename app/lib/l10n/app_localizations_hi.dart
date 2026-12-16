@@ -1575,4 +1575,99 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cropDoctorAskKvk => 'KVK से पूछें';
+
+  @override
+  String get demoTitle => 'किसान की कहानी';
+
+  @override
+  String get demoSubtitle => '10 क्विंटल धान, सवाल से लेकर क्या करना है तक';
+
+  @override
+  String get demoStepAsk => '1. आवाज़ से पूछें';
+
+  @override
+  String get demoQuestion => 'मेरे पास 10 क्विंटल धान है। कहाँ बेचूँ?';
+
+  @override
+  String get demoAskButton => 'यह आवाज़ से पूछें';
+
+  @override
+  String get demoStepSell => '2. कहाँ बेचें';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'सरकारी खरीद केंद्र, $km किमी दूर';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name मंडी, $km किमी दूर';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'सबसे अच्छा: $place। 10 क्विंटल पर आपके हाथ में करीब $amount आएगा।';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'यह सबसे अच्छी मंडी से $extra ज़्यादा है।';
+  }
+
+  @override
+  String get demoStepOutlook => '3. अगले हफ़्ते का भाव';
+
+  @override
+  String get demoOutlookFixed =>
+      'सरकारी खरीद का भाव तय है, इसलिए रुकने से वहाँ कुछ नहीं मिलता।';
+
+  @override
+  String get demoStepPool => '4. ट्रक साझा करें';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return '$village में आपके लॉट का ट्रक में $shared लगेगा, अकेले $alone नहीं। आप $saving बचाते हैं।';
+  }
+
+  @override
+  String get demoPoolNone => 'अभी आपके गाँव में धान का कोई पूल खुला नहीं है।';
+
+  @override
+  String get demoOpenPool => 'पूल खोलें';
+
+  @override
+  String get demoOpenSell => 'सारे विकल्प देखें';
+
+  @override
+  String get demoStepFinal => '5. क्या करें';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return '10 क्विंटल अभी बेचें: $place। आपके हाथ में करीब $amount आएगा।';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'करीब एक हफ़्ता रुकें, फिर 10 क्विंटल बेचें: $place। भाव $expected के आसपास रहने की उम्मीद है।';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'अपना लॉट साझा ट्रक में भेजें और भाड़े में $saving बचाएँ।';
+  }
+
+  @override
+  String get demoRetry =>
+      'कहानी लोड नहीं हो सकी। इंटरनेट देखें और दोबारा कोशिश करें।';
+
+  @override
+  String get settingsDemoStoryTitle => 'किसान की कहानी';
+
+  @override
+  String get settingsDemoStoryBody => '10 क्विंटल धान, सवाल से जवाब तक देखें';
 }

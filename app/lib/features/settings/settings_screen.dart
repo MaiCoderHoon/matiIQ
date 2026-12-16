@@ -81,6 +81,13 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           _SettingsRow(
+            key: const Key('settings-demo-story'),
+            icon: const AppIcon(AppIcons.voiceChat, size: 28),
+            title: l10n.settingsDemoStoryTitle,
+            value: l10n.settingsDemoStoryBody,
+            onTap: () => context.push(AppRoutes.demoStory),
+          ),
+          _SettingsRow(
             icon: const Icon(Icons.eco_outlined),
             title: l10n.settingsAboutTitle,
             value: l10n.settingsAboutBody,

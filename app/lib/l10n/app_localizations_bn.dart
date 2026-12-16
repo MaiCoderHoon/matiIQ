@@ -1576,4 +1576,101 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cropDoctorAskKvk => 'KVK কে জিজ্ঞাসা করুন';
+
+  @override
+  String get demoTitle => 'চাষির গল্প';
+
+  @override
+  String get demoSubtitle => '10 কুইন্টাল ধান, প্রশ্ন থেকে কী করতে হবে পর্যন্ত';
+
+  @override
+  String get demoStepAsk => '1. ভয়েসে জিজ্ঞাসা করুন';
+
+  @override
+  String get demoQuestion =>
+      'আমার কাছে 10 কুইন্টাল ধান আছে। কোথায় বিক্রি করব?';
+
+  @override
+  String get demoAskButton => 'এটি ভয়েসে জিজ্ঞাসা করুন';
+
+  @override
+  String get demoStepSell => '2. কোথায় বিক্রি করবেন';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'সরকারি ক্রয়কেন্দ্র, $km কিমি দূরে';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name মান্ডি, $km কিমি দূরে';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'সেরা: $place। 10 কুইন্টালে আপনার হাতে প্রায় $amount আসবে।';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'এটি সেরা মান্ডির চেয়ে $extra বেশি।';
+  }
+
+  @override
+  String get demoStepOutlook => '3. আগামী সপ্তাহের দাম';
+
+  @override
+  String get demoOutlookFixed =>
+      'সরকারি ক্রয়ের দাম নির্দিষ্ট, তাই অপেক্ষায় সেখানে কিছু পাওয়া যায় না।';
+
+  @override
+  String get demoStepPool => '4. ট্রাক ভাগ করুন';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return '$village এ আপনার লটের যৌথ ট্রাকে খরচ $shared, একা $alone নয়। আপনি $saving বাঁচান।';
+  }
+
+  @override
+  String get demoPoolNone => 'এখন আপনার গ্রামে ধানের কোনো পুল খোলা নেই।';
+
+  @override
+  String get demoOpenPool => 'পুল খুলুন';
+
+  @override
+  String get demoOpenSell => 'সব বিকল্প দেখুন';
+
+  @override
+  String get demoStepFinal => '5. কী করবেন';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return '10 কুইন্টাল এখনই বেচুন: $place। আপনার হাতে প্রায় $amount আসবে।';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'প্রায় এক সপ্তাহ অপেক্ষা করুন, তারপর 10 কুইন্টাল বেচুন: $place। দাম $expected এর কাছাকাছি থাকার আশা।';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'আপনার লট যৌথ ট্রাকে পাঠান এবং পরিবহনে $saving বাঁচান।';
+  }
+
+  @override
+  String get demoRetry =>
+      'গল্পটি লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get settingsDemoStoryTitle => 'চাষির গল্প';
+
+  @override
+  String get settingsDemoStoryBody =>
+      '10 কুইন্টাল ধান, প্রশ্ন থেকে উত্তর পর্যন্ত দেখুন';
 }

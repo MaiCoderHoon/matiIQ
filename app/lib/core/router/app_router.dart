@@ -17,6 +17,7 @@ import '../../features/sell_smart/sell_smart_screen.dart';
 import '../../features/soil_advisor/soil_advisor_screen.dart';
 import '../../features/village_pool/pool_detail_screen.dart';
 import '../../features/village_pool/village_pool_screen.dart';
+import '../../features/demo/farmer_story_screen.dart';
 import '../../features/welcome/welcome_screen.dart';
 import '../../shared/widgets/home_screen.dart';
 import '../app_language.dart';
@@ -59,6 +60,9 @@ class AppRoutes {
   static const signIn = '/sign-in';
   static const profile = '/profile';
   static const settings = '/settings';
+
+  /// The farmer story: 10 quintals of paddy, from the question to the advice.
+  static const demoStory = '/demo-story';
 }
 
 /// The app router. A provider rather than a global so every test and every
@@ -111,6 +115,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 PoolDetailScreen(poolId: state.pathParameters['id']!),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.demoStory,
+        builder: (context, state) => const FarmerStoryScreen(),
       ),
       GoRoute(
         path: AppRoutes.cropDoctor,

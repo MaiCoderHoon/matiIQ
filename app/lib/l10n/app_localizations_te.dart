@@ -1583,4 +1583,100 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get cropDoctorAskKvk => 'KVK ని అడగండి';
+
+  @override
+  String get demoTitle => 'రైతు కథ';
+
+  @override
+  String get demoSubtitle => '10 క్వింటాళ్ల వరి, ప్రశ్న నుంచి ఏమి చేయాలో వరకు';
+
+  @override
+  String get demoStepAsk => '1. వాయిస్‌తో అడగండి';
+
+  @override
+  String get demoQuestion => 'నా దగ్గర 10 క్వింటాళ్ల వరి ఉంది. ఎక్కడ అమ్మాలి?';
+
+  @override
+  String get demoAskButton => 'దీన్ని వాయిస్‌తో అడగండి';
+
+  @override
+  String get demoStepSell => '2. ఎక్కడ అమ్మాలి';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'ప్రభుత్వ కొనుగోలు కేంద్రం, $km కి.మీ దూరం';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name మండి, $km కి.మీ దూరం';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'ఉత్తమం: $place. 10 క్వింటాళ్లకు మీ చేతికి సుమారు $amount వస్తుంది.';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'ఇది ఉత్తమ మండి కంటే $extra ఎక్కువ.';
+  }
+
+  @override
+  String get demoStepOutlook => '3. వచ్చే వారం ధర';
+
+  @override
+  String get demoOutlookFixed =>
+      'ప్రభుత్వ కొనుగోలు ధర స్థిరం, కాబట్టి ఆగినా అక్కడ లాభం లేదు.';
+
+  @override
+  String get demoStepPool => '4. ట్రక్ పంచుకోండి';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return '$village లో మీ లాట్‌కు ఉమ్మడి ట్రక్‌లో $shared అవుతుంది, ఒంటరిగా $alone కాదు. మీరు $saving ఆదా చేస్తారు.';
+  }
+
+  @override
+  String get demoPoolNone => 'ప్రస్తుతం మీ గ్రామంలో వరి పూల్ ఏదీ తెరిచి లేదు.';
+
+  @override
+  String get demoOpenPool => 'పూల్ తెరవండి';
+
+  @override
+  String get demoOpenSell => 'అన్ని ఎంపికలు చూడండి';
+
+  @override
+  String get demoStepFinal => '5. ఏమి చేయాలి';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return '10 క్వింటాళ్లు ఇప్పుడే అమ్మండి: $place. మీ చేతికి సుమారు $amount వస్తుంది.';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'సుమారు ఒక వారం ఆగి, తర్వాత 10 క్వింటాళ్లు అమ్మండి: $place. ధర $expected దగ్గర ఉంటుందని అంచనా.';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'మీ లాట్‌ను ఉమ్మడి ట్రక్‌లో పంపి రవాణాలో $saving ఆదా చేయండి.';
+  }
+
+  @override
+  String get demoRetry =>
+      'కథను లోడ్ చేయలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get settingsDemoStoryTitle => 'రైతు కథ';
+
+  @override
+  String get settingsDemoStoryBody =>
+      '10 క్వింటాళ్ల వరి, ప్రశ్న నుంచి జవాబు వరకు చూడండి';
 }
