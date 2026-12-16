@@ -1,6 +1,6 @@
 # Progress: app
 
-Last updated: 15 December 2026. Please update this file with every change you push.
+Last updated: 16 December 2026. Please update this file with every change you push.
 
 ## Where we are
 
@@ -30,6 +30,40 @@ Also new:
 - Screens say when the server is showing sample data.
 - Android now asks for internet and microphone access. Without the internet
   permission, a release build could not have reached any server.
+
+## Farmer income screens (16 December 2026)
+
+Sell Smart, Village Pool and Crop Doctor now show the money a farmer takes home.
+All of it works in demo mode with sample data, and reads the server's answer when
+it sends one.
+
+- **Take-home breakdown.** Each way to sell shows price, transport, storage, fees
+  and what is left per quintal. A lot picker (5, 10 or 20 quintals) shows the
+  total for the lot. For paddy there is a government procurement row at the 2026-27
+  minimum support price (Rs 2,441), with a note that the farmer registers first
+  and the money can take a few days.
+- **Price forecast.** Expected price a week ahead, a low to high range, and a
+  "wait" or "sell now" line. The phone works it out from the last 30 days of
+  prices unless the server sends its own. Waiting is advised only when the
+  expected rise beats the cost of keeping the crop and the low end is not far
+  below today's price.
+- **Transport in a shared truck.** A pool shows what every farmer pays alone and
+  in the truck, the saving, and whether any farmer would pay more than going
+  alone. The truck is split by weight as if it were full, so a share never rises
+  when more farmers join.
+- **Crop Doctor confidence.** The result says "Confident", "Fairly sure" or "Not
+  sure". When it is not sure, or cannot tell, there is no spray advice; the screen
+  offers "Retake photo" and "Ask a KVK".
+- **Farmer story.** Settings, "Farmer story": 10 quintals of paddy from the voice
+  question to where to sell, the price outlook, the shared truck and the one thing
+  to do. The question button opens the voice chat.
+- **Offline.** With a server, the last prices, schemes and pools are kept on the
+  phone and shown, marked as saved, when the connection is lost. Joining or
+  starting a pool still needs the connection.
+
+The storage, fees, procurement, forecast and truck numbers in demo mode are sample
+values, not real market data. What the server needs to send is in the pull
+request.
 
 ## What the team needs to do
 
