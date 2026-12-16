@@ -24,6 +24,12 @@ import '../../shared/widgets/title_band.dart';
 /// The button under the verdict that opens Village Pool for the same crop.
 const sellPoolCropKey = Key('sell-pool-crop');
 
+/// The lot sizes the farmer can pick, in quintals.
+const sellLotChoices = [5, 10, 20];
+
+/// The lot shown first: the demo farmer's ten quintals.
+const sellDefaultLot = 10;
+
 /// Sell Smart: should the farmer sell or hold, how the price has moved, and
 /// which nearby mandi pays the most once the cost of getting there is taken
 /// off. Prices are scripted sample data (demo mode).
@@ -41,6 +47,7 @@ class SellSmartScreen extends ConsumerStatefulWidget {
 class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
   late Crop _crop = widget.initialCrop;
   int _days = 7;
+  int _quintals = sellDefaultLot;
 
   @override
   void initState() {
@@ -98,6 +105,25 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
+          Semantics(
+            header: true,
+            child: Text(l10n.netLotLabel, style: text.titleSmall),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final quintals in sellLotChoices)
+                ChoicePill(
+                  key: Key('sell-lot-$quintals'),
+                  label: l10n.netLotQuintals(quintals),
+                  selected: quintals == _quintals,
+                  onTap: () => setState(() => _quintals = quintals),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
           market.when(
             loading: () => const _DelayedLoading(),
             error: (_, _) => _ErrorView(
@@ -124,7 +150,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     final verdict = advice.verdict;
     final mandiName = market.referenceMandi.name(language);
 
-    final best = advice.ranked.firstOrNull;
+    final best = advice.options.firstOrNull;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -138,15 +164,30 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             icon: const AppIcon(AppIcons.sellSmart),
             title: l10n.sellBestNetTitle,
             amount: formatRupees(l10n, best.netPrice),
-            caption: l10n.sellBestNetCaption(
-              best.mandi.name(language),
-              best.mandi.distanceKm,
+            caption: best.mandi.isProcurement
+                ? l10n.sellBestMspCaption(best.mandi.distanceKm)
+                : l10n.sellBestNetCaption(
+                    best.mandi.name(language),
+                    best.mandi.distanceKm,
+                  ),
+            semanticsLabel: best.mandi.isProcurement
+                ? l10n.sellBestMspSemantics(
+                    formatRupees(l10n, best.netPrice, symbol: false),
+                    best.mandi.distanceKm,
+                  )
+                : l10n.sellBestNetSemantics(
+                    formatRupees(l10n, best.netPrice, symbol: false),
+                    best.mandi.name(language),
+                    best.mandi.distanceKm,
+                  ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l10n.netLotTotal(
+              _quintals,
+              formatRupees(l10n, best.netForQuintals(_quintals)),
             ),
-            semanticsLabel: l10n.sellBestNetSemantics(
-              formatRupees(l10n, best.netPrice, symbol: false),
-              best.mandi.name(language),
-              best.mandi.distanceKm,
-            ),
+            style: text.titleMedium,
           ),
           const SizedBox(height: AppSpacing.lg),
         ],
@@ -199,7 +240,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
           ),
         ] else
           Text(l10n.trendUnavailable, style: text.bodyLarge),
-        if (advice.ranked.isNotEmpty) ...[
+        if (advice.options.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           Semantics(
             header: true,
@@ -208,12 +249,12 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
           const SizedBox(height: AppSpacing.xs),
           Text(l10n.mandiListHint, style: text.bodySmall),
           const SizedBox(height: AppSpacing.md),
-          for (var i = 0; i < advice.ranked.length; i++)
+          for (var i = 0; i < advice.options.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: _MandiRow(
                 rank: i + 1,
-                quote: advice.ranked[i],
+                quote: advice.options[i],
                 language: language,
               ),
             ),
@@ -228,7 +269,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
       : history;
 }
 
-/// One mandi in the ranked list: rank, name, net price, and how it was worked
+/// One way to sell in the ranked list, a mandi or the procurement centre: rank, name, net price, and how it was worked
 /// out. The first row also says it is the best, in words.
 class _MandiRow extends StatelessWidget {
   const _MandiRow({
@@ -245,16 +286,15 @@ class _MandiRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final name = quote.mandi.name(language);
+    final procurement = quote.mandi.isProcurement;
+    final name = procurement ? l10n.mspOptionName : quote.mandi.name(language);
+    final netPlain = formatRupees(l10n, quote.netPrice, symbol: false);
 
     return Semantics(
       container: true,
-      label: l10n.mandiRowSummary(
-        rank,
-        name,
-        formatRupees(l10n, quote.netPrice, symbol: false),
-        quote.mandi.distanceKm,
-      ),
+      label: procurement
+          ? l10n.mspRowSummary(rank, netPlain, quote.mandi.distanceKm)
+          : l10n.mandiRowSummary(rank, name, netPlain, quote.mandi.distanceKm),
       child: ExcludeSemantics(
         child: Material(
           // The best mandi sits on sage with a green edge; the tick and words
@@ -326,15 +366,12 @@ class _MandiRow extends StatelessWidget {
                           ],
                         ),
                       ],
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        l10n.mandiBreakdown(
-                          formatRupees(l10n, quote.price),
-                          formatRupees(l10n, quote.transportCost),
-                          quote.mandi.distanceKm,
-                        ),
-                        style: text.bodySmall,
-                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      _Breakdown(quote: quote),
+                      if (procurement) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(l10n.mspNote, style: text.bodySmall),
+                      ],
                     ],
                   ),
                 ),
@@ -343,6 +380,63 @@ class _MandiRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// How a take-home price was worked out, one line per cost, in rupees per
+/// quintal. Storage and fees show only when there is something to pay.
+class _Breakdown extends StatelessWidget {
+  const _Breakdown({required this.quote});
+
+  final MandiQuote quote;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+
+    Widget line(String label, String value, {bool bold = false}) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: bold
+                ? text.bodyMedium?.copyWith(fontWeight: FontWeight.w800)
+                : text.bodySmall,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Text(
+          value,
+          style: bold
+              ? text.bodyMedium?.copyWith(fontWeight: FontWeight.w800)
+              : text.bodySmall,
+        ),
+      ],
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.netPerQuintal, style: text.labelMedium),
+        const SizedBox(height: AppSpacing.xs),
+        line(l10n.netRowPrice, formatRupees(l10n, quote.price)),
+        line(
+          l10n.netRowTransport(quote.mandi.distanceKm),
+          '- ${formatRupees(l10n, quote.transportCost)}',
+        ),
+        if (quote.storageCost > 0)
+          line(
+            l10n.netRowStorage,
+            '- ${formatRupees(l10n, quote.storageCost)}',
+          ),
+        if (quote.fees > 0)
+          line(l10n.netRowFees, '- ${formatRupees(l10n, quote.fees)}'),
+        const Divider(height: AppSpacing.md),
+        line(l10n.netRowNet, formatRupees(l10n, quote.netPrice), bold: true),
+      ],
     );
   }
 }

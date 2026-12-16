@@ -136,11 +136,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chartToday => 'Today';
 
   @override
-  String get mandiListTitle => 'Mandis ranked by net price';
+  String get mandiListTitle => 'Where to sell, best take-home first';
 
   @override
   String get mandiListHint =>
-      'Net price is the mandi price minus your cost to carry the crop there.';
+      'What you take home is the price minus transport, storage and fees.';
 
   @override
   String get mandiBestBadge => 'Best net price';
@@ -599,7 +599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soilAdvisorSubtitle => 'Crops that suit your soil this season';
 
   @override
-  String get sellBestNetTitle => 'Best price after transport';
+  String get sellBestNetTitle => 'Best price after all costs';
 
   @override
   String sellBestNetCaption(String mandi, int km) {
@@ -608,7 +608,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellBestNetSemantics(String price, String mandi, int km) {
-    return 'Best price after transport: $price rupees per quintal at $mandi mandi, $km km away.';
+    return 'Best price after all costs: $price rupees per quintal at $mandi mandi, $km km away.';
   }
 
   @override
@@ -1427,5 +1427,60 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String homeTodayCalendar(String task) {
     return 'Crop calendar: $task';
+  }
+
+  @override
+  String get netLotLabel => 'Quantity to sell';
+
+  @override
+  String netLotQuintals(int quintals) {
+    return '$quintals quintals';
+  }
+
+  @override
+  String netLotTotal(int quintals, String amount) {
+    return 'For $quintals quintals you take home about $amount';
+  }
+
+  @override
+  String get netRowPrice => 'Price';
+
+  @override
+  String netRowTransport(int km) {
+    return 'Transport, $km km';
+  }
+
+  @override
+  String get netRowStorage => 'Storage';
+
+  @override
+  String get netRowFees => 'Fees';
+
+  @override
+  String get netRowNet => 'You take home';
+
+  @override
+  String get netPerQuintal => 'Rupees per quintal';
+
+  @override
+  String get mspOptionName => 'Government procurement (MSP)';
+
+  @override
+  String get mspNote =>
+      'Minimum support price. Register at the centre first. Payment can take a few days.';
+
+  @override
+  String mspRowSummary(int rank, String net, int km) {
+    return 'Rank $rank: government procurement, you take home $net rupees a quintal, $km km away';
+  }
+
+  @override
+  String sellBestMspCaption(int km) {
+    return 'At the government procurement centre, $km km away';
+  }
+
+  @override
+  String sellBestMspSemantics(String price, int km) {
+    return 'Best price after all costs: $price rupees per quintal at the government procurement centre, $km km away.';
   }
 }

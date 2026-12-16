@@ -325,13 +325,13 @@ abstract class AppLocalizations {
   /// Heading of the ranked mandi list.
   ///
   /// In en, this message translates to:
-  /// **'Mandis ranked by net price'**
+  /// **'Where to sell, best take-home first'**
   String get mandiListTitle;
 
   /// One line explaining net price under the mandi list heading.
   ///
   /// In en, this message translates to:
-  /// **'Net price is the mandi price minus your cost to carry the crop there.'**
+  /// **'What you take home is the price minus transport, storage and fees.'**
   String get mandiListHint;
 
   /// Label on the first mandi in the list.
@@ -1050,7 +1050,7 @@ abstract class AppLocalizations {
   /// Title of the green banner at the top of Sell Smart.
   ///
   /// In en, this message translates to:
-  /// **'Best price after transport'**
+  /// **'Best price after all costs'**
   String get sellBestNetTitle;
 
   /// Caption under the best net price.
@@ -1062,7 +1062,7 @@ abstract class AppLocalizations {
   /// Screen reader sentence for the Sell Smart banner.
   ///
   /// In en, this message translates to:
-  /// **'Best price after transport: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
+  /// **'Best price after all costs: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
   String sellBestNetSemantics(String price, String mandi, int km);
 
   /// Line under the Alerts title.
@@ -2407,6 +2407,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crop calendar: {task}'**
   String homeTodayCalendar(String task);
+
+  /// Label above the quantity choices on Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to sell'**
+  String get netLotLabel;
+
+  /// One quantity choice, a number of quintals.
+  ///
+  /// In en, this message translates to:
+  /// **'{quintals} quintals'**
+  String netLotQuintals(int quintals);
+
+  /// What the whole lot brings home at the best option. Amount is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'For {quintals} quintals you take home about {amount}'**
+  String netLotTotal(int quintals, String amount);
+
+  /// Line in a net-earnings breakdown: the selling price per quintal.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get netRowPrice;
+
+  /// Line in a net-earnings breakdown: cost to carry the crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport, {km} km'**
+  String netRowTransport(int km);
+
+  /// Line in a net-earnings breakdown: cost to keep the crop until sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get netRowStorage;
+
+  /// Line in a net-earnings breakdown: commission and market fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get netRowFees;
+
+  /// Last line of a net-earnings breakdown: what is left per quintal.
+  ///
+  /// In en, this message translates to:
+  /// **'You take home'**
+  String get netRowNet;
+
+  /// Unit line above a net-earnings breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Rupees per quintal'**
+  String get netPerQuintal;
+
+  /// Name of the government procurement option at the minimum support price.
+  ///
+  /// In en, this message translates to:
+  /// **'Government procurement (MSP)'**
+  String get mspOptionName;
+
+  /// Caution under the government procurement option.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum support price. Register at the centre first. Payment can take a few days.'**
+  String get mspNote;
+
+  /// Screen-reader sentence for the procurement row. Net is a bare number.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}: government procurement, you take home {net} rupees a quintal, {km} km away'**
+  String mspRowSummary(int rank, String net, int km);
+
+  /// Banner caption when the best option is the procurement centre.
+  ///
+  /// In en, this message translates to:
+  /// **'At the government procurement centre, {km} km away'**
+  String sellBestMspCaption(int km);
+
+  /// Screen-reader sentence for the banner when the best option is the procurement centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price after all costs: {price} rupees per quintal at the government procurement centre, {km} km away.'**
+  String sellBestMspSemantics(String price, int km);
 }
 
 class _AppLocalizationsDelegate

@@ -136,11 +136,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chartToday => 'ఈ రోజు';
 
   @override
-  String get mandiListTitle => 'నికర ధర ప్రకారం మండీల వరుస';
+  String get mandiListTitle => 'ఎక్కడ అమ్మాలి, ఎక్కువ చేతికి వచ్చే క్రమంలో';
 
   @override
   String get mandiListHint =>
-      'నికర ధర అంటే మండి ధర నుండి పంటను అక్కడికి తీసుకెళ్లే మీ ఖర్చును తీసివేయడం.';
+      'మీ చేతికి వచ్చేది ధర నుంచి రవాణా, నిల్వ, రుసుములు తీసివేయగా మిగిలేది.';
 
   @override
   String get mandiBestBadge => 'ఉత్తమ నికర ధర';
@@ -601,7 +601,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get soilAdvisorSubtitle => 'ఈ సీజన్‌లో మీ నేలకు సరిపోయే పంటలు';
 
   @override
-  String get sellBestNetTitle => 'రవాణా తర్వాత ఉత్తమ ధర';
+  String get sellBestNetTitle => 'అన్ని ఖర్చుల తర్వాత ఉత్తమ ధర';
 
   @override
   String sellBestNetCaption(String mandi, int km) {
@@ -610,7 +610,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String sellBestNetSemantics(String price, String mandi, int km) {
-    return 'రవాణా తర్వాత ఉత్తమ ధర: $mandi మండిలో క్వింటాల్‌కు $price రూపాయలు, $km కి.మీ దూరంలో.';
+    return 'అన్ని ఖర్చుల తర్వాత ఉత్తమ ధర: $mandi మండిలో క్వింటాల్‌కు $price రూపాయలు, $km కి.మీ దూరంలో.';
   }
 
   @override
@@ -1432,5 +1432,60 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String homeTodayCalendar(String task) {
     return 'పంట క్యాలెండర్: $task';
+  }
+
+  @override
+  String get netLotLabel => 'అమ్మే పరిమాణం';
+
+  @override
+  String netLotQuintals(int quintals) {
+    return '$quintals క్వింటాళ్లు';
+  }
+
+  @override
+  String netLotTotal(int quintals, String amount) {
+    return '$quintals క్వింటాళ్లకు మీ చేతికి సుమారు $amount వస్తుంది';
+  }
+
+  @override
+  String get netRowPrice => 'ధర';
+
+  @override
+  String netRowTransport(int km) {
+    return 'రవాణా, $km కి.మీ';
+  }
+
+  @override
+  String get netRowStorage => 'నిల్వ';
+
+  @override
+  String get netRowFees => 'రుసుములు';
+
+  @override
+  String get netRowNet => 'మీ చేతికి';
+
+  @override
+  String get netPerQuintal => 'క్వింటాలుకు రూపాయలు';
+
+  @override
+  String get mspOptionName => 'ప్రభుత్వ కొనుగోలు (ఎంఎస్‌పి)';
+
+  @override
+  String get mspNote =>
+      'కనీస మద్దతు ధర. ముందుగా కేంద్రంలో నమోదు చేసుకోండి. చెల్లింపుకు కొన్ని రోజులు పట్టవచ్చు.';
+
+  @override
+  String mspRowSummary(int rank, String net, int km) {
+    return 'ర్యాంక్ $rank: ప్రభుత్వ కొనుగోలు, మీ చేతికి క్వింటాలుకు $net రూపాయలు, $km కి.మీ దూరం';
+  }
+
+  @override
+  String sellBestMspCaption(int km) {
+    return 'ప్రభుత్వ కొనుగోలు కేంద్రంలో, $km కి.మీ దూరం';
+  }
+
+  @override
+  String sellBestMspSemantics(String price, int km) {
+    return 'అన్ని ఖర్చుల తర్వాత ఉత్తమ ధర: ప్రభుత్వ కొనుగోలు కేంద్రంలో క్వింటాలుకు $price రూపాయలు, $km కి.మీ దూరంలో.';
   }
 }

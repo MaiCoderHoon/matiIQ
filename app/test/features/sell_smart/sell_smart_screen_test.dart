@@ -124,17 +124,27 @@ void main() {
         expect(find.text(l10n.mandiListTitle), findsOneWidget);
         expect(find.text(l10n.mandiListHint), findsOneWidget);
         expect(find.text(l10n.mandiBestBadge), findsOneWidget);
+        // The government procurement centre pays most for paddy, so it leads.
         expect(
-          _rowOrder(tester, [for (final q in market.quotes) q.mandi.name(language)]),
+          _rowOrder(tester, [
+            l10n.mspOptionName,
+            for (final q in market.quotes) q.mandi.name(language),
+          ]),
           [
+            l10n.mspOptionName,
             for (final id in ['bargarh', 'attabira', 'sambalpur', 'padampur', 'jharsuguda'])
               market.quotes.singleWhere((q) => q.mandi.id == id).mandi.name(language),
           ],
         );
-        // Net price after transport, and how it was worked out.
-        // The banner on top repeats the best one, with its mandi.
+        // The banner on top repeats the best one.
         expect(find.text(l10n.sellBestNetTitle), findsOneWidget);
-        expect(find.text(l10n.sellBestNetCaption(name, 42)), findsOneWidget);
+        expect(find.text(l10n.sellBestMspCaption(12)), findsOneWidget);
+        expect(
+          find.text('₹2,429'),
+          findsNWidgets(3),
+          reason: 'MSP 2,441 - 12 transport, no fees: banner, row, breakdown',
+        );
+        expect(find.text(l10n.mspNote), findsOneWidget);
         expect(
           find.text('₹2,012'),
           findsNWidgets(2),
@@ -142,13 +152,13 @@ void main() {
         );
         expect(
           find.text('₹1,913'),
-          findsOneWidget,
+          findsNWidgets(2),
           reason: 'Jharsuguda 2,100 - 144 - 12 - 32',
         );
-        expect(
-          find.text(l10n.mandiBreakdown('₹2,090', '₹42', 42)),
-          findsOneWidget,
-        );
+        // Every cost has its own line in a mandi's breakdown.
+        expect(find.text(l10n.netRowTransport(42)), findsOneWidget);
+        expect(find.text('- ₹42'), findsOneWidget);
+        expect(find.text('- ₹31'), findsNWidgets(3), reason: 'fee at 1.5% of 2,055 to 2,100 rounds to 31 or 32');
         expect(tester.takeException(), isNull);
       });
 
@@ -239,10 +249,32 @@ void main() {
         );
         // And each mandi row as one sentence, with its rank.
         expect(
-          find.bySemanticsLabel(l10n.mandiRowSummary(1, name, _plain(l10n, 2012), 42)),
+          find.bySemanticsLabel(l10n.mspRowSummary(1, _plain(l10n, 2429), 12)),
+          findsOneWidget,
+        );
+        expect(
+          find.bySemanticsLabel(l10n.mandiRowSummary(2, name, _plain(l10n, 2012), 42)),
           findsOneWidget,
         );
         handle.dispose();
+      });
+
+      testWidgets('ten quintals is the lot shown, and the total follows the lot',
+          (tester) async {
+        await _pump(tester, language: language);
+        expect(find.text(l10n.netLotLabel), findsOneWidget);
+        expect(find.text(l10n.netLotTotal(10, '₹24,290')), findsOneWidget);
+
+        await tester.tap(find.text(l10n.netLotQuintals(20)));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.netLotTotal(20, '₹48,580')), findsOneWidget);
+        expect(find.text(l10n.netLotTotal(10, '₹24,290')), findsNothing);
+      });
+
+      testWidgets('only paddy has a procurement row', (tester) async {
+        await _pump(tester, language: language, crop: Crop.wheat);
+        expect(find.text(l10n.mspOptionName), findsNothing);
+        expect(find.text(l10n.mspNote), findsNothing);
       });
 
       // Value: protects=large-text and small-phone layout rules in CLAUDE.md; fails_when=a fixed height or a Row overflows at 200%; why_new=every layout here is new; seam=none; no_claim=real device fonts (the test font is wider than none but is not Noto Sans)
