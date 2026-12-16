@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/last_known_cache.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 import 'pool_repository.dart';
 
@@ -113,3 +114,10 @@ class PoolsController extends AsyncNotifier<List<Pool>> {
 final poolsProvider = AsyncNotifierProvider<PoolsController, List<Pool>>(
   PoolsController.new,
 );
+
+/// When the pool list now showing was saved, when the latest read failed and
+/// the last saved list is what is on screen. Null for a fresh list.
+final poolsSavedAtProvider = Provider<DateTime?>((ref) {
+  ref.watch(poolsProvider);
+  return ref.watch(lastKnownCacheProvider).staleSince(poolsCacheKey);
+});

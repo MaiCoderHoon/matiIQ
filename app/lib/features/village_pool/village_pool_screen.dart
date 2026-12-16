@@ -11,6 +11,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/choice_pill.dart';
+import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
 import '../sell_smart/mandi_repository.dart' show Crop;
 import 'pool_controller.dart';
@@ -126,6 +127,10 @@ class _PoolListState extends ConsumerState<_PoolList> {
         AppSpacing.md + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
+        if (ref.watch(poolsSavedAtProvider) case final savedAt?) ...[
+          OfflineNotice(savedAt: savedAt),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Text(l10n.poolIntro, style: text.bodyLarge),
         const SizedBox(height: AppSpacing.md),
         Wrap(

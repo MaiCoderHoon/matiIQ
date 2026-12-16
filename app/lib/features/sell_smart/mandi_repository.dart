@@ -578,11 +578,16 @@ class CachingMandiRepository implements MandiRepository {
   }
 }
 
-/// Demo mode keeps its saved copy and offline switch; with a backend, reads
-/// go to the server.
+/// Both modes keep the last good prices. Demo mode adds the offline switch;
+/// with a backend a failed read falls back to the saved copy.
 final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  if (api != null) return ApiMandiRepository(api);
+  if (api != null) {
+    return CachingMandiRepository(
+      ApiMandiRepository(api),
+      ref.watch(lastKnownCacheProvider),
+    );
+  }
   return CachingMandiRepository(
     DemoOfflineMandiRepository(
       const ScriptedMandiRepository(),

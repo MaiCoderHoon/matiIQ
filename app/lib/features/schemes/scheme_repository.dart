@@ -263,11 +263,16 @@ class CachingSchemeRepository implements SchemeRepository {
   );
 }
 
-/// Demo mode keeps its saved copy and offline switch; with a backend, reads
-/// go to the server.
+/// Both modes keep the last good catalogue. Demo mode adds the offline switch;
+/// with a backend a failed read falls back to the saved copy.
 final schemeRepositoryProvider = Provider<SchemeRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  if (api != null) return ApiSchemeRepository(api);
+  if (api != null) {
+    return CachingSchemeRepository(
+      ApiSchemeRepository(api),
+      ref.watch(lastKnownCacheProvider),
+    );
+  }
   return CachingSchemeRepository(
     DemoOfflineSchemeRepository(
       const ScriptedSchemeRepository(),

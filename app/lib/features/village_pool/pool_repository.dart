@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 
 /// One farmer's lot in a pool.
@@ -455,15 +456,9 @@ class ApiPoolRepository implements PoolRepository {
 
   final ApiClient _api;
 
-  /// Farmers join with a random id and no name, so others see this.
-  static const _unnamed = {
-    AppLanguage.english: 'Farmer',
-    AppLanguage.hindi: 'किसान',
-  };
-
   @override
   Future<List<Pool>> pools() async => [
-    for (final json in await _api.getList('/pools')) _pool(json),
+    for (final json in await _api.getList('/pools')) poolFromJson(json),
   ];
 
   @override
@@ -478,7 +473,7 @@ class ApiPoolRepository implements PoolRepository {
 
   Future<Pool> _send(String path, Map<String, Object> body) async {
     try {
-      return _pool(await _api.post(path, body));
+      return poolFromJson(await _api.post(path, body));
     } on DioException catch (error) {
       final answer = error.response?.data;
       final failure = answer is Map
@@ -488,37 +483,107 @@ class ApiPoolRepository implements PoolRepository {
       throw PoolJoinException(failure);
     }
   }
+}
 
-  static Pool _pool(Map<String, dynamic> json) => Pool(
+/// Farmers join with a random id and no name, so others see this.
+const _unnamed = {AppLanguage.english: 'Farmer', AppLanguage.hindi: 'किसान'};
+
+/// Reads a pool the way the backend sends it.
+Pool poolFromJson(Map<String, dynamic> json) => Pool(
+  id: json['id'] as String,
+  crop: Crop.values.byName(json['crop'] as String),
+  villageNames: namesFromJson(json['villageNames']),
+  targetKg: json['targetKg'] as int,
+  offerPaisePerKg: json['offerPaisePerKg'] as int?,
+  mandiPaisePerKg: json['mandiPaisePerKg'] as int?,
+  buyerCount: json['buyerCount'] as int,
+  distanceKm: json['distanceKm'] as int,
+  truckCostRupees: json['truckCostRupees'] as int?,
+  soloRupeesPerQuintal: json['soloRupeesPerQuintal'] as int?,
+  members: [
+    for (final member
+        in (json['members'] as List<dynamic>).cast<Map<String, dynamic>>())
+      _memberFromJson(member),
+  ],
+);
+
+PoolMember _memberFromJson(Map<String, dynamic> json) {
+  final names = namesFromJson(json['names']);
+  return PoolMember(
     id: json['id'] as String,
-    crop: Crop.values.byName(json['crop'] as String),
-    villageNames: namesFromJson(json['villageNames']),
-    targetKg: json['targetKg'] as int,
-    offerPaisePerKg: json['offerPaisePerKg'] as int?,
-    mandiPaisePerKg: json['mandiPaisePerKg'] as int?,
-    buyerCount: json['buyerCount'] as int,
-    distanceKm: json['distanceKm'] as int,
-    truckCostRupees: json['truckCostRupees'] as int?,
-    soloRupeesPerQuintal: json['soloRupeesPerQuintal'] as int?,
-    members: [
-      for (final member
-          in (json['members'] as List<dynamic>).cast<Map<String, dynamic>>())
-        _member(member),
+    quantityKg: json['quantityKg'] as int,
+    names: names.isEmpty ? _unnamed : names,
+    isYou: json['isYou'] as bool,
+  );
+}
+
+/// A pool the way the backend sends it, so a saved copy reads back through
+/// [poolFromJson].
+Map<String, Object?> poolToJson(Pool pool) {
+  Map<String, String> names(Map<AppLanguage, String> byLanguage) => {
+    for (final e in byLanguage.entries) e.key.name: e.value,
+  };
+  return {
+    'id': pool.id,
+    'crop': pool.crop.name,
+    'villageNames': names(pool.villageNames),
+    'targetKg': pool.targetKg,
+    'offerPaisePerKg': pool.offerPaisePerKg,
+    'mandiPaisePerKg': pool.mandiPaisePerKg,
+    'buyerCount': pool.buyerCount,
+    'distanceKm': pool.distanceKm,
+    'truckCostRupees': pool.truckCostRupees,
+    'soloRupeesPerQuintal': pool.soloRupeesPerQuintal,
+    'members': [
+      for (final m in pool.members)
+        {
+          'id': m.id,
+          'quantityKg': m.quantityKg,
+          'names': names(m.names),
+          'isYou': m.isYou,
+        },
+    ],
+  };
+}
+
+/// The cache key of the saved pool list.
+const poolsCacheKey = 'pools';
+
+/// Keeps the last pool list that was read. When a read fails and a list was
+/// saved, gives it back; [LastKnownCache.staleSince] then says when. Joining
+/// and starting a pool need the server and are never answered from the saved
+/// list.
+class CachingPoolRepository implements PoolRepository {
+  const CachingPoolRepository(this.inner, this.cache);
+
+  final PoolRepository inner;
+  final LastKnownCache cache;
+
+  @override
+  Future<List<Pool>> pools() => cache.fetch(
+    poolsCacheKey,
+    inner.pools,
+    encode: (pools) => [for (final p in pools) poolToJson(p)],
+    decode: (json) => [
+      for (final p in json! as List) poolFromJson(p as Map<String, dynamic>),
     ],
   );
 
-  static PoolMember _member(Map<String, dynamic> json) {
-    final names = namesFromJson(json['names']);
-    return PoolMember(
-      id: json['id'] as String,
-      quantityKg: json['quantityKg'] as int,
-      names: names.isEmpty ? _unnamed : names,
-      isYou: json['isYou'] as bool,
-    );
-  }
+  @override
+  Future<Pool> join(String poolId, {required int quantityKg}) =>
+      inner.join(poolId, quantityKg: quantityKg);
+
+  @override
+  Future<Pool> create(Crop crop, {required int quantityKg}) =>
+      inner.create(crop, quantityKg: quantityKg);
 }
 
 final poolRepositoryProvider = Provider<PoolRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  return api == null ? ScriptedPoolRepository() : ApiPoolRepository(api);
+  return api == null
+      ? ScriptedPoolRepository()
+      : CachingPoolRepository(
+          ApiPoolRepository(api),
+          ref.watch(lastKnownCacheProvider),
+        );
 });
