@@ -1,7 +1,5 @@
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/router/app_router.dart';
-import 'package:bhoomiiq/core/theme/app_theme.dart';
-import 'package:bhoomiiq/features/chat/answer_speaker.dart';
 import 'package:bhoomiiq/features/chat/chat_controller.dart';
 import 'package:bhoomiiq/features/chat/chat_screen.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
