@@ -70,12 +70,25 @@ void main() {
       String row(MandiQuote q) =>
           '${q.mandi.name(AppLanguage.english)} '
           '${q.mandi.name(AppLanguage.hindi)} '
-          '${q.price} ${q.mandi.distanceKm} ${q.netPrice}';
+          '${q.price} ${q.mandi.distanceKm} ${q.transportCost}';
       expect(
         adviseSale(market).ranked.map(row),
         adviseSale(demo).ranked.map(row),
       );
       expect(adviseSale(market).verdict!.action, VerdictAction.sellNow);
+    });
+
+    test('a server that sends no storage, fees or procurement still reads', () async {
+      backend.fixture('/mandis/prices', 'mandi_paddy');
+      final market = await ApiMandiRepository(backend.client).market(Crop.paddy);
+
+      expect(market.procurement, isNull);
+      expect(market.forecast, isNull);
+      for (final q in market.quotes) {
+        expect(q.storageCost, 0);
+        expect(q.fees, 0);
+        expect(q.netPrice, q.price - q.transportCost);
+      }
     });
 
     test('a crop with no prices is an empty market, not an error', () async {
