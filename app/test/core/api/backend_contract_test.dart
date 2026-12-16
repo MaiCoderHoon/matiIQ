@@ -41,10 +41,21 @@ void main() {
 
   test('with a backend every repository is the live one', () {
     final c = live();
-    expect(c.read(mandiRepositoryProvider), isA<ApiMandiRepository>());
-    expect(c.read(poolRepositoryProvider), isA<ApiPoolRepository>());
+    // Reads that can fall back to a saved copy are wrapped; the wrapped one is
+    // the live repository.
+    expect(
+      (c.read(mandiRepositoryProvider) as CachingMandiRepository).inner,
+      isA<ApiMandiRepository>(),
+    );
+    expect(
+      (c.read(poolRepositoryProvider) as CachingPoolRepository).inner,
+      isA<ApiPoolRepository>(),
+    );
     expect(c.read(soilRepositoryProvider), isA<ApiSoilRepository>());
-    expect(c.read(schemeRepositoryProvider), isA<ApiSchemeRepository>());
+    expect(
+      (c.read(schemeRepositoryProvider) as CachingSchemeRepository).inner,
+      isA<ApiSchemeRepository>(),
+    );
     expect(c.read(diagnosisRepositoryProvider), isA<ApiDiagnosisRepository>());
     expect(c.read(voiceAssistantProvider), isA<ApiVoiceAssistant>());
   });
