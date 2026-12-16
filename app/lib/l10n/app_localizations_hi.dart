@@ -136,11 +136,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chartToday => 'आज';
 
   @override
-  String get mandiListTitle => 'मंडियाँ, भाड़ा काटकर भाव के क्रम में';
+  String get mandiListTitle => 'कहाँ बेचें, ज़्यादा हाथ में आने के क्रम में';
 
   @override
   String get mandiListHint =>
-      'शुद्ध भाव यानी मंडी का भाव घटा फसल वहाँ ले जाने का खर्च।';
+      'आपके हाथ में आने वाला पैसा यानी भाव घटा भाड़ा, भंडारण और शुल्क।';
 
   @override
   String get mandiBestBadge => 'सबसे अच्छा शुद्ध भाव';
@@ -601,7 +601,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get soilAdvisorSubtitle => 'इस मौसम आपकी मिट्टी के लिए सही फ़सलें';
 
   @override
-  String get sellBestNetTitle => 'ढुलाई के बाद सबसे अच्छा दाम';
+  String get sellBestNetTitle => 'सारे खर्च के बाद सबसे अच्छा दाम';
 
   @override
   String sellBestNetCaption(String mandi, int km) {
@@ -610,7 +610,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String sellBestNetSemantics(String price, String mandi, int km) {
-    return 'ढुलाई के बाद सबसे अच्छा दाम: $mandi मंडी में $price रुपये प्रति क्विंटल, $km किमी दूर।';
+    return 'सारे खर्च के बाद सबसे अच्छा दाम: $mandi मंडी में $price रुपये प्रति क्विंटल, $km किमी दूर।';
   }
 
   @override
@@ -1426,4 +1426,248 @@ class AppLocalizationsHi extends AppLocalizations {
   String homeTodayCalendar(String task) {
     return 'फसल कैलेंडर: $task';
   }
+
+  @override
+  String get netLotLabel => 'बेचने की मात्रा';
+
+  @override
+  String netLotQuintals(int quintals) {
+    return '$quintals क्विंटल';
+  }
+
+  @override
+  String netLotTotal(int quintals, String amount) {
+    return '$quintals क्विंटल पर आपके हाथ में करीब $amount आएगा';
+  }
+
+  @override
+  String get netRowPrice => 'भाव';
+
+  @override
+  String netRowTransport(int km) {
+    return 'भाड़ा, $km किमी';
+  }
+
+  @override
+  String get netRowStorage => 'भंडारण';
+
+  @override
+  String get netRowFees => 'शुल्क';
+
+  @override
+  String get netRowNet => 'आपके हाथ में';
+
+  @override
+  String get netPerQuintal => 'रुपये प्रति क्विंटल';
+
+  @override
+  String get mspOptionName => 'सरकारी खरीद (एमएसपी)';
+
+  @override
+  String get mspNote =>
+      'न्यूनतम समर्थन मूल्य। पहले केंद्र पर पंजीकरण कराएँ। भुगतान में कुछ दिन लग सकते हैं।';
+
+  @override
+  String mspRowSummary(int rank, String net, int km) {
+    return 'क्रम $rank: सरकारी खरीद, आपके हाथ में $net रुपये प्रति क्विंटल, $km किमी दूर';
+  }
+
+  @override
+  String sellBestMspCaption(int km) {
+    return 'सरकारी खरीद केंद्र पर, $km किमी दूर';
+  }
+
+  @override
+  String sellBestMspSemantics(String price, int km) {
+    return 'सारे खर्च के बाद सबसे अच्छा दाम: सरकारी खरीद केंद्र पर $price रुपये प्रति क्विंटल, $km किमी दूर।';
+  }
+
+  @override
+  String forecastTitle(int days) {
+    return 'अगले $days दिनों में भाव';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'अनुमान: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return '$low से $high के बीच रहने की संभावना';
+  }
+
+  @override
+  String get forecastWait =>
+      'रुकें: भाव उतना बढ़ने की उम्मीद है जितना फसल रखने का खर्च है, उससे ज़्यादा।';
+
+  @override
+  String get forecastSellNow =>
+      'अभी बेचें: रुकने से फ़ायदा कम है, या भाव गिर सकता है।';
+
+  @override
+  String get forecastNote =>
+      'हाल के भावों से निकाला गया मोटा अनुमान। यह पक्का वादा नहीं है।';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'अगले $days दिनों में भाव: अनुमान $price रुपये, $low से $high रुपये के बीच। $advice';
+  }
+
+  @override
+  String get poolSavingsTitle => 'भाड़ा: अकेले या साथ मिलकर';
+
+  @override
+  String poolSavingsAlone(String amount) {
+    return 'हर किसान अकेले: कुल $amount';
+  }
+
+  @override
+  String poolSavingsShared(String amount) {
+    return 'एक साझा ट्रक: $amount';
+  }
+
+  @override
+  String poolSavingsSaved(String amount) {
+    return 'साथ मिलकर आप $amount बचाते हैं';
+  }
+
+  @override
+  String get poolSavingsEveryone => 'हर किसान का खर्च अकेले जाने से कम है।';
+
+  @override
+  String get poolSavingsNotEveryone =>
+      'कुछ किसानों को अकेले जाने से ज़्यादा देना पड़ेगा। जुड़ने से पहले पूछ लें।';
+
+  @override
+  String get poolSavingsNote =>
+      'ट्रक का खर्च वज़न के हिसाब से बँटता है, मानो ट्रक भरा हो।';
+
+  @override
+  String poolMemberTruck(String share, String alone) {
+    return 'ट्रक: $share (अकेले $alone)';
+  }
+
+  @override
+  String get cropDoctorConfHigh => 'भरोसा ज़्यादा';
+
+  @override
+  String get cropDoctorConfMedium => 'काफ़ी भरोसा';
+
+  @override
+  String get cropDoctorConfLow => 'भरोसा कम';
+
+  @override
+  String get cropDoctorLowTitle => 'मुझे इस फ़ोटो पर पक्का भरोसा नहीं है';
+
+  @override
+  String get cropDoctorLowBody =>
+      'अभी छिड़काव न करें। साफ़ फ़ोटो लें, या KVK विशेषज्ञ से पूछें।';
+
+  @override
+  String get cropDoctorRetakePhoto => 'फ़ोटो दोबारा लें';
+
+  @override
+  String get cropDoctorAskKvk => 'KVK से पूछें';
+
+  @override
+  String get demoTitle => 'किसान की कहानी';
+
+  @override
+  String get demoSubtitle => '10 क्विंटल धान, सवाल से लेकर क्या करना है तक';
+
+  @override
+  String get demoStepAsk => '1. आवाज़ से पूछें';
+
+  @override
+  String get demoQuestion => 'मेरे पास 10 क्विंटल धान है। कहाँ बेचूँ?';
+
+  @override
+  String get demoAskButton => 'यह आवाज़ से पूछें';
+
+  @override
+  String get demoStepSell => '2. कहाँ बेचें';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'सरकारी खरीद केंद्र, $km किमी दूर';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name मंडी, $km किमी दूर';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'सबसे अच्छा: $place। 10 क्विंटल पर आपके हाथ में करीब $amount आएगा।';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'यह सबसे अच्छी मंडी से $extra ज़्यादा है।';
+  }
+
+  @override
+  String get demoStepOutlook => '3. अगले हफ़्ते का भाव';
+
+  @override
+  String get demoOutlookFixed =>
+      'सरकारी खरीद का भाव तय है, इसलिए रुकने से वहाँ कुछ नहीं मिलता।';
+
+  @override
+  String get demoStepPool => '4. ट्रक साझा करें';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return '$village में आपके लॉट का ट्रक में $shared लगेगा, अकेले $alone नहीं। आप $saving बचाते हैं।';
+  }
+
+  @override
+  String get demoPoolNone => 'अभी आपके गाँव में धान का कोई पूल खुला नहीं है।';
+
+  @override
+  String get demoOpenPool => 'पूल खोलें';
+
+  @override
+  String get demoOpenSell => 'सारे विकल्प देखें';
+
+  @override
+  String get demoStepFinal => '5. क्या करें';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return '10 क्विंटल अभी बेचें: $place। आपके हाथ में करीब $amount आएगा।';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'करीब एक हफ़्ता रुकें, फिर 10 क्विंटल बेचें: $place। भाव $expected के आसपास रहने की उम्मीद है।';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'अपना लॉट साझा ट्रक में भेजें और भाड़े में $saving बचाएँ।';
+  }
+
+  @override
+  String get demoRetry =>
+      'कहानी लोड नहीं हो सकी। इंटरनेट देखें और दोबारा कोशिश करें।';
+
+  @override
+  String get settingsDemoStoryTitle => 'किसान की कहानी';
+
+  @override
+  String get settingsDemoStoryBody => '10 क्विंटल धान, सवाल से जवाब तक देखें';
 }

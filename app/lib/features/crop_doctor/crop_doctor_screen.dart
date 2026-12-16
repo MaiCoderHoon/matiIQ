@@ -16,6 +16,12 @@ import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
 
+/// Keys for the not-sure warning and its two buttons, so tests find them in
+/// any language.
+const cropDoctorNotSureKey = Key('crop-doctor-not-sure');
+const cropDoctorRetakeKey = Key('crop-doctor-retake');
+const cropDoctorAskKvkKey = Key('crop-doctor-ask-kvk');
+
 /// Crop Doctor: take or choose a photo of a sick leaf and get a diagnosis with
 /// what to do. In demo mode every photo gets the same sample result.
 class CropDoctorScreen extends ConsumerWidget {
@@ -298,7 +304,8 @@ class _Result extends ConsumerWidget {
     final treatment = diagnosis.treatment;
     final kvk = diagnosis.kvk;
     final unknown = diagnosis.disease == Disease.unknown;
-    final healthy = diagnosis.disease == Disease.healthy;
+    final unsure = diagnosis.needsBetterAnswer;
+    final healthy = diagnosis.disease == Disease.healthy && !unsure;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -354,9 +361,8 @@ class _Result extends ConsumerWidget {
                               vertical: AppSpacing.sm,
                             ),
                             child: Text(
-                              l10n.cropDoctorConfidence(
-                                diagnosis.confidencePercent,
-                              ),
+                              '${_levelName(l10n, diagnosis.level)} · '
+                              '${l10n.cropDoctorConfidence(diagnosis.confidencePercent)}',
                               style: text.labelLarge?.copyWith(
                                 color: AppColors.onPrimary,
                               ),
@@ -371,6 +377,10 @@ class _Result extends ConsumerWidget {
             ),
           ),
         ),
+        if (unsure) ...[
+          const SizedBox(height: AppSpacing.md),
+          _NotSure(onRetake: onCheckAnother, onAskKvk: onCall),
+        ],
         const SizedBox(height: AppSpacing.sm),
         Text(
           ref.watch(apiClientProvider) == null
@@ -384,7 +394,7 @@ class _Result extends ConsumerWidget {
           child: Text(l10n.cropDoctorWhatToDo, style: text.titleLarge),
         ),
         const SizedBox(height: AppSpacing.sm),
-        if (unknown) ...[
+        if (unsure) ...[
           _Step(
             icon: Icons.photo_camera_outlined,
             text: l10n.cropDoctorRetakeStep,
@@ -453,6 +463,82 @@ class _Result extends ConsumerWidget {
           child: Text(l10n.cropDoctorCheckAnother),
         ),
       ],
+    );
+  }
+}
+
+String _levelName(AppLocalizations l10n, ConfidenceLevel level) =>
+    switch (level) {
+      ConfidenceLevel.high => l10n.cropDoctorConfHigh,
+      ConfidenceLevel.medium => l10n.cropDoctorConfMedium,
+      ConfidenceLevel.low => l10n.cropDoctorConfLow,
+    };
+
+/// Shown when the result is too unsure to act on: says not to spray, and
+/// offers the two safe next steps.
+class _NotSure extends StatelessWidget {
+  const _NotSure({required this.onRetake, required this.onAskKvk});
+
+  final VoidCallback onRetake;
+  final VoidCallback onAskKvk;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: DecoratedBox(
+        key: cropDoctorNotSureKey,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: AppColors.alert, width: 1.5),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const ExcludeSemantics(
+                    child: Icon(
+                      Icons.warning_amber_rounded,
+                      color: AppColors.alert,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.cropDoctorLowTitle,
+                      style: text.titleMedium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(l10n.cropDoctorLowBody, style: text.bodyLarge),
+              const SizedBox(height: AppSpacing.md),
+              FilledButton.icon(
+                key: cropDoctorRetakeKey,
+                onPressed: onRetake,
+                icon: const AppIcon(AppIcons.camera),
+                label: Text(l10n.cropDoctorRetakePhoto),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              OutlinedButton.icon(
+                key: cropDoctorAskKvkKey,
+                onPressed: onAskKvk,
+                icon: const AppIcon(AppIcons.call),
+                label: Text(l10n.cropDoctorAskKvk),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

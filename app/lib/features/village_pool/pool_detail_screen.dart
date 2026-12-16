@@ -57,6 +57,7 @@ class _PoolDetail extends ConsumerWidget {
     final language =
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final offer = pool.offerPaisePerKg;
+    final savings = poolSavings(pool);
 
     return BandedList(
       band: TitleBand(title: l10n.poolDetailTitle, art: BandArt.village),
@@ -95,6 +96,10 @@ class _PoolDetail extends ConsumerWidget {
           ),
         const SizedBox(height: AppSpacing.sm),
         PoolFacts(pool: pool),
+        if (savings != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          _SavingsCard(savings: savings),
+        ],
         const SizedBox(height: AppSpacing.lg),
         Text(l10n.poolMembersHeading, style: text.titleMedium),
         const SizedBox(height: AppSpacing.sm),
@@ -103,6 +108,7 @@ class _PoolDetail extends ConsumerWidget {
             member: member,
             name: member.isYou ? l10n.poolMemberYou : member.name(language),
             share: pool.shareRupees(member),
+            truck: savings?.shareOf(member),
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
@@ -112,10 +118,19 @@ class _PoolDetail extends ConsumerWidget {
 }
 
 class _MemberRow extends StatelessWidget {
-  const _MemberRow({required this.member, required this.name, this.share});
+  const _MemberRow({
+    required this.member,
+    required this.name,
+    this.share,
+    this.truck,
+  });
 
   final PoolMember member;
   final String name;
+
+  /// The member's transport in the shared truck against alone; null when the
+  /// pool does not know its truck cost.
+  final TruckShare? truck;
 
   /// The member's share in whole rupees; null while there is no offer.
   final int? share;
@@ -129,9 +144,16 @@ class _MemberRow extends StatelessWidget {
         ? null
         : l10n.poolMemberShare(formatRupees(l10n, share!));
 
+    final truckText = truck == null
+        ? null
+        : l10n.poolMemberTruck(
+            formatRupees(l10n, truck!.sharedRupees),
+            formatRupees(l10n, truck!.aloneRupees),
+          );
+
     return Semantics(
       container: true,
-      label: [name, kg, ?shareText].join(', '),
+      label: [name, kg, ?shareText, ?truckText].join(', '),
       excludeSemantics: true,
       child: Card(
         color: member.isYou ? AppColors.onPrimary : null,
@@ -157,6 +179,92 @@ class _MemberRow extends StatelessWidget {
                   if (shareText != null) Text(shareText, style: text.bodyLarge),
                 ],
               ),
+              if (truckText != null) Text(truckText, style: text.bodyMedium),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Transport alone against one shared truck, and whether every farmer comes
+/// out ahead. The verdict is in words, with an icon that repeats it.
+class _SavingsCard extends StatelessWidget {
+  const _SavingsCard({required this.savings});
+
+  final PoolSavings savings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final fair = savings.everyoneSaves;
+
+    return Semantics(
+      container: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.hero),
+          border: Border.all(color: AppColors.sage, width: 1.5),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(l10n.poolSavingsTitle, style: text.titleLarge),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                l10n.poolSavingsAlone(formatRupees(l10n, savings.aloneRupees)),
+                style: text.bodyLarge,
+              ),
+              Text(
+                l10n.poolSavingsShared(
+                  formatRupees(l10n, savings.sharedRupees),
+                ),
+                style: text.bodyLarge,
+              ),
+              if (savings.savingRupees > 0) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l10n.poolSavingsSaved(
+                    formatRupees(l10n, savings.savingRupees),
+                  ),
+                  style: text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.sm),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(
+                      fair ? Icons.check_circle : Icons.warning_amber_rounded,
+                      color: fair ? AppColors.primary : AppColors.alert,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      fair
+                          ? l10n.poolSavingsEveryone
+                          : l10n.poolSavingsNotEveryone,
+                      style: text.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(l10n.poolSavingsNote, style: text.bodySmall),
             ],
           ),
         ),

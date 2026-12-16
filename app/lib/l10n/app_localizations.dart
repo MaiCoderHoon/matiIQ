@@ -325,13 +325,13 @@ abstract class AppLocalizations {
   /// Heading of the ranked mandi list.
   ///
   /// In en, this message translates to:
-  /// **'Mandis ranked by net price'**
+  /// **'Where to sell, best take-home first'**
   String get mandiListTitle;
 
   /// One line explaining net price under the mandi list heading.
   ///
   /// In en, this message translates to:
-  /// **'Net price is the mandi price minus your cost to carry the crop there.'**
+  /// **'What you take home is the price minus transport, storage and fees.'**
   String get mandiListHint;
 
   /// Label on the first mandi in the list.
@@ -1050,7 +1050,7 @@ abstract class AppLocalizations {
   /// Title of the green banner at the top of Sell Smart.
   ///
   /// In en, this message translates to:
-  /// **'Best price after transport'**
+  /// **'Best price after all costs'**
   String get sellBestNetTitle;
 
   /// Caption under the best net price.
@@ -1062,7 +1062,7 @@ abstract class AppLocalizations {
   /// Screen reader sentence for the Sell Smart banner.
   ///
   /// In en, this message translates to:
-  /// **'Best price after transport: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
+  /// **'Best price after all costs: {price} rupees per quintal at {mandi} mandi, {km} km away.'**
   String sellBestNetSemantics(String price, String mandi, int km);
 
   /// Line under the Alerts title.
@@ -2407,6 +2407,377 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crop calendar: {task}'**
   String homeTodayCalendar(String task);
+
+  /// Label above the quantity choices on Sell Smart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to sell'**
+  String get netLotLabel;
+
+  /// One quantity choice, a number of quintals.
+  ///
+  /// In en, this message translates to:
+  /// **'{quintals} quintals'**
+  String netLotQuintals(int quintals);
+
+  /// What the whole lot brings home at the best option. Amount is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'For {quintals} quintals you take home about {amount}'**
+  String netLotTotal(int quintals, String amount);
+
+  /// Line in a net-earnings breakdown: the selling price per quintal.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get netRowPrice;
+
+  /// Line in a net-earnings breakdown: cost to carry the crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport, {km} km'**
+  String netRowTransport(int km);
+
+  /// Line in a net-earnings breakdown: cost to keep the crop until sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get netRowStorage;
+
+  /// Line in a net-earnings breakdown: commission and market fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get netRowFees;
+
+  /// Last line of a net-earnings breakdown: what is left per quintal.
+  ///
+  /// In en, this message translates to:
+  /// **'You take home'**
+  String get netRowNet;
+
+  /// Unit line above a net-earnings breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Rupees per quintal'**
+  String get netPerQuintal;
+
+  /// Name of the government procurement option at the minimum support price.
+  ///
+  /// In en, this message translates to:
+  /// **'Government procurement (MSP)'**
+  String get mspOptionName;
+
+  /// Caution under the government procurement option.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum support price. Register at the centre first. Payment can take a few days.'**
+  String get mspNote;
+
+  /// Screen-reader sentence for the procurement row. Net is a bare number.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}: government procurement, you take home {net} rupees a quintal, {km} km away'**
+  String mspRowSummary(int rank, String net, int km);
+
+  /// Banner caption when the best option is the procurement centre.
+  ///
+  /// In en, this message translates to:
+  /// **'At the government procurement centre, {km} km away'**
+  String sellBestMspCaption(int km);
+
+  /// Screen-reader sentence for the banner when the best option is the procurement centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Best price after all costs: {price} rupees per quintal at the government procurement centre, {km} km away.'**
+  String sellBestMspSemantics(String price, int km);
+
+  /// Heading of the price forecast card.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in the next {days} days'**
+  String forecastTitle(int days);
+
+  /// The expected price a week ahead. Price is a formatted rupee amount per quintal.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected: {price}'**
+  String forecastExpected(String price);
+
+  /// Low and high bound of the forecast, formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely between {low} and {high}'**
+  String forecastRange(String low, String high);
+
+  /// Advice line under the forecast when waiting is worth it.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait: the price is likely to rise by more than it costs to keep the crop.'**
+  String get forecastWait;
+
+  /// Advice line under the forecast when selling now is better.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell now: waiting gains little, or the price could fall.'**
+  String get forecastSellNow;
+
+  /// Small caution under the forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'A rough range worked out from recent prices. It is not a promise.'**
+  String get forecastNote;
+
+  /// Screen-reader sentence for the forecast card. Price, low and high are bare numbers; advice is the wait or sell-now line.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in the next {days} days: expected {price} rupees, likely between {low} and {high} rupees. {advice}'**
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  );
+
+  /// Heading of the card comparing each farmer carrying alone with sharing one truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport: alone or together'**
+  String get poolSavingsTitle;
+
+  /// Total transport cost if every member carried alone. Amount is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Every farmer alone: {amount} in all'**
+  String poolSavingsAlone(String amount);
+
+  /// Total transport cost with one shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared truck: {amount}'**
+  String poolSavingsShared(String amount);
+
+  /// Total saving from sharing the truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Together you save {amount}'**
+  String poolSavingsSaved(String amount);
+
+  /// Shown when no farmer is worse off in the shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Every farmer pays less than going alone.'**
+  String get poolSavingsEveryone;
+
+  /// Shown when at least one farmer would pay more in the shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Some farmers would pay more than going alone. Ask before you join.'**
+  String get poolSavingsNotEveryone;
+
+  /// Small note under the transport card explaining how the truck cost is split.
+  ///
+  /// In en, this message translates to:
+  /// **'The truck is split by weight, as if it were full.'**
+  String get poolSavingsNote;
+
+  /// A member's transport share in the truck and what it would cost alone. Both are formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck: {share} (alone {alone})'**
+  String poolMemberTruck(String share, String alone);
+
+  /// Label on the Crop Doctor result when the check is very sure.
+  ///
+  /// In en, this message translates to:
+  /// **'Confident'**
+  String get cropDoctorConfHigh;
+
+  /// Label on the Crop Doctor result when the check is fairly sure.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly sure'**
+  String get cropDoctorConfMedium;
+
+  /// Label on the Crop Doctor result when the check is not sure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get cropDoctorConfLow;
+
+  /// Heading of the warning shown when the Crop Doctor result is not trustworthy.
+  ///
+  /// In en, this message translates to:
+  /// **'I am not sure about this photo'**
+  String get cropDoctorLowTitle;
+
+  /// Advice under the not-sure warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not spray yet. Take a clearer photo, or ask a KVK expert.'**
+  String get cropDoctorLowBody;
+
+  /// Button on the not-sure warning that goes back to taking a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake photo'**
+  String get cropDoctorRetakePhoto;
+
+  /// Button on the not-sure warning that calls the nearest Krishi Vigyan Kendra.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a KVK'**
+  String get cropDoctorAskKvk;
+
+  /// Title of the demo screen that walks one farmer from question to answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer story'**
+  String get demoTitle;
+
+  /// Subtitle of the demo screen.
+  ///
+  /// In en, this message translates to:
+  /// **'10 quintals of paddy, from the question to what to do'**
+  String get demoSubtitle;
+
+  /// Heading of the first step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Ask by voice'**
+  String get demoStepAsk;
+
+  /// The farmer's question in the story, as they would say it.
+  ///
+  /// In en, this message translates to:
+  /// **'I have 10 quintals of paddy. Where should I sell it?'**
+  String get demoQuestion;
+
+  /// Button that opens the voice chat with the story's question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask this by voice'**
+  String get demoAskButton;
+
+  /// Heading of the second step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Where to sell'**
+  String get demoStepSell;
+
+  /// Where to sell, when it is the procurement centre. Fits after 'Sell at'.
+  ///
+  /// In en, this message translates to:
+  /// **'the government procurement centre, {km} km away'**
+  String demoPlaceMsp(int km);
+
+  /// Where to sell, when it is an ordinary mandi.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mandi, {km} km away'**
+  String demoPlaceMandi(String name, int km);
+
+  /// The best option and what 10 quintals bring home. Place comes from the place strings.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {place}. You take home about {amount} for 10 quintals.'**
+  String demoSellLine(String place, String amount);
+
+  /// How much the procurement centre beats the best mandi, for the whole lot.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {extra} more than the best mandi.'**
+  String demoSellExtra(String extra);
+
+  /// Heading of the third step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Next week\'s price'**
+  String get demoStepOutlook;
+
+  /// Line in the outlook step when procurement is best and its price does not move.
+  ///
+  /// In en, this message translates to:
+  /// **'The procurement price is fixed, so waiting gains nothing there.'**
+  String get demoOutlookFixed;
+
+  /// Heading of the fourth step of the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Share the truck'**
+  String get demoStepPool;
+
+  /// What the farmer's lot costs in the pool's truck against alone. Shared, alone and saving are formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'In {village}, your lot costs {shared} in the shared truck, not {alone} alone. You save {saving}.'**
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  );
+
+  /// Shown in the pool step when there is no open paddy pool.
+  ///
+  /// In en, this message translates to:
+  /// **'No paddy pool is open in your village right now.'**
+  String get demoPoolNone;
+
+  /// Button that opens the pool's detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the pool'**
+  String get demoOpenPool;
+
+  /// Button that opens Sell Smart on paddy.
+  ///
+  /// In en, this message translates to:
+  /// **'See every option'**
+  String get demoOpenSell;
+
+  /// Heading of the last step, the recommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'5. What to do'**
+  String get demoStepFinal;
+
+  /// The final recommendation when selling now is best.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell 10 quintals now at {place}. You take home about {amount}.'**
+  String demoFinalNow(String place, String amount);
+
+  /// The final recommendation when waiting a week is better. Expected is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait about a week, then sell 10 quintals at {place}. The price is expected near {expected}.'**
+  String demoFinalWait(String place, String expected);
+
+  /// Second line of the final recommendation: use the shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your lot in the shared truck and save {saving} on transport.'**
+  String demoFinalPool(String saving);
+
+  /// Error shown when the story cannot be built.
+  ///
+  /// In en, this message translates to:
+  /// **'The story could not be loaded. Check your connection and try again.'**
+  String get demoRetry;
+
+  /// Settings row that opens the farmer story.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer story'**
+  String get settingsDemoStoryTitle;
+
+  /// Value line of the farmer story settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'See 10 quintals of paddy from question to answer'**
+  String get settingsDemoStoryBody;
 }
 
 class _AppLocalizationsDelegate

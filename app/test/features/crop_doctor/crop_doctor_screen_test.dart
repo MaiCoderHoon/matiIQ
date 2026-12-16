@@ -176,7 +176,11 @@ void main() {
           await _takePhoto(tester, language);
 
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
-          expect(find.text(l10n.cropDoctorConfidence(87)), findsOneWidget);
+          expect(
+            find.text('${l10n.cropDoctorConfHigh} · ${l10n.cropDoctorConfidence(87)}'),
+            findsOneWidget,
+          );
+          expect(find.byKey(cropDoctorNotSureKey), findsNothing);
           expect(find.text(l10n.cropDoctorResultLabel), findsOneWidget);
           expect(find.text(l10n.cropDoctorDemoNote), findsOneWidget);
           expect(find.text(l10n.cropDoctorWhatToDo), findsOneWidget);
@@ -211,7 +215,7 @@ void main() {
       await _takePhoto(tester, AppLanguage.english);
 
       expect(find.text('Rice blast'), findsOneWidget);
-      expect(find.text('87% sure'), findsOneWidget);
+      expect(find.text('Confident · 87% sure'), findsOneWidget);
       expect(
         find.text(
           'Spray Isoprothiolane 40% EC: 2.5 ml in every litre of water.',
@@ -226,7 +230,7 @@ void main() {
       await _takePhoto(tester, AppLanguage.hindi);
 
       expect(find.text('धान का ब्लास्ट रोग'), findsOneWidget);
-      expect(find.text('87% पक्का'), findsOneWidget);
+      expect(find.text('भरोसा ज़्यादा · 87% पक्का'), findsOneWidget);
       expect(
         find.text('आइसोप्रोथियोलेन 40% EC छिड़कें: हर लीटर पानी में 2.5 मिली।'),
         findsOneWidget,

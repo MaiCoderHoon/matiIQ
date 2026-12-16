@@ -324,6 +324,43 @@ void main() {
       });
 
       group('detail', () {
+        testWidgets('compares transport alone with the shared truck', (
+          tester,
+        ) async {
+          await _pumpApp(tester, language: language);
+          await _openPools(tester);
+
+          await tester.tap(find.text(bheden));
+          await tester.pumpAndSettle();
+
+          // 6,400 kg: alone Rs 90 a quintal, truck Rs 4,500 for 10,000 kg.
+          expect(find.text(l10n.poolSavingsTitle), findsOneWidget);
+          expect(
+            find.text(l10n.poolSavingsAlone(formatRupees(l10n, 5760))),
+            findsOneWidget,
+          );
+          expect(
+            find.text(l10n.poolSavingsShared(formatRupees(l10n, 2880))),
+            findsOneWidget,
+          );
+          expect(
+            find.text(l10n.poolSavingsSaved(formatRupees(l10n, 2880))),
+            findsOneWidget,
+          );
+          expect(find.text(l10n.poolSavingsEveryone), findsOneWidget);
+          expect(find.text(l10n.poolSavingsNotEveryone), findsNothing);
+          // Ramesh, 1,800 kg: 810 in the truck, 1,620 alone.
+          expect(
+            find.text(
+              l10n.poolMemberTruck(
+                formatRupees(l10n, 810),
+                formatRupees(l10n, 1620),
+              ),
+            ),
+            findsOneWidget,
+          );
+        });
+
         // Value: protects=the pool detail a farmer opens to see who is in and what each gets; fails_when=members, the offer or a rupee share is missing or wrong; why_new=no detail view existed; seam=none; no_claim=real buyer payouts (sample offers)
         testWidgets('shows the members, the offer and each share', (
           tester,
@@ -391,7 +428,13 @@ void main() {
 
           expect(find.text(l10n.poolNoOffer), findsOneWidget);
           expect(find.text(l10n.poolNoOfferHint), findsOneWidget);
-          expect(find.textContaining('₹'), findsNothing);
+          // No sale money anywhere. The transport comparison still shows: it
+          // does not depend on a buyer.
+          expect(find.text(l10n.poolExpectedSale), findsNothing);
+          expect(
+            find.textContaining(l10n.poolMemberShare('').trim()),
+            findsNothing,
+          );
         });
 
         testWidgets('a full pool says the truck is full', (tester) async {

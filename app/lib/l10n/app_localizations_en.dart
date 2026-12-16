@@ -136,11 +136,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chartToday => 'Today';
 
   @override
-  String get mandiListTitle => 'Mandis ranked by net price';
+  String get mandiListTitle => 'Where to sell, best take-home first';
 
   @override
   String get mandiListHint =>
-      'Net price is the mandi price minus your cost to carry the crop there.';
+      'What you take home is the price minus transport, storage and fees.';
 
   @override
   String get mandiBestBadge => 'Best net price';
@@ -599,7 +599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soilAdvisorSubtitle => 'Crops that suit your soil this season';
 
   @override
-  String get sellBestNetTitle => 'Best price after transport';
+  String get sellBestNetTitle => 'Best price after all costs';
 
   @override
   String sellBestNetCaption(String mandi, int km) {
@@ -608,7 +608,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellBestNetSemantics(String price, String mandi, int km) {
-    return 'Best price after transport: $price rupees per quintal at $mandi mandi, $km km away.';
+    return 'Best price after all costs: $price rupees per quintal at $mandi mandi, $km km away.';
   }
 
   @override
@@ -1428,4 +1428,251 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeTodayCalendar(String task) {
     return 'Crop calendar: $task';
   }
+
+  @override
+  String get netLotLabel => 'Quantity to sell';
+
+  @override
+  String netLotQuintals(int quintals) {
+    return '$quintals quintals';
+  }
+
+  @override
+  String netLotTotal(int quintals, String amount) {
+    return 'For $quintals quintals you take home about $amount';
+  }
+
+  @override
+  String get netRowPrice => 'Price';
+
+  @override
+  String netRowTransport(int km) {
+    return 'Transport, $km km';
+  }
+
+  @override
+  String get netRowStorage => 'Storage';
+
+  @override
+  String get netRowFees => 'Fees';
+
+  @override
+  String get netRowNet => 'You take home';
+
+  @override
+  String get netPerQuintal => 'Rupees per quintal';
+
+  @override
+  String get mspOptionName => 'Government procurement (MSP)';
+
+  @override
+  String get mspNote =>
+      'Minimum support price. Register at the centre first. Payment can take a few days.';
+
+  @override
+  String mspRowSummary(int rank, String net, int km) {
+    return 'Rank $rank: government procurement, you take home $net rupees a quintal, $km km away';
+  }
+
+  @override
+  String sellBestMspCaption(int km) {
+    return 'At the government procurement centre, $km km away';
+  }
+
+  @override
+  String sellBestMspSemantics(String price, int km) {
+    return 'Best price after all costs: $price rupees per quintal at the government procurement centre, $km km away.';
+  }
+
+  @override
+  String forecastTitle(int days) {
+    return 'Price in the next $days days';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'Expected: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return 'Likely between $low and $high';
+  }
+
+  @override
+  String get forecastWait =>
+      'Wait: the price is likely to rise by more than it costs to keep the crop.';
+
+  @override
+  String get forecastSellNow =>
+      'Sell now: waiting gains little, or the price could fall.';
+
+  @override
+  String get forecastNote =>
+      'A rough range worked out from recent prices. It is not a promise.';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'Price in the next $days days: expected $price rupees, likely between $low and $high rupees. $advice';
+  }
+
+  @override
+  String get poolSavingsTitle => 'Transport: alone or together';
+
+  @override
+  String poolSavingsAlone(String amount) {
+    return 'Every farmer alone: $amount in all';
+  }
+
+  @override
+  String poolSavingsShared(String amount) {
+    return 'One shared truck: $amount';
+  }
+
+  @override
+  String poolSavingsSaved(String amount) {
+    return 'Together you save $amount';
+  }
+
+  @override
+  String get poolSavingsEveryone => 'Every farmer pays less than going alone.';
+
+  @override
+  String get poolSavingsNotEveryone =>
+      'Some farmers would pay more than going alone. Ask before you join.';
+
+  @override
+  String get poolSavingsNote =>
+      'The truck is split by weight, as if it were full.';
+
+  @override
+  String poolMemberTruck(String share, String alone) {
+    return 'Truck: $share (alone $alone)';
+  }
+
+  @override
+  String get cropDoctorConfHigh => 'Confident';
+
+  @override
+  String get cropDoctorConfMedium => 'Fairly sure';
+
+  @override
+  String get cropDoctorConfLow => 'Not sure';
+
+  @override
+  String get cropDoctorLowTitle => 'I am not sure about this photo';
+
+  @override
+  String get cropDoctorLowBody =>
+      'Do not spray yet. Take a clearer photo, or ask a KVK expert.';
+
+  @override
+  String get cropDoctorRetakePhoto => 'Retake photo';
+
+  @override
+  String get cropDoctorAskKvk => 'Ask a KVK';
+
+  @override
+  String get demoTitle => 'Farmer story';
+
+  @override
+  String get demoSubtitle =>
+      '10 quintals of paddy, from the question to what to do';
+
+  @override
+  String get demoStepAsk => '1. Ask by voice';
+
+  @override
+  String get demoQuestion =>
+      'I have 10 quintals of paddy. Where should I sell it?';
+
+  @override
+  String get demoAskButton => 'Ask this by voice';
+
+  @override
+  String get demoStepSell => '2. Where to sell';
+
+  @override
+  String demoPlaceMsp(int km) {
+    return 'the government procurement centre, $km km away';
+  }
+
+  @override
+  String demoPlaceMandi(String name, int km) {
+    return '$name mandi, $km km away';
+  }
+
+  @override
+  String demoSellLine(String place, String amount) {
+    return 'Best: $place. You take home about $amount for 10 quintals.';
+  }
+
+  @override
+  String demoSellExtra(String extra) {
+    return 'That is $extra more than the best mandi.';
+  }
+
+  @override
+  String get demoStepOutlook => '3. Next week\'s price';
+
+  @override
+  String get demoOutlookFixed =>
+      'The procurement price is fixed, so waiting gains nothing there.';
+
+  @override
+  String get demoStepPool => '4. Share the truck';
+
+  @override
+  String demoPoolLine(
+    String village,
+    String shared,
+    String alone,
+    String saving,
+  ) {
+    return 'In $village, your lot costs $shared in the shared truck, not $alone alone. You save $saving.';
+  }
+
+  @override
+  String get demoPoolNone => 'No paddy pool is open in your village right now.';
+
+  @override
+  String get demoOpenPool => 'Open the pool';
+
+  @override
+  String get demoOpenSell => 'See every option';
+
+  @override
+  String get demoStepFinal => '5. What to do';
+
+  @override
+  String demoFinalNow(String place, String amount) {
+    return 'Sell 10 quintals now at $place. You take home about $amount.';
+  }
+
+  @override
+  String demoFinalWait(String place, String expected) {
+    return 'Wait about a week, then sell 10 quintals at $place. The price is expected near $expected.';
+  }
+
+  @override
+  String demoFinalPool(String saving) {
+    return 'Send your lot in the shared truck and save $saving on transport.';
+  }
+
+  @override
+  String get demoRetry =>
+      'The story could not be loaded. Check your connection and try again.';
+
+  @override
+  String get settingsDemoStoryTitle => 'Farmer story';
+
+  @override
+  String get settingsDemoStoryBody =>
+      'See 10 quintals of paddy from question to answer';
 }

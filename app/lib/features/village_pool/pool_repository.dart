@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 
 /// One farmer's lot in a pool.
@@ -43,7 +44,11 @@ class Pool {
     this.mandiPaisePerKg,
     this.buyerCount = 0,
     this.distanceKm = 0,
+    this.truckCostRupees,
+    this.soloRupeesPerQuintal,
   }) : assert(targetKg > 0),
+       assert(truckCostRupees == null || truckCostRupees > 0),
+       assert(soloRupeesPerQuintal == null || soloRupeesPerQuintal > 0),
        assert(offerPaisePerKg == null || offerPaisePerKg > 0),
        assert(mandiPaisePerKg == null || mandiPaisePerKg > 0),
        assert(buyerCount >= 0),
@@ -74,6 +79,15 @@ class Pool {
   /// How far the pool's village is from the farmer's, in kilometres. Zero is
   /// the farmer's own village.
   final int distanceKm;
+
+  /// What hiring the whole truck costs for the pool's sale, in whole rupees,
+  /// or null when not known.
+  final int? truckCostRupees;
+
+  /// What a farmer would pay to carry one quintal alone to the nearest mandi,
+  /// in whole rupees, or null when not known. A small lot pays for a whole
+  /// vehicle, so this is far above the truck's cost per quintal.
+  final int? soloRupeesPerQuintal;
 
   final List<PoolMember> members;
 
@@ -121,8 +135,76 @@ class Pool {
     mandiPaisePerKg: mandiPaisePerKg,
     buyerCount: buyerCount,
     distanceKm: distanceKm,
+    truckCostRupees: truckCostRupees,
+    soloRupeesPerQuintal: soloRupeesPerQuintal,
     members: members ?? this.members,
   );
+}
+
+/// One farmer's transport cost, alone and in the shared truck.
+class TruckShare {
+  const TruckShare({
+    required this.member,
+    required this.aloneRupees,
+    required this.sharedRupees,
+  });
+
+  final PoolMember member;
+
+  /// What the farmer would pay carrying the lot alone.
+  final int aloneRupees;
+
+  /// The farmer's part of the truck.
+  final int sharedRupees;
+
+  int get savingRupees => aloneRupees - sharedRupees;
+}
+
+/// What the pool's truck saves on transport.
+class PoolSavings {
+  const PoolSavings(this.shares);
+
+  final List<TruckShare> shares;
+
+  int get aloneRupees => shares.fold(0, (sum, s) => sum + s.aloneRupees);
+  int get sharedRupees => shares.fold(0, (sum, s) => sum + s.sharedRupees);
+  int get savingRupees => aloneRupees - sharedRupees;
+
+  /// True when no farmer pays more in the truck than going alone. Pooling is
+  /// only fair to offer when this holds.
+  bool get everyoneSaves => shares.every((s) => s.savingRupees >= 0);
+
+  /// The share of [member], or null for someone not in the pool.
+  TruckShare? shareOf(PoolMember member) {
+    for (final share in shares) {
+      if (share.member.id == member.id) return share;
+    }
+    return null;
+  }
+}
+
+/// Transport alone against transport in the shared truck for every member of
+/// [pool], or null when the pool does not know its truck cost or the solo
+/// rate.
+///
+/// The truck is split by weight over a full truck: a lot of 10% of the truck
+/// pays 10% of the hire, even while the truck is still filling, so a share
+/// never goes up when more farmers join. Shares are rounded up to a whole
+/// rupee, so together they always cover the hire. The solo cost is rounded to
+/// the nearest rupee.
+PoolSavings? poolSavings(Pool pool) {
+  final truck = pool.truckCostRupees;
+  final solo = pool.soloRupeesPerQuintal;
+  if (truck == null || solo == null) return null;
+  final basisKg = pool.totalKg > pool.targetKg ? pool.totalKg : pool.targetKg;
+  return PoolSavings([
+    for (final member in pool.members)
+      TruckShare(
+        member: member,
+        aloneRupees: (member.quantityKg * solo + 50) ~/ 100,
+        sharedRupees: (truck * member.quantityKg + basisKg - 1) ~/ basisKg,
+      ),
+  ]);
 }
 
 /// Total kilograms in a pool.
@@ -208,6 +290,8 @@ List<Pool> _seedPools() => [
     offerPaisePerKg: 2150,
     mandiPaisePerKg: 2010,
     buyerCount: 3,
+    truckCostRupees: 4500,
+    soloRupeesPerQuintal: 90,
     members: [
       _member('ramesh', 1800, 'Ramesh Sahu', 'रमेश साहू'),
       _member('sunita', 1200, 'Sunita Bhoi', 'सुनीता भोई'),
@@ -228,6 +312,8 @@ List<Pool> _seedPools() => [
     mandiPaisePerKg: 1820,
     buyerCount: 2,
     distanceKm: 12,
+    truckCostRupees: 3600,
+    soloRupeesPerQuintal: 85,
     members: [
       _member('pramod', 1400, 'Pramod Behera', 'प्रमोद बेहरा'),
       _member('gita', 900, 'Gita Naik', 'गीता नाइक'),
@@ -245,6 +331,8 @@ List<Pool> _seedPools() => [
     },
     targetKg: 6000,
     distanceKm: 9,
+    truckCostRupees: 2400,
+    soloRupeesPerQuintal: 80,
     members: [
       _member('harihar', 800, 'Harihar Panda', 'हरिहर पंडा'),
       _member('rina', 600, 'Rina Meher', 'रीना मेहर'),
@@ -264,6 +352,8 @@ List<Pool> _seedPools() => [
     mandiPaisePerKg: 2010,
     buyerCount: 2,
     distanceKm: 6,
+    truckCostRupees: 3800,
+    soloRupeesPerQuintal: 80,
     members: [
       _member('surendra', 3200, 'Surendra Barik', 'सुरेंद्र बारिक'),
       _member('kamala', 2600, 'Kamala Dash', 'कमला दास'),
@@ -283,6 +373,8 @@ List<Pool> _seedPools() => [
     mandiPaisePerKg: 1850,
     buyerCount: 1,
     distanceKm: 15,
+    truckCostRupees: 2600,
+    soloRupeesPerQuintal: 70,
     members: [
       _member('pitambar', 1500, 'Pitambar Das', 'पीतांबर दास'),
       _member('basanti', 1200, 'Basanti Nag', 'बसंती नाग'),
@@ -340,6 +432,8 @@ class ScriptedPoolRepository implements PoolRepository {
       crop: crop,
       villageNames: _home,
       targetKg: newPoolTargetKg,
+      truckCostRupees: 4500,
+      soloRupeesPerQuintal: 90,
       members: [
         PoolMember(
           id: _you,
@@ -362,15 +456,9 @@ class ApiPoolRepository implements PoolRepository {
 
   final ApiClient _api;
 
-  /// Farmers join with a random id and no name, so others see this.
-  static const _unnamed = {
-    AppLanguage.english: 'Farmer',
-    AppLanguage.hindi: 'किसान',
-  };
-
   @override
   Future<List<Pool>> pools() async => [
-    for (final json in await _api.getList('/pools')) _pool(json),
+    for (final json in await _api.getList('/pools')) poolFromJson(json),
   ];
 
   @override
@@ -385,7 +473,7 @@ class ApiPoolRepository implements PoolRepository {
 
   Future<Pool> _send(String path, Map<String, Object> body) async {
     try {
-      return _pool(await _api.post(path, body));
+      return poolFromJson(await _api.post(path, body));
     } on DioException catch (error) {
       final answer = error.response?.data;
       final failure = answer is Map
@@ -395,35 +483,107 @@ class ApiPoolRepository implements PoolRepository {
       throw PoolJoinException(failure);
     }
   }
+}
 
-  static Pool _pool(Map<String, dynamic> json) => Pool(
+/// Farmers join with a random id and no name, so others see this.
+const _unnamed = {AppLanguage.english: 'Farmer', AppLanguage.hindi: 'किसान'};
+
+/// Reads a pool the way the backend sends it.
+Pool poolFromJson(Map<String, dynamic> json) => Pool(
+  id: json['id'] as String,
+  crop: Crop.values.byName(json['crop'] as String),
+  villageNames: namesFromJson(json['villageNames']),
+  targetKg: json['targetKg'] as int,
+  offerPaisePerKg: json['offerPaisePerKg'] as int?,
+  mandiPaisePerKg: json['mandiPaisePerKg'] as int?,
+  buyerCount: json['buyerCount'] as int,
+  distanceKm: json['distanceKm'] as int,
+  truckCostRupees: json['truckCostRupees'] as int?,
+  soloRupeesPerQuintal: json['soloRupeesPerQuintal'] as int?,
+  members: [
+    for (final member
+        in (json['members'] as List<dynamic>).cast<Map<String, dynamic>>())
+      _memberFromJson(member),
+  ],
+);
+
+PoolMember _memberFromJson(Map<String, dynamic> json) {
+  final names = namesFromJson(json['names']);
+  return PoolMember(
     id: json['id'] as String,
-    crop: Crop.values.byName(json['crop'] as String),
-    villageNames: namesFromJson(json['villageNames']),
-    targetKg: json['targetKg'] as int,
-    offerPaisePerKg: json['offerPaisePerKg'] as int?,
-    mandiPaisePerKg: json['mandiPaisePerKg'] as int?,
-    buyerCount: json['buyerCount'] as int,
-    distanceKm: json['distanceKm'] as int,
-    members: [
-      for (final member
-          in (json['members'] as List<dynamic>).cast<Map<String, dynamic>>())
-        _member(member),
+    quantityKg: json['quantityKg'] as int,
+    names: names.isEmpty ? _unnamed : names,
+    isYou: json['isYou'] as bool,
+  );
+}
+
+/// A pool the way the backend sends it, so a saved copy reads back through
+/// [poolFromJson].
+Map<String, Object?> poolToJson(Pool pool) {
+  Map<String, String> names(Map<AppLanguage, String> byLanguage) => {
+    for (final e in byLanguage.entries) e.key.name: e.value,
+  };
+  return {
+    'id': pool.id,
+    'crop': pool.crop.name,
+    'villageNames': names(pool.villageNames),
+    'targetKg': pool.targetKg,
+    'offerPaisePerKg': pool.offerPaisePerKg,
+    'mandiPaisePerKg': pool.mandiPaisePerKg,
+    'buyerCount': pool.buyerCount,
+    'distanceKm': pool.distanceKm,
+    'truckCostRupees': pool.truckCostRupees,
+    'soloRupeesPerQuintal': pool.soloRupeesPerQuintal,
+    'members': [
+      for (final m in pool.members)
+        {
+          'id': m.id,
+          'quantityKg': m.quantityKg,
+          'names': names(m.names),
+          'isYou': m.isYou,
+        },
+    ],
+  };
+}
+
+/// The cache key of the saved pool list.
+const poolsCacheKey = 'pools';
+
+/// Keeps the last pool list that was read. When a read fails and a list was
+/// saved, gives it back; [LastKnownCache.staleSince] then says when. Joining
+/// and starting a pool need the server and are never answered from the saved
+/// list.
+class CachingPoolRepository implements PoolRepository {
+  const CachingPoolRepository(this.inner, this.cache);
+
+  final PoolRepository inner;
+  final LastKnownCache cache;
+
+  @override
+  Future<List<Pool>> pools() => cache.fetch(
+    poolsCacheKey,
+    inner.pools,
+    encode: (pools) => [for (final p in pools) poolToJson(p)],
+    decode: (json) => [
+      for (final p in json! as List) poolFromJson(p as Map<String, dynamic>),
     ],
   );
 
-  static PoolMember _member(Map<String, dynamic> json) {
-    final names = namesFromJson(json['names']);
-    return PoolMember(
-      id: json['id'] as String,
-      quantityKg: json['quantityKg'] as int,
-      names: names.isEmpty ? _unnamed : names,
-      isYou: json['isYou'] as bool,
-    );
-  }
+  @override
+  Future<Pool> join(String poolId, {required int quantityKg}) =>
+      inner.join(poolId, quantityKg: quantityKg);
+
+  @override
+  Future<Pool> create(Crop crop, {required int quantityKg}) =>
+      inner.create(crop, quantityKg: quantityKg);
 }
 
 final poolRepositoryProvider = Provider<PoolRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  return api == null ? ScriptedPoolRepository() : ApiPoolRepository(api);
+  return api == null
+      ? ScriptedPoolRepository()
+      : CachingPoolRepository(
+          ApiPoolRepository(api),
+          ref.watch(lastKnownCacheProvider),
+        );
 });

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/last_known_cache.dart';
+import 'price_forecast.dart';
 
 /// Crops that have sample prices in the demo.
 enum Crop {
@@ -16,6 +17,19 @@ enum Crop {
   static Crop? tryParse(String? value) => Crop.values.asNameMap()[value];
 }
 
+/// What kind of place buys the crop.
+enum MandiKind {
+  /// An ordinary mandi, paying the day's market price.
+  market,
+
+  /// A government procurement centre, paying the minimum support price (MSP).
+  /// The farmer registers first and the money can take a few days.
+  procurement;
+
+  static MandiKind parse(Object? value) =>
+      MandiKind.values.asNameMap()[value] ?? MandiKind.market;
+}
+
 /// A market the farmer can sell at.
 class Mandi {
   const Mandi({
@@ -23,10 +37,25 @@ class Mandi {
     required this.names,
     required this.distanceKm,
     required this.transportCostPerKm,
+    this.kind = MandiKind.market,
+    this.storageCostPerQuintal = 0,
+    this.feePercent = 0,
   }) : assert(distanceKm >= 0),
-       assert(transportCostPerKm >= 0);
+       assert(transportCostPerKm >= 0),
+       assert(storageCostPerQuintal >= 0),
+       assert(feePercent >= 0 && feePercent < 100);
 
   final String id;
+
+  final MandiKind kind;
+
+  /// Rupees per quintal to keep the crop until it is sold there.
+  final double storageCostPerQuintal;
+
+  /// Commission and market fees, in percent of the price.
+  final double feePercent;
+
+  bool get isProcurement => kind == MandiKind.procurement;
 
   /// The mandi's name in each language. English is the fallback for any
   /// language without an entry, so a new draft language needs no data change.
@@ -53,10 +82,19 @@ class MandiQuote {
   /// Cost of carrying one quintal there: distance times rate.
   double get transportCost => mandi.distanceKm * mandi.transportCostPerKm;
 
-  /// What the farmer takes home per quintal: the mandi price minus
-  /// [transportCost]. Not rounded: callers round for display only, so ranking
-  /// never loses the fraction.
-  double get netPrice => price - transportCost;
+  /// Rupees per quintal to keep the crop until it is sold here.
+  double get storageCost => mandi.storageCostPerQuintal;
+
+  /// Commission and market fees per quintal.
+  double get fees => price * mandi.feePercent / 100;
+
+  /// What the farmer takes home per quintal: the price minus [transportCost],
+  /// [storageCost] and [fees]. Not rounded: callers round for display only,
+  /// so ranking never loses the fraction.
+  double get netPrice => price - transportCost - storageCost - fees;
+
+  /// What a lot of [quintals] brings home, in whole rupees.
+  int netForQuintals(int quintals) => (netPrice * quintals).round();
 }
 
 /// Quotes best first by net price, not gross. Equal net prices go to the
@@ -133,10 +171,22 @@ class CropMarket {
     required this.referenceMandi,
     required this.history,
     required this.quotes,
+    this.procurement,
+    this.forecast,
     this.cachedAt,
   });
 
   final Crop crop;
+
+  /// What the government procurement centre pays for this crop (the minimum
+  /// support price), or null when it does not buy it. Kept apart from
+  /// [quotes]: it is a different kind of sale, with registration and a wait
+  /// for the money.
+  final MandiQuote? procurement;
+
+  /// The server's forecast for [referenceMandi], or null to work one out on
+  /// the phone from [history].
+  final PriceForecast? forecast;
 
   /// The mandi [history] belongs to: the district's main market.
   final Mandi referenceMandi;
@@ -157,6 +207,8 @@ class CropMarket {
     referenceMandi: referenceMandi,
     history: history,
     quotes: quotes,
+    procurement: procurement,
+    forecast: forecast,
     cachedAt: savedAt,
   );
 }
@@ -170,7 +222,22 @@ Object? cropMarketToJson(CropMarket market) => {
     for (final q in market.quotes)
       {'mandi': _mandiToJson(q.mandi), 'price': q.price},
   ],
+  'procurement': market.procurement == null
+      ? null
+      : {
+          'mandi': _mandiToJson(market.procurement!.mandi),
+          'price': market.procurement!.price,
+        },
+  'forecast': market.forecast?.toJson(),
 };
+
+MandiQuote _quoteFromJson(Object? json) {
+  final map = json! as Map<String, dynamic>;
+  return MandiQuote(
+    mandi: _mandiFromJson(map['mandi']),
+    price: map['price'] as int,
+  );
+}
 
 CropMarket cropMarketFromJson(Object? json) {
   final map = json! as Map<String, dynamic>;
@@ -185,6 +252,12 @@ CropMarket cropMarketFromJson(Object? json) {
           price: q['price'] as int,
         ),
     ],
+    procurement: map['procurement'] == null
+        ? null
+        : _quoteFromJson(map['procurement']),
+    forecast: map['forecast'] == null
+        ? null
+        : PriceForecast.fromJson(map['forecast'] as Map<String, dynamic>),
   );
 }
 
@@ -193,6 +266,9 @@ Map<String, Object?> _mandiToJson(Mandi mandi) => {
   'names': {for (final e in mandi.names.entries) e.key.code: e.value},
   'distanceKm': mandi.distanceKm,
   'transportCostPerKm': mandi.transportCostPerKm,
+  'kind': mandi.kind.name,
+  'storageCostPerQuintal': mandi.storageCostPerQuintal,
+  'feePercent': mandi.feePercent,
 };
 
 Mandi _mandiFromJson(Object? json) {
@@ -206,23 +282,57 @@ Mandi _mandiFromJson(Object? json) {
     },
     distanceKm: map['distanceKm'] as int,
     transportCostPerKm: (map['transportCostPerKm'] as num).toDouble(),
+    kind: MandiKind.parse(map['kind']),
+    storageCostPerQuintal: _number(map['storageCostPerQuintal']),
+    feePercent: _number(map['feePercent']),
   );
 }
+
+/// A number the server or the cache may leave out: missing means none.
+double _number(Object? value) => (value as num?)?.toDouble() ?? 0;
 
 /// The verdict and the ranked mandi list for one crop. The single place the
 /// voice chat card and the Sell Smart screen get their advice from.
 class SellAdvice {
-  const SellAdvice({required this.verdict, required this.ranked});
+  const SellAdvice({
+    required this.verdict,
+    required this.ranked,
+    this.options = const [],
+    this.forecast,
+    this.wait,
+  });
 
   /// Null when the price history is too short to judge.
   final SellVerdict? verdict;
   final List<MandiQuote> ranked;
+
+  /// Every way to sell, best net first: the mandis in [ranked] and, when the
+  /// crop has one, the government procurement centre.
+  final List<MandiQuote> options;
+
+  /// Expected price and range a week ahead, or null with too little history.
+  final PriceForecast? forecast;
+
+  /// Sell now or wait, from [forecast]. Null when there is no forecast.
+  final WaitAdvice? wait;
 }
 
-SellAdvice adviseSale(CropMarket market) => SellAdvice(
-  verdict: sellVerdict(market.history),
-  ranked: rankByNetPrice(market.quotes),
-);
+SellAdvice adviseSale(CropMarket market) {
+  final forecast = market.forecast ?? forecastFromHistory(market.history);
+  return SellAdvice(
+    verdict: sellVerdict(market.history),
+    ranked: rankByNetPrice(market.quotes),
+    options: rankByNetPrice([?market.procurement, ...market.quotes]),
+    forecast: forecast,
+    wait: forecast == null
+        ? null
+        : waitAdvice(
+            forecast,
+            today: market.history.last,
+            holdCostPerQuintal: market.referenceMandi.storageCostPerQuintal,
+          ),
+  );
+}
 
 /// The single source of mandi prices. The demo uses
 /// [ScriptedMandiRepository]; with a backend it is [ApiMandiRepository].
@@ -240,31 +350,57 @@ const _attabira = Mandi(
   names: {AppLanguage.english: 'Attabira', AppLanguage.hindi: 'अटाबिरा'},
   distanceKm: 18,
   transportCostPerKm: 1.0,
+  storageCostPerQuintal: 3,
+  feePercent: 1.5,
 );
 const _bargarh = Mandi(
   id: 'bargarh',
   names: {AppLanguage.english: 'Bargarh', AppLanguage.hindi: 'बरगढ़'},
   distanceKm: 42,
   transportCostPerKm: 1.0,
+  storageCostPerQuintal: 5,
+  feePercent: 1.5,
 );
 const _padampur = Mandi(
   id: 'padampur',
   names: {AppLanguage.english: 'Padampur', AppLanguage.hindi: 'पद्मपुर'},
   distanceKm: 64,
   transportCostPerKm: 1.25,
+  storageCostPerQuintal: 8,
+  feePercent: 1.5,
 );
 const _sambalpur = Mandi(
   id: 'sambalpur',
   names: {AppLanguage.english: 'Sambalpur', AppLanguage.hindi: 'संबलपुर'},
   distanceKm: 80,
   transportCostPerKm: 1.25,
+  storageCostPerQuintal: 10,
+  feePercent: 1.5,
 );
 const _jharsuguda = Mandi(
   id: 'jharsuguda',
   names: {AppLanguage.english: 'Jharsuguda', AppLanguage.hindi: 'झारसुगुड़ा'},
   distanceKm: 96,
   transportCostPerKm: 1.5,
+  storageCostPerQuintal: 12,
+  feePercent: 1.5,
 );
+
+// Government procurement centre for paddy, 12 km away. The price is the
+// 2026-27 minimum support price for common paddy, Rs 2,441 a quintal
+// (Cabinet decision of 13 May 2026). No market fee; the farmer registers
+// first and payment can take a few days.
+const _bargarhProcurement = Mandi(
+  id: 'procurement-bargarh',
+  names: {
+    AppLanguage.english: 'Government procurement (MSP)',
+    AppLanguage.hindi: 'सरकारी खरीद (एमएसपी)',
+  },
+  distanceKm: 12,
+  transportCostPerKm: 1.0,
+  kind: MandiKind.procurement,
+);
+const _paddyMsp = 2441;
 
 // Prices at Bargarh, one per day, oldest first: 30 days ago up to today, so
 // 31 values. The chart's 7-day window is the last 8, the same 7-day look-back
@@ -309,6 +445,7 @@ class ScriptedMandiRepository implements MandiRepository {
         MandiQuote(mandi: _sambalpur, price: 2120),
         MandiQuote(mandi: _jharsuguda, price: 2100),
       ],
+      procurement: MandiQuote(mandi: _bargarhProcurement, price: _paddyMsp),
     ),
     Crop.wheat: CropMarket(
       crop: Crop.wheat,
@@ -378,6 +515,19 @@ class ApiMandiRepository implements MandiRepository {
             price: quote['price'] as int,
           ),
       ],
+      procurement: json['procurement'] == null
+          ? null
+          : MandiQuote(
+              mandi: _mandi(
+                (json['procurement'] as Map<String, dynamic>)['mandi']
+                    as Map<String, dynamic>,
+              ),
+              price:
+                  (json['procurement'] as Map<String, dynamic>)['price'] as int,
+            ),
+      forecast: json['forecast'] == null
+          ? null
+          : PriceForecast.fromJson(json['forecast'] as Map<String, dynamic>),
     );
   }
 
@@ -386,6 +536,9 @@ class ApiMandiRepository implements MandiRepository {
     names: namesFromJson(json['names']),
     distanceKm: json['distanceKm'] as int,
     transportCostPerKm: (json['transportCostPerKm'] as num).toDouble(),
+    kind: MandiKind.parse(json['kind']),
+    storageCostPerQuintal: _number(json['storageCostPerQuintal']),
+    feePercent: _number(json['feePercent']),
   );
 }
 
@@ -425,11 +578,16 @@ class CachingMandiRepository implements MandiRepository {
   }
 }
 
-/// Demo mode keeps its saved copy and offline switch; with a backend, reads
-/// go to the server.
+/// Both modes keep the last good prices. Demo mode adds the offline switch;
+/// with a backend a failed read falls back to the saved copy.
 final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  if (api != null) return ApiMandiRepository(api);
+  if (api != null) {
+    return CachingMandiRepository(
+      ApiMandiRepository(api),
+      ref.watch(lastKnownCacheProvider),
+    );
+  }
   return CachingMandiRepository(
     DemoOfflineMandiRepository(
       const ScriptedMandiRepository(),
