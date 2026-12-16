@@ -135,8 +135,16 @@ void main() {
         // The banner on top repeats the best one, with its mandi.
         expect(find.text(l10n.sellBestNetTitle), findsOneWidget);
         expect(find.text(l10n.sellBestNetCaption(name, 42)), findsOneWidget);
-        expect(find.text('₹2,048'), findsNWidgets(2), reason: 'Bargarh 2,090 - 42');
-        expect(find.text('₹1,956'), findsOneWidget, reason: 'Jharsuguda 2,100 - 144');
+        expect(
+          find.text('₹2,012'),
+          findsNWidgets(2),
+          reason: 'Bargarh 2,090 - 42 transport - 5 storage - 31 fees',
+        );
+        expect(
+          find.text('₹1,913'),
+          findsOneWidget,
+          reason: 'Jharsuguda 2,100 - 144 - 12 - 32',
+        );
         expect(
           find.text(l10n.mandiBreakdown('₹2,090', '₹42', 42)),
           findsOneWidget,
@@ -231,7 +239,7 @@ void main() {
         );
         // And each mandi row as one sentence, with its rank.
         expect(
-          find.bySemanticsLabel(l10n.mandiRowSummary(1, name, _plain(l10n, 2048), 42)),
+          find.bySemanticsLabel(l10n.mandiRowSummary(1, name, _plain(l10n, 2012), 42)),
           findsOneWidget,
         );
         handle.dispose();
