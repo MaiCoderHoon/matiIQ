@@ -1483,4 +1483,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String sellBestMspSemantics(String price, int km) {
     return 'Best price after all costs: $price rupees per quintal at the government procurement centre, $km km away.';
   }
+
+  @override
+  String forecastTitle(int days) {
+    return 'Price in the next $days days';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'Expected: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return 'Likely between $low and $high';
+  }
+
+  @override
+  String get forecastWait =>
+      'Wait: the price is likely to rise by more than it costs to keep the crop.';
+
+  @override
+  String get forecastSellNow =>
+      'Sell now: waiting gains little, or the price could fall.';
+
+  @override
+  String get forecastNote =>
+      'A rough range worked out from recent prices. It is not a promise.';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'Price in the next $days days: expected $price rupees, likely between $low and $high rupees. $advice';
+  }
 }

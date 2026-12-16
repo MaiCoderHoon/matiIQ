@@ -1492,4 +1492,42 @@ class AppLocalizationsOr extends AppLocalizations {
   String sellBestMspSemantics(String price, int km) {
     return 'ସମସ୍ତ ଖର୍ଚ୍ଚ ପରେ ସର୍ବୋତ୍ତମ ଦର: ସରକାରୀ କ୍ରୟ କେନ୍ଦ୍ରରେ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି $price ଟଙ୍କା, $km କିମି ଦୂରରେ।';
   }
+
+  @override
+  String forecastTitle(int days) {
+    return 'ଆଗାମୀ $days ଦିନରେ ଦର';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'ଅନୁମାନ: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return '$low ରୁ $high ମଧ୍ୟରେ ରହିବାର ସମ୍ଭାବନା';
+  }
+
+  @override
+  String get forecastWait =>
+      'ଅପେକ୍ଷା କରନ୍ତୁ: ଫସଲ ରଖିବା ଖର୍ଚ୍ଚଠାରୁ ଅଧିକ ଦର ବଢ଼ିବାର ସମ୍ଭାବନା।';
+
+  @override
+  String get forecastSellNow =>
+      'ବର୍ତ୍ତମାନ ବିକନ୍ତୁ: ଅପେକ୍ଷାରେ ଲାଭ କମ୍, କିମ୍ବା ଦର ଖସିପାରେ।';
+
+  @override
+  String get forecastNote =>
+      'ହାଲ ଦରରୁ ବାହାର କରାଯାଇଥିବା ମୋଟାମୋଟି ପରିସର। ଏହା ପକ୍କା ପ୍ରତିଶ୍ରୁତି ନୁହେଁ।';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'ଆଗାମୀ $days ଦିନରେ ଦର: ଅନୁମାନ $price ଟଙ୍କା, $low ରୁ $high ଟଙ୍କା ମଧ୍ୟରେ। $advice';
+  }
 }

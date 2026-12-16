@@ -13,6 +13,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
 import 'mandi_repository.dart';
+import 'price_forecast.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
@@ -198,6 +199,13 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             mandiName: mandiName,
             verdict: verdict,
           ),
+          if (advice.forecast case final forecast?) ...[
+            const SizedBox(height: AppSpacing.md),
+            _ForecastCard(
+              forecast: forecast,
+              wait: advice.wait ?? WaitAdvice.sellNow,
+            ),
+          ],
           const SizedBox(height: AppSpacing.md),
           OutlinedButton.icon(
             key: sellPoolCropKey,
@@ -378,6 +386,78 @@ class _MandiRow extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The price a week ahead: the expected price, the range it is likely to
+/// stay in, and whether to sell now or wait. The advice is in words, so it
+/// does not rest on a colour.
+class _ForecastCard extends StatelessWidget {
+  const _ForecastCard({required this.forecast, required this.wait});
+
+  final PriceForecast forecast;
+  final WaitAdvice wait;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final waiting = wait == WaitAdvice.wait;
+    final advice = waiting ? l10n.forecastWait : l10n.forecastSellNow;
+
+    return Semantics(
+      container: true,
+      label: l10n.forecastSemantics(
+        forecast.horizonDays,
+        formatRupees(l10n, forecast.expected, symbol: false),
+        formatRupees(l10n, forecast.low, symbol: false),
+        formatRupees(l10n, forecast.high, symbol: false),
+        advice,
+      ),
+      child: ExcludeSemantics(
+        child: _ChartCard(
+          children: [
+            Text(
+              l10n.forecastTitle(forecast.horizonDays),
+              style: text.titleLarge,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.forecastExpected(formatRupees(l10n, forecast.expected)),
+              style: text.headlineSmall,
+            ),
+            Text(
+              l10n.forecastRange(
+                formatRupees(l10n, forecast.low),
+                formatRupees(l10n, forecast.high),
+              ),
+              style: text.bodyLarge,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  waiting ? Icons.hourglass_bottom : Icons.check_circle,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    advice,
+                    style: text.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(l10n.forecastNote, style: text.bodySmall),
+          ],
         ),
       ),
     );

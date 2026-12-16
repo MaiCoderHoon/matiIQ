@@ -1482,4 +1482,42 @@ class AppLocalizationsBn extends AppLocalizations {
   String sellBestMspSemantics(String price, int km) {
     return 'সব খরচের পরে সেরা দাম: সরকারি ক্রয়কেন্দ্রে প্রতি কুইন্টাল $price টাকা, $km কিমি দূরে।';
   }
+
+  @override
+  String forecastTitle(int days) {
+    return 'আগামী $days দিনে দাম';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'অনুমান: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return '$low থেকে $high এর মধ্যে থাকার সম্ভাবনা';
+  }
+
+  @override
+  String get forecastWait =>
+      'অপেক্ষা করুন: ফসল রাখার খরচের চেয়ে বেশি দাম বাড়ার সম্ভাবনা আছে।';
+
+  @override
+  String get forecastSellNow =>
+      'এখনই বেচুন: অপেক্ষায় লাভ কম, বা দাম পড়তে পারে।';
+
+  @override
+  String get forecastNote =>
+      'সাম্প্রতিক দাম থেকে হিসাব করা মোটামুটি পরিসর। এটি পাকা প্রতিশ্রুতি নয়।';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'আগামী $days দিনে দাম: অনুমান $price টাকা, $low থেকে $high টাকার মধ্যে। $advice';
+  }
 }

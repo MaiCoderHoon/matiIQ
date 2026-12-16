@@ -1488,4 +1488,42 @@ class AppLocalizationsTe extends AppLocalizations {
   String sellBestMspSemantics(String price, int km) {
     return 'అన్ని ఖర్చుల తర్వాత ఉత్తమ ధర: ప్రభుత్వ కొనుగోలు కేంద్రంలో క్వింటాలుకు $price రూపాయలు, $km కి.మీ దూరంలో.';
   }
+
+  @override
+  String forecastTitle(int days) {
+    return 'రాబోయే $days రోజుల్లో ధర';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'అంచనా: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return '$low నుంచి $high మధ్య ఉండే అవకాశం';
+  }
+
+  @override
+  String get forecastWait =>
+      'ఆగండి: పంట నిల్వ ఖర్చు కంటే ఎక్కువగా ధర పెరిగే అవకాశం ఉంది.';
+
+  @override
+  String get forecastSellNow =>
+      'ఇప్పుడే అమ్మండి: ఆగితే లాభం తక్కువ, లేదా ధర తగ్గవచ్చు.';
+
+  @override
+  String get forecastNote =>
+      'ఇటీవలి ధరల నుంచి లెక్కించిన సుమారు పరిధి. ఇది హామీ కాదు.';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'రాబోయే $days రోజుల్లో ధర: అంచనా $price రూపాయలు, $low నుంచి $high రూపాయల మధ్య. $advice';
+  }
 }

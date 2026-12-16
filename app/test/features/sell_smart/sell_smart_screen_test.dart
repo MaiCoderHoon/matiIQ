@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart';
+import 'package:bhoomiiq/features/sell_smart/price_forecast.dart';
 import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
@@ -269,6 +270,40 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(l10n.netLotTotal(20, '₹48,580')), findsOneWidget);
         expect(find.text(l10n.netLotTotal(10, '₹24,290')), findsNothing);
+      });
+
+      testWidgets('the forecast shows the range and says wait or sell now',
+          (tester) async {
+        for (final crop in Crop.values) {
+          await _pump(tester, language: language, crop: crop);
+          final advice = adviseSale(await _scripted.market(crop));
+          final f = advice.forecast!;
+
+          expect(find.text(l10n.forecastTitle(7)), findsOneWidget, reason: crop.name);
+          expect(
+            find.text(l10n.forecastExpected(formatRupees(l10n, f.expected))),
+            findsOneWidget,
+          );
+          expect(
+            find.text(
+              l10n.forecastRange(
+                formatRupees(l10n, f.low),
+                formatRupees(l10n, f.high),
+              ),
+            ),
+            findsOneWidget,
+          );
+          expect(
+            find.text(
+              advice.wait == WaitAdvice.wait ? l10n.forecastWait : l10n.forecastSellNow,
+            ),
+            findsOneWidget,
+          );
+          expect(find.text(l10n.forecastNote), findsOneWidget);
+        }
+        // The demo has one crop of each call.
+        expect((adviseSale(await _scripted.market(Crop.wheat))).wait, WaitAdvice.wait);
+        expect((adviseSale(await _scripted.market(Crop.paddy))).wait, WaitAdvice.sellNow);
       });
 
       testWidgets('only paddy has a procurement row', (tester) async {

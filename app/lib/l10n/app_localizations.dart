@@ -2491,6 +2491,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Best price after all costs: {price} rupees per quintal at the government procurement centre, {km} km away.'**
   String sellBestMspSemantics(String price, int km);
+
+  /// Heading of the price forecast card.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in the next {days} days'**
+  String forecastTitle(int days);
+
+  /// The expected price a week ahead. Price is a formatted rupee amount per quintal.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected: {price}'**
+  String forecastExpected(String price);
+
+  /// Low and high bound of the forecast, formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely between {low} and {high}'**
+  String forecastRange(String low, String high);
+
+  /// Advice line under the forecast when waiting is worth it.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait: the price is likely to rise by more than it costs to keep the crop.'**
+  String get forecastWait;
+
+  /// Advice line under the forecast when selling now is better.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell now: waiting gains little, or the price could fall.'**
+  String get forecastSellNow;
+
+  /// Small caution under the forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'A rough range worked out from recent prices. It is not a promise.'**
+  String get forecastNote;
+
+  /// Screen-reader sentence for the forecast card. Price, low and high are bare numbers; advice is the wait or sell-now line.
+  ///
+  /// In en, this message translates to:
+  /// **'Price in the next {days} days: expected {price} rupees, likely between {low} and {high} rupees. {advice}'**
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  );
 }
 
 class _AppLocalizationsDelegate

@@ -1492,4 +1492,42 @@ class AppLocalizationsMr extends AppLocalizations {
   String sellBestMspSemantics(String price, int km) {
     return 'सर्व खर्चानंतरचा सर्वोत्तम भाव: सरकारी खरेदी केंद्रावर प्रति क्विंटल $price रुपये, $km किमी अंतरावर.';
   }
+
+  @override
+  String forecastTitle(int days) {
+    return 'पुढील $days दिवसांत भाव';
+  }
+
+  @override
+  String forecastExpected(String price) {
+    return 'अंदाज: $price';
+  }
+
+  @override
+  String forecastRange(String low, String high) {
+    return '$low ते $high दरम्यान राहण्याची शक्यता';
+  }
+
+  @override
+  String get forecastWait =>
+      'थांबा: पीक ठेवण्याच्या खर्चापेक्षा जास्त भाव वाढण्याची शक्यता आहे.';
+
+  @override
+  String get forecastSellNow =>
+      'आताच विका: थांबल्याने फायदा कमी आहे, किंवा भाव घसरू शकतो.';
+
+  @override
+  String get forecastNote =>
+      'अलीकडील भावांवरून काढलेला ढोबळ अंदाज. ही पक्की हमी नाही.';
+
+  @override
+  String forecastSemantics(
+    int days,
+    String price,
+    String low,
+    String high,
+    String advice,
+  ) {
+    return 'पुढील $days दिवसांत भाव: अंदाज $price रुपये, $low ते $high रुपयांदरम्यान. $advice';
+  }
 }

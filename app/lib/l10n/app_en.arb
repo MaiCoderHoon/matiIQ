@@ -851,5 +851,19 @@
   "sellBestMspCaption": "At the government procurement centre, {km} km away",
   "@sellBestMspCaption": {"description": "Banner caption when the best option is the procurement centre.", "placeholders": {"km": {"type": "int"}}},
   "sellBestMspSemantics": "Best price after all costs: {price} rupees per quintal at the government procurement centre, {km} km away.",
-  "@sellBestMspSemantics": {"description": "Screen-reader sentence for the banner when the best option is the procurement centre.", "placeholders": {"price": {"type": "String"}, "km": {"type": "int"}}}
+  "@sellBestMspSemantics": {"description": "Screen-reader sentence for the banner when the best option is the procurement centre.", "placeholders": {"price": {"type": "String"}, "km": {"type": "int"}}},
+  "forecastTitle": "Price in the next {days} days",
+  "@forecastTitle": {"description": "Heading of the price forecast card.", "placeholders": {"days": {"type": "int"}}},
+  "forecastExpected": "Expected: {price}",
+  "@forecastExpected": {"description": "The expected price a week ahead. Price is a formatted rupee amount per quintal.", "placeholders": {"price": {"type": "String"}}},
+  "forecastRange": "Likely between {low} and {high}",
+  "@forecastRange": {"description": "Low and high bound of the forecast, formatted rupee amounts.", "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
+  "forecastWait": "Wait: the price is likely to rise by more than it costs to keep the crop.",
+  "@forecastWait": {"description": "Advice line under the forecast when waiting is worth it."},
+  "forecastSellNow": "Sell now: waiting gains little, or the price could fall.",
+  "@forecastSellNow": {"description": "Advice line under the forecast when selling now is better."},
+  "forecastNote": "A rough range worked out from recent prices. It is not a promise.",
+  "@forecastNote": {"description": "Small caution under the forecast."},
+  "forecastSemantics": "Price in the next {days} days: expected {price} rupees, likely between {low} and {high} rupees. {advice}",
+  "@forecastSemantics": {"description": "Screen-reader sentence for the forecast card. Price, low and high are bare numbers; advice is the wait or sell-now line.", "placeholders": {"days": {"type": "int"}, "price": {"type": "String"}, "low": {"type": "String"}, "high": {"type": "String"}, "advice": {"type": "String"}}}
 }
