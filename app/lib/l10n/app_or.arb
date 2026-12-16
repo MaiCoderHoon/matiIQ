@@ -400,5 +400,13 @@
   "forecastWait": "ଅପେକ୍ଷା କରନ୍ତୁ: ଫସଲ ରଖିବା ଖର୍ଚ୍ଚଠାରୁ ଅଧିକ ଦର ବଢ଼ିବାର ସମ୍ଭାବନା।",
   "forecastSellNow": "ବର୍ତ୍ତମାନ ବିକନ୍ତୁ: ଅପେକ୍ଷାରେ ଲାଭ କମ୍, କିମ୍ବା ଦର ଖସିପାରେ।",
   "forecastNote": "ହାଲ ଦରରୁ ବାହାର କରାଯାଇଥିବା ମୋଟାମୋଟି ପରିସର। ଏହା ପକ୍କା ପ୍ରତିଶ୍ରୁତି ନୁହେଁ।",
-  "forecastSemantics": "ଆଗାମୀ {days} ଦିନରେ ଦର: ଅନୁମାନ {price} ଟଙ୍କା, {low} ରୁ {high} ଟଙ୍କା ମଧ୍ୟରେ। {advice}"
+  "forecastSemantics": "ଆଗାମୀ {days} ଦିନରେ ଦର: ଅନୁମାନ {price} ଟଙ୍କା, {low} ରୁ {high} ଟଙ୍କା ମଧ୍ୟରେ। {advice}",
+  "poolSavingsTitle": "ପରିବହନ: ଏକୁଟିଆ କିମ୍ବା ଏକାଠି",
+  "poolSavingsAlone": "ପ୍ରତ୍ୟେକ ଚାଷୀ ଏକୁଟିଆ: ମୋଟ {amount}",
+  "poolSavingsShared": "ଗୋଟିଏ ମିଳିତ ଟ୍ରକ: {amount}",
+  "poolSavingsSaved": "ଏକାଠି ହେଲେ ଆପଣ {amount} ବଞ୍ଚାଇବେ",
+  "poolSavingsEveryone": "ପ୍ରତ୍ୟେକ ଚାଷୀ ଏକୁଟିଆ ଯିବାଠାରୁ କମ୍ ଦେବେ।",
+  "poolSavingsNotEveryone": "କିଛି ଚାଷୀ ଏକୁଟିଆ ଯିବାଠାରୁ ଅଧିକ ଦେବେ। ଯୋଗ ଦେବା ପୂର୍ବରୁ ପଚାରନ୍ତୁ।",
+  "poolSavingsNote": "ଟ୍ରକ ଖର୍ଚ୍ଚ ଓଜନ ଅନୁସାରେ ବଣ୍ଟାଯାଏ, ଯେପରି ଟ୍ରକ ପୂର୍ଣ୍ଣ।",
+  "poolMemberTruck": "ଟ୍ରକ: {share} (ଏକୁଟିଆ {alone})"
 }

@@ -400,5 +400,13 @@
   "forecastWait": "ఆగండి: పంట నిల్వ ఖర్చు కంటే ఎక్కువగా ధర పెరిగే అవకాశం ఉంది.",
   "forecastSellNow": "ఇప్పుడే అమ్మండి: ఆగితే లాభం తక్కువ, లేదా ధర తగ్గవచ్చు.",
   "forecastNote": "ఇటీవలి ధరల నుంచి లెక్కించిన సుమారు పరిధి. ఇది హామీ కాదు.",
-  "forecastSemantics": "రాబోయే {days} రోజుల్లో ధర: అంచనా {price} రూపాయలు, {low} నుంచి {high} రూపాయల మధ్య. {advice}"
+  "forecastSemantics": "రాబోయే {days} రోజుల్లో ధర: అంచనా {price} రూపాయలు, {low} నుంచి {high} రూపాయల మధ్య. {advice}",
+  "poolSavingsTitle": "రవాణా: ఒంటరిగా లేదా కలిసి",
+  "poolSavingsAlone": "ప్రతి రైతు ఒంటరిగా: మొత్తం {amount}",
+  "poolSavingsShared": "ఒక ఉమ్మడి ట్రక్: {amount}",
+  "poolSavingsSaved": "కలిసి ఉంటే మీరు {amount} ఆదా చేస్తారు",
+  "poolSavingsEveryone": "ప్రతి రైతుకు ఒంటరిగా వెళ్లడం కంటే ఖర్చు తక్కువ.",
+  "poolSavingsNotEveryone": "కొందరు రైతులు ఒంటరిగా వెళ్లడం కంటే ఎక్కువ చెల్లించాల్సి వస్తుంది. చేరే ముందు అడగండి.",
+  "poolSavingsNote": "ట్రక్ ఖర్చు బరువు ప్రకారం పంచుతారు, ట్రక్ నిండినట్టుగా.",
+  "poolMemberTruck": "ట్రక్: {share} (ఒంటరిగా {alone})"
 }

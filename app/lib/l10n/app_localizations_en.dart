@@ -1521,4 +1521,38 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return 'Price in the next $days days: expected $price rupees, likely between $low and $high rupees. $advice';
   }
+
+  @override
+  String get poolSavingsTitle => 'Transport: alone or together';
+
+  @override
+  String poolSavingsAlone(String amount) {
+    return 'Every farmer alone: $amount in all';
+  }
+
+  @override
+  String poolSavingsShared(String amount) {
+    return 'One shared truck: $amount';
+  }
+
+  @override
+  String poolSavingsSaved(String amount) {
+    return 'Together you save $amount';
+  }
+
+  @override
+  String get poolSavingsEveryone => 'Every farmer pays less than going alone.';
+
+  @override
+  String get poolSavingsNotEveryone =>
+      'Some farmers would pay more than going alone. Ask before you join.';
+
+  @override
+  String get poolSavingsNote =>
+      'The truck is split by weight, as if it were full.';
+
+  @override
+  String poolMemberTruck(String share, String alone) {
+    return 'Truck: $share (alone $alone)';
+  }
 }

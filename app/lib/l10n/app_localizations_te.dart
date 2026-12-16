@@ -1526,4 +1526,39 @@ class AppLocalizationsTe extends AppLocalizations {
   ) {
     return 'రాబోయే $days రోజుల్లో ధర: అంచనా $price రూపాయలు, $low నుంచి $high రూపాయల మధ్య. $advice';
   }
+
+  @override
+  String get poolSavingsTitle => 'రవాణా: ఒంటరిగా లేదా కలిసి';
+
+  @override
+  String poolSavingsAlone(String amount) {
+    return 'ప్రతి రైతు ఒంటరిగా: మొత్తం $amount';
+  }
+
+  @override
+  String poolSavingsShared(String amount) {
+    return 'ఒక ఉమ్మడి ట్రక్: $amount';
+  }
+
+  @override
+  String poolSavingsSaved(String amount) {
+    return 'కలిసి ఉంటే మీరు $amount ఆదా చేస్తారు';
+  }
+
+  @override
+  String get poolSavingsEveryone =>
+      'ప్రతి రైతుకు ఒంటరిగా వెళ్లడం కంటే ఖర్చు తక్కువ.';
+
+  @override
+  String get poolSavingsNotEveryone =>
+      'కొందరు రైతులు ఒంటరిగా వెళ్లడం కంటే ఎక్కువ చెల్లించాల్సి వస్తుంది. చేరే ముందు అడగండి.';
+
+  @override
+  String get poolSavingsNote =>
+      'ట్రక్ ఖర్చు బరువు ప్రకారం పంచుతారు, ట్రక్ నిండినట్టుగా.';
+
+  @override
+  String poolMemberTruck(String share, String alone) {
+    return 'ట్రక్: $share (ఒంటరిగా $alone)';
+  }
 }

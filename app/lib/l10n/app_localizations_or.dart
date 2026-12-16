@@ -1530,4 +1530,38 @@ class AppLocalizationsOr extends AppLocalizations {
   ) {
     return 'ଆଗାମୀ $days ଦିନରେ ଦର: ଅନୁମାନ $price ଟଙ୍କା, $low ରୁ $high ଟଙ୍କା ମଧ୍ୟରେ। $advice';
   }
+
+  @override
+  String get poolSavingsTitle => 'ପରିବହନ: ଏକୁଟିଆ କିମ୍ବା ଏକାଠି';
+
+  @override
+  String poolSavingsAlone(String amount) {
+    return 'ପ୍ରତ୍ୟେକ ଚାଷୀ ଏକୁଟିଆ: ମୋଟ $amount';
+  }
+
+  @override
+  String poolSavingsShared(String amount) {
+    return 'ଗୋଟିଏ ମିଳିତ ଟ୍ରକ: $amount';
+  }
+
+  @override
+  String poolSavingsSaved(String amount) {
+    return 'ଏକାଠି ହେଲେ ଆପଣ $amount ବଞ୍ଚାଇବେ';
+  }
+
+  @override
+  String get poolSavingsEveryone => 'ପ୍ରତ୍ୟେକ ଚାଷୀ ଏକୁଟିଆ ଯିବାଠାରୁ କମ୍ ଦେବେ।';
+
+  @override
+  String get poolSavingsNotEveryone =>
+      'କିଛି ଚାଷୀ ଏକୁଟିଆ ଯିବାଠାରୁ ଅଧିକ ଦେବେ। ଯୋଗ ଦେବା ପୂର୍ବରୁ ପଚାରନ୍ତୁ।';
+
+  @override
+  String get poolSavingsNote =>
+      'ଟ୍ରକ ଖର୍ଚ୍ଚ ଓଜନ ଅନୁସାରେ ବଣ୍ଟାଯାଏ, ଯେପରି ଟ୍ରକ ପୂର୍ଣ୍ଣ।';
+
+  @override
+  String poolMemberTruck(String share, String alone) {
+    return 'ଟ୍ରକ: $share (ଏକୁଟିଆ $alone)';
+  }
 }

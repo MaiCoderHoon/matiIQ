@@ -1520,4 +1520,38 @@ class AppLocalizationsBn extends AppLocalizations {
   ) {
     return 'আগামী $days দিনে দাম: অনুমান $price টাকা, $low থেকে $high টাকার মধ্যে। $advice';
   }
+
+  @override
+  String get poolSavingsTitle => 'পরিবহন: একা না একসাথে';
+
+  @override
+  String poolSavingsAlone(String amount) {
+    return 'প্রত্যেক চাষি একা: মোট $amount';
+  }
+
+  @override
+  String poolSavingsShared(String amount) {
+    return 'একটি যৌথ ট্রাক: $amount';
+  }
+
+  @override
+  String poolSavingsSaved(String amount) {
+    return 'একসাথে হলে আপনারা $amount বাঁচান';
+  }
+
+  @override
+  String get poolSavingsEveryone => 'প্রত্যেক চাষির খরচ একা যাওয়ার চেয়ে কম।';
+
+  @override
+  String get poolSavingsNotEveryone =>
+      'কিছু চাষির একা যাওয়ার চেয়ে বেশি খরচ হবে। যোগ দেওয়ার আগে জিজ্ঞাসা করুন।';
+
+  @override
+  String get poolSavingsNote =>
+      'ট্রাকের খরচ ওজন অনুযায়ী ভাগ হয়, যেন ট্রাক ভরা।';
+
+  @override
+  String poolMemberTruck(String share, String alone) {
+    return 'ট্রাক: $share (একা $alone)';
+  }
 }

@@ -400,5 +400,13 @@
   "forecastWait": "थांबा: पीक ठेवण्याच्या खर्चापेक्षा जास्त भाव वाढण्याची शक्यता आहे.",
   "forecastSellNow": "आताच विका: थांबल्याने फायदा कमी आहे, किंवा भाव घसरू शकतो.",
   "forecastNote": "अलीकडील भावांवरून काढलेला ढोबळ अंदाज. ही पक्की हमी नाही.",
-  "forecastSemantics": "पुढील {days} दिवसांत भाव: अंदाज {price} रुपये, {low} ते {high} रुपयांदरम्यान. {advice}"
+  "forecastSemantics": "पुढील {days} दिवसांत भाव: अंदाज {price} रुपये, {low} ते {high} रुपयांदरम्यान. {advice}",
+  "poolSavingsTitle": "वाहतूक: एकट्याने की एकत्र",
+  "poolSavingsAlone": "प्रत्येक शेतकरी एकट्याने: एकूण {amount}",
+  "poolSavingsShared": "एक संयुक्त ट्रक: {amount}",
+  "poolSavingsSaved": "एकत्र आल्याने तुम्ही {amount} वाचवता",
+  "poolSavingsEveryone": "प्रत्येक शेतकऱ्याचा खर्च एकट्याने जाण्यापेक्षा कमी आहे.",
+  "poolSavingsNotEveryone": "काही शेतकऱ्यांना एकट्याने जाण्यापेक्षा जास्त द्यावे लागेल. सामील होण्यापूर्वी विचारा.",
+  "poolSavingsNote": "ट्रकचा खर्च वजनानुसार वाटला जातो, जणू ट्रक भरलेला आहे.",
+  "poolMemberTruck": "ट्रक: {share} (एकट्याने {alone})"
 }

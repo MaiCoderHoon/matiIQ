@@ -400,5 +400,13 @@
   "forecastWait": "অপেক্ষা করুন: ফসল রাখার খরচের চেয়ে বেশি দাম বাড়ার সম্ভাবনা আছে।",
   "forecastSellNow": "এখনই বেচুন: অপেক্ষায় লাভ কম, বা দাম পড়তে পারে।",
   "forecastNote": "সাম্প্রতিক দাম থেকে হিসাব করা মোটামুটি পরিসর। এটি পাকা প্রতিশ্রুতি নয়।",
-  "forecastSemantics": "আগামী {days} দিনে দাম: অনুমান {price} টাকা, {low} থেকে {high} টাকার মধ্যে। {advice}"
+  "forecastSemantics": "আগামী {days} দিনে দাম: অনুমান {price} টাকা, {low} থেকে {high} টাকার মধ্যে। {advice}",
+  "poolSavingsTitle": "পরিবহন: একা না একসাথে",
+  "poolSavingsAlone": "প্রত্যেক চাষি একা: মোট {amount}",
+  "poolSavingsShared": "একটি যৌথ ট্রাক: {amount}",
+  "poolSavingsSaved": "একসাথে হলে আপনারা {amount} বাঁচান",
+  "poolSavingsEveryone": "প্রত্যেক চাষির খরচ একা যাওয়ার চেয়ে কম।",
+  "poolSavingsNotEveryone": "কিছু চাষির একা যাওয়ার চেয়ে বেশি খরচ হবে। যোগ দেওয়ার আগে জিজ্ঞাসা করুন।",
+  "poolSavingsNote": "ট্রাকের খরচ ওজন অনুযায়ী ভাগ হয়, যেন ট্রাক ভরা।",
+  "poolMemberTruck": "ট্রাক: {share} (একা {alone})"
 }

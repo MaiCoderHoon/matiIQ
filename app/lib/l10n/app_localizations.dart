@@ -2539,6 +2539,54 @@ abstract class AppLocalizations {
     String high,
     String advice,
   );
+
+  /// Heading of the card comparing each farmer carrying alone with sharing one truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport: alone or together'**
+  String get poolSavingsTitle;
+
+  /// Total transport cost if every member carried alone. Amount is a formatted rupee amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Every farmer alone: {amount} in all'**
+  String poolSavingsAlone(String amount);
+
+  /// Total transport cost with one shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'One shared truck: {amount}'**
+  String poolSavingsShared(String amount);
+
+  /// Total saving from sharing the truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Together you save {amount}'**
+  String poolSavingsSaved(String amount);
+
+  /// Shown when no farmer is worse off in the shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Every farmer pays less than going alone.'**
+  String get poolSavingsEveryone;
+
+  /// Shown when at least one farmer would pay more in the shared truck.
+  ///
+  /// In en, this message translates to:
+  /// **'Some farmers would pay more than going alone. Ask before you join.'**
+  String get poolSavingsNotEveryone;
+
+  /// Small note under the transport card explaining how the truck cost is split.
+  ///
+  /// In en, this message translates to:
+  /// **'The truck is split by weight, as if it were full.'**
+  String get poolSavingsNote;
+
+  /// A member's transport share in the truck and what it would cost alone. Both are formatted rupee amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck: {share} (alone {alone})'**
+  String poolMemberTruck(String share, String alone);
 }
 
 class _AppLocalizationsDelegate
