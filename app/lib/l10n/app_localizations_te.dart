@@ -1679,4 +1679,29 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get settingsDemoStoryBody =>
       '10 క్వింటాళ్ల వరి, ప్రశ్న నుంచి జవాబు వరకు చూడండి';
+
+  @override
+  String get livePricesTitle => 'నేటి మండి ధరలు';
+
+  @override
+  String get livePricesSubtitle =>
+      'ప్రభుత్వ అగ్మార్క్‌నెట్ సమాచారం, క్వింటాలుకు రూపాయలు';
+
+  @override
+  String get livePricesAll => 'అన్ని పంటలు';
+
+  @override
+  String get livePricesMin => 'అత్యల్ప';
+
+  @override
+  String get livePricesMax => 'అత్యధిక';
+
+  @override
+  String get livePricesModal => 'సాధారణ';
+
+  @override
+  String get livePricesEmpty => 'ఈ పంటకు నేడు ధరలు లేవు.';
+
+  @override
+  String get livePricesError => 'ధరలను లోడ్ చేయలేకపోయాం.';
 }

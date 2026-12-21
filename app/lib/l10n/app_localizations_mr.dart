@@ -1685,4 +1685,29 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get settingsDemoStoryBody =>
       '10 क्विंटल भात, प्रश्नापासून उत्तरापर्यंत पहा';
+
+  @override
+  String get livePricesTitle => 'आजचे मंडी भाव';
+
+  @override
+  String get livePricesSubtitle =>
+      'सरकारी अ‍ॅगमार्कनेट माहिती, रुपये प्रति क्विंटल';
+
+  @override
+  String get livePricesAll => 'सर्व पिके';
+
+  @override
+  String get livePricesMin => 'सर्वात कमी';
+
+  @override
+  String get livePricesMax => 'सर्वात जास्त';
+
+  @override
+  String get livePricesModal => 'सामान्य';
+
+  @override
+  String get livePricesEmpty => 'आज या पिकाचा भाव मिळाला नाही.';
+
+  @override
+  String get livePricesError => 'भाव लोड करता आले नाहीत.';
 }

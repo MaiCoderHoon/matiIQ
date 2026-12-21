@@ -943,5 +943,21 @@
   "settingsDemoStoryTitle": "Farmer story",
   "@settingsDemoStoryTitle": {"description": "Settings row that opens the farmer story."},
   "settingsDemoStoryBody": "See 10 quintals of paddy from question to answer",
-  "@settingsDemoStoryBody": {"description": "Value line of the farmer story settings row."}
+  "@settingsDemoStoryBody": {"description": "Value line of the farmer story settings row."},
+  "livePricesTitle": "Today's mandi prices",
+  "@livePricesTitle": { "description": "App bar and heading of the live mandi prices screen." },
+  "livePricesSubtitle": "Government Agmarknet data, rupees per quintal",
+  "@livePricesSubtitle": { "description": "Subtitle: where the prices come from and the unit." },
+  "livePricesAll": "All crops",
+  "@livePricesAll": { "description": "Pill that shows every crop's prices." },
+  "livePricesMin": "Lowest",
+  "@livePricesMin": { "description": "Label over the lowest price of the day." },
+  "livePricesMax": "Highest",
+  "@livePricesMax": { "description": "Label over the highest price of the day." },
+  "livePricesModal": "Usual",
+  "@livePricesModal": { "description": "Label over the modal (most common) price of the day." },
+  "livePricesEmpty": "No prices today for this crop.",
+  "@livePricesEmpty": { "description": "Shown when there are no prices for the chosen crop." },
+  "livePricesError": "Prices could not be loaded.",
+  "@livePricesError": { "description": "Shown when the live prices could not be loaded." }
 }

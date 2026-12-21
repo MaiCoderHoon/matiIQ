@@ -439,5 +439,13 @@
   "demoFinalPool": "আপনার লট যৌথ ট্রাকে পাঠান এবং পরিবহনে {saving} বাঁচান।",
   "demoRetry": "গল্পটি লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
   "settingsDemoStoryTitle": "চাষির গল্প",
-  "settingsDemoStoryBody": "10 কুইন্টাল ধান, প্রশ্ন থেকে উত্তর পর্যন্ত দেখুন"
+  "settingsDemoStoryBody": "10 কুইন্টাল ধান, প্রশ্ন থেকে উত্তর পর্যন্ত দেখুন",
+  "livePricesTitle": "আজকের মণ্ডির দাম",
+  "livePricesSubtitle": "সরকারি এগমার্কনেট তথ্য, প্রতি কুইন্টালে টাকা",
+  "livePricesAll": "সব ফসল",
+  "livePricesMin": "সর্বনিম্ন",
+  "livePricesMax": "সর্বোচ্চ",
+  "livePricesModal": "সাধারণ",
+  "livePricesEmpty": "আজ এই ফসলের কোনো দাম পাওয়া যায়নি।",
+  "livePricesError": "দাম লোড করা যায়নি।"
 }
