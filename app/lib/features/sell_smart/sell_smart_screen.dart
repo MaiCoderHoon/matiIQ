@@ -23,6 +23,9 @@ import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
 
 /// The button under the verdict that opens Village Pool for the same crop.
+/// Opens today's live mandi prices from the top of Sell Smart.
+const sellSmartLivePricesKey = Key('sell-smart-live-prices');
+
 const sellPoolCropKey = Key('sell-pool-crop');
 
 /// The lot sizes the farmer can pick, in quintals.
@@ -88,6 +91,20 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
           subtitle: l10n.sellSmartSubtitle,
         ),
         children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: sellSmartLivePricesKey,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(
+                  AppSizes.tapTarget,
+                  AppSizes.primaryControl,
+                ),
+              ),
+              onPressed: () => context.push(AppRoutes.livePrices),
+              child: Text(l10n.livePricesTitle),
+            ),
+          ),
           Semantics(
             header: true,
             child: Text(l10n.cropPickerLabel, style: text.titleSmall),
