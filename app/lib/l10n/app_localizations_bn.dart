@@ -1673,4 +1673,29 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get settingsDemoStoryBody =>
       '10 কুইন্টাল ধান, প্রশ্ন থেকে উত্তর পর্যন্ত দেখুন';
+
+  @override
+  String get livePricesTitle => 'আজকের মণ্ডির দাম';
+
+  @override
+  String get livePricesSubtitle =>
+      'সরকারি এগমার্কনেট তথ্য, প্রতি কুইন্টালে টাকা';
+
+  @override
+  String get livePricesAll => 'সব ফসল';
+
+  @override
+  String get livePricesMin => 'সর্বনিম্ন';
+
+  @override
+  String get livePricesMax => 'সর্বোচ্চ';
+
+  @override
+  String get livePricesModal => 'সাধারণ';
+
+  @override
+  String get livePricesEmpty => 'আজ এই ফসলের কোনো দাম পাওয়া যায়নি।';
+
+  @override
+  String get livePricesError => 'দাম লোড করা যায়নি।';
 }

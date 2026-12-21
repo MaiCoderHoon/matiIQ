@@ -439,5 +439,13 @@
   "demoFinalPool": "तुमचा लॉट संयुक्त ट्रकमध्ये पाठवा आणि वाहतुकीत {saving} वाचवा.",
   "demoRetry": "गोष्ट लोड करता आली नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
   "settingsDemoStoryTitle": "शेतकऱ्याची गोष्ट",
-  "settingsDemoStoryBody": "10 क्विंटल भात, प्रश्नापासून उत्तरापर्यंत पहा"
+  "settingsDemoStoryBody": "10 क्विंटल भात, प्रश्नापासून उत्तरापर्यंत पहा",
+  "livePricesTitle": "आजचे मंडी भाव",
+  "livePricesSubtitle": "सरकारी अ‍ॅगमार्कनेट माहिती, रुपये प्रति क्विंटल",
+  "livePricesAll": "सर्व पिके",
+  "livePricesMin": "सर्वात कमी",
+  "livePricesMax": "सर्वात जास्त",
+  "livePricesModal": "सामान्य",
+  "livePricesEmpty": "आज या पिकाचा भाव मिळाला नाही.",
+  "livePricesError": "भाव लोड करता आले नाहीत."
 }

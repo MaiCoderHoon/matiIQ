@@ -439,5 +439,13 @@
   "demoFinalPool": "ଆପଣଙ୍କ ଲଟ୍ ମିଳିତ ଟ୍ରକରେ ପଠାନ୍ତୁ ଏବଂ ପରିବହନରେ {saving} ବଞ୍ଚାନ୍ତୁ।",
   "demoRetry": "କାହାଣୀ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଇଣ୍ଟରନେଟ ଦେଖନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "settingsDemoStoryTitle": "ଚାଷୀଙ୍କ କାହାଣୀ",
-  "settingsDemoStoryBody": "10 କ୍ୱିଣ୍ଟାଲ ଧାନ, ପ୍ରଶ୍ନରୁ ଉତ୍ତର ପର୍ଯ୍ୟନ୍ତ ଦେଖନ୍ତୁ"
+  "settingsDemoStoryBody": "10 କ୍ୱିଣ୍ଟାଲ ଧାନ, ପ୍ରଶ୍ନରୁ ଉତ୍ତର ପର୍ଯ୍ୟନ୍ତ ଦେଖନ୍ତୁ",
+  "livePricesTitle": "ଆଜିର ମଣ୍ଡି ଦର",
+  "livePricesSubtitle": "ସରକାରୀ ଆଗମାର୍କନେଟ ତଥ୍ୟ, କ୍ୱିଣ୍ଟାଲ ପ୍ରତି ଟଙ୍କା",
+  "livePricesAll": "ସବୁ ଫସଲ",
+  "livePricesMin": "ସର୍ବନିମ୍ନ",
+  "livePricesMax": "ସର୍ବାଧିକ",
+  "livePricesModal": "ସାଧାରଣ",
+  "livePricesEmpty": "ଆଜି ଏହି ଫସଲର ଦର ମିଳିଲା ନାହିଁ।",
+  "livePricesError": "ଦର ଲୋଡ ହୋଇପାରିଲା ନାହିଁ।"
 }

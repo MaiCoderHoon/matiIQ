@@ -2778,6 +2778,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See 10 quintals of paddy from question to answer'**
   String get settingsDemoStoryBody;
+
+  /// App bar and heading of the live mandi prices screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mandi prices'**
+  String get livePricesTitle;
+
+  /// Subtitle: where the prices come from and the unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Government Agmarknet data, rupees per quintal'**
+  String get livePricesSubtitle;
+
+  /// Pill that shows every crop's prices.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops'**
+  String get livePricesAll;
+
+  /// Label over the lowest price of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get livePricesMin;
+
+  /// Label over the highest price of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get livePricesMax;
+
+  /// Label over the modal (most common) price of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual'**
+  String get livePricesModal;
+
+  /// Shown when there are no prices for the chosen crop.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices today for this crop.'**
+  String get livePricesEmpty;
+
+  /// Shown when the live prices could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices could not be loaded.'**
+  String get livePricesError;
 }
 
 class _AppLocalizationsDelegate

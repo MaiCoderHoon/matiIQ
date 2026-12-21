@@ -6,6 +6,7 @@ import '../../features/calendar/calendar_screen.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/crop_doctor/crop_doctor_screen.dart';
 import '../../features/language/language_screen.dart';
+import '../../features/live_prices/live_prices_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/schemes/scheme_detail_screen.dart';
 import '../../features/schemes/scheme_repository.dart' show SchemeId;
@@ -38,6 +39,7 @@ class AppRoutes {
 
   /// Sell Smart opened on [crop], as the voice chat's "See mandi list" does.
   static String sellSmartFor(Crop crop) => '$sellSmart?crop=${crop.name}';
+  static const livePrices = '/live-prices';
   static const villagePool = '/village-pool';
 
   /// Village Pool opened on [crop]: that crop's pools first, and the new-pool
@@ -101,6 +103,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           initialCrop:
               Crop.tryParse(state.uri.queryParameters['crop']) ?? Crop.paddy,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.livePrices,
+        builder: (context, state) => const LivePricesScreen(),
       ),
       GoRoute(
         path: AppRoutes.villagePool,

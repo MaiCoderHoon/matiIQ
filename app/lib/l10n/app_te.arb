@@ -439,5 +439,13 @@
   "demoFinalPool": "మీ లాట్‌ను ఉమ్మడి ట్రక్‌లో పంపి రవాణాలో {saving} ఆదా చేయండి.",
   "demoRetry": "కథను లోడ్ చేయలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",
   "settingsDemoStoryTitle": "రైతు కథ",
-  "settingsDemoStoryBody": "10 క్వింటాళ్ల వరి, ప్రశ్న నుంచి జవాబు వరకు చూడండి"
+  "settingsDemoStoryBody": "10 క్వింటాళ్ల వరి, ప్రశ్న నుంచి జవాబు వరకు చూడండి",
+  "livePricesTitle": "నేటి మండి ధరలు",
+  "livePricesSubtitle": "ప్రభుత్వ అగ్మార్క్‌నెట్ సమాచారం, క్వింటాలుకు రూపాయలు",
+  "livePricesAll": "అన్ని పంటలు",
+  "livePricesMin": "అత్యల్ప",
+  "livePricesMax": "అత్యధిక",
+  "livePricesModal": "సాధారణ",
+  "livePricesEmpty": "ఈ పంటకు నేడు ధరలు లేవు.",
+  "livePricesError": "ధరలను లోడ్ చేయలేకపోయాం."
 }

@@ -1675,4 +1675,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDemoStoryBody =>
       'See 10 quintals of paddy from question to answer';
+
+  @override
+  String get livePricesTitle => 'Today\'s mandi prices';
+
+  @override
+  String get livePricesSubtitle =>
+      'Government Agmarknet data, rupees per quintal';
+
+  @override
+  String get livePricesAll => 'All crops';
+
+  @override
+  String get livePricesMin => 'Lowest';
+
+  @override
+  String get livePricesMax => 'Highest';
+
+  @override
+  String get livePricesModal => 'Usual';
+
+  @override
+  String get livePricesEmpty => 'No prices today for this crop.';
+
+  @override
+  String get livePricesError => 'Prices could not be loaded.';
 }

@@ -1683,4 +1683,29 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String get settingsDemoStoryBody =>
       '10 କ୍ୱିଣ୍ଟାଲ ଧାନ, ପ୍ରଶ୍ନରୁ ଉତ୍ତର ପର୍ଯ୍ୟନ୍ତ ଦେଖନ୍ତୁ';
+
+  @override
+  String get livePricesTitle => 'ଆଜିର ମଣ୍ଡି ଦର';
+
+  @override
+  String get livePricesSubtitle =>
+      'ସରକାରୀ ଆଗମାର୍କନେଟ ତଥ୍ୟ, କ୍ୱିଣ୍ଟାଲ ପ୍ରତି ଟଙ୍କା';
+
+  @override
+  String get livePricesAll => 'ସବୁ ଫସଲ';
+
+  @override
+  String get livePricesMin => 'ସର୍ବନିମ୍ନ';
+
+  @override
+  String get livePricesMax => 'ସର୍ବାଧିକ';
+
+  @override
+  String get livePricesModal => 'ସାଧାରଣ';
+
+  @override
+  String get livePricesEmpty => 'ଆଜି ଏହି ଫସଲର ଦର ମିଳିଲା ନାହିଁ।';
+
+  @override
+  String get livePricesError => 'ଦର ଲୋଡ ହୋଇପାରିଲା ନାହିଁ।';
 }
