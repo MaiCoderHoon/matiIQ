@@ -1,6 +1,6 @@
 {
  "disease": "unknown",
- "confidence": 0.9,
+ "confidence": 0.55,
  "treatment": null,
  "kvk": {
   "names": {
