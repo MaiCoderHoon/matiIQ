@@ -56,7 +56,7 @@ void main() {
             'state': 'Odisha',
             'district': 'Bargarh',
             'market': 'Bargarh',
-            'commodity': 'Paddy(Common)',
+            'commodity': 'Rice',
             'variety': 'Common',
             'arrivalDate': '21/12/2026',
             'minPrice': 2000,
@@ -69,7 +69,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Today\'s mandi prices'), findsWidgets);
-    expect(find.text('Paddy(Common)'), findsWidgets);
+    expect(find.text('Rice'), findsWidgets);
     expect(
       find.textContaining('Bargarh · Bargarh · 21/12/2026'),
       findsOneWidget,
@@ -87,9 +87,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No prices today for this crop.'), findsOneWidget);
 
-    await tester.tap(find.text('Wheat'));
+    await tester.tap(find.text('Maize'));
     await tester.pumpAndSettle();
-    expect(backend.requests.last.queryParameters['commodity'], 'Wheat');
+    expect(backend.requests.last.queryParameters['commodity'], 'Maize');
   });
 
   testWidgets('shows an error with retry when the server fails', (
