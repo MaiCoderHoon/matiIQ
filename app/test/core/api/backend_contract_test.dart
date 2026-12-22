@@ -14,6 +14,7 @@ import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:bhoomiiq/features/schemes/eligibility.dart';
 import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart';
+import 'package:bhoomiiq/features/sell_smart/price_forecast.dart';
 import 'package:bhoomiiq/features/soil_advisor/crop_requirements.dart';
 import 'package:bhoomiiq/features/soil_advisor/soil_repository.dart';
 import 'package:bhoomiiq/features/soil_advisor/suitability.dart';
@@ -89,18 +90,79 @@ void main() {
       expect(adviseSale(market).verdict!.action, VerdictAction.sellNow);
     });
 
-    test('a server that sends no storage, fees or procurement still reads', () async {
-      backend.fixture('/mandis/prices', 'mandi_paddy');
-      final market = await ApiMandiRepository(backend.client).market(Crop.paddy);
+    test(
+      'storage, fees, procurement and forecast read the same as the demo',
+      () async {
+        backend.fixture('/mandis/prices', 'mandi_paddy');
+        final market = await ApiMandiRepository(
+          backend.client,
+        ).market(Crop.paddy);
+        final demo = await const ScriptedMandiRepository().market(Crop.paddy);
 
-      expect(market.procurement, isNull);
-      expect(market.forecast, isNull);
-      for (final q in market.quotes) {
-        expect(q.storageCost, 0);
-        expect(q.fees, 0);
-        expect(q.netPrice, q.price - q.transportCost);
-      }
-    });
+        String option(MandiQuote q) =>
+            '${q.mandi.name(AppLanguage.english)} ${q.mandi.kind.name} '
+            '${q.price} ${q.netPrice.toStringAsFixed(2)}';
+        // Every way to sell, best take-home first, the MSP centre included.
+        expect(
+          adviseSale(market).options.map(option),
+          adviseSale(demo).options.map(option),
+        );
+        expect(adviseSale(market).options.first.mandi.isProcurement, isTrue);
+        expect(market.procurement!.price, 2441);
+        // The server's forecast is the one the app would work out itself.
+        final own = forecastFromHistory(market.history)!;
+        expect(
+          (
+            market.forecast!.low,
+            market.forecast!.expected,
+            market.forecast!.high,
+          ),
+          (own.low, own.expected, own.high),
+        );
+        expect(market.forecast!.horizonDays, own.horizonDays);
+        expect(adviseSale(market).wait, adviseSale(demo).wait);
+      },
+    );
+
+    test(
+      'a server that sends no storage, fees or procurement still reads',
+      () async {
+        // An older server: the new fields taken out of a real answer.
+        final body =
+            jsonDecode(
+                  File(
+                    'test/fixtures/backend/mandi_paddy.json',
+                  ).readAsStringSync(),
+                )
+                as Map<String, dynamic>;
+        body.remove('procurement');
+        body.remove('forecast');
+        for (final mandi in [
+          body['referenceMandi'],
+          for (final q in body['quotes'] as List) (q as Map)['mandi'],
+        ]) {
+          (mandi as Map).removeWhere(
+            (k, _) => const {
+              'kind',
+              'storageCostPerQuintal',
+              'feePercent',
+            }.contains(k),
+          );
+        }
+        backend.json('/mandis/prices', body);
+        final market = await ApiMandiRepository(
+          backend.client,
+        ).market(Crop.paddy);
+
+        expect(market.procurement, isNull);
+        expect(market.forecast, isNull);
+        for (final q in market.quotes) {
+          expect(q.storageCost, 0);
+          expect(q.fees, 0);
+          expect(q.netPrice, q.price - q.transportCost);
+        }
+      },
+    );
 
     test('a crop with no prices is an empty market, not an error', () async {
       backend.json('/mandis/prices', {
@@ -134,6 +196,24 @@ void main() {
       expect(stranger.name(AppLanguage.english), 'Farmer');
       expect(stranger.name(AppLanguage.hindi), 'किसान');
     });
+
+    test(
+      'every pool has its truck costs, so the transport card shows',
+      () async {
+        backend.fixture('/pools', 'pools');
+        final pools = await ApiPoolRepository(backend.client).pools();
+        final demo = await ScriptedPoolRepository().pools();
+
+        String costs(Pool p) =>
+            '${p.villageName(AppLanguage.english)} '
+            '${p.truckCostRupees} ${p.soloRupeesPerQuintal}';
+        expect(pools.map(costs).toSet(), demo.map(costs).toSet());
+        for (final pool in pools) {
+          final savings = poolSavings(pool);
+          expect(savings, isNotNull);
+        }
+      },
+    );
 
     test('joining gives the pool back with the farmer in it', () async {
       backend.fixture('/pools/a%2Fb/join', 'pool_joined');
@@ -280,7 +360,9 @@ void main() {
         backend.client,
       ).diagnose(jpeg);
       expect(result.disease, Disease.riceBlast);
-      expect(result.confidencePercent, 90);
+      // Calibrated on the server: a clear photo is "Confident".
+      expect(result.confidencePercent, 85);
+      expect(result.level, ConfidenceLevel.high);
       expect(result.treatment!.mlPerLitre, 1.5);
       expect(result.kvk.phone, '06682-235238');
       final file = (backend.requests.single.data as FormData).files.single;
@@ -293,9 +375,14 @@ void main() {
       backend.fixture('/diagnose', 'diagnosis_brownSpot');
       final spot = await api.diagnose(jpeg);
       expect((spot.disease, spot.treatment), (Disease.brownSpot, null));
+      expect(spot.level, ConfidenceLevel.medium);
+      expect(spot.kvk.phone, '06682-235238');
+      // A blurred photo: not sure, no spray, and still the KVK to call.
       backend.fixture('/diagnose', 'diagnosis_unknown');
       final unclear = await api.diagnose(jpeg);
       expect((unclear.disease, unclear.treatment), (Disease.unknown, null));
+      expect(unclear.level, ConfidenceLevel.low);
+      expect(unclear.kvk.phone, '06682-235238');
     });
   });
 

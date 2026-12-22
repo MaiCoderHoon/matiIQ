@@ -7,7 +7,10 @@
    "hindi": "बरगढ़"
   },
   "distanceKm": 42,
-  "transportCostPerKm": 1.0
+  "transportCostPerKm": 1.0,
+  "kind": "market",
+  "storageCostPerQuintal": 5.0,
+  "feePercent": 1.5
  },
  "history": [
   2036,
@@ -51,7 +54,10 @@
      "hindi": "बरगढ़"
     },
     "distanceKm": 42,
-    "transportCostPerKm": 1.0
+    "transportCostPerKm": 1.0,
+    "kind": "market",
+    "storageCostPerQuintal": 5.0,
+    "feePercent": 1.5
    },
    "price": 2090
   },
@@ -63,7 +69,10 @@
      "hindi": "झारसुगुड़ा"
     },
     "distanceKm": 96,
-    "transportCostPerKm": 1.5
+    "transportCostPerKm": 1.5,
+    "kind": "market",
+    "storageCostPerQuintal": 12.0,
+    "feePercent": 1.5
    },
    "price": 2100
   },
@@ -75,7 +84,10 @@
      "hindi": "संबलपुर"
     },
     "distanceKm": 80,
-    "transportCostPerKm": 1.25
+    "transportCostPerKm": 1.25,
+    "kind": "market",
+    "storageCostPerQuintal": 10.0,
+    "feePercent": 1.5
    },
    "price": 2120
   },
@@ -87,7 +99,10 @@
      "hindi": "पद्मपुर"
     },
     "distanceKm": 64,
-    "transportCostPerKm": 1.25
+    "transportCostPerKm": 1.25,
+    "kind": "market",
+    "storageCostPerQuintal": 8.0,
+    "feePercent": 1.5
    },
    "price": 2085
   },
@@ -99,10 +114,34 @@
      "hindi": "अटाबिरा"
     },
     "distanceKm": 18,
-    "transportCostPerKm": 1.0
+    "transportCostPerKm": 1.0,
+    "kind": "market",
+    "storageCostPerQuintal": 3.0,
+    "feePercent": 1.5
    },
    "price": 2055
   }
  ],
- "asOf": "2026-12-13"
+ "asOf": "2026-12-21",
+ "procurement": {
+  "mandi": {
+   "id": "b08bfbe7-b21b-5e51-9417-b1f6af0b0af2",
+   "names": {
+    "english": "Government procurement (MSP)",
+    "hindi": "सरकारी खरीद (एमएसपी)"
+   },
+   "distanceKm": 12,
+   "transportCostPerKm": 1.0,
+   "kind": "procurement",
+   "storageCostPerQuintal": 0.0,
+   "feePercent": 0.0
+  },
+  "price": 2441
+ },
+ "forecast": {
+  "expected": 2098,
+  "low": 2084,
+  "high": 2112,
+  "horizonDays": 7
+ }
 }

@@ -11,6 +11,8 @@
   "mandiPaisePerKg": 2010,
   "buyerCount": 3,
   "distanceKm": 0,
+  "truckCostRupees": 4500,
+  "soloRupeesPerQuintal": 90,
   "members": [
    {
     "id": "0a020ccb-cf81-5c18-a027-8b1cc8935035",
@@ -58,7 +60,7 @@
     "isYou": false
    },
    {
-    "id": "16f098fd-82cd-4aad-ae07-d48cb2119330",
+    "id": "890d1e37-9c06-4afc-b577-5a3b8145c2b9",
     "quantityKg": 200,
     "names": {},
     "isYou": false
@@ -77,6 +79,8 @@
   "mandiPaisePerKg": 1820,
   "buyerCount": 2,
   "distanceKm": 12,
+  "truckCostRupees": 3600,
+  "soloRupeesPerQuintal": 85,
   "members": [
    {
     "id": "2e1ae0f6-3ef9-5fe9-97dd-b8a3716b1ad2",
@@ -128,6 +132,8 @@
   "mandiPaisePerKg": null,
   "buyerCount": 0,
   "distanceKm": 9,
+  "truckCostRupees": 2400,
+  "soloRupeesPerQuintal": 80,
   "members": [
    {
     "id": "43748d33-eec6-5a45-8ac1-f70df6af3af0",
@@ -170,6 +176,8 @@
   "mandiPaisePerKg": 2010,
   "buyerCount": 2,
   "distanceKm": 6,
+  "truckCostRupees": 3800,
+  "soloRupeesPerQuintal": 80,
   "members": [
    {
     "id": "2ce83c9d-3629-544a-9f4d-7d8d8986b090",
@@ -221,6 +229,8 @@
   "mandiPaisePerKg": 1850,
   "buyerCount": 1,
   "distanceKm": 15,
+  "truckCostRupees": 2600,
+  "soloRupeesPerQuintal": 70,
   "members": [
    {
     "id": "f4e3a2e1-324c-5573-b970-adff20b96f83",

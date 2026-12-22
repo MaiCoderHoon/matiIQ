@@ -1,6 +1,6 @@
 # Progress: app
 
-Last updated: 16 December 2026. Please update this file with every change you push.
+Last updated: 21 December 2026. Please update this file with every change you push.
 
 ## Where we are
 
@@ -62,8 +62,14 @@ it sends one.
   starting a pool still needs the connection.
 
 The storage, fees, procurement, forecast and truck numbers in demo mode are sample
-values, not real market data. What the server needs to send is in the pull
-request.
+values, not real market data.
+
+**21 December 2026:** the backend now sends all of these (its branch
+`feat/app-income-fields`). The saved server answers in
+`app/test/fixtures/backend` are refreshed, and the contract tests check that the
+server's take-home ranking, procurement row and forecast match the app's own, that
+every pool has its truck costs, and that Crop Doctor's calibrated confidence lands
+in "Confident", "Fairly sure" and "Not sure" with the KVK every time.
 
 ## What the team needs to do
 

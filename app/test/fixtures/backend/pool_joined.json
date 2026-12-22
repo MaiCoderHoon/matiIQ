@@ -10,6 +10,8 @@
  "mandiPaisePerKg": 2010,
  "buyerCount": 3,
  "distanceKm": 0,
+ "truckCostRupees": 4500,
+ "soloRupeesPerQuintal": 90,
  "members": [
   {
    "id": "0a020ccb-cf81-5c18-a027-8b1cc8935035",
@@ -57,7 +59,7 @@
    "isYou": false
   },
   {
-   "id": "16f098fd-82cd-4aad-ae07-d48cb2119330",
+   "id": "890d1e37-9c06-4afc-b577-5a3b8145c2b9",
    "quantityKg": 200,
    "names": {},
    "isYou": true

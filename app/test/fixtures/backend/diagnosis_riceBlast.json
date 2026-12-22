@@ -1,6 +1,6 @@
 {
  "disease": "riceBlast",
- "confidence": 0.9,
+ "confidence": 0.851,
  "treatment": {
   "product": "isoprothiolane40Ec",
   "mlPerLitre": 1.5
