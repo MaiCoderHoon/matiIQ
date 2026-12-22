@@ -20,7 +20,7 @@ class LivePricesScreen extends ConsumerStatefulWidget {
 
 class _LivePricesScreenState extends ConsumerState<LivePricesScreen> {
   /// The commodity names the source uses, for the pills.
-  static const _commodities = ['Paddy(Common)', 'Wheat', 'Maize'];
+  static const _commodities = ['Rice', 'Maize', 'Potato', 'Onion', 'Tomato'];
 
   String? _commodity;
 
