@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/places.dart';
 
 /// What Crop Doctor can find. The screen words each one from the ARB files, so
 /// a new value here needs a new string there (the switch in the screen stops
@@ -41,7 +42,26 @@ class Kvk {
     required this.names,
     required this.phone,
     required this.distanceKm,
+    this.isHelpline = false,
   }) : assert(distanceKm >= 0);
+
+  /// The national Kisan Call Centre, for farmers whose KVK the app has no
+  /// number for.
+  static const helpline = Kvk(
+    names: {
+      AppLanguage.english: 'Kisan Call Centre',
+      AppLanguage.hindi: 'किसान कॉल सेंटर',
+      AppLanguage.odia: 'କିସାନ କଲ୍ ସେଣ୍ଟର',
+      AppLanguage.bengali: 'কিষাণ কল সেন্টার',
+      AppLanguage.telugu: 'కిసాన్ కాల్ సెంటర్',
+      AppLanguage.marathi: 'किसान कॉल सेंटर',
+    },
+    phone: '1800-180-1551',
+    distanceKm: 0,
+    isHelpline: true,
+  );
+
+  final bool isHelpline;
 
   /// The centre's name in each language. English is the fallback for any
   /// language without an entry, so a new draft language needs no data change.
@@ -161,9 +181,12 @@ class ScriptedDiagnosisRepository implements DiagnosisRepository {
 /// Diagnoses from the backend's `POST /diagnose`, which shows the photo to an
 /// AI model. The sprays come from the backend's reviewed list, not the model.
 class ApiDiagnosisRepository implements DiagnosisRepository {
-  const ApiDiagnosisRepository(this._api);
+  const ApiDiagnosisRepository(this._api, {this.nearBargarh = true});
 
   final ApiClient _api;
+
+  /// The only KVK the server has a number for is Bargarh's.
+  final bool nearBargarh;
 
   @override
   Future<Diagnosis> diagnose(Uint8List photo) async {
@@ -184,12 +207,14 @@ class ApiDiagnosisRepository implements DiagnosisRepository {
       disease: Disease.values.asNameMap()[json['disease']] ?? Disease.unknown,
       confidence: (json['confidence'] as num).toDouble(),
       treatment: _treatment(json['treatment'] as Map<String, dynamic>?),
-      kvk: Kvk(
-        names: namesFromJson(kvk['names']),
-        phone: kvk['phone'] as String,
-        // The server's distance is a sample, not worked out for this farmer.
-        distanceKm: 0,
-      ),
+      kvk: nearBargarh
+          ? Kvk(
+              names: namesFromJson(kvk['names']),
+              phone: kvk['phone'] as String,
+              // The server's distance is a sample, not this farmer's.
+              distanceKm: 0,
+            )
+          : Kvk.helpline,
     );
   }
 
@@ -209,5 +234,8 @@ final diagnosisRepositoryProvider = Provider<DiagnosisRepository>((ref) {
   final api = ref.watch(apiClientProvider);
   return api == null
       ? const ScriptedDiagnosisRepository()
-      : ApiDiagnosisRepository(api);
+      : ApiDiagnosisRepository(
+          api,
+          nearBargarh: ref.watch(farmerPlaceProvider).isBargarh,
+        );
 });
