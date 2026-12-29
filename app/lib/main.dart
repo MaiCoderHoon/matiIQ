@@ -7,6 +7,7 @@ import 'core/api/user_id.dart';
 import 'core/app_language.dart';
 import 'core/last_known_cache.dart';
 import 'core/router/app_router.dart';
+import 'core/saved_farmer.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
       keyValueStoreProvider.overrideWithValue(await _openStore()),
     ],
   );
+  keepFarmer(container);
   // Asked for now, while the farmer picks a language, so a sleeping server is
   // awake by the time Home needs it.
   container.read(dataSourceProvider);
