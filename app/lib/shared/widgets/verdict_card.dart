@@ -29,6 +29,10 @@ String formatRupees(AppLocalizations l10n, num amount, {bool symbol = true}) {
       : NumberFormat.decimalPattern(l10n.localeName).format(whole);
 }
 
+/// The day a price is from, short: `15 Dec`.
+String formatPriceDay(AppLocalizations l10n, DateTime day) =>
+    DateFormat.MMMd(l10n.localeName).format(day);
+
 /// The one-line reason behind a verdict.
 String verdictReasonText(AppLocalizations l10n, SellVerdict verdict) {
   final percent = verdict.averageGapPercent.abs();

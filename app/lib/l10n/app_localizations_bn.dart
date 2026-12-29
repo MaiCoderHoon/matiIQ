@@ -1699,4 +1699,25 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get livePricesError => 'দাম লোড করা যায়নি।';
+
+  @override
+  String homeLatestPrice(String day, String crop) {
+    return 'সর্বশেষ দাম ($day) · $crop';
+  }
+
+  @override
+  String homeLatestPriceSemantics(
+    String crop,
+    String day,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return '$crop-এর সর্বশেষ দাম, $day: $mandi মান্ডিতে প্রতি কুইন্টাল $price টাকা। $verdict। স্মার্ট বিক্রি খোলে।';
+  }
+
+  @override
+  String pricesFromDay(String day) {
+    return '$day-এর দাম, মান্ডি থেকে পাওয়া সর্বশেষ।';
+  }
 }

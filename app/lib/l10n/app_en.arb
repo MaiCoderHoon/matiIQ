@@ -959,5 +959,11 @@
   "livePricesEmpty": "No prices today for this crop.",
   "@livePricesEmpty": { "description": "Shown when there are no prices for the chosen crop." },
   "livePricesError": "Prices could not be loaded.",
-  "@livePricesError": { "description": "Shown when the live prices could not be loaded." }
+  "@livePricesError": { "description": "Shown when the live prices could not be loaded." },
+  "homeLatestPrice": "Latest price ({day}) · {crop}",
+  "@homeLatestPrice": {"description": "Home banner title when the newest price is from an earlier day.", "placeholders": {"day": {"type": "String"}, "crop": {"type": "String"}}},
+  "homeLatestPriceSemantics": "Latest price for {crop}, from {day}: {price} rupees per quintal at {mandi} mandi. {verdict}. Opens Sell Smart.",
+  "@homeLatestPriceSemantics": {"description": "Screen reader text for the Home price banner when the price is from an earlier day.", "placeholders": {"crop": {"type": "String"}, "day": {"type": "String"}, "price": {"type": "String"}, "mandi": {"type": "String"}, "verdict": {"type": "String"}}},
+  "pricesFromDay": "Prices from {day}, the latest the mandi reported.",
+  "@pricesFromDay": {"description": "Sell Smart: which day the prices are from, when it is not today.", "placeholders": {"day": {"type": "String"}}}
 }

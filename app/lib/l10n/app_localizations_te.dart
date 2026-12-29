@@ -1705,4 +1705,25 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get livePricesError => 'ధరలను లోడ్ చేయలేకపోయాం.';
+
+  @override
+  String homeLatestPrice(String day, String crop) {
+    return 'తాజా ధర ($day) · $crop';
+  }
+
+  @override
+  String homeLatestPriceSemantics(
+    String crop,
+    String day,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return '$crop తాజా ధర, $day: $mandi మండిలో క్వింటాల్‌కు $price రూపాయలు. $verdict. స్మార్ట్ అమ్మకం తెరుస్తుంది.';
+  }
+
+  @override
+  String pricesFromDay(String day) {
+    return '$day నాటి ధరలు, మండి నుంచి వచ్చిన తాజావి.';
+  }
 }

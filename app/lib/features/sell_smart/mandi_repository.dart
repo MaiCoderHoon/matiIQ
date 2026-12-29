@@ -198,6 +198,7 @@ class CropMarket {
     this.procurement,
     this.forecast,
     this.cachedAt,
+    this.asOf,
   });
 
   final Crop crop;
@@ -225,6 +226,19 @@ class CropMarket {
   /// the latest read failed. Null for fresh prices.
   final DateTime? cachedAt;
 
+  /// The day of the last price in [history], or null when the source does not
+  /// say, as in demo mode, where it counts as today.
+  final DateTime? asOf;
+
+  /// [asOf] when it is before [today], so the screens can say which day the
+  /// price is from instead of calling it today's. Null for today's price.
+  DateTime? olderThan(DateTime today) {
+    final day = asOf;
+    return day != null && day.isBefore(DateTime(today.year, today.month, today.day))
+        ? day
+        : null;
+  }
+
   /// The same market marked as a saved copy from [savedAt].
   CropMarket asSavedCopy(DateTime savedAt) => CropMarket(
     crop: crop,
@@ -234,6 +248,7 @@ class CropMarket {
     procurement: procurement,
     forecast: forecast,
     cachedAt: savedAt,
+    asOf: asOf,
   );
 }
 
@@ -253,6 +268,7 @@ Object? cropMarketToJson(CropMarket market) => {
           'price': market.procurement!.price,
         },
   'forecast': market.forecast?.toJson(),
+  'asOf': market.asOf?.toIso8601String(),
 };
 
 MandiQuote _quoteFromJson(Object? json) {
@@ -282,6 +298,7 @@ CropMarket cropMarketFromJson(Object? json) {
     forecast: map['forecast'] == null
         ? null
         : PriceForecast.fromJson(map['forecast'] as Map<String, dynamic>),
+    asOf: _day(map['asOf']),
   );
 }
 
@@ -314,6 +331,10 @@ Mandi _mandiFromJson(Object? json) {
 
 /// A number the server or the cache may leave out: missing means none.
 double _number(Object? value) => (value as num?)?.toDouble() ?? 0;
+
+/// A date the server or the cache may leave out.
+DateTime? _day(Object? value) =>
+    value is String ? DateTime.tryParse(value) : null;
 
 /// The verdict and the ranked mandi list for one crop. The single place the
 /// voice chat card and the Sell Smart screen get their advice from.
@@ -554,6 +575,7 @@ class ApiMandiRepository implements MandiRepository {
       forecast: json['forecast'] == null
           ? null
           : PriceForecast.fromJson(json['forecast'] as Map<String, dynamic>),
+      asOf: _day(json['asOf']),
     );
   }
 

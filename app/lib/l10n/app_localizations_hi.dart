@@ -1696,4 +1696,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get livePricesError => 'भाव लोड नहीं हो सके।';
+
+  @override
+  String homeLatestPrice(String day, String crop) {
+    return 'ताज़ा भाव ($day) · $crop';
+  }
+
+  @override
+  String homeLatestPriceSemantics(
+    String crop,
+    String day,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return '$crop का ताज़ा भाव, $day का: $mandi मंडी में $price रुपये प्रति क्विंटल। $verdict। सही दाम खोलता है।';
+  }
+
+  @override
+  String pricesFromDay(String day) {
+    return 'भाव $day के हैं, मंडी से मिले सबसे नए।';
+  }
 }

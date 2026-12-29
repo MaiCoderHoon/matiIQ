@@ -2826,6 +2826,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prices could not be loaded.'**
   String get livePricesError;
+
+  /// Home banner title when the newest price is from an earlier day.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest price ({day}) · {crop}'**
+  String homeLatestPrice(String day, String crop);
+
+  /// Screen reader text for the Home price banner when the price is from an earlier day.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest price for {crop}, from {day}: {price} rupees per quintal at {mandi} mandi. {verdict}. Opens Sell Smart.'**
+  String homeLatestPriceSemantics(
+    String crop,
+    String day,
+    String price,
+    String mandi,
+    String verdict,
+  );
+
+  /// Sell Smart: which day the prices are from, when it is not today.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices from {day}, the latest the mandi reported.'**
+  String pricesFromDay(String day);
 }
 
 class _AppLocalizationsDelegate
