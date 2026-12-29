@@ -251,7 +251,13 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             const SizedBox(height: AppSpacing.md),
             _ForecastCard(
               forecast: forecast,
-              wait: advice.wait ?? WaitAdvice.sellNow,
+              // The verdict is the rule tested on real prices. The rough
+              // forecast's advice shows only when it says the same.
+              wait:
+                  (advice.wait == WaitAdvice.wait) ==
+                      (verdict.action == VerdictAction.hold)
+                  ? advice.wait ?? WaitAdvice.sellNow
+                  : null,
             ),
           ],
           if (Crop.fieldCrops.contains(market.crop)) ...[
@@ -458,14 +464,19 @@ class _ForecastCard extends StatelessWidget {
   const _ForecastCard({required this.forecast, required this.wait});
 
   final PriceForecast forecast;
-  final WaitAdvice wait;
+  /// Null when the forecast's advice would contradict the verdict.
+  final WaitAdvice? wait;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final waiting = wait == WaitAdvice.wait;
-    final advice = waiting ? l10n.forecastWait : l10n.forecastSellNow;
+    final advice = switch (wait) {
+      WaitAdvice.wait => l10n.forecastWait,
+      WaitAdvice.sellNow => l10n.forecastSellNow,
+      null => '',
+    };
 
     return Semantics(
       container: true,
@@ -495,25 +506,27 @@ class _ForecastCard extends StatelessWidget {
               ),
               style: text.bodyLarge,
             ),
-            const SizedBox(height: AppSpacing.md),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  waiting ? Icons.hourglass_bottom : Icons.check_circle,
-                  color: AppColors.primary,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    advice,
-                    style: text.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
+            if (wait != null) ...[
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    waiting ? Icons.hourglass_bottom : Icons.check_circle,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      advice,
+                      style: text.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
+            ],
             const SizedBox(height: AppSpacing.sm),
             Text(l10n.forecastNote, style: text.bodySmall),
           ],
