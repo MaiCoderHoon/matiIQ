@@ -8,7 +8,7 @@ import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 /// The sample states the demo has schemes for. The screen words each one from
 /// the ARB files, so a new value here needs a new string there (the switch in
 /// the strings file stops compiling until it has one).
-enum IndiaState { odisha, westBengal, telangana, maharashtra }
+enum IndiaState { odisha, westBengal, telangana, maharashtra, other }
 
 /// The schemes in the demo catalogue. Each value has its words in the ARB
 /// files, looked up in `scheme_strings.dart`.

@@ -11,6 +11,7 @@ String stateName(AppLocalizations l10n, IndiaState state) => switch (state) {
   IndiaState.westBengal => l10n.stateWestBengal,
   IndiaState.telangana => l10n.stateTelangana,
   IndiaState.maharashtra => l10n.stateMaharashtra,
+  IndiaState.other => l10n.stateOther,
 };
 
 /// The words on a land size choice. The numbers come from the same limit the
