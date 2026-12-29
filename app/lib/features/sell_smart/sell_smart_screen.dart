@@ -10,6 +10,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
+import '../../core/places.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
@@ -56,7 +57,7 @@ class SellSmartScreen extends ConsumerStatefulWidget {
 class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
   late final List<Crop> _crops = ref.read(apiClientProvider) == null
       ? Crop.fieldCrops
-      : Crop.liveSellCrops;
+      : Crop.liveSellCrops(ref.read(farmerPlaceProvider).stateOrHome);
   late Crop _crop = _offered(widget.initialCrop);
 
   Crop _offered(Crop crop) => _crops.contains(crop) ? crop : _crops.first;

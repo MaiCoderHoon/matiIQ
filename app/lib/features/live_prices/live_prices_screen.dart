@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/app_language.dart';
+import '../../core/places.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/brand_app_bar.dart';
@@ -57,6 +59,15 @@ class _LivePricesScreenState extends ConsumerState<LivePricesScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
+          Text(
+            stateNameIn(
+              ref.watch(farmerPlaceProvider).stateOrHome,
+              ref.watch(selectedLanguageProvider) ??
+                  AppLanguage.defaultLanguage,
+            ),
+            style: text.titleSmall,
+          ),
+          const SizedBox(height: AppSpacing.sm),
           ...ref
               .watch(livePricesProvider(query))
               .when(

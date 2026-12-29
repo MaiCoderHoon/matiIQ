@@ -392,7 +392,7 @@ void main() {
       backend.fixture('/chat/text', 'chat_text');
       final answer = await ApiVoiceAssistant(
         backend.client,
-        district: 'Bargarh',
+        place: const {'district': 'Bargarh'},
       ).ask('Should I sell?', AppLanguage.english);
       expect(backend.requests.single.data, {
         'text': 'Should I sell?',
