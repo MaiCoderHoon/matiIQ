@@ -18,14 +18,14 @@ class SoilProfile {
     required this.ph,
     required this.organicCarbonPercent,
     required this.texture,
-    required this.nitrogenKgHa,
-    required this.phosphorusKgHa,
-    required this.potassiumKgHa,
+    this.nitrogenKgHa,
+    this.phosphorusKgHa,
+    this.potassiumKgHa,
   }) : assert(ph >= 0 && ph <= 14),
        assert(organicCarbonPercent >= 0),
-       assert(nitrogenKgHa >= 0),
-       assert(phosphorusKgHa >= 0),
-       assert(potassiumKgHa >= 0);
+       assert(nitrogenKgHa == null || nitrogenKgHa >= 0),
+       assert(phosphorusKgHa == null || phosphorusKgHa >= 0),
+       assert(potassiumKgHa == null || potassiumKgHa >= 0);
 
   /// Acidity, on the 0 to 14 pH scale.
   final double ph;
@@ -36,10 +36,10 @@ class SoilProfile {
   final SoilTexture texture;
 
   /// Available nitrogen, phosphorus and potassium, in kilograms per hectare,
-  /// the units on a Soil Health Card.
-  final double nitrogenKgHa;
-  final double phosphorusKgHa;
-  final double potassiumKgHa;
+  /// the units on a Soil Health Card. Null when there is no measured value.
+  final double? nitrogenKgHa;
+  final double? phosphorusKgHa;
+  final double? potassiumKgHa;
 }
 
 /// A district's soil could not be read.
@@ -133,9 +133,8 @@ class ApiSoilRepository implements SoilRepository {
       ph: number('ph'),
       organicCarbonPercent: number('organicCarbonPercent'),
       texture: texture,
-      nitrogenKgHa: number('nitrogenKgHa'),
-      phosphorusKgHa: number('phosphorusKgHa'),
-      potassiumKgHa: number('potassiumKgHa'),
+      // The server also sends N, P and K, but they are sample values: its
+      // soil source has none. They are left out of the ranking.
     );
   }
 }
