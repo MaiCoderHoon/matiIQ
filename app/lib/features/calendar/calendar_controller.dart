@@ -12,7 +12,7 @@ final calendarTodayProvider = Provider<DateTime>((ref) => DateTime.now());
 final calendarCropsProvider = Provider<Set<Crop>>((ref) {
   final named = ref.watch(farmerProfileProvider)?.crops ?? const <String>{};
   final crops = {for (final name in named) ?Crop.tryParse(name)};
-  return crops.isEmpty ? Crop.values.toSet() : crops;
+  return crops.isEmpty ? Crop.fieldCrops.toSet() : crops;
 });
 
 /// Every job for those crops, soonest first.

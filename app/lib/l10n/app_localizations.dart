@@ -2471,7 +2471,7 @@ abstract class AppLocalizations {
   /// Caution under the government procurement option.
   ///
   /// In en, this message translates to:
-  /// **'Minimum support price. Register at the centre first. Payment can take a few days.'**
+  /// **'The government\'s rate, MSP included. Register at the centre first. Payment can take a few days.'**
   String get mspNote;
 
   /// Screen-reader sentence for the procurement row. Net is a bare number.
@@ -2850,6 +2850,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prices from {day}, the latest the mandi reported.'**
   String pricesFromDay(String day);
+
+  /// cropTomato
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato'**
+  String get cropTomato;
+
+  /// cropOnion
+  ///
+  /// In en, this message translates to:
+  /// **'Onion'**
+  String get cropOnion;
+
+  /// sellBestMspNearCaption
+  ///
+  /// In en, this message translates to:
+  /// **'At your government procurement centre'**
+  String get sellBestMspNearCaption;
+
+  /// sellBestMspNearSemantics
+  ///
+  /// In en, this message translates to:
+  /// **'Best price: {price} rupees per quintal at your government procurement centre.'**
+  String sellBestMspNearSemantics(String price);
+
+  /// mspNearRowSummary
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}: government procurement, you take home {net} rupees a quintal'**
+  String mspNearRowSummary(int rank, String net);
+
+  /// homeGovernmentRate
+  ///
+  /// In en, this message translates to:
+  /// **'Government rate · {crop}'**
+  String homeGovernmentRate(String crop);
+
+  /// transportEstimateNote
+  ///
+  /// In en, this message translates to:
+  /// **'Distances and transport costs are estimates.'**
+  String get transportEstimateNote;
 }
 
 class _AppLocalizationsDelegate

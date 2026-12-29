@@ -149,7 +149,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              for (final crop in Crop.values)
+              for (final crop in Crop.fieldCrops)
                 ChoicePill(
                   label: crop.label(l10n),
                   selected: _crops.contains(crop.name),

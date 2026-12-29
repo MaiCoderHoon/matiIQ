@@ -12,6 +12,8 @@ extension CropLabel on Crop {
     Crop.paddy => l10n.cropPaddy,
     Crop.wheat => l10n.cropWheat,
     Crop.maize => l10n.cropMaize,
+    Crop.tomato => l10n.cropTomato,
+    Crop.onion => l10n.cropOnion,
   };
 }
 

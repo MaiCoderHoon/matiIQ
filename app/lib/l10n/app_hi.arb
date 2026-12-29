@@ -421,7 +421,7 @@
   "netRowNet": "आपके हाथ में",
   "netPerQuintal": "रुपये प्रति क्विंटल",
   "mspOptionName": "सरकारी खरीद (एमएसपी)",
-  "mspNote": "न्यूनतम समर्थन मूल्य। पहले केंद्र पर पंजीकरण कराएँ। भुगतान में कुछ दिन लग सकते हैं।",
+  "mspNote": "सरकारी भाव, MSP समेत। पहले केंद्र पर पंजीकरण कराएँ। भुगतान में कुछ दिन लग सकते हैं।",
   "mspRowSummary": "क्रम {rank}: सरकारी खरीद, आपके हाथ में {net} रुपये प्रति क्विंटल, {km} किमी दूर",
   "sellBestMspCaption": "सरकारी खरीद केंद्र पर, {km} किमी दूर",
   "sellBestMspSemantics": "सारे खर्च के बाद सबसे अच्छा दाम: सरकारी खरीद केंद्र पर {price} रुपये प्रति क्विंटल, {km} किमी दूर।",
@@ -481,5 +481,12 @@
   "livePricesError": "भाव लोड नहीं हो सके।",
   "homeLatestPrice": "ताज़ा भाव ({day}) · {crop}",
   "homeLatestPriceSemantics": "{crop} का ताज़ा भाव, {day} का: {mandi} मंडी में {price} रुपये प्रति क्विंटल। {verdict}। सही दाम खोलता है।",
-  "pricesFromDay": "भाव {day} के हैं, मंडी से मिले सबसे नए।"
+  "pricesFromDay": "भाव {day} के हैं, मंडी से मिले सबसे नए।",
+  "cropTomato": "टमाटर",
+  "cropOnion": "प्याज",
+  "sellBestMspNearCaption": "आपके सरकारी ख़रीद केंद्र पर",
+  "sellBestMspNearSemantics": "सबसे अच्छा भाव: आपके सरकारी ख़रीद केंद्र पर {price} रुपये प्रति क्विंटल।",
+  "mspNearRowSummary": "क्रम {rank}: सरकारी ख़रीद, आपके हाथ में {net} रुपये प्रति क्विंटल",
+  "homeGovernmentRate": "सरकारी भाव · {crop}",
+  "transportEstimateNote": "दूरी और भाड़ा अनुमानित हैं।"
 }
