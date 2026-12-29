@@ -74,16 +74,17 @@ class AppLocalizationsOr extends AppLocalizations {
   String get verdictHold => 'ଅପେକ୍ଷା କରନ୍ତୁ';
 
   @override
-  String reasonRising(int percent) {
-    return 'ଏହି ସପ୍ତାହରେ ଦର $percent% ବଢ଼ିଛି ଏବଂ ଆହୁରି ବଢ଼ୁଛି। କିଛି ଦିନ ଅପେକ୍ଷା କରନ୍ତୁ।';
+  String reasonLow(int percent) {
+    return 'ଦର ସାଧାରଣ ସ୍ତରଠାରୁ $percent% କମ୍ ଅଛି। ଏପରି ପତନ ପ୍ରାୟତଃ ଏକ ସପ୍ତାହ ମଧ୍ୟରେ ସୁଧୁରିଯାଏ। ଫସଲ ନଷ୍ଟ ନହେଲେ କିଛି ଦିନ ଅପେକ୍ଷା କରନ୍ତୁ।';
   }
 
   @override
-  String get reasonSteady => 'ଏହି ସପ୍ତାହରେ ଦର ସ୍ଥିର ଅଛି। ବିକ୍ରି ପାଇଁ ଭଲ ସମୟ।';
+  String get reasonNormal =>
+      'ଦର ସାଧାରଣ ସ୍ତରର ନିକଟରେ ଅଛି। ଅପେକ୍ଷା କଲେ ଅଧିକ ମିଳିବାର ସମ୍ଭାବନା କମ୍। ବିକ୍ରି ପାଇଁ ଭଲ ସମୟ।';
 
   @override
-  String reasonFalling(int percent) {
-    return 'ଏହି ସପ୍ତାହରେ ଦର $percent% କମିଛି। ଆହୁରି କମିବା ପୂର୍ବରୁ ବିକନ୍ତୁ।';
+  String reasonHigh(int percent) {
+    return 'ଦର ସାଧାରଣ ସ୍ତରଠାରୁ $percent% ଅଧିକ ଅଛି। ପୁଣି କମିବା ପୂର୍ବରୁ ବିକନ୍ତୁ।';
   }
 
   @override

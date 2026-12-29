@@ -112,7 +112,7 @@ void main() {
         expect(find.text(paddyQuestion), findsOneWidget);
         expect(find.byType(VerdictCard), findsOneWidget);
         expect(find.text(l10n.verdictSellNow), findsOneWidget);
-        expect(find.text(l10n.reasonSteady), findsOneWidget);
+        expect(find.text(l10n.reasonNormal), findsOneWidget);
         expect(find.text(l10n.seeMandiList), findsOneWidget);
         if (language == AppLanguage.english) {
           // The existing chat tests count on this appearing once: the card
@@ -130,7 +130,7 @@ void main() {
         expect(find.byType(SellSmartScreen), findsOneWidget);
         expect(find.text(l10n.sellSmartTitle), findsOneWidget);
         expect(find.byType(VerdictCard), findsOneWidget);
-        expect(find.text(l10n.reasonSteady), findsOneWidget);
+        expect(find.text(l10n.reasonNormal), findsOneWidget);
         expect(find.text(l10n.seeMandiList), findsNothing);
         expect(find.text(l10n.mandiBestBadge), findsOneWidget);
 
@@ -269,7 +269,7 @@ void main() {
       await tapOnHome(tester, HomeKeys.sellSmart);
 
       expect(find.byType(SellSmartScreen), findsOneWidget);
-      expect(find.text(l10n.reasonSteady), findsOneWidget);
+      expect(find.text(l10n.reasonNormal), findsOneWidget);
     });
 
     // Value: protects=?crop= picks the crop and a bad value never breaks the screen; fails_when=the parse throws, or an unknown crop opens a blank screen; why_new=the route had no parameters; seam=none; no_claim=none beyond protects
@@ -278,26 +278,26 @@ void main() {
       await _pumpApp(tester);
       final router = _router(tester);
 
-      router.go(AppRoutes.sellSmartFor(Crop.wheat));
+      router.go(AppRoutes.sellSmartFor(Crop.maize));
       await tester.pumpAndSettle();
       expect(find.text(l10n.verdictHold), findsOneWidget);
 
       router.go('/sell-smart?crop=rice');
       await tester.pumpAndSettle();
       expect(find.text(l10n.verdictSellNow), findsOneWidget);
-      expect(find.text(l10n.reasonSteady), findsOneWidget);
+      expect(find.text(l10n.reasonNormal), findsOneWidget);
 
       router.go('/sell-smart?crop=');
       await tester.pumpAndSettle();
-      expect(find.text(l10n.reasonSteady), findsOneWidget);
+      expect(find.text(l10n.reasonNormal), findsOneWidget);
 
-      router.go(AppRoutes.sellSmartFor(Crop.maize));
+      router.go(AppRoutes.sellSmartFor(Crop.wheat));
       await tester.pumpAndSettle();
-      expect(find.text(l10n.reasonFalling(4)), findsOneWidget);
+      expect(find.text(l10n.reasonNormal), findsOneWidget);
 
       router.go(AppRoutes.sellSmart);
       await tester.pumpAndSettle();
-      expect(find.text(l10n.reasonSteady), findsOneWidget);
+      expect(find.text(l10n.reasonNormal), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

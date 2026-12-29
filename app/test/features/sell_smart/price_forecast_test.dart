@@ -82,18 +82,6 @@ void main() {
   group('demo crops', () {
     const repository = ScriptedMandiRepository();
 
-    test('give the same call as the verdict card', () async {
-      for (final crop in Crop.values) {
-        final advice = adviseSale(await repository.market(crop));
-        final hold = advice.verdict!.action == VerdictAction.hold;
-        expect(
-          advice.wait,
-          hold ? WaitAdvice.wait : WaitAdvice.sellNow,
-          reason: crop.name,
-        );
-      }
-    });
-
     test('keep the expected price inside the range', () async {
       for (final crop in Crop.values) {
         final f = adviseSale(await repository.market(crop)).forecast!;

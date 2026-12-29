@@ -42,16 +42,16 @@
   "@verdictSellNow": { "description": "Verdict: the farmer should sell today." },
   "verdictHold": "Hold",
   "@verdictHold": { "description": "Verdict: the farmer should keep the crop and wait." },
-  "reasonRising": "Price is up {percent}% this week and still climbing. Wait a few days.",
-  "@reasonRising": {
-    "description": "One-line reason for Hold.",
+  "reasonLow": "Price is {percent}% below its usual level. Such dips often recover within a week. Wait a few days if your crop will keep.",
+  "@reasonLow": {
+    "description": "One-line reason for Hold: the price is well under its 30-day average.",
     "placeholders": { "percent": { "type": "int" } }
   },
-  "reasonSteady": "Price is steady this week. A good time to sell.",
-  "@reasonSteady": { "description": "One-line reason for Sell now when the price has not moved much." },
-  "reasonFalling": "Price fell {percent}% this week. Sell before it drops more.",
-  "@reasonFalling": {
-    "description": "One-line reason for Sell now when the price is falling.",
+  "reasonNormal": "Price is close to its usual level. Waiting is not likely to pay more. A good time to sell.",
+  "@reasonNormal": { "description": "One-line reason for Sell now when the price is near its 30-day average." },
+  "reasonHigh": "Price is {percent}% above its usual level. Sell before it settles back.",
+  "@reasonHigh": {
+    "description": "One-line reason for Sell now when the price is well over its 30-day average.",
     "placeholders": { "percent": { "type": "int" } }
   },
   "perQuintal": "per quintal",
