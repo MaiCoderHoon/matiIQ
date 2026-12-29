@@ -1,4 +1,5 @@
 import 'package:bhoomiiq/core/api/api_client.dart';
+import 'package:bhoomiiq/core/api/weather_now.dart';
 import 'package:bhoomiiq/core/app_language.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
@@ -7,6 +8,7 @@ import 'package:bhoomiiq/features/crop_doctor/crop_doctor_controller.dart';
 import 'package:bhoomiiq/features/crop_doctor/crop_doctor_screen.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:bhoomiiq/features/language/language_screen.dart';
+import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart';
 import 'package:bhoomiiq/features/settings/settings_screen.dart';
 import 'package:bhoomiiq/features/village_pool/pool_controller.dart';
 import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
@@ -37,6 +39,8 @@ void main() {
     Widget screen, {
     AppLanguage language = AppLanguage.english,
     double textScale = 1,
+    FakeBackend? openMeteo,
+    DateTime? today,
   }) async {
     tester.view.physicalSize = Size(360, textScale == 1 ? 1600 : 6000);
     tester.view.devicePixelRatio = 1;
@@ -47,6 +51,13 @@ void main() {
           apiClientProvider.overrideWithValue(backend.client),
           selectedLanguageProvider.overrideWith((ref) => language),
           photoPickerProvider.overrideWithValue(FakePhotoPicker()),
+          openMeteoProvider.overrideWithValue(
+            (openMeteo ?? (FakeBackend()..offline = true)).client.dio,
+          ),
+          // The day of the fixture's last price.
+          calendarTodayProvider.overrideWithValue(
+            today ?? DateTime(2026, 12, 21, 9),
+          ),
           // Calendar reminders depend on today's date, not on the server.
           calendarDueProvider.overrideWithValue(const []),
         ],
@@ -97,6 +108,80 @@ void main() {
     expect(find.textContaining('2,090'), findsOneWidget);
     expect(find.text('24°C, cloudy · Bargarh'), findsOneWidget);
     await close(tester);
+  });
+
+  testWidgets('Home shows the newest alert of the server, not the demo one', (
+    tester,
+  ) async {
+    await pump(tester, const HomeScreen());
+    expect(
+      find.text(l10n.homeTodayAlert('Heavy rain likely tomorrow')),
+      findsOneWidget,
+    );
+    await close(tester);
+
+    backend.json('/alerts', []);
+    await pump(tester, const HomeScreen());
+    expect(find.text(l10n.homeTodayAlert(l10n.alertRainTitle)), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('the weather comes from Open-Meteo when the server has none', (
+    tester,
+  ) async {
+    backend.json('/weather', {'error': 'unavailable'}, status: 503);
+    final openMeteo = FakeBackend()
+      ..json('/v1/forecast', {
+        'current': {'temperature_2m': 19.6, 'weather_code': 0},
+      });
+    await pump(tester, const HomeScreen(), openMeteo: openMeteo);
+    expect(find.text('20°C, clear · Bargarh'), findsOneWidget);
+    await close(tester);
+  });
+
+  group('the day of the price', () {
+    testWidgets('is today: Home and Sell Smart say so', (tester) async {
+      await pump(tester, const HomeScreen());
+      expect(find.text(l10n.homeBestPrice(l10n.cropPaddy)), findsOneWidget);
+      await close(tester);
+
+      await pump(tester, const SellSmartScreen());
+      expect(find.byKey(sellPricesDayKey), findsNothing);
+      expect(find.text(l10n.chartToday), findsOneWidget);
+      await close(tester);
+    });
+
+    testWidgets('is earlier: they give the day, never "today"', (tester) async {
+      final later = DateTime(2027, 1, 7);
+      await pump(tester, const HomeScreen(), today: later);
+      expect(find.text(l10n.homeBestPrice(l10n.cropPaddy)), findsNothing);
+      expect(
+        find.text(l10n.homeLatestPrice(l10n.cropPaddy, 'Dec 21')),
+        findsOneWidget,
+      );
+      await close(tester);
+
+      await pump(tester, const SellSmartScreen(), today: later);
+      expect(find.text(l10n.pricesFromDay('Dec 21')), findsOneWidget);
+      expect(find.text(l10n.chartToday), findsNothing);
+      await close(tester);
+    });
+
+    for (final language in AppLanguage.values) {
+      testWidgets('fits at 2x text in ${language.name}', (tester) async {
+        for (final screen in const [HomeScreen(), SellSmartScreen()]) {
+          await pump(
+            tester,
+            screen,
+            language: language,
+            textScale: 2,
+            today: DateTime(2027, 1, 7),
+          );
+          expect(tester.takeException(), isNull);
+          await close(tester);
+        }
+      });
+    }
   });
 
   group('Alerts', () {
@@ -160,6 +245,8 @@ void main() {
       await pump(tester, const SettingsScreen());
       expect(find.text(l10n.settingsServerSample), findsOneWidget);
       expect(find.text(l10n.settingsDemoBody), findsNothing);
+      // The pretend-offline switch does nothing with a server.
+      expect(find.byKey(const Key('settings-offline')), findsNothing);
       await close(tester);
 
       await pump(tester, const LanguageScreen());
