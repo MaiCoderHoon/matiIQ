@@ -293,11 +293,15 @@ void main() {
             ),
             findsOneWidget,
           );
+          // The forecast never argues with the verdict above it.
+          final agrees =
+              (advice.wait == WaitAdvice.wait) ==
+              (advice.verdict!.action == VerdictAction.hold);
           expect(
             find.text(
               advice.wait == WaitAdvice.wait ? l10n.forecastWait : l10n.forecastSellNow,
             ),
-            findsOneWidget,
+            agrees ? findsOneWidget : findsNothing,
           );
           expect(find.text(l10n.forecastNote), findsOneWidget);
         }
