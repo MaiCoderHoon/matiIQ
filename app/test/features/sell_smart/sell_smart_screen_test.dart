@@ -272,7 +272,7 @@ void main() {
         expect(find.text(l10n.netLotTotal(10, '₹24,290')), findsNothing);
       });
 
-      testWidgets('the forecast shows the range and says wait or sell now',
+      testWidgets('the forecast shows the range and leaves the advice to the verdict',
           (tester) async {
         for (final crop in Crop.fieldCrops) {
           await _pump(tester, language: language, crop: crop);
@@ -293,16 +293,9 @@ void main() {
             ),
             findsOneWidget,
           );
-          // The forecast never argues with the verdict above it.
-          final agrees =
-              (advice.wait == WaitAdvice.wait) ==
-              (advice.verdict!.action == VerdictAction.hold);
-          expect(
-            find.text(
-              advice.wait == WaitAdvice.wait ? l10n.forecastWait : l10n.forecastSellNow,
-            ),
-            agrees ? findsOneWidget : findsNothing,
-          );
+          // The verdict above gives the advice, so the forecast gives none.
+          expect(find.text(l10n.forecastWait), findsNothing);
+          expect(find.text(l10n.forecastSellNow), findsNothing);
           expect(find.text(l10n.forecastNote), findsOneWidget);
         }
         // The demo has one crop of each call.
