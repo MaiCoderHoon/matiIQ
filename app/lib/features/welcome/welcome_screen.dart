@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -10,14 +12,14 @@ import '../../shared/widgets/brand_app_bar.dart';
 
 /// Three short pages on what the app does, shown once after the language is
 /// picked. Skip and the last page's button both lead to sign in.
-class WelcomeScreen extends StatefulWidget {
+class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
   @override
-  State<WelcomeScreen> createState() => _WelcomeScreenState();
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
-class _WelcomeScreenState extends State<WelcomeScreen> {
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   final _pages = PageController();
   int _page = 0;
 
@@ -29,7 +31,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     super.dispose();
   }
 
-  void _finish() => context.go(AppRoutes.signIn);
+  // Sign in is a demo with a fixed code, so a connected app goes straight on.
+  void _finish() => context.go(
+    ref.read(apiClientProvider) == null ? AppRoutes.signIn : AppRoutes.profile,
+  );
 
   void _next() {
     if (_page == _count - 1) {

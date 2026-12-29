@@ -57,16 +57,18 @@ class SettingsScreen extends ConsumerWidget {
                   ].join(', '),
             onTap: () => context.push(AppRoutes.profile),
           ),
-          _SettingsRow(
-            key: const Key('settings-account'),
-            icon: const Icon(Icons.phone_android),
-            title: l10n.settingsAccount,
-            value: phone == null ? l10n.settingsGuest : '+91 $phone',
-            action: phone == null ? l10n.settingsSignIn : l10n.settingsSignOut,
-            onTap: phone == null
-                ? () => context.push(AppRoutes.signIn)
-                : () => ref.read(signedInPhoneProvider.notifier).state = null,
-          ),
+          // Sign in is a demo with a fixed code; a connected app has none.
+          if (ref.watch(apiClientProvider) == null)
+            _SettingsRow(
+              key: const Key('settings-account'),
+              icon: const Icon(Icons.phone_android),
+              title: l10n.settingsAccount,
+              value: phone == null ? l10n.settingsGuest : '+91 $phone',
+              action: phone == null ? l10n.settingsSignIn : l10n.settingsSignOut,
+              onTap: phone == null
+                  ? () => context.push(AppRoutes.signIn)
+                  : () => ref.read(signedInPhoneProvider.notifier).state = null,
+            ),
           _SettingsRow(
             icon: const Icon(Icons.info_outline),
             title: source == DataSource.scripted
