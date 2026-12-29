@@ -46,6 +46,7 @@ void main() {
           .market(Crop.paddy);
 
       expect(saved.cachedAt, isNotNull);
+      expect(saved.asOf, DateTime(2026, 12, 21));
       expect(saved.history, online.history);
       expect(adviseSale(saved).options.map((q) => q.mandi.id), [
         for (final q in adviseSale(online).options) q.mandi.id,

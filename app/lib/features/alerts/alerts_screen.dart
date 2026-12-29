@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -97,10 +98,12 @@ FarmAlert alertFromJson(Map<String, dynamic> json) {
 final alertsProvider = FutureProvider<List<FarmAlert>>((ref) {
   final api = ref.watch(apiClientProvider);
   if (api == null) return SynchronousFuture(demoAlerts);
+  final district = ref.watch(farmerProfileProvider)?.district;
   return readLive(
     ref,
     () async => [
-      for (final json in await api.getList('/alerts')) alertFromJson(json),
+      for (final json in await api.getList('/alerts', {'district': ?district}))
+        alertFromJson(json),
     ],
   );
 });

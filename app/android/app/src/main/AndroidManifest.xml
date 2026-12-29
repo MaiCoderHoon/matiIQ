@@ -5,7 +5,7 @@
     <!-- A phone without a microphone can still type and read. -->
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
     <application
-        android:label="bhoomiiq"
+        android:label="BhoomiIQ"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

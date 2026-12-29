@@ -12,6 +12,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/verdict_card.dart';
+import '../calendar/calendar_controller.dart' show calendarTodayProvider;
 import 'mandi_repository.dart';
 import 'price_forecast.dart';
 import '../../shared/widgets/app_icon.dart';
@@ -25,6 +26,9 @@ import '../../shared/widgets/title_band.dart';
 /// The button under the verdict that opens Village Pool for the same crop.
 /// Opens today's live mandi prices from the top of Sell Smart.
 const sellSmartLivePricesKey = Key('sell-smart-live-prices');
+
+/// Says which day the prices are from, when they are not today's.
+const sellPricesDayKey = Key('sell-prices-day');
 
 const sellPoolCropKey = Key('sell-pool-crop');
 
@@ -169,6 +173,8 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     final mandiName = market.referenceMandi.name(language);
 
     final best = advice.options.firstOrNull;
+    final oldDay = market.olderThan(ref.watch(calendarTodayProvider));
+    final day = oldDay == null ? null : formatPriceDay(l10n, oldDay);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,6 +182,14 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
         if (market.cachedAt case final savedAt?) ...[
           OfflineNotice(savedAt: savedAt),
           const SizedBox(height: AppSpacing.md),
+        ],
+        if (day != null) ...[
+          Text(
+            l10n.pricesFromDay(day),
+            key: sellPricesDayKey,
+            style: text.titleSmall,
+          ),
+          const SizedBox(height: AppSpacing.sm),
         ],
         if (best != null) ...[
           HeroBanner(
@@ -258,7 +272,10 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
               const SizedBox(height: AppSpacing.md),
               _PriceChange(prices: _window(market.history, _days)),
               const SizedBox(height: AppSpacing.md),
-              _PriceChart(prices: _window(market.history, _days)),
+              _PriceChart(
+                prices: _window(market.history, _days),
+                lastDay: day,
+              ),
               const SizedBox(height: AppSpacing.xs),
               Text(l10n.chartCaption(mandiName), style: text.bodySmall),
             ],
@@ -622,9 +639,12 @@ class _PriceChange extends StatelessWidget {
 }
 
 class _PriceChart extends StatelessWidget {
-  const _PriceChart({required this.prices});
+  const _PriceChart({required this.prices, this.lastDay});
 
   final List<int> prices;
+
+  /// The day of the last price, when it is not today.
+  final String? lastDay;
 
   static const _height = 160.0;
 
@@ -677,7 +697,13 @@ class _PriceChart extends StatelessWidget {
                   child: Text(l10n.chartStart(days), style: text.bodySmall),
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text(l10n.chartToday, style: text.bodySmall),
+                Flexible(
+                  child: Text(
+                    lastDay ?? l10n.chartToday,
+                    textAlign: TextAlign.end,
+                    style: text.bodySmall,
+                  ),
+                ),
               ],
             ),
           ],

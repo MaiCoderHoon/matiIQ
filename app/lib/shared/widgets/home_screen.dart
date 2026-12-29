@@ -8,6 +8,7 @@ import '../../core/app_language.dart';
 import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
+import '../../features/calendar/calendar_controller.dart';
 import '../../features/chat/chat_controller.dart';
 import '../../features/sell_smart/mandi_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -88,7 +89,8 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Today's paddy price at the district mandi, with the verdict. Hidden while
+/// The latest paddy price at the district mandi, with the verdict. A price
+/// from an earlier day says which day instead of "today". Hidden while
 /// loading (the data is local) and if it fails; Sell Smart shows the details.
 class _PriceBanner extends ConsumerWidget {
   const _PriceBanner();
@@ -106,6 +108,8 @@ class _PriceBanner extends ConsumerWidget {
     final price = market.history.last;
     final mandi = market.referenceMandi.name(language);
     final verdict = sellVerdict(market.history);
+    final oldDay = market.olderThan(ref.watch(calendarTodayProvider));
+    final day = oldDay == null ? null : formatPriceDay(l10n, oldDay);
     final word = verdict == null
         ? ''
         : verdict.action == VerdictAction.sellNow
@@ -122,7 +126,9 @@ class _PriceBanner extends ConsumerWidget {
       child: HeroBanner(
         key: HomeKeys.price,
         icon: const AppIcon(AppIcons.mandiPrices),
-        title: l10n.homeBestPrice(crop),
+        title: day == null
+            ? l10n.homeBestPrice(crop)
+            : l10n.homeLatestPrice(crop, day),
         amount: l10n.homePriceAmount(formatRupees(l10n, price)),
         caption: market.cachedAt != null
             ? l10n.offlineSavedPrices
@@ -130,12 +136,20 @@ class _PriceBanner extends ConsumerWidget {
             ? null
             : l10n.homePriceCaption(mandi, word),
         semanticsLabel: [
-          l10n.homePriceSemantics(
-            crop,
-            formatRupees(l10n, price, symbol: false),
-            mandi,
-            word,
-          ),
+          day == null
+              ? l10n.homePriceSemantics(
+                  crop,
+                  formatRupees(l10n, price, symbol: false),
+                  mandi,
+                  word,
+                )
+              : l10n.homeLatestPriceSemantics(
+                  crop,
+                  day,
+                  formatRupees(l10n, price, symbol: false),
+                  mandi,
+                  word,
+                ),
           if (market.cachedAt != null) l10n.offlineSavedPrices,
         ].join('. '),
         onTap: () => context.push(AppRoutes.sellSmartFor(market.crop)),

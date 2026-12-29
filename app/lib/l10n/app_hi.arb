@@ -478,5 +478,8 @@
   "livePricesMax": "सबसे ज़्यादा",
   "livePricesModal": "सामान्य",
   "livePricesEmpty": "आज इस फसल का कोई भाव नहीं मिला।",
-  "livePricesError": "भाव लोड नहीं हो सके।"
+  "livePricesError": "भाव लोड नहीं हो सके।",
+  "homeLatestPrice": "ताज़ा भाव ({day}) · {crop}",
+  "homeLatestPriceSemantics": "{crop} का ताज़ा भाव, {day} का: {mandi} मंडी में {price} रुपये प्रति क्विंटल। {verdict}। सही दाम खोलता है।",
+  "pricesFromDay": "भाव {day} के हैं, मंडी से मिले सबसे नए।"
 }

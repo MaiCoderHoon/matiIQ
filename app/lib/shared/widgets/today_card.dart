@@ -24,17 +24,19 @@ abstract final class TodayKeys {
 /// Home's "Today for you" card: the newest alert and one scheme the farmer may
 /// get. Each row opens its own screen. A row with nothing to show (no alert,
 /// or no scheme that fits) is left out, and with both gone the card is too,
-/// so a failed lookup never breaks Home. Demo mode: both are sample data.
+/// so a failed lookup never breaks Home. The alerts are the same ones the
+/// Alerts screen shows: live with a backend, sample data in demo mode.
 class TodayCard extends ConsumerWidget {
   const TodayCard({super.key, this.alerts});
 
-  /// The alerts to pick from, newest first; the demo alerts when null.
+  /// The alerts to pick from, newest first; [alertsProvider]'s when null.
   final List<FarmAlert>? alerts;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final list = alerts ?? demoAlerts;
+    final list =
+        alerts ?? ref.watch(alertsProvider).valueOrNull ?? const <FarmAlert>[];
     final alert = list.isEmpty ? null : list.first;
     final scheme = ref.watch(todaySchemeProvider);
     final due = ref.watch(calendarDueProvider);

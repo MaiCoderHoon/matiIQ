@@ -1709,4 +1709,25 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get livePricesError => 'ଦର ଲୋଡ ହୋଇପାରିଲା ନାହିଁ।';
+
+  @override
+  String homeLatestPrice(String day, String crop) {
+    return 'ସଦ୍ୟତମ ଦର ($day) · $crop';
+  }
+
+  @override
+  String homeLatestPriceSemantics(
+    String crop,
+    String day,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return '$crop ର ସଦ୍ୟତମ ଦର, $day: $mandi ମଣ୍ଡିରେ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି $price ଟଙ୍କା। $verdict। ସ୍ମାର୍ଟ ବିକ୍ରି ଖୋଲେ।';
+  }
+
+  @override
+  String pricesFromDay(String day) {
+    return '$day ର ଦର, ମଣ୍ଡିରୁ ମିଳିଥିବା ସଦ୍ୟତମ।';
+  }
 }

@@ -1701,4 +1701,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get livePricesError => 'Prices could not be loaded.';
+
+  @override
+  String homeLatestPrice(String day, String crop) {
+    return 'Latest price ($day) · $crop';
+  }
+
+  @override
+  String homeLatestPriceSemantics(
+    String crop,
+    String day,
+    String price,
+    String mandi,
+    String verdict,
+  ) {
+    return 'Latest price for $crop, from $day: $price rupees per quintal at $mandi mandi. $verdict. Opens Sell Smart.';
+  }
+
+  @override
+  String pricesFromDay(String day) {
+    return 'Prices from $day, the latest the mandi reported.';
+  }
 }

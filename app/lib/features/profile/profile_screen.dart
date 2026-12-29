@@ -14,7 +14,7 @@ import '../../shared/widgets/title_band.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel;
 
 /// The farmer's name, village, land and crops. Only the name is needed to
-/// save; everything can be skipped. Demo mode keeps it in memory.
+/// save; everything can be skipped. It is kept on the phone.
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 

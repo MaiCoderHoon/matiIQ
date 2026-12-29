@@ -447,5 +447,8 @@
   "livePricesMax": "అత్యధిక",
   "livePricesModal": "సాధారణ",
   "livePricesEmpty": "ఈ పంటకు నేడు ధరలు లేవు.",
-  "livePricesError": "ధరలను లోడ్ చేయలేకపోయాం."
+  "livePricesError": "ధరలను లోడ్ చేయలేకపోయాం.",
+  "homeLatestPrice": "తాజా ధర ({day}) · {crop}",
+  "homeLatestPriceSemantics": "{crop} తాజా ధర, {day}: {mandi} మండిలో క్వింటాల్‌కు {price} రూపాయలు. {verdict}. స్మార్ట్ అమ్మకం తెరుస్తుంది.",
+  "pricesFromDay": "{day} నాటి ధరలు, మండి నుంచి వచ్చిన తాజావి."
 }

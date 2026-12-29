@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// What the farmer told us on the profile screen. Demo mode keeps it in
-/// memory only; nothing is sent anywhere.
+/// What the farmer told us on the profile screen. It is kept on the phone;
+/// only the district is sent, to the backend when there is one.
 class FarmerProfile {
   const FarmerProfile({
     required this.name,
