@@ -92,20 +92,22 @@ class SettingsScreen extends ConsumerWidget {
             title: l10n.settingsAboutTitle,
             value: l10n.settingsAboutBody,
           ),
-          _SettingsRow(
-            key: const Key('settings-offline'),
-            icon: const Icon(Icons.cloud_off_outlined),
-            title: l10n.settingsOfflineTitle,
-            value: offline ? l10n.settingsOfflineOn : l10n.settingsOfflineOff,
-            action: offline ? l10n.settingsTurnOff : l10n.settingsTurnOn,
-            onTap: () {
-              ref.read(demoOfflineProvider.notifier).state = !offline;
-              // Prices and schemes are kept between reads, so read them again
-              // now, as the app would on its next visit.
-              ref.invalidate(cropMarketProvider);
-              ref.invalidate(schemeCatalogueProvider);
-            },
-          ),
+          // Only the scripted data can pretend; a real server is unaffected.
+          if (ref.watch(apiClientProvider) == null)
+            _SettingsRow(
+              key: const Key('settings-offline'),
+              icon: const Icon(Icons.cloud_off_outlined),
+              title: l10n.settingsOfflineTitle,
+              value: offline ? l10n.settingsOfflineOn : l10n.settingsOfflineOff,
+              action: offline ? l10n.settingsTurnOff : l10n.settingsTurnOn,
+              onTap: () {
+                ref.read(demoOfflineProvider.notifier).state = !offline;
+                // Prices and schemes are kept between reads, so read them again
+                // now, as the app would on its next visit.
+                ref.invalidate(cropMarketProvider);
+                ref.invalidate(schemeCatalogueProvider);
+              },
+            ),
         ],
       ),
     );
