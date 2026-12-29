@@ -208,7 +208,16 @@ void main() {
         },
       );
 
-      test('${language.englishName} gets English example questions', () {
+      test('${language.englishName} gets its example questions', () {
+        if (language == AppLanguage.odia) {
+          final questions = assistant.exampleQuestions(language);
+          expect(questions, everyElement(matches(RegExp('[\u0b00-\u0b7f]'))));
+          expect(
+            questions.map(matchScriptedQuestion),
+            ['paddy_price', 'sell_or_wait', 'yellow_leaves'],
+          );
+          return;
+        }
         expect(
           assistant.exampleQuestions(language),
           assistant.exampleQuestions(AppLanguage.english),
