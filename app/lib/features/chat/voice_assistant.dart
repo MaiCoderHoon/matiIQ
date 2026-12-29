@@ -136,11 +136,13 @@ const _entries = <_Entry>[
     keywords: [
       'price', 'prices', 'rate', 'rates', 'cost', 'paddy', 'rice', 'mandi',
       'bhav', 'bhaav', 'dhan', //
-      'भाव', 'कीमत', 'दाम', 'रेट', 'धान', 'मंडी', 'मण्डी',
+      'भाव', 'कीमत', 'दाम', 'रेट', 'धान', 'मंडी', 'मण्डी', //
+      'ଦାମ', 'ଧାନ', 'ମଣ୍ଡି',
     ],
     questions: {
       AppLanguage.english: 'What is the price of paddy today?',
       AppLanguage.hindi: 'आज धान का भाव क्या है?',
+      AppLanguage.odia: 'ଆଜି ଧାନର ଦାମ କେତେ?',
     },
     answers: {
       AppLanguage.english:
@@ -156,11 +158,13 @@ const _entries = <_Entry>[
     verdictCrop: Crop.paddy,
     keywords: [
       'sell', 'selling', 'wait', 'waiting', 'hold', 'now', 'later', //
-      'बेच', 'बिक्री', 'रुक', 'रोक', 'कब', 'अभी', 'इंतजार',
+      'बेच', 'बिक्री', 'रुक', 'रोक', 'कब', 'अभी', 'इंतजार', //
+      'ବିକି', 'ବିକ୍ରି', 'ଅପେକ୍ଷା', 'ଏବେ',
     ],
     questions: {
       AppLanguage.english: 'Should I sell my paddy now?',
       AppLanguage.hindi: 'क्या मुझे अभी धान बेचना चाहिए?',
+      AppLanguage.odia: 'ମୁଁ ଏବେ ମୋ ଧାନ ବିକିବା ଉଚିତ କି?',
     },
     answers: {
       AppLanguage.english:
@@ -176,11 +180,13 @@ const _entries = <_Entry>[
     keywords: [
       'yellow', 'yellowing', 'leaf', 'leaves', 'disease', 'diseases', 'spot',
       'spots', 'pest', 'pests', 'sick', 'blast', 'dying', //
-      'पीले', 'पीला', 'पत्ते', 'पत्ती', 'बीमारी', 'रोग', 'कीट', 'धब्बे', 'सूख',
+      'पीले', 'पीला', 'पत्ते', 'पत्ती', 'बीमारी', 'रोग', 'कीट', 'धब्बे', 'सूख', //
+      'ପତ୍ର', 'ହଳଦିଆ', 'ରୋଗ',
     ],
     questions: {
       AppLanguage.english: 'Why are my paddy leaves turning yellow?',
       AppLanguage.hindi: 'धान के पत्ते पीले क्यों हो रहे हैं?',
+      AppLanguage.odia: 'ମୋ ଧାନ ପତ୍ର କାହିଁକି ହଳଦିଆ ପଡ଼ୁଛି?',
     },
     answers: {
       AppLanguage.english:
