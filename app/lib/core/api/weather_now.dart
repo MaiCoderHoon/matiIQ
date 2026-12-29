@@ -37,7 +37,17 @@ class WeatherNow {
         45 || 48 => l10n.skyFog,
         >= 2 => l10n.skyCloudy,
         _ => l10n.skyClear,
-      }, names[language] ?? names[AppLanguage.english] ?? '');
+      }, _placeName(l10n, language));
+
+  /// The app's own word for the district, which it has in every language. The
+  /// server names it in English and Hindi only.
+  String _placeName(AppLocalizations l10n, AppLanguage language) =>
+      switch (names[AppLanguage.english]) {
+        'Bargarh' => l10n.districtBargarh,
+        'Sambalpur' => l10n.districtSambalpur,
+        'Koraput' => l10n.districtKoraput,
+        final english => names[language] ?? english ?? '',
+      };
 }
 
 /// A district with a point in it for the weather. The same three as the
