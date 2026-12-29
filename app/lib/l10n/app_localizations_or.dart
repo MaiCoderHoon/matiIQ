@@ -1757,4 +1757,28 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get transportEstimateNote => 'ଦୂରତା ଓ ପରିବହନ ଖର୍ଚ୍ଚ ଆନୁମାନିକ।';
+
+  @override
+  String get profileState => 'ରାଜ୍ୟ';
+
+  @override
+  String get profileDistrictError => 'ନିଜ ଜିଲ୍ଲା ମଧ୍ୟ ବାଛନ୍ତୁ';
+
+  @override
+  String get profileSearch => 'ଖୋଜନ୍ତୁ';
+
+  @override
+  String get profileSearchEmpty => 'କିଛି ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଖୋଜନ୍ତୁ।';
+
+  @override
+  String get homeChangePlace => 'ନିଜ ଜିଲ୍ଲା ବାଛନ୍ତୁ';
+
+  @override
+  String get stateOther => 'ଅନ୍ୟ ରାଜ୍ୟ';
+
+  @override
+  String get cropDoctorHelplineTitle => 'କୃଷକଙ୍କ ପାଇଁ ମାଗଣା ହେଲ୍ପଲାଇନ';
+
+  @override
+  String get cropDoctorCallHelpline => 'ହେଲ୍ପଲାଇନକୁ କଲ୍ କରନ୍ତୁ';
 }

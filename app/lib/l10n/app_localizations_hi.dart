@@ -1744,4 +1744,28 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get transportEstimateNote => 'दूरी और भाड़ा अनुमानित हैं।';
+
+  @override
+  String get profileState => 'राज्य';
+
+  @override
+  String get profileDistrictError => 'अपना ज़िला भी चुनें';
+
+  @override
+  String get profileSearch => 'खोजें';
+
+  @override
+  String get profileSearchEmpty => 'कुछ नहीं मिला। दूसरी वर्तनी से खोजें।';
+
+  @override
+  String get homeChangePlace => 'अपना ज़िला चुनें';
+
+  @override
+  String get stateOther => 'दूसरे राज्य';
+
+  @override
+  String get cropDoctorHelplineTitle => 'किसानों की मुफ़्त हेल्पलाइन';
+
+  @override
+  String get cropDoctorCallHelpline => 'हेल्पलाइन को फ़ोन करें';
 }

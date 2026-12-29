@@ -1750,4 +1750,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get transportEstimateNote =>
       'Distances and transport costs are estimates.';
+
+  @override
+  String get profileState => 'State';
+
+  @override
+  String get profileDistrictError => 'Pick your district too';
+
+  @override
+  String get profileSearch => 'Search';
+
+  @override
+  String get profileSearchEmpty => 'Nothing found. Try another spelling.';
+
+  @override
+  String get homeChangePlace => 'Choose your district';
+
+  @override
+  String get stateOther => 'Other states';
+
+  @override
+  String get cropDoctorHelplineTitle => 'Free farmer helpline';
+
+  @override
+  String get cropDoctorCallHelpline => 'Call the helpline';
 }

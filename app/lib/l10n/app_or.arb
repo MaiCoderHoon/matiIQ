@@ -457,5 +457,13 @@
   "sellBestMspNearSemantics": "ସର୍ବୋତ୍ତମ ଦର: ଆପଣଙ୍କ ସରକାରୀ କ୍ରୟ କେନ୍ଦ୍ରରେ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି {price} ଟଙ୍କା।",
   "mspNearRowSummary": "କ୍ରମ {rank}: ସରକାରୀ କ୍ରୟ, ଆପଣଙ୍କ ହାତକୁ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି {net} ଟଙ୍କା",
   "homeGovernmentRate": "ସରକାରୀ ଦର · {crop}",
-  "transportEstimateNote": "ଦୂରତା ଓ ପରିବହନ ଖର୍ଚ୍ଚ ଆନୁମାନିକ।"
+  "transportEstimateNote": "ଦୂରତା ଓ ପରିବହନ ଖର୍ଚ୍ଚ ଆନୁମାନିକ।",
+  "profileState": "ରାଜ୍ୟ",
+  "profileDistrictError": "ନିଜ ଜିଲ୍ଲା ମଧ୍ୟ ବାଛନ୍ତୁ",
+  "profileSearch": "ଖୋଜନ୍ତୁ",
+  "profileSearchEmpty": "କିଛି ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଖୋଜନ୍ତୁ।",
+  "homeChangePlace": "ନିଜ ଜିଲ୍ଲା ବାଛନ୍ତୁ",
+  "stateOther": "ଅନ୍ୟ ରାଜ୍ୟ",
+  "cropDoctorHelplineTitle": "କୃଷକଙ୍କ ପାଇଁ ମାଗଣା ହେଲ୍ପଲାଇନ",
+  "cropDoctorCallHelpline": "ହେଲ୍ପଲାଇନକୁ କଲ୍ କରନ୍ତୁ"
 }
