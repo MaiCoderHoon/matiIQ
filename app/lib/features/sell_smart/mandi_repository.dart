@@ -114,7 +114,7 @@ List<MandiQuote> rankByNetPrice(Iterable<MandiQuote> quotes) {
 
 enum VerdictAction { sellNow, hold }
 
-enum VerdictReason { rising, steady, falling }
+enum VerdictReason { low, normal, high }
 
 /// "Sell now" or "Hold", with the reason and the number behind it.
 class SellVerdict {
@@ -122,6 +122,7 @@ class SellVerdict {
     required this.action,
     required this.reason,
     required this.weekChangePercent,
+    required this.averageGapPercent,
   });
 
   final VerdictAction action;
@@ -129,38 +130,61 @@ class SellVerdict {
 
   /// Price change over the last 7 days in whole percent; negative when it fell.
   final int weekChangePercent;
+
+  /// Today's price against the average of the last 30 days in whole percent;
+  /// negative when it is under.
+  final int averageGapPercent;
 }
 
-/// Days back the verdict looks.
+/// Days back the week's change looks.
 const int verdictLookbackDays = 7;
 
-/// A rise of at least this many percent over the lookback means "Hold".
-const int holdRisePercent = 2;
+/// Days the usual price is averaged over.
+const int verdictAverageDays = 30;
 
-/// The verdict rule. Compares today's price with the price 7 days earlier:
-/// a rise of 2% or more is Hold (still climbing, wait a few days); anything
-/// else is Sell now, whether steady (within 2%) or falling (a drop of 2% or
-/// more, sell before it falls further). [history] is one price per day, oldest
-/// first, today last. Returns null when there are fewer than 8 days.
+/// Hold when today's price is at least this many percent under the average.
+const int holdBelowPercent = 10;
+
+/// The price is "high" when it is at least this many percent over the average.
+const int highAbovePercent = 10;
+
+/// Fewest prices in the average window for a verdict.
+const int verdictMinPrices = 8;
+
+/// The verdict rule, the same as the backend's chat advice. Compares today's
+/// price with the average of the last 30 days: 10% or more under is Hold (such
+/// dips usually recover within a week); anything else is Sell now, whether
+/// near the usual level or well above it. A price that rose this week is not
+/// more likely to keep rising, so the week's move is only reported.
+/// [history] is one price per day, oldest first, today last. Returns null with
+/// fewer than 8 prices in the window.
 SellVerdict? sellVerdict(List<int> history) {
-  if (history.length <= verdictLookbackDays) return null;
+  if (history.isEmpty) return null;
   final today = history.last;
-  final before = history[history.length - 1 - verdictLookbackDays];
-  if (before <= 0) return null;
+  final month = history.length > verdictAverageDays
+      ? history.sublist(history.length - verdictAverageDays)
+      : history;
+  if (month.length < verdictMinPrices || today <= 0) return null;
 
-  // Whole-number maths: no rounding error at the 2% boundary.
-  final rise = (today - before) * 100;
-  final reason = rise >= before * holdRisePercent
-      ? VerdictReason.rising
-      : rise <= -before * holdRisePercent
-      ? VerdictReason.falling
-      : VerdictReason.steady;
+  final sum = month.fold<int>(0, (total, price) => total + price);
+  // Whole-number maths: no rounding error at the 10% boundary.
+  final gap = (today * month.length - sum) * 100;
+  final reason = gap <= -sum * holdBelowPercent
+      ? VerdictReason.low
+      : gap >= sum * highAbovePercent
+      ? VerdictReason.high
+      : VerdictReason.normal;
+
+  final weekAgo = history.length > verdictLookbackDays
+      ? history[history.length - 1 - verdictLookbackDays]
+      : today;
   return SellVerdict(
-    action: reason == VerdictReason.rising
+    action: reason == VerdictReason.low
         ? VerdictAction.hold
         : VerdictAction.sellNow,
     reason: reason,
-    weekChangePercent: (rise / before).round(),
+    weekChangePercent: weekAgo > 0 ? ((today - weekAgo) * 100 / weekAgo).round() : 0,
+    averageGapPercent: (gap / sum).round(),
   );
 }
 
@@ -413,19 +437,21 @@ const _paddyHistory = <int>[
   2066, 2064, 2070, 2068, 2072, 2076, 2074, 2078, 2080, 2078,
   2082, 2084, 2080, 2086, 2084, 2088, 2086, 2090, 2088, 2090,
 ];
-// Climbing fast at the end: the demo's "Hold".
+// Climbing steadily: the local forecast says wait, but the verdict follows the
+// 30-day average, which a rise does not change.
 const _wheatHistory = <int>[
   2296, //
   2300, 2304, 2301, 2308, 2312, 2309, 2316, 2320, 2318, 2324,
   2330, 2327, 2334, 2338, 2336, 2342, 2348, 2346, 2352, 2358,
   2356, 2364, 2370, 2384, 2396, 2410, 2422, 2436, 2444, 2450,
 ];
-// Falling at the end: "Sell now" for a different reason than paddy.
+// Well under its 30-day average at the end: "Hold", for a dip that usually
+// recovers.
 const _maizeHistory = <int>[
   1994, //
-  1990, 1986, 1992, 1988, 1984, 1990, 1986, 1982, 1988, 1984,
-  1980, 1986, 1982, 1978, 1984, 1980, 1976, 1982, 1978, 1974,
-  1970, 1952, 1930, 1918, 1906, 1894, 1884, 1876, 1868, 1860,
+  2156, 2164, 2158, 2162, 2156, 2164, 2160, 2160, 2156, 2164,
+  2158, 2162, 2156, 2164, 2160, 2160, 2156, 2164, 2158, 2162,
+  2060, 1960, 1900, 1870, 1862, 1860, 1861, 1860, 1861, 1860,
 ];
 
 /// Seeded prices for three crops at five nearby mandis. The last history

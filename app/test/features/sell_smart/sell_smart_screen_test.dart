@@ -111,7 +111,7 @@ void main() {
         expect(find.text(l10n.verdictSellNow), findsOneWidget);
         expect(_inCard('₹2,090'), findsOneWidget);
         expect(find.text(l10n.mandiLine(name)), findsOneWidget);
-        expect(find.text(l10n.reasonSteady), findsOneWidget);
+        expect(find.text(l10n.reasonNormal), findsOneWidget);
         expect(find.text(l10n.seeMandiList), findsNothing);
 
         // The chart and its 7 and 30 day buttons.
@@ -169,10 +169,10 @@ void main() {
 
         await tester.tap(find.text(Crop.wheat.label(l10n)));
         await tester.pumpAndSettle();
-        // Wheat has risen 3% this week: hold.
-        expect(find.text(l10n.verdictHold), findsOneWidget);
-        expect(find.text(l10n.verdictSellNow), findsNothing);
-        expect(find.text(l10n.reasonRising(3)), findsOneWidget);
+        // Wheat has risen this week, but a rise is not a reason to wait.
+        expect(find.text(l10n.verdictSellNow), findsOneWidget);
+        expect(find.text(l10n.verdictHold), findsNothing);
+        expect(find.text(l10n.reasonNormal), findsOneWidget);
         expect(_inCard('₹2,450'), findsOneWidget);
         final wheat = await _scripted.market(Crop.wheat);
         expect(
@@ -183,15 +183,15 @@ void main() {
 
         await tester.tap(find.text(Crop.maize.label(l10n)));
         await tester.pumpAndSettle();
-        // Maize has fallen 4%: sell before it drops more.
-        expect(find.text(l10n.verdictSellNow), findsOneWidget);
-        expect(find.text(l10n.reasonFalling(4)), findsOneWidget);
+        // Maize is 10% under its 30-day average: hold, such dips recover.
+        expect(find.text(l10n.verdictHold), findsOneWidget);
+        expect(find.text(l10n.reasonLow(10)), findsOneWidget);
         expect(_inCard('₹1,860'), findsOneWidget);
       });
 
       testWidgets('opens on the crop it was given', (tester) async {
         await _pump(tester, language: language, crop: Crop.maize);
-        expect(find.text(l10n.reasonFalling(4)), findsOneWidget);
+        expect(find.text(l10n.reasonLow(10)), findsOneWidget);
       });
 
       testWidgets('the 7 and 30 day buttons redraw the chart', (tester) async {
@@ -243,7 +243,7 @@ void main() {
               Crop.paddy.label(l10n),
               _plain(l10n, 2090),
               name,
-              l10n.reasonSteady,
+              l10n.reasonNormal,
             ),
           ),
           findsOneWidget,
@@ -356,7 +356,7 @@ void main() {
     testWidgets('picking a crop shows it on the very next frame', (tester) async {
       await _pump(tester);
 
-      await tester.tap(find.text(Crop.wheat.label(l10n)));
+      await tester.tap(find.text(Crop.maize.label(l10n)));
       await tester.pump(); // exactly one frame, no settling
 
       expect(find.byType(VerdictCard), findsOneWidget);

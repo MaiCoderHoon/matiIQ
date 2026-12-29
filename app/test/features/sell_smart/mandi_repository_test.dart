@@ -98,43 +98,50 @@ void main() {
   });
 
   group('verdict rule', () {
-    // Value: protects=a rise of 2% or more is Hold and anything less is Sell now; fails_when=the threshold moves by one or the comparison flips at the boundary; why_new=the rule is new; seam=none; no_claim=none beyond protects
-    test('a weekly rise of 2% or more is Hold, below that is Sell now', () {
-      final cases = <(int before, int today, VerdictAction, VerdictReason, int)>[
-        (1000, 1100, VerdictAction.hold, VerdictReason.rising, 10),
-        (1000, 1020, VerdictAction.hold, VerdictReason.rising, 2), // exactly 2.0%
-        (1000, 1019, VerdictAction.sellNow, VerdictReason.steady, 2), // 1.9%
-        (1000, 1000, VerdictAction.sellNow, VerdictReason.steady, 0),
-        (1000, 981, VerdictAction.sellNow, VerdictReason.steady, -2), // -1.9%
-        (1000, 980, VerdictAction.sellNow, VerdictReason.falling, -2), // exactly -2.0%
-        (1000, 900, VerdictAction.sellNow, VerdictReason.falling, -10),
+    // 29 days at 1000, then today.
+    List<int> month(int today) => [...List.filled(29, 1000), today];
+
+    // Value: protects=a price 10% or more under its 30-day average is Hold and anything else is Sell now; fails_when=the threshold moves or the comparison flips at the boundary; why_new=the rule follows the backend's; seam=none; no_claim=none beyond protects
+    test('10% under the 30-day average is Hold, otherwise Sell now', () {
+      // (today, action, reason, gap against the average)
+      final cases = <(int, VerdictAction, VerdictReason, int)>[
+        (800, VerdictAction.hold, VerdictReason.low, -19),
+        (890, VerdictAction.hold, VerdictReason.low, -11),
+        (900, VerdictAction.sellNow, VerdictReason.normal, -10),
+        (1000, VerdictAction.sellNow, VerdictReason.normal, 0),
+        (1120, VerdictAction.sellNow, VerdictReason.high, 12),
+        (1300, VerdictAction.sellNow, VerdictReason.high, 29),
       ];
-      for (final (before, today, action, reason, percent) in cases) {
-        final verdict = sellVerdict(_week(before, today));
-        expect(verdict, isNotNull, reason: '$before to $today');
-        expect(verdict!.action, action, reason: '$before to $today');
-        expect(verdict.reason, reason, reason: '$before to $today');
-        expect(verdict.weekChangePercent, percent, reason: '$before to $today');
+      for (final (today, action, reason, gap) in cases) {
+        final verdict = sellVerdict(month(today));
+        expect(verdict, isNotNull, reason: '$today');
+        expect(verdict!.action, action, reason: '$today');
+        expect(verdict.reason, reason, reason: '$today');
+        expect(verdict.averageGapPercent, gap, reason: '$today');
       }
     });
 
-    test('only today and the day 7 days earlier count', () {
-      // Wild older prices change nothing: today equals the price a week ago.
-      final history = [9999, 1, 5000, ..._week(1000, 1000)];
-      final verdict = sellVerdict(history);
-      expect(verdict!.reason, VerdictReason.steady);
+    test('a rise this week alone does not mean Hold', () {
+      final verdict = sellVerdict(_week(1000, 1100));
+      expect(verdict!.action, VerdictAction.sellNow);
+      expect(verdict.weekChangePercent, 10);
     });
 
-    // Value: protects=too little history gives no verdict instead of a wrong one; fails_when=a short list throws a RangeError or is judged on fewer days; why_new=guard is new; seam=none; no_claim=none beyond protects
-    test('fewer than 8 days gives no verdict', () {
+    test('only the last 30 prices are averaged', () {
+      final verdict = sellVerdict([9999, 1, 5000, ...month(1000)]);
+      expect(verdict!.reason, VerdictReason.normal);
+    });
+
+    // Value: protects=too little history gives no verdict instead of a wrong one; fails_when=a short list throws a RangeError or is judged on fewer prices; why_new=guard is new; seam=none; no_claim=none beyond protects
+    test('fewer than 8 prices gives no verdict', () {
       expect(sellVerdict(const []), isNull);
       expect(sellVerdict([1000, 1100]), isNull);
       expect(sellVerdict(List.filled(7, 1000)), isNull);
       expect(sellVerdict(List.filled(8, 1000)), isNotNull);
     });
 
-    test('a zero price a week ago gives no verdict', () {
-      expect(sellVerdict(_week(0, 1000)), isNull);
+    test('a zero price today gives no verdict', () {
+      expect(sellVerdict(_week(1000, 0)), isNull);
     });
   });
 
@@ -204,7 +211,7 @@ void main() {
       }
     });
 
-    test('the demo can show Hold, Sell now, and all three reasons', () async {
+    test('the demo can show Hold, Sell now, and their reasons', () async {
       final verdicts = [
         for (final crop in Crop.values) adviseSale(await _market(crop)).verdict!,
       ];
@@ -212,7 +219,10 @@ void main() {
         verdicts.map((v) => v.action).toSet(),
         {VerdictAction.hold, VerdictAction.sellNow},
       );
-      expect(verdicts.map((v) => v.reason).toSet(), VerdictReason.values.toSet());
+      expect(
+        verdicts.map((v) => v.reason).toSet(),
+        {VerdictReason.low, VerdictReason.normal},
+      );
     });
   });
 
@@ -229,7 +239,7 @@ void main() {
       expect(bargarh.price, 2090);
       expect(bargarh.mandi.distanceKm, 42);
       expect(verdict.action, VerdictAction.sellNow);
-      expect(verdict.reason, VerdictReason.steady);
+      expect(verdict.reason, VerdictReason.normal);
 
       final price = await assistant.ask('paddy price', AppLanguage.english);
       expect(price.text, allOf(contains('₹2,090'), contains('Bargarh'), contains('42 km')));

@@ -31,11 +31,11 @@ String formatRupees(AppLocalizations l10n, num amount, {bool symbol = true}) {
 
 /// The one-line reason behind a verdict.
 String verdictReasonText(AppLocalizations l10n, SellVerdict verdict) {
-  final percent = verdict.weekChangePercent.abs();
+  final percent = verdict.averageGapPercent.abs();
   return switch (verdict.reason) {
-    VerdictReason.rising => l10n.reasonRising(percent),
-    VerdictReason.steady => l10n.reasonSteady,
-    VerdictReason.falling => l10n.reasonFalling(percent),
+    VerdictReason.low => l10n.reasonLow(percent),
+    VerdictReason.normal => l10n.reasonNormal,
+    VerdictReason.high => l10n.reasonHigh(percent),
   };
 }
 

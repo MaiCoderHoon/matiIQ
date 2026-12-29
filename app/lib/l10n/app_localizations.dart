@@ -232,23 +232,23 @@ abstract class AppLocalizations {
   /// **'Hold'**
   String get verdictHold;
 
-  /// One-line reason for Hold.
+  /// One-line reason for Hold: the price is well under its 30-day average.
   ///
   /// In en, this message translates to:
-  /// **'Price is up {percent}% this week and still climbing. Wait a few days.'**
-  String reasonRising(int percent);
+  /// **'Price is {percent}% below its usual level. Such dips often recover within a week. Wait a few days if your crop will keep.'**
+  String reasonLow(int percent);
 
-  /// One-line reason for Sell now when the price has not moved much.
+  /// One-line reason for Sell now when the price is near its 30-day average.
   ///
   /// In en, this message translates to:
-  /// **'Price is steady this week. A good time to sell.'**
-  String get reasonSteady;
+  /// **'Price is close to its usual level. Waiting is not likely to pay more. A good time to sell.'**
+  String get reasonNormal;
 
-  /// One-line reason for Sell now when the price is falling.
+  /// One-line reason for Sell now when the price is well over its 30-day average.
   ///
   /// In en, this message translates to:
-  /// **'Price fell {percent}% this week. Sell before it drops more.'**
-  String reasonFalling(int percent);
+  /// **'Price is {percent}% above its usual level. Sell before it settles back.'**
+  String reasonHigh(int percent);
 
   /// Unit shown under a price. A quintal is 100 kg.
   ///
