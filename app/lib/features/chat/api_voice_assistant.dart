@@ -10,12 +10,12 @@ import 'voice_assistant.dart';
 /// Answers from the backend's farm agent, which reads today's prices, weather,
 /// soil and schemes before it answers.
 class ApiVoiceAssistant implements SpokenAssistant {
-  const ApiVoiceAssistant(this._api, {this.district});
+  const ApiVoiceAssistant(this._api, {this.place = const {}});
 
   final ApiClient _api;
 
-  /// The farmer's district from their profile, if they gave one.
-  final String? district;
+  /// The farmer's district and state from their profile, if they gave them.
+  final Map<String, String> place;
 
   @override
   List<String> exampleQuestions(AppLanguage language) =>
@@ -27,7 +27,7 @@ class ApiVoiceAssistant implements SpokenAssistant {
       final json = await _api.post('/chat/text', {
         'text': question,
         'language': language.code,
-        'district': ?district,
+        ...place,
       });
       return _answer(json);
     } on DioException catch (error) {
@@ -47,7 +47,7 @@ class ApiVoiceAssistant implements SpokenAssistant {
             contentType: DioMediaType('audio', 'wav'),
           ),
           'language': language.code,
-          'district': ?district,
+          ...place,
         }),
       );
       return _answer(json);

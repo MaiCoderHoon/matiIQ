@@ -457,5 +457,13 @@
   "sellBestMspNearSemantics": "সেরা দাম: আপনার সরকারি সংগ্রহ কেন্দ্রে প্রতি কুইন্টাল {price} টাকা।",
   "mspNearRowSummary": "ক্রম {rank}: সরকারি সংগ্রহ, আপনার হাতে প্রতি কুইন্টাল {net} টাকা",
   "homeGovernmentRate": "সরকারি দাম · {crop}",
-  "transportEstimateNote": "দূরত্ব ও পরিবহন খরচ আনুমানিক।"
+  "transportEstimateNote": "দূরত্ব ও পরিবহন খরচ আনুমানিক।",
+  "profileState": "রাজ্য",
+  "profileDistrictError": "আপনার জেলাও বেছে নিন",
+  "profileSearch": "খুঁজুন",
+  "profileSearchEmpty": "কিছু পাওয়া যায়নি। অন্য বানানে খুঁজুন।",
+  "homeChangePlace": "আপনার জেলা বেছে নিন",
+  "stateOther": "অন্য রাজ্য",
+  "cropDoctorHelplineTitle": "কৃষকদের বিনামূল্যের হেল্পলাইন",
+  "cropDoctorCallHelpline": "হেল্পলাইনে কল করুন"
 }

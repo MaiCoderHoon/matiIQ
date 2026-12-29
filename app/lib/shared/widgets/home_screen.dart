@@ -60,7 +60,16 @@ class HomeScreen extends ConsumerWidget {
                 : l10n.homeGreetingName(name),
             subtitle: ref.watch(apiClientProvider) == null
                 ? l10n.homeWeather
-                : ref.watch(weatherNowProvider).valueOrNull?.words(l10n, language),
+                // The place stays tappable when its weather cannot be read.
+                : ref
+                          .watch(weatherNowProvider)
+                          .valueOrNull
+                          ?.words(l10n, language) ??
+                      l10n.homeChangePlace,
+            onSubtitleTap: ref.watch(apiClientProvider) == null
+                ? null
+                : () => context.push(AppRoutes.profile),
+            subtitleTapHint: l10n.homeChangePlace,
           ),
           const _PriceBanner(),
           const _VoiceCard(),

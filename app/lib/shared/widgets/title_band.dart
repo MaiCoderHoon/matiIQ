@@ -15,11 +15,17 @@ class TitleBand extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
+    this.onSubtitleTap,
+    this.subtitleTapHint,
     this.art = BandArt.paddy,
   });
 
   final String title;
   final String? subtitle;
+
+  /// Makes the subtitle a button that does this, and [subtitleTapHint] says.
+  final VoidCallback? onSubtitleTap;
+  final String? subtitleTapHint;
   final BandArt art;
 
   static const double _artSize = 112;
@@ -72,7 +78,31 @@ class TitleBand extends StatelessWidget {
                   ),
                   if (subtitle != null) ...[
                     const SizedBox(height: AppSpacing.xs),
-                    Text(subtitle!, style: text.bodySmall),
+                    if (onSubtitleTap == null)
+                      Text(subtitle!, style: text.bodySmall)
+                    else
+                      Semantics(
+                        button: true,
+                        hint: subtitleTapHint,
+                        child: InkWell(
+                          onTap: onSubtitleTap,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minHeight: AppSizes.tapTarget,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: Text(subtitle!, style: text.bodySmall),
+                                ),
+                                const SizedBox(width: AppSpacing.xs),
+                                const Icon(Icons.edit_location_alt_outlined),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                   ],
                 ],
               ),

@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/app_language.dart';
+import '../../core/places.dart';
 import '../../core/profile.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
@@ -12,8 +14,9 @@ import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel;
+import 'place_picker.dart';
 
-/// The farmer's name, village, land and crops. Only the name is needed to
+/// The farmer's name, village, state, district, land and crops. Only the name is needed to
 /// save; everything can be skipped. It is kept on the phone.
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -25,10 +28,12 @@ class ProfileScreen extends ConsumerStatefulWidget {
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   late final TextEditingController _name;
   late final TextEditingController _village;
-  late final TextEditingController _district;
   late final TextEditingController _land;
   late final Set<String> _crops;
+  late String _state;
+  late String _district;
   bool _nameMissing = false;
+  bool _districtMissing = false;
 
   @override
   void initState() {
@@ -36,7 +41,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final saved = ref.read(farmerProfileProvider);
     _name = TextEditingController(text: saved?.name);
     _village = TextEditingController(text: saved?.village);
-    _district = TextEditingController(text: saved?.district);
+    _district = saved?.district ?? '';
+    // An older version asked only for the district, and only knew Odisha's.
+    _state = saved == null || saved.state.isNotEmpty || _district.isEmpty
+        ? saved?.state ?? ''
+        : homeState;
     final acres = saved?.landAcres;
     _land = TextEditingController(
       text: acres == null
@@ -50,7 +59,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   void dispose() {
-    for (final c in [_name, _village, _district, _land]) {
+    for (final c in [_name, _village, _land]) {
       c.dispose();
     }
     super.dispose();
@@ -67,24 +76,63 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   void _save() {
     final name = _name.text.trim();
-    if (name.isEmpty) {
-      setState(() => _nameMissing = true);
+    final districtMissing = _state.isNotEmpty && _district.isEmpty;
+    if (name.isEmpty || districtMissing) {
+      setState(() {
+        _nameMissing = name.isEmpty;
+        _districtMissing = districtMissing;
+      });
       return;
     }
     ref.read(farmerProfileProvider.notifier).state = FarmerProfile(
       name: name,
       village: _village.text.trim(),
-      district: _district.text.trim(),
+      district: _district,
+      state: _state,
       landAcres: double.tryParse(_land.text),
       crops: {..._crops},
     );
     _leave();
   }
 
+  Future<void> _pickState(AppLocalizations l10n, AppLanguage language) async {
+    final places = await ref.read(indiaPlacesProvider.future);
+    if (!mounted) return;
+    final state = await pickPlace(
+      context,
+      title: l10n.profileState,
+      names: places.states,
+      labelOf: (name) => stateNameIn(name, language),
+    );
+    if (state == null || !mounted || state == _state) return;
+    setState(() {
+      _state = state;
+      _district = '';
+    });
+    await _pickDistrict(l10n);
+  }
+
+  Future<void> _pickDistrict(AppLocalizations l10n) async {
+    final places = await ref.read(indiaPlacesProvider.future);
+    if (!mounted) return;
+    final district = await pickPlace(
+      context,
+      title: l10n.profileDistrict,
+      names: places.districtsOf(_state),
+    );
+    if (district == null || !mounted) return;
+    setState(() {
+      _district = district;
+      _districtMissing = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
+    final language =
+        ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
 
     Widget field(
       TextEditingController controller,
@@ -102,6 +150,32 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         inputFormatters: formatters,
         textCapitalization: TextCapitalization.words,
         decoration: InputDecoration(labelText: label, errorText: error),
+      ),
+    );
+
+    Widget choice(
+      String value,
+      String label, {
+      required Key key,
+      required VoidCallback onTap,
+      String? error,
+    }) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          key: key,
+          onTap: onTap,
+          child: InputDecorator(
+            isEmpty: value.isEmpty,
+            decoration: InputDecoration(
+              labelText: label,
+              errorText: error,
+              suffixIcon: const Icon(Icons.arrow_drop_down),
+            ),
+            child: value.isEmpty ? null : Text(value, style: text.bodyLarge),
+          ),
+        ),
       ),
     );
 
@@ -124,10 +198,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             l10n.profileVillage,
             key: const Key('profile-village'),
           ),
-          field(
+          choice(
+            stateNameIn(_state, language),
+            l10n.profileState,
+            key: const Key('profile-state'),
+            onTap: () => _pickState(l10n, language),
+          ),
+          choice(
             _district,
             l10n.profileDistrict,
             key: const Key('profile-district'),
+            error: _districtMissing ? l10n.profileDistrictError : null,
+            // The districts depend on the state, so that is asked first.
+            onTap: () => _state.isEmpty
+                ? _pickState(l10n, language)
+                : _pickDistrict(l10n),
           ),
           field(
             _land,

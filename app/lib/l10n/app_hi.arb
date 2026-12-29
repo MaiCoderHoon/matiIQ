@@ -488,5 +488,13 @@
   "sellBestMspNearSemantics": "सबसे अच्छा भाव: आपके सरकारी ख़रीद केंद्र पर {price} रुपये प्रति क्विंटल।",
   "mspNearRowSummary": "क्रम {rank}: सरकारी ख़रीद, आपके हाथ में {net} रुपये प्रति क्विंटल",
   "homeGovernmentRate": "सरकारी भाव · {crop}",
-  "transportEstimateNote": "दूरी और भाड़ा अनुमानित हैं।"
+  "transportEstimateNote": "दूरी और भाड़ा अनुमानित हैं।",
+  "profileState": "राज्य",
+  "profileDistrictError": "अपना ज़िला भी चुनें",
+  "profileSearch": "खोजें",
+  "profileSearchEmpty": "कुछ नहीं मिला। दूसरी वर्तनी से खोजें।",
+  "homeChangePlace": "अपना ज़िला चुनें",
+  "stateOther": "दूसरे राज्य",
+  "cropDoctorHelplineTitle": "किसानों की मुफ़्त हेल्पलाइन",
+  "cropDoctorCallHelpline": "हेल्पलाइन को फ़ोन करें"
 }

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app_language.dart';
-import '../profile.dart';
+import '../places.dart';
 import 'api_client.dart';
 
 /// The weather right now where the farmer is, for the line under the greeting.
@@ -50,14 +50,6 @@ class WeatherNow {
       };
 }
 
-/// A district with a point in it for the weather. The same three as the
-/// backend's `districts.py`.
-const _places = [
-  (english: 'Bargarh', hindi: 'बरगढ़', latitude: 21.3347, longitude: 83.6194),
-  (english: 'Sambalpur', hindi: 'संबलपुर', latitude: 21.4669, longitude: 83.9812),
-  (english: 'Koraput', hindi: 'कोरापुट', latitude: 18.8135, longitude: 82.7123),
-];
-
 /// Open-Meteo, asked from the phone when the backend has no weather. It is
 /// free, needs no key and is where the backend gets its weather too.
 final openMeteoProvider = Provider<Dio>(
@@ -70,45 +62,49 @@ final openMeteoProvider = Provider<Dio>(
   ),
 );
 
-/// The weather in [district], or in Bargarh for none or one not known, as the
-/// backend does.
-Future<WeatherNow> _fromOpenMeteo(Dio dio, String? district) async {
-  final wanted = (district ?? '').trim().toLowerCase();
-  final place = _places.firstWhere(
-    (p) => p.english.toLowerCase() == wanted || p.hindi == wanted,
-    orElse: () => _places.first,
-  );
+/// The weather at [point], in the district called [names].
+Future<WeatherNow> _fromOpenMeteo(
+  Dio dio,
+  Point point,
+  Map<String, String> names,
+) async {
   final response = await dio.get<Map<String, dynamic>>(
     '/v1/forecast',
     queryParameters: {
-      'latitude': place.latitude,
-      'longitude': place.longitude,
+      'latitude': point.latitude,
+      'longitude': point.longitude,
       'current': 'temperature_2m,weather_code',
       'timezone': 'auto',
     },
   );
-  return WeatherNow.fromJson({
-    ...response.data!,
-    'names': {'english': place.english, 'hindi': place.hindi},
-  });
+  return WeatherNow.fromJson({...response.data!, 'names': names});
 }
+
+const _bargarh = (latitude: 21.3347, longitude: 83.6194);
 
 /// Only read when there is a backend. When the backend answers that its
 /// weather service is down, the phone asks Open-Meteo itself.
 final weatherNowProvider = FutureProvider<WeatherNow>((ref) {
   final api = ref.watch(apiClientProvider)!;
   final openMeteo = ref.watch(openMeteoProvider);
-  final district = ref.watch(farmerProfileProvider)?.district;
+  final place = ref.watch(farmerPlaceProvider);
   return readLive(ref, () async {
     try {
-      return WeatherNow.fromJson(
-        await api.getMap('/weather', {'district': ?district}),
-      );
+      return WeatherNow.fromJson(await api.getMap('/weather', place.query));
     } on DioException catch (error) {
       // No answer at all means the phone is offline or the server is asleep.
       if (error.response == null) rethrow;
       debugPrint('weatherNow: the server has no weather: $error');
-      return _fromOpenMeteo(openMeteo, district);
+      if (place.isBargarh) {
+        return _fromOpenMeteo(openMeteo, _bargarh, const {
+          'english': 'Bargarh',
+          'hindi': 'बरगढ़',
+        });
+      }
+      final point = (await ref.read(indiaPlacesProvider.future)).pointOf(place);
+      // Better no weather than another place's.
+      if (point == null) rethrow;
+      return _fromOpenMeteo(openMeteo, point, {'english': place.district});
     }
   });
 });

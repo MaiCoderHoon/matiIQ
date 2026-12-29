@@ -2892,6 +2892,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Distances and transport costs are estimates.'**
   String get transportEstimateNote;
+
+  /// State field label.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get profileState;
+
+  /// Shown when a state is picked without a district.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your district too'**
+  String get profileDistrictError;
+
+  /// Label of the search box over the list of states or districts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get profileSearch;
+
+  /// Shown when no state or district matches the search.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try another spelling.'**
+  String get profileSearchEmpty;
+
+  /// Tap hint on the weather line, which opens the profile; also shown when there is no weather.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district'**
+  String get homeChangePlace;
+
+  /// State choice for every state with no scheme of its own on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Other states'**
+  String get stateOther;
+
+  /// Heading over the national Kisan Call Centre number.
+  ///
+  /// In en, this message translates to:
+  /// **'Free farmer helpline'**
+  String get cropDoctorHelplineTitle;
+
+  /// Button that calls the Kisan Call Centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the helpline'**
+  String get cropDoctorCallHelpline;
 }
 
 class _AppLocalizationsDelegate

@@ -979,5 +979,21 @@
   "homeGovernmentRate": "Government rate · {crop}",
   "@homeGovernmentRate": {"description": "homeGovernmentRate", "placeholders": {"crop": {"type": "String"}}},
   "transportEstimateNote": "Distances and transport costs are estimates.",
-  "@transportEstimateNote": {"description": "transportEstimateNote"}
+  "@transportEstimateNote": {"description": "transportEstimateNote"},
+  "profileState": "State",
+  "@profileState": {"description": "State field label."},
+  "profileDistrictError": "Pick your district too",
+  "@profileDistrictError": {"description": "Shown when a state is picked without a district."},
+  "profileSearch": "Search",
+  "@profileSearch": {"description": "Label of the search box over the list of states or districts."},
+  "profileSearchEmpty": "Nothing found. Try another spelling.",
+  "@profileSearchEmpty": {"description": "Shown when no state or district matches the search."},
+  "homeChangePlace": "Choose your district",
+  "@homeChangePlace": {"description": "Tap hint on the weather line, which opens the profile; also shown when there is no weather."},
+  "stateOther": "Other states",
+  "@stateOther": {"description": "State choice for every state with no scheme of its own on the list."},
+  "cropDoctorHelplineTitle": "Free farmer helpline",
+  "@cropDoctorHelplineTitle": {"description": "Heading over the national Kisan Call Centre number."},
+  "cropDoctorCallHelpline": "Call the helpline",
+  "@cropDoctorCallHelpline": {"description": "Button that calls the Kisan Call Centre."}
 }

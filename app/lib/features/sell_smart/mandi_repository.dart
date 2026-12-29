@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/last_known_cache.dart';
+import '../../core/places.dart';
 import 'price_forecast.dart';
 
 /// The crops the app prices. Demo mode has samples for [fieldCrops]; a real
@@ -20,8 +21,9 @@ enum Crop {
 
   /// What Sell Smart offers with a server: the government buys paddy at a
   /// published rate, and Odisha mandis report tomato and onion daily. They
-  /// report little or nothing for wheat and maize.
-  static const liveSellCrops = [paddy, tomato, onion];
+  /// report little or nothing for wheat and maize, which other states do.
+  static List<Crop> liveSellCrops(String state) =>
+      state == homeState ? const [paddy, tomato, onion] : values;
 
   /// Reads a `?crop=` route value. Unknown, empty or missing values give null,
   /// so a bad link opens the default crop instead of failing.
@@ -545,15 +547,21 @@ class ScriptedMandiRepository implements MandiRepository {
 
 /// Prices from the backend's `GET /mandis/prices`.
 class ApiMandiRepository implements MandiRepository {
-  const ApiMandiRepository(this._api);
+  const ApiMandiRepository(this._api, {this.place = const {}});
 
   final ApiClient _api;
+
+  /// The farmer's district and state, which decide the mandis.
+  final Map<String, String> place;
 
   @override
   Future<CropMarket> market(Crop crop) async {
     final Map<String, dynamic> json;
     try {
-      json = await _api.getMap('/mandis/prices', {'crop': crop.name});
+      json = await _api.getMap('/mandis/prices', {
+        'crop': crop.name,
+        ...place,
+      });
     } on DioException catch (error) {
       if (error.response?.statusCode != 404) rethrow;
       // No prices for this crop yet. The screen has words for an empty market.
@@ -626,14 +634,18 @@ class DemoOfflineMandiRepository implements MandiRepository {
 /// Keeps the last good prices. When a read fails and prices were saved, gives
 /// them back marked with when they were saved ([CropMarket.cachedAt]).
 class CachingMandiRepository implements MandiRepository {
-  const CachingMandiRepository(this.inner, this.cache);
+  const CachingMandiRepository(this.inner, this.cache, {this.place = ''});
 
   final MandiRepository inner;
   final LastKnownCache cache;
 
+  /// Kept apart in the saved copies, so a farmer who moves is never shown the
+  /// prices of the place before.
+  final String place;
+
   @override
   Future<CropMarket> market(Crop crop) async {
-    final key = 'mandi-${crop.name}';
+    final key = 'mandi-${crop.name}$place';
     final market = await cache.fetch(
       key,
       () => inner.market(crop),
@@ -650,9 +662,11 @@ class CachingMandiRepository implements MandiRepository {
 final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
   final api = ref.watch(apiClientProvider);
   if (api != null) {
+    final place = ref.watch(farmerPlaceProvider).query;
     return CachingMandiRepository(
-      ApiMandiRepository(api),
+      ApiMandiRepository(api, place: place),
       ref.watch(lastKnownCacheProvider),
+      place: place.values.map((name) => '-$name').join(),
     );
   }
   return CachingMandiRepository(

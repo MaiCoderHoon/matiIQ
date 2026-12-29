@@ -7,7 +7,7 @@ import 'package:just_audio/just_audio.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
-import '../../core/profile.dart';
+import '../../core/places.dart';
 import '../../shared/widgets/mic_button.dart' show MicState;
 import '../sell_smart/mandi_repository.dart' show Crop;
 import 'answer_speaker.dart';
@@ -154,7 +154,7 @@ final voiceAssistantProvider = Provider<VoiceAssistant>((ref) {
   if (api == null) return const ScriptedVoiceAssistant();
   return ApiVoiceAssistant(
     api,
-    district: ref.watch(farmerProfileProvider)?.district,
+    place: ref.watch(farmerPlaceProvider).query,
   );
 });
 

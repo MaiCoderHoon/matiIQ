@@ -1,6 +1,7 @@
 import 'package:bhoomiiq/core/api/api_client.dart';
 import 'package:bhoomiiq/core/api/weather_now.dart';
 import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/core/profile.dart';
 import 'package:bhoomiiq/core/theme/app_theme.dart';
 import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
 import 'package:bhoomiiq/features/calendar/calendar_controller.dart';
@@ -59,6 +60,7 @@ void main() {
     double textScale = 1,
     FakeBackend? openMeteo,
     DateTime? today,
+    FarmerProfile? profile,
   }) async {
     tester.view.physicalSize = Size(360, textScale == 1 ? 1600 : 6000);
     tester.view.devicePixelRatio = 1;
@@ -68,6 +70,7 @@ void main() {
         overrides: [
           apiClientProvider.overrideWithValue(backend.client),
           selectedLanguageProvider.overrideWith((ref) => language),
+          farmerProfileProvider.overrideWith((ref) => profile),
           photoPickerProvider.overrideWithValue(FakePhotoPicker()),
           openMeteoProvider.overrideWithValue(
             (openMeteo ?? (FakeBackend()..offline = true)).client.dio,
@@ -110,6 +113,29 @@ void main() {
     expect(find.text('24°C, cloudy · Bargarh'), findsOneWidget);
     expect(find.textContaining('2,090'), findsOneWidget);
     expect(find.text(l10n.homeWeather), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('every request carries the state and district of the farmer', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      const HomeScreen(),
+      profile: const FarmerProfile(
+        name: 'Asha',
+        village: '',
+        district: 'Pune',
+        state: 'Maharashtra',
+        landAcres: null,
+        crops: {},
+      ),
+    );
+    for (final path in ['/weather', '/alerts', '/mandis/prices']) {
+      final asked = backend.requests.firstWhere((r) => r.path == path);
+      expect(asked.queryParameters['district'], 'Pune', reason: path);
+      expect(asked.queryParameters['state'], 'Maharashtra', reason: path);
+    }
     await close(tester);
   });
 

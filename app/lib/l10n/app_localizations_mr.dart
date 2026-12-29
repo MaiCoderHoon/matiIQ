@@ -1758,4 +1758,28 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get transportEstimateNote => 'अंतर आणि वाहतूक खर्च अंदाजे आहेत.';
+
+  @override
+  String get profileState => 'राज्य';
+
+  @override
+  String get profileDistrictError => 'तुमचा जिल्हाही निवडा';
+
+  @override
+  String get profileSearch => 'शोधा';
+
+  @override
+  String get profileSearchEmpty => 'काही सापडले नाही. दुसऱ्या स्पेलिंगने शोधा.';
+
+  @override
+  String get homeChangePlace => 'तुमचा जिल्हा निवडा';
+
+  @override
+  String get stateOther => 'इतर राज्ये';
+
+  @override
+  String get cropDoctorHelplineTitle => 'शेतकऱ्यांसाठी मोफत हेल्पलाइन';
+
+  @override
+  String get cropDoctorCallHelpline => 'हेल्पलाइनला कॉल करा';
 }

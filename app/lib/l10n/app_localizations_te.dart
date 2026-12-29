@@ -1753,4 +1753,28 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get transportEstimateNote => 'దూరాలు, రవాణా ఖర్చులు అంచనాలు.';
+
+  @override
+  String get profileState => 'రాష్ట్రం';
+
+  @override
+  String get profileDistrictError => 'మీ జిల్లాను కూడా ఎంచుకోండి';
+
+  @override
+  String get profileSearch => 'వెతకండి';
+
+  @override
+  String get profileSearchEmpty => 'ఏమీ దొరకలేదు. వేరే స్పెల్లింగ్‌తో వెతకండి.';
+
+  @override
+  String get homeChangePlace => 'మీ జిల్లాను ఎంచుకోండి';
+
+  @override
+  String get stateOther => 'ఇతర రాష్ట్రాలు';
+
+  @override
+  String get cropDoctorHelplineTitle => 'రైతుల ఉచిత హెల్ప్‌లైన్';
+
+  @override
+  String get cropDoctorCallHelpline => 'హెల్ప్‌లైన్‌కు కాల్ చేయండి';
 }

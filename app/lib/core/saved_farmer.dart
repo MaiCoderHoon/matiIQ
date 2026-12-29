@@ -44,6 +44,7 @@ String _profileToText(FarmerProfile profile) => jsonEncode({
   'name': profile.name,
   'village': profile.village,
   'district': profile.district,
+  'state': profile.state,
   'landAcres': profile.landAcres,
   'crops': profile.crops.toList(),
 });
@@ -56,6 +57,8 @@ FarmerProfile? _profileFromText(String? text) {
       name: json['name'] as String,
       village: json['village'] as String,
       district: json['district'] as String,
+      // Missing on a profile saved by an older version.
+      state: json['state'] as String? ?? '',
       landAcres: (json['landAcres'] as num?)?.toDouble(),
       crops: (json['crops'] as List<dynamic>).cast<String>().toSet(),
     );

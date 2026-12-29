@@ -1747,4 +1747,28 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get transportEstimateNote => 'দূরত্ব ও পরিবহন খরচ আনুমানিক।';
+
+  @override
+  String get profileState => 'রাজ্য';
+
+  @override
+  String get profileDistrictError => 'আপনার জেলাও বেছে নিন';
+
+  @override
+  String get profileSearch => 'খুঁজুন';
+
+  @override
+  String get profileSearchEmpty => 'কিছু পাওয়া যায়নি। অন্য বানানে খুঁজুন।';
+
+  @override
+  String get homeChangePlace => 'আপনার জেলা বেছে নিন';
+
+  @override
+  String get stateOther => 'অন্য রাজ্য';
+
+  @override
+  String get cropDoctorHelplineTitle => 'কৃষকদের বিনামূল্যের হেল্পলাইন';
+
+  @override
+  String get cropDoctorCallHelpline => 'হেল্পলাইনে কল করুন';
 }

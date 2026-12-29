@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/places.dart';
 
 /// One line of today's prices at a market, from the backend's
 /// `GET /mandis/live`. A price the market did not report is null.
@@ -56,18 +57,18 @@ class LivePriceQuery {
   int get hashCode => commodity.hashCode;
 }
 
-/// The state the prices are for.
-const livePriceState = 'Odisha';
-
-/// Today's prices for [query]. Only read when there is a backend; in demo mode
+/// Today's prices for [query] in the farmer's state, their own district first.
+/// Only read when there is a backend; in demo mode
 /// it fails, and the screen says live prices need the server.
 final livePricesProvider = FutureProvider.autoDispose
     .family<List<LivePrice>, LivePriceQuery>((ref, query) {
       final api = ref.watch(apiClientProvider);
       if (api == null) return Future.error(StateError('demo mode'));
+      final place = ref.watch(farmerPlaceProvider);
       return readLive(ref, () async {
         final body = await api.getMap('/mandis/live', {
-          'state': livePriceState,
+          'state': place.stateOrHome,
+          if (place.district.isNotEmpty) 'near': place.district,
           'commodity': ?query.commodity,
           'limit': 100,
         });

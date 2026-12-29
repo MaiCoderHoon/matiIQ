@@ -430,7 +430,12 @@ class _Result extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         _Card(
           children: [
-            Text(l10n.cropDoctorKvkTitle, style: text.labelLarge),
+            Text(
+              kvk.isHelpline
+                  ? l10n.cropDoctorHelplineTitle
+                  : l10n.cropDoctorKvkTitle,
+              style: text.labelLarge,
+            ),
             const SizedBox(height: AppSpacing.xs),
             Text(kvk.name(language), style: text.titleMedium),
             if (kvk.distanceKm > 0)
@@ -445,7 +450,11 @@ class _Result extends ConsumerWidget {
             FilledButton.icon(
               onPressed: onCall,
               icon: const AppIcon(AppIcons.call),
-              label: Text(l10n.cropDoctorCallKvk),
+              label: Text(
+                kvk.isHelpline
+                    ? l10n.cropDoctorCallHelpline
+                    : l10n.cropDoctorCallKvk,
+              ),
             ),
           ],
         ),

@@ -1,19 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/last_known_cache.dart';
+import '../../core/places.dart';
 import '../../core/profile.dart';
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import 'eligibility.dart';
 import 'scheme_repository.dart';
 
-/// The demo farmer's home state. The profile has no state, so anything that
-/// needs one before the farmer picks uses this.
-const IndiaState demoHomeState = IndiaState.odisha;
+/// The state on the profile, as the scheme list knows it. Odisha when none was
+/// picked, and "other" for a state with no scheme of its own on the list.
+final homeStateProvider = Provider<IndiaState>(
+  (ref) => switch (ref.watch(farmerPlaceProvider).stateOrHome) {
+    'Odisha' => IndiaState.odisha,
+    'West Bengal' => IndiaState.westBengal,
+    'Telangana' => IndiaState.telangana,
+    'Maharashtra' => IndiaState.maharashtra,
+    _ => IndiaState.other,
+  },
+);
 
 /// The state the farmer picked. The home state is preselected so the screen
 /// opens on a list.
 final selectedStateProvider = StateProvider.autoDispose<IndiaState>(
-  (ref) => demoHomeState,
+  (ref) => ref.watch(homeStateProvider),
 );
 
 /// The crop the farmer picked. Paddy is preselected, the demo's main crop.
@@ -131,7 +140,7 @@ final todaySchemeProvider = Provider.autoDispose<Scheme?>((ref) {
   return mostSpecificScheme(
     eligibleSchemes(
       catalogue,
-      state: demoHomeState,
+      state: ref.watch(homeStateProvider),
       crop: _firstKnownCrop(names),
       landHectares: ref.watch(profileLandHectaresProvider),
     ),

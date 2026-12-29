@@ -457,5 +457,13 @@
   "sellBestMspNearSemantics": "ఉత్తమ ధర: మీ ప్రభుత్వ కొనుగోలు కేంద్రంలో క్వింటాల్‌కు {price} రూపాయలు.",
   "mspNearRowSummary": "ర్యాంక్ {rank}: ప్రభుత్వ కొనుగోలు, మీ చేతికి క్వింటాల్‌కు {net} రూపాయలు",
   "homeGovernmentRate": "ప్రభుత్వ ధర · {crop}",
-  "transportEstimateNote": "దూరాలు, రవాణా ఖర్చులు అంచనాలు."
+  "transportEstimateNote": "దూరాలు, రవాణా ఖర్చులు అంచనాలు.",
+  "profileState": "రాష్ట్రం",
+  "profileDistrictError": "మీ జిల్లాను కూడా ఎంచుకోండి",
+  "profileSearch": "వెతకండి",
+  "profileSearchEmpty": "ఏమీ దొరకలేదు. వేరే స్పెల్లింగ్‌తో వెతకండి.",
+  "homeChangePlace": "మీ జిల్లాను ఎంచుకోండి",
+  "stateOther": "ఇతర రాష్ట్రాలు",
+  "cropDoctorHelplineTitle": "రైతుల ఉచిత హెల్ప్‌లైన్",
+  "cropDoctorCallHelpline": "హెల్ప్‌లైన్‌కు కాల్ చేయండి"
 }
