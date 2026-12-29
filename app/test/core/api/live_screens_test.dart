@@ -14,6 +14,7 @@ import 'package:bhoomiiq/features/village_pool/pool_controller.dart';
 import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/home_screen.dart';
+import 'package:bhoomiiq/shared/widgets/verdict_card.dart' show formatRupees;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,6 +22,23 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../features/crop_doctor/fakes.dart';
 import '../../helpers/fake_backend.dart';
 import '../../helpers/screen.dart';
+
+/// What the server sends for paddy when no mandi has a recent price.
+const _government = {
+  'id': 'government-procurement',
+  'names': {'english': 'Government procurement', 'hindi': 'सरकारी खरीद'},
+  'distanceKm': 0,
+  'transportCostPerKm': 0,
+  'kind': 'procurement',
+};
+const _governmentOnly = {
+  'crop': 'paddy',
+  'referenceMandi': _government,
+  'history': <int>[],
+  'quotes': <Object>[],
+  'asOf': '2026-12-21',
+  'procurement': {'mandi': _government, 'price': 3100},
+};
 
 void main() {
   late FakeBackend backend;
@@ -182,6 +200,43 @@ void main() {
         }
       });
     }
+  });
+
+  group('only real data with a server', () {
+    testWidgets('Sell Smart offers the crops with real prices', (tester) async {
+      await pump(tester, const SellSmartScreen());
+      for (final crop in [l10n.cropPaddy, l10n.cropTomato, l10n.cropOnion]) {
+        expect(find.text(crop), findsWidgets, reason: crop);
+      }
+      expect(find.text(l10n.cropWheat), findsNothing);
+      expect(find.text(l10n.transportEstimateNote), findsOneWidget);
+      await close(tester);
+    });
+
+    for (final language in AppLanguage.values) {
+      testWidgets(
+        'paddy with only the government rate, at 2x text in ${language.name}',
+        (tester) async {
+          backend.json('/mandis/prices', _governmentOnly);
+          for (final screen in const [HomeScreen(), SellSmartScreen()]) {
+            await pump(tester, screen, language: language, textScale: 2);
+            expect(tester.takeException(), isNull);
+            expect(
+              find.textContaining(formatRupees(words(language), 3100)),
+              findsWidgets,
+            );
+            expect(find.textContaining('0 km'), findsNothing);
+            await close(tester);
+          }
+        },
+      );
+    }
+
+    testWidgets('Settings has no demo sign in', (tester) async {
+      await pump(tester, const SettingsScreen());
+      expect(find.byKey(const Key('settings-account')), findsNothing);
+      await close(tester);
+    });
   });
 
   group('Alerts', () {

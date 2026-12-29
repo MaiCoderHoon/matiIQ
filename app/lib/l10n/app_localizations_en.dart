@@ -1468,7 +1468,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mspNote =>
-      'Minimum support price. Register at the centre first. Payment can take a few days.';
+      'The government\'s rate, MSP included. Register at the centre first. Payment can take a few days.';
 
   @override
   String mspRowSummary(int rank, String net, int km) {
@@ -1722,4 +1722,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String pricesFromDay(String day) {
     return 'Prices from $day, the latest the mandi reported.';
   }
+
+  @override
+  String get cropTomato => 'Tomato';
+
+  @override
+  String get cropOnion => 'Onion';
+
+  @override
+  String get sellBestMspNearCaption => 'At your government procurement centre';
+
+  @override
+  String sellBestMspNearSemantics(String price) {
+    return 'Best price: $price rupees per quintal at your government procurement centre.';
+  }
+
+  @override
+  String mspNearRowSummary(int rank, String net) {
+    return 'Rank $rank: government procurement, you take home $net rupees a quintal';
+  }
+
+  @override
+  String homeGovernmentRate(String crop) {
+    return 'Government rate · $crop';
+  }
+
+  @override
+  String get transportEstimateNote =>
+      'Distances and transport costs are estimates.';
 }

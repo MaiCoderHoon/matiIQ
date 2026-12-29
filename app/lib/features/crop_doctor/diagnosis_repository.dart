@@ -187,7 +187,8 @@ class ApiDiagnosisRepository implements DiagnosisRepository {
       kvk: Kvk(
         names: namesFromJson(kvk['names']),
         phone: kvk['phone'] as String,
-        distanceKm: kvk['distanceKm'] as int,
+        // The server's distance is a sample, not worked out for this farmer.
+        distanceKm: 0,
       ),
     );
   }

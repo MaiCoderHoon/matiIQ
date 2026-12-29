@@ -149,21 +149,12 @@ List<(SoilFactor, double, FactorMiss?)> _factorFits(
       profile.organicCarbonPercent,
       requirement.organicCarbonPercent,
     ),
-    numeric(
-      SoilFactor.nitrogen,
-      profile.nitrogenKgHa,
-      requirement.nitrogenKgHa,
-    ),
-    numeric(
-      SoilFactor.phosphorus,
-      profile.phosphorusKgHa,
-      requirement.phosphorusKgHa,
-    ),
-    numeric(
-      SoilFactor.potassium,
-      profile.potassiumKgHa,
-      requirement.potassiumKgHa,
-    ),
+    if (profile.nitrogenKgHa case final value?)
+      numeric(SoilFactor.nitrogen, value, requirement.nitrogenKgHa),
+    if (profile.phosphorusKgHa case final value?)
+      numeric(SoilFactor.phosphorus, value, requirement.phosphorusKgHa),
+    if (profile.potassiumKgHa case final value?)
+      numeric(SoilFactor.potassium, value, requirement.potassiumKgHa),
     (
       SoilFactor.texture,
       textureFit,

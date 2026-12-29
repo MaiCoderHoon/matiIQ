@@ -54,7 +54,7 @@ class VillagePoolScreen extends ConsumerWidget {
                 // With no pool at all, starting one is the way forward.
                 action: OutlinedButton.icon(
                   key: PoolKeys.create,
-                  onPressed: () => _showCreateSheet(context, Crop.values),
+                  onPressed: () => _showCreateSheet(context, Crop.fieldCrops),
                   icon: const Icon(Icons.add),
                   label: Text(l10n.poolCreate),
                 ),
@@ -105,7 +105,7 @@ class _PoolListState extends ConsumerState<_PoolList> {
       for (final pool in local)
         if (!pool.isFull) pool.crop,
     };
-    final newCrops = Crop.values.where((c) => !openCrops.contains(c)).toList();
+    final newCrops = Crop.fieldCrops.where((c) => !openCrops.contains(c)).toList();
 
     Widget gap(Widget child) => Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),

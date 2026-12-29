@@ -390,7 +390,7 @@
   "netRowNet": "ଆପଣଙ୍କ ହାତକୁ",
   "netPerQuintal": "ଟଙ୍କା ପ୍ରତି କ୍ୱିଣ୍ଟାଲ",
   "mspOptionName": "ସରକାରୀ କ୍ରୟ (ଏମଏସପି)",
-  "mspNote": "ନ୍ୟୂନତମ ସହାୟକ ମୂଲ୍ୟ। ପ୍ରଥମେ କେନ୍ଦ୍ରରେ ପଞ୍ଜୀକରଣ କରନ୍ତୁ। ଦେୟ ମିଳିବାକୁ କିଛି ଦିନ ଲାଗିପାରେ।",
+  "mspNote": "ସରକାରୀ ଦର, MSP ସହିତ। ପ୍ରଥମେ କେନ୍ଦ୍ରରେ ପଞ୍ଜୀକରଣ କରନ୍ତୁ। ଦେୟ ମିଳିବାକୁ କିଛି ଦିନ ଲାଗିପାରେ।",
   "mspRowSummary": "କ୍ରମ {rank}: ସରକାରୀ କ୍ରୟ, ଆପଣଙ୍କ ହାତକୁ {net} ଟଙ୍କା ପ୍ରତି କ୍ୱିଣ୍ଟାଲ, {km} କିମି ଦୂରରେ",
   "sellBestMspCaption": "ସରକାରୀ କ୍ରୟ କେନ୍ଦ୍ରରେ, {km} କିମି ଦୂରରେ",
   "sellBestMspSemantics": "ସମସ୍ତ ଖର୍ଚ୍ଚ ପରେ ସର୍ବୋତ୍ତମ ଦର: ସରକାରୀ କ୍ରୟ କେନ୍ଦ୍ରରେ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି {price} ଟଙ୍କା, {km} କିମି ଦୂରରେ।",
@@ -450,5 +450,12 @@
   "livePricesError": "ଦର ଲୋଡ ହୋଇପାରିଲା ନାହିଁ।",
   "homeLatestPrice": "ସଦ୍ୟତମ ଦର ({day}) · {crop}",
   "homeLatestPriceSemantics": "{crop} ର ସଦ୍ୟତମ ଦର, {day}: {mandi} ମଣ୍ଡିରେ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି {price} ଟଙ୍କା। {verdict}। ସ୍ମାର୍ଟ ବିକ୍ରି ଖୋଲେ।",
-  "pricesFromDay": "{day} ର ଦର, ମଣ୍ଡିରୁ ମିଳିଥିବା ସଦ୍ୟତମ।"
+  "pricesFromDay": "{day} ର ଦର, ମଣ୍ଡିରୁ ମିଳିଥିବା ସଦ୍ୟତମ।",
+  "cropTomato": "ଟମାଟ",
+  "cropOnion": "ପିଆଜ",
+  "sellBestMspNearCaption": "ଆପଣଙ୍କ ସରକାରୀ କ୍ରୟ କେନ୍ଦ୍ରରେ",
+  "sellBestMspNearSemantics": "ସର୍ବୋତ୍ତମ ଦର: ଆପଣଙ୍କ ସରକାରୀ କ୍ରୟ କେନ୍ଦ୍ରରେ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି {price} ଟଙ୍କା।",
+  "mspNearRowSummary": "କ୍ରମ {rank}: ସରକାରୀ କ୍ରୟ, ଆପଣଙ୍କ ହାତକୁ କ୍ୱିଣ୍ଟାଲ ପ୍ରତି {net} ଟଙ୍କା",
+  "homeGovernmentRate": "ସରକାରୀ ଦର · {crop}",
+  "transportEstimateNote": "ଦୂରତା ଓ ପରିବହନ ଖର୍ଚ୍ଚ ଆନୁମାନିକ।"
 }

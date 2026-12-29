@@ -98,10 +98,32 @@ class _PriceBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final market = ref.watch(cropMarketProvider(Crop.paddy)).valueOrNull;
-    if (market == null || market.history.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    if (market == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
+    if (market.history.isEmpty) {
+      // No mandi has a recent price, but the government is buying.
+      final support = market.procurement;
+      if (support == null) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md,
+          0,
+        ),
+        child: HeroBanner(
+          key: HomeKeys.price,
+          icon: const AppIcon(AppIcons.mandiPrices),
+          title: l10n.homeGovernmentRate(market.crop.label(l10n)),
+          amount: l10n.homePriceAmount(formatRupees(l10n, support.price)),
+          caption: market.cachedAt != null ? l10n.offlineSavedPrices : null,
+          semanticsLabel:
+              '${l10n.homeGovernmentRate(market.crop.label(l10n))}: '
+              '${l10n.homePriceAmount(formatRupees(l10n, support.price))}',
+          onTap: () => context.push(AppRoutes.sellSmartFor(market.crop)),
+        ),
+      );
+    }
     final language =
         ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
     final crop = market.crop.label(l10n);

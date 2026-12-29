@@ -79,7 +79,7 @@ void main() {
         await pumpCalendar(tester, language: language);
 
         expect(find.text(l10n.calendarTitle), findsOneWidget);
-        for (final crop in Crop.values) {
+        for (final crop in Crop.fieldCrops) {
           await _show(tester, find.byKey(CalendarKeys.crop(crop)));
           for (final task in CalendarTask.values) {
             expect(
@@ -136,7 +136,7 @@ void main() {
   ) async {
     await pumpCalendar(tester, profile: _profile({'banana'}));
 
-    for (final crop in Crop.values) {
+    for (final crop in Crop.fieldCrops) {
       await _show(tester, find.byKey(CalendarKeys.crop(crop)));
       expect(find.byKey(CalendarKeys.crop(crop)), findsOneWidget);
     }

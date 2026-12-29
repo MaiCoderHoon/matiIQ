@@ -262,9 +262,10 @@ void main() {
       (soil.ph, soil.organicCarbonPercent, soil.texture),
       (demo.ph, demo.organicCarbonPercent, demo.texture),
     );
+    // The server's N, P and K are sample values, so they are not taken.
     expect(
       (soil.nitrogenKgHa, soil.phosphorusKgHa, soil.potassiumKgHa),
-      (demo.nitrogenKgHa, demo.phosphorusKgHa, demo.potassiumKgHa),
+      (null, null, null),
     );
   });
 

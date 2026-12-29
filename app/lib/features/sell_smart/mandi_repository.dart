@@ -6,11 +6,22 @@ import '../../core/app_language.dart';
 import '../../core/last_known_cache.dart';
 import 'price_forecast.dart';
 
-/// Crops that have sample prices in the demo.
+/// The crops the app prices. Demo mode has samples for [fieldCrops]; a real
+/// server has daily prices for [liveSellCrops].
 enum Crop {
   paddy,
   wheat,
-  maize;
+  maize,
+  tomato,
+  onion;
+
+  /// Crops with a season calendar, village pools and demo prices.
+  static const fieldCrops = [paddy, wheat, maize];
+
+  /// What Sell Smart offers with a server: the government buys paddy at a
+  /// published rate, and Odisha mandis report tomato and onion daily. They
+  /// report little or nothing for wheat and maize.
+  static const liveSellCrops = [paddy, tomato, onion];
 
   /// Reads a `?crop=` route value. Unknown, empty or missing values give null,
   /// so a bad link opens the default crop instead of failing.
@@ -521,7 +532,15 @@ class ScriptedMandiRepository implements MandiRepository {
   };
 
   @override
-  Future<CropMarket> market(Crop crop) => Future.value(_markets[crop]!);
+  Future<CropMarket> market(Crop crop) => Future.value(
+    _markets[crop] ??
+        CropMarket(
+          crop: crop,
+          referenceMandi: _bargarh,
+          history: const [],
+          quotes: const [],
+        ),
+  );
 }
 
 /// Prices from the backend's `GET /mandis/prices`.

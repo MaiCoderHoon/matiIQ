@@ -274,7 +274,7 @@ void main() {
 
       testWidgets('the forecast shows the range and says wait or sell now',
           (tester) async {
-        for (final crop in Crop.values) {
+        for (final crop in Crop.fieldCrops) {
           await _pump(tester, language: language, crop: crop);
           final advice = adviseSale(await _scripted.market(crop));
           final f = advice.forecast!;
@@ -335,7 +335,7 @@ void main() {
       testWidgets('buttons are at least 56 dp (crops) and 48 dp (chart range)',
           (tester) async {
         await _pump(tester, language: language);
-        for (final crop in Crop.values) {
+        for (final crop in Crop.fieldCrops) {
           final size = tester.getSize(find.widgetWithText(InkWell, crop.label(l10n)));
           expect(size.height, greaterThanOrEqualTo(56), reason: '$crop');
           expect(size.width, greaterThanOrEqualTo(48), reason: '$crop');

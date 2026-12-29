@@ -433,10 +433,11 @@ class _Result extends ConsumerWidget {
             Text(l10n.cropDoctorKvkTitle, style: text.labelLarge),
             const SizedBox(height: AppSpacing.xs),
             Text(kvk.name(language), style: text.titleMedium),
-            Text(
-              l10n.cropDoctorKvkDistance(kvk.distanceKm),
-              style: text.bodyLarge,
-            ),
+            if (kvk.distanceKm > 0)
+              Text(
+                l10n.cropDoctorKvkDistance(kvk.distanceKm),
+                style: text.bodyLarge,
+              ),
             // Selectable, so the number can be read or copied even when the
             // dialer cannot be opened.
             SelectableText(kvk.phone, style: text.titleMedium),

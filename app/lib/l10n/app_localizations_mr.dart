@@ -1476,7 +1476,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get mspNote =>
-      'किमान आधारभूत किंमत. आधी केंद्रावर नोंदणी करा. पैसे मिळण्यास काही दिवस लागू शकतात.';
+      'सरकारी भाव, MSP सह. आधी केंद्रावर नोंदणी करा. पैसे मिळण्यास काही दिवस लागू शकतात.';
 
   @override
   String mspRowSummary(int rank, String net, int km) {
@@ -1731,4 +1731,31 @@ class AppLocalizationsMr extends AppLocalizations {
   String pricesFromDay(String day) {
     return 'भाव $day चे आहेत, बाजाराकडून मिळालेले सर्वात नवीन.';
   }
+
+  @override
+  String get cropTomato => 'टोमॅटो';
+
+  @override
+  String get cropOnion => 'कांदा';
+
+  @override
+  String get sellBestMspNearCaption => 'तुमच्या सरकारी खरेदी केंद्रावर';
+
+  @override
+  String sellBestMspNearSemantics(String price) {
+    return 'सर्वोत्तम भाव: तुमच्या सरकारी खरेदी केंद्रावर प्रति क्विंटल $price रुपये.';
+  }
+
+  @override
+  String mspNearRowSummary(int rank, String net) {
+    return 'क्रम $rank: सरकारी खरेदी, तुमच्या हातात प्रति क्विंटल $net रुपये';
+  }
+
+  @override
+  String homeGovernmentRate(String crop) {
+    return 'सरकारी भाव · $crop';
+  }
+
+  @override
+  String get transportEstimateNote => 'अंतर आणि वाहतूक खर्च अंदाजे आहेत.';
 }

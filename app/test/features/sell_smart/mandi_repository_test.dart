@@ -177,8 +177,8 @@ void main() {
 
   group('seed data', () {
     test('three crops, each with 30 days of history and five mandis', () async {
-      expect(Crop.values, hasLength(3));
-      for (final crop in Crop.values) {
+      expect(Crop.fieldCrops, hasLength(3));
+      for (final crop in Crop.fieldCrops) {
         final market = await _market(crop);
         expect(market.crop, crop);
         expect(market.history, hasLength(31), reason: '30 days ago to today');
@@ -202,7 +202,7 @@ void main() {
 
     // Value: protects=the history chart and the mandi list describe the same market; fails_when=today's history price drifts from the reference mandi's quote; why_new=two seeded lists must agree; seam=none; no_claim=none beyond protects
     test("today's history price is the reference mandi's quote", () async {
-      for (final crop in Crop.values) {
+      for (final crop in Crop.fieldCrops) {
         final market = await _market(crop);
         final reference = market.quotes.singleWhere(
           (q) => q.mandi.id == market.referenceMandi.id,
@@ -213,7 +213,7 @@ void main() {
 
     test('the demo can show Hold, Sell now, and their reasons', () async {
       final verdicts = [
-        for (final crop in Crop.values) adviseSale(await _market(crop)).verdict!,
+        for (final crop in Crop.fieldCrops) adviseSale(await _market(crop)).verdict!,
       ];
       expect(
         verdicts.map((v) => v.action).toSet(),

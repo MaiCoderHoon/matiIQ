@@ -41,7 +41,7 @@ class CalendarScreen extends ConsumerWidget {
           art: BandArt.none,
         ),
         children: [
-          for (final crop in Crop.values)
+          for (final crop in Crop.fieldCrops)
             if (entries.any((e) => e.crop == crop))
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),

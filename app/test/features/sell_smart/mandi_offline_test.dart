@@ -26,7 +26,7 @@ void _expectSameMarket(CropMarket actual, CropMarket expected) {
 
 void main() {
   test('every crop survives being saved and read back', () async {
-    for (final crop in Crop.values) {
+    for (final crop in Crop.fieldCrops) {
       final market = await _scripted.market(crop);
       _expectSameMarket(cropMarketFromJson(cropMarketToJson(market)), market);
     }

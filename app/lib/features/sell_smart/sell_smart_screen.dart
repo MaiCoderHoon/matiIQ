@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
@@ -53,7 +54,12 @@ class SellSmartScreen extends ConsumerStatefulWidget {
 }
 
 class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
-  late Crop _crop = widget.initialCrop;
+  late final List<Crop> _crops = ref.read(apiClientProvider) == null
+      ? Crop.fieldCrops
+      : Crop.liveSellCrops;
+  late Crop _crop = _offered(widget.initialCrop);
+
+  Crop _offered(Crop crop) => _crops.contains(crop) ? crop : _crops.first;
   int _days = 7;
   int _quintals = sellDefaultLot;
 
@@ -63,7 +69,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     // Ask for every crop's prices now (three small lists the provider keeps).
     // Otherwise a tap on another crop requests its prices only during that
     // frame's build, and the card and list blank out for one frame.
-    for (final crop in Crop.values) {
+    for (final crop in _crops) {
       ref.read(cropMarketProvider(crop));
     }
   }
@@ -74,7 +80,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     // A new link to the same screen (?crop=wheat while paddy is open) is a new
     // request. The same crop again leaves the user's own pick alone.
     if (widget.initialCrop != oldWidget.initialCrop) {
-      _crop = widget.initialCrop;
+      _crop = _offered(widget.initialCrop);
     }
   }
 
@@ -118,7 +124,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              for (final crop in Crop.values)
+              for (final crop in _crops)
                 ChoicePill(
                   label: crop.label(l10n),
                   selected: crop == _crop,
@@ -164,7 +170,9 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
     CropMarket market,
   ) {
     final text = Theme.of(context).textTheme;
-    if (market.history.isEmpty && market.quotes.isEmpty) {
+    if (market.history.isEmpty &&
+        market.quotes.isEmpty &&
+        market.procurement == null) {
       return _EmptyView(crop: market.crop);
     }
 
@@ -196,13 +204,22 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
             icon: const AppIcon(AppIcons.sellSmart),
             title: l10n.sellBestNetTitle,
             amount: formatRupees(l10n, best.netPrice),
-            caption: best.mandi.isProcurement
+            // A farmer sells to the government through the village's own
+            // society, so it may come with no distance.
+            caption: best.mandi.isProcurement && best.mandi.distanceKm == 0
+                ? l10n.sellBestMspNearCaption
+                : best.mandi.isProcurement
                 ? l10n.sellBestMspCaption(best.mandi.distanceKm)
                 : l10n.sellBestNetCaption(
                     best.mandi.name(language),
                     best.mandi.distanceKm,
                   ),
-            semanticsLabel: best.mandi.isProcurement
+            semanticsLabel:
+                best.mandi.isProcurement && best.mandi.distanceKm == 0
+                ? l10n.sellBestMspNearSemantics(
+                    formatRupees(l10n, best.netPrice, symbol: false),
+                  )
+                : best.mandi.isProcurement
                 ? l10n.sellBestMspSemantics(
                     formatRupees(l10n, best.netPrice, symbol: false),
                     best.mandi.distanceKm,
@@ -237,14 +254,16 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
               wait: advice.wait ?? WaitAdvice.sellNow,
             ),
           ],
-          const SizedBox(height: AppSpacing.md),
-          OutlinedButton.icon(
-            key: sellPoolCropKey,
-            onPressed: () =>
-                context.push(AppRoutes.villagePoolFor(market.crop)),
-            icon: const AppIcon(AppIcons.villagePool),
-            label: Text(l10n.sellPoolCrop),
-          ),
+          if (Crop.fieldCrops.contains(market.crop)) ...[
+            const SizedBox(height: AppSpacing.md),
+            OutlinedButton.icon(
+              key: sellPoolCropKey,
+              onPressed: () =>
+                  context.push(AppRoutes.villagePoolFor(market.crop)),
+              icon: const AppIcon(AppIcons.villagePool),
+              label: Text(l10n.sellPoolCrop),
+            ),
+          ],
           const SizedBox(height: AppSpacing.lg),
           _ChartCard(
             children: [
@@ -280,7 +299,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
               Text(l10n.chartCaption(mandiName), style: text.bodySmall),
             ],
           ),
-        ] else
+        ] else if (market.history.isNotEmpty)
           Text(l10n.trendUnavailable, style: text.bodyLarge),
         if (advice.options.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
@@ -290,6 +309,10 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(l10n.mandiListHint, style: text.bodySmall),
+          // The server's distances and rates per kilometre are not surveyed.
+          if (ref.watch(apiClientProvider) != null &&
+              market.quotes.isNotEmpty)
+            Text(l10n.transportEstimateNote, style: text.bodySmall),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < advice.options.length; i++)
             Padding(
@@ -334,7 +357,9 @@ class _MandiRow extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: procurement
+      label: procurement && quote.mandi.distanceKm == 0
+          ? l10n.mspNearRowSummary(rank, netPlain)
+          : procurement
           ? l10n.mspRowSummary(rank, netPlain, quote.mandi.distanceKm)
           : l10n.mandiRowSummary(rank, name, netPlain, quote.mandi.distanceKm),
       child: ExcludeSemantics(
@@ -537,10 +562,11 @@ class _Breakdown extends StatelessWidget {
         Text(l10n.netPerQuintal, style: text.labelMedium),
         const SizedBox(height: AppSpacing.xs),
         line(l10n.netRowPrice, formatRupees(l10n, quote.price)),
-        line(
-          l10n.netRowTransport(quote.mandi.distanceKm),
-          '- ${formatRupees(l10n, quote.transportCost)}',
-        ),
+        if (quote.mandi.distanceKm > 0)
+          line(
+            l10n.netRowTransport(quote.mandi.distanceKm),
+            '- ${formatRupees(l10n, quote.transportCost)}',
+          ),
         if (quote.storageCost > 0)
           line(
             l10n.netRowStorage,

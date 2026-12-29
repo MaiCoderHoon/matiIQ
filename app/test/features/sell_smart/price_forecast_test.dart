@@ -83,7 +83,7 @@ void main() {
     const repository = ScriptedMandiRepository();
 
     test('keep the expected price inside the range', () async {
-      for (final crop in Crop.values) {
+      for (final crop in Crop.fieldCrops) {
         final f = adviseSale(await repository.market(crop)).forecast!;
         expect(f.low < f.expected && f.expected < f.high, isTrue, reason: crop.name);
       }
