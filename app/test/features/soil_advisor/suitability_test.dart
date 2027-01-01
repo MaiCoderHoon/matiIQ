@@ -318,7 +318,7 @@ void main() {
     test('gives each sample district the answers the demo shows', () async {
       const repository = ScriptedSoilRepository(delay: Duration.zero);
       // district, season -> the crops in order.
-      const expected = {
+      final expected = {
         (District.bargarh, Season.kharif): [
           SoilCrop.paddy,
           SoilCrop.maize,

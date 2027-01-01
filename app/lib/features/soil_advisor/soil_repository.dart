@@ -2,10 +2,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 
-/// The sample districts the demo has soil data for. The screen words each one
-/// from the ARB files, so a new value here needs a new string there (the
-/// switch in the screen stops compiling until it has one).
-enum District { bargarh, sambalpur, koraput }
+/// A district to read the soil of. An empty [state] means the home state.
+class District {
+  const District(this.name, [this.state = '']);
+
+  static const bargarh = District('bargarh');
+  static const sambalpur = District('sambalpur');
+  static const koraput = District('koraput');
+
+  /// The sample districts the demo has soil data for. The screen words each
+  /// one from the ARB files.
+  static const values = [bargarh, sambalpur, koraput];
+
+  /// The district's English name.
+  final String name;
+  final String state;
+
+  @override
+  bool operator ==(Object other) =>
+      other is District && other.name == name && other.state == state;
+
+  @override
+  int get hashCode => Object.hash(name, state);
+
+  @override
+  String toString() => state.isEmpty ? name : '$name, $state';
+}
 
 /// Soil texture, ordered from the loosest to the heaviest. The order is used
 /// to tell a near miss from a far one.
@@ -53,9 +75,9 @@ class SoilDataException implements Exception {
 }
 
 /// The single source of soil profiles. The demo uses
-/// [ScriptedSoilRepository]; with a backend it is [ApiSoilRepository]. SoilGrids is never called from the app: its live
-/// limit is 5 calls a minute and it is paused, so the backend holds
-/// pre-extracted values.
+/// [ScriptedSoilRepository]; with a backend it is [ApiSoilRepository]. The app
+/// never calls SoilGrids itself: its limit is 5 calls a minute, so the backend
+/// asks it and keeps the answers.
 abstract interface class SoilRepository {
   /// The soil profile of [district]. Throws [SoilDataException] when there is
   /// none.
@@ -65,7 +87,7 @@ abstract interface class SoilRepository {
 // DEMO DATA. Illustrative values for three Odisha districts, not measured and
 // not taken from SoilGrids or any Soil Health Card. They exist so the advisor
 // has something to rank. Replace them before the app is used outside the demo.
-const _sampleProfiles = <District, SoilProfile>{
+final _sampleProfiles = <District, SoilProfile>{
   District.bargarh: SoilProfile(
     ph: 6.6,
     organicCarbonPercent: 0.65,
@@ -123,6 +145,7 @@ class ApiSoilRepository implements SoilRepository {
   Future<SoilProfile> profileFor(District district) async {
     final json = await _api.getMap('/soil/profile', {
       'district': district.name,
+      if (district.state.isNotEmpty) 'state': district.state,
     });
     double number(String key) => (json[key] as num).toDouble();
     final texture = SoilTexture.values.asNameMap()[json['texture']];
@@ -133,8 +156,8 @@ class ApiSoilRepository implements SoilRepository {
       ph: number('ph'),
       organicCarbonPercent: number('organicCarbonPercent'),
       texture: texture,
-      // The server also sends N, P and K, but they are sample values: its
-      // soil source has none. They are left out of the ranking.
+      // The server's soil source has no N, P or K, so they are left out of
+      // the ranking.
     );
   }
 }

@@ -1,14 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/api/api_client.dart';
+import '../../core/places.dart';
 import 'crop_requirements.dart';
 import 'soil_repository.dart';
 import 'suitability.dart';
 
-/// The district the farmer picked. Bargarh, the demo's home district, is
-/// preselected so the screen opens on an answer.
-final selectedDistrictProvider = StateProvider.autoDispose<District>(
-  (ref) => District.bargarh,
-);
+/// The district the farmer picked. With a backend it starts on the district of
+/// their profile. Otherwise, and in the demo, Bargarh is preselected so the
+/// screen opens on an answer.
+final selectedDistrictProvider = StateProvider.autoDispose<District>((ref) {
+  if (ref.watch(apiClientProvider) == null) return District.bargarh;
+  final place = ref.watch(farmerPlaceProvider);
+  return place.district.isEmpty
+      ? District.bargarh
+      : District(place.district, place.state);
+});
 
 /// The season the farmer picked. Kharif is preselected, the season the demo
 /// is run in.
