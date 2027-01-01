@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app_language.dart';
+import '../last_known_cache.dart';
 import '../places.dart';
 import 'api_client.dart';
 
@@ -13,13 +15,15 @@ class WeatherNow {
     required this.celsius,
     required this.code,
     required this.names,
+    this.savedAt,
   });
 
-  WeatherNow.fromJson(Map<String, dynamic> json)
+  WeatherNow.fromJson(Map<String, dynamic> json, {DateTime? savedAt})
     : this(
         celsius: (json['current']['temperature_2m'] as num).round(),
         code: json['current']['weather_code'] as int? ?? 0,
         names: namesFromJson(json['names']),
+        savedAt: savedAt,
       );
 
   final int celsius;
@@ -30,7 +34,18 @@ class WeatherNow {
   /// The district's name in each language.
   final Map<AppLanguage, String> names;
 
-  String words(AppLocalizations l10n, AppLanguage language) =>
+  /// When this was saved, when it is the last saved copy because the phone has
+  /// no connection. Null for the weather now.
+  final DateTime? savedAt;
+
+  /// The weather in one line. A saved copy also says when it is from.
+  String words(AppLocalizations l10n, AppLanguage language) => [
+    _now(l10n, language),
+    if (savedAt case final at?)
+      DateFormat.MMMd(l10n.localeName).add_jm().format(at),
+  ].join(' · ');
+
+  String _now(AppLocalizations l10n, AppLanguage language) =>
       l10n.homeWeatherNow(celsius, switch (code) {
         >= 95 => l10n.skyStorm,
         >= 51 => l10n.skyRain,
@@ -63,7 +78,7 @@ final openMeteoProvider = Provider<Dio>(
 );
 
 /// The weather at [point], in the district called [names].
-Future<WeatherNow> _fromOpenMeteo(
+Future<Map<String, dynamic>> _fromOpenMeteo(
   Dio dio,
   Point point,
   Map<String, String> names,
@@ -74,13 +89,18 @@ Future<WeatherNow> _fromOpenMeteo(
       'latitude': point.latitude,
       'longitude': point.longitude,
       'current': 'temperature_2m,weather_code',
+      'daily': 'temperature_2m_max,temperature_2m_min,precipitation_sum',
       'timezone': 'auto',
     },
   );
-  return WeatherNow.fromJson({...response.data!, 'names': names});
+  return {...response.data!, 'names': names};
 }
 
 const _bargarh = (latitude: 21.3347, longitude: 83.6194);
+
+/// The cache key of the saved weather in [place].
+String weatherCacheKey(FarmerPlace place) =>
+    'weather${place.query.values.map((name) => '-$name').join()}';
 
 /// Only read when there is a backend. When the backend answers that its
 /// weather service is down, the phone asks Open-Meteo itself.
@@ -88,9 +108,11 @@ final weatherNowProvider = FutureProvider<WeatherNow>((ref) {
   final api = ref.watch(apiClientProvider)!;
   final openMeteo = ref.watch(openMeteoProvider);
   final place = ref.watch(farmerPlaceProvider);
-  return readLive(ref, () async {
+  final cache = ref.watch(lastKnownCacheProvider);
+
+  Future<Map<String, dynamic>> load() async {
     try {
-      return WeatherNow.fromJson(await api.getMap('/weather', place.query));
+      return await api.getMap('/weather', place.query);
     } on DioException catch (error) {
       // No answer at all means the phone is offline or the server is asleep.
       if (error.response == null) rethrow;
@@ -106,5 +128,16 @@ final weatherNowProvider = FutureProvider<WeatherNow>((ref) {
       if (point == null) rethrow;
       return _fromOpenMeteo(openMeteo, point, {'english': place.district});
     }
-  });
+  }
+
+  return readLive(ref, () async {
+    final key = weatherCacheKey(place);
+    final json = await cache.fetch(
+      key,
+      load,
+      encode: (value) => value,
+      decode: (saved) => saved! as Map<String, dynamic>,
+    );
+    return WeatherNow.fromJson(json, savedAt: cache.staleSince(key));
+  }, isSaved: (weather) => weather.savedAt != null);
 });

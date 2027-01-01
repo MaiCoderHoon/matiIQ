@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/last_known_cache.dart';
 import '../../core/places.dart';
 import '../sell_smart/mandi_repository.dart';
 import 'crop_calendar.dart';
@@ -46,10 +47,19 @@ class FarmCalendar {
 }
 
 /// The calendar where the farmer is: the government's months from the
-/// backend, or the samples in demo mode.
+/// backend, or the samples in demo mode. With no connection it is the saved
+/// copy, with no notice: the government's table does not change by the day.
 final farmCalendarProvider = FutureProvider<FarmCalendar>((ref) {
   final api = ref.watch(apiClientProvider);
   if (api == null) return SynchronousFuture(FarmCalendar.sample);
   final place = ref.watch(farmerPlaceProvider);
-  return api.getMap('/calendar', place.query).then(FarmCalendar.fromJson);
+  return ref
+      .watch(lastKnownCacheProvider)
+      .fetch(
+        'calendar${place.query.values.map((name) => '-$name').join()}',
+        () => api.getMap('/calendar', place.query),
+        encode: (json) => json,
+        decode: (json) => json! as Map<String, dynamic>,
+      )
+      .then(FarmCalendar.fromJson);
 });
