@@ -692,7 +692,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get schemesResultHint =>
-      'डेमो मोड. जवळच्या सामायिक सेवा केंद्रात किंवा कृषी कार्यालयात खात्री करा.';
+      'जवळच्या सामायिक सेवा केंद्रात किंवा कृषी कार्यालयात खात्री करा.';
 
   @override
   String get schemePmKisanName => 'पीएम-किसान';
@@ -1103,19 +1103,19 @@ class AppLocalizationsMr extends AppLocalizations {
       'कृषी कार्यालय किंवा कृषी विज्ञान केंद्रात मातीचा नमुना द्या. तपासणीनंतर पत्रिका मिळते.';
 
   @override
-  String get schemeKaliaName => 'कालिया (ओडिशा)';
+  String get schemeKaliaName => 'सीएम-किसान (ओडिशा)';
 
   @override
   String get schemeKaliaBenefit =>
-      'बियाणे, खत आणि इतर शेती खर्चासाठी दरवर्षी रोख मदत, थेट तुमच्या बँक खात्यात.';
+      'लहान आणि अल्पभूधारक शेतकऱ्यांना वर्षाला ₹4,000, दोन हप्त्यांत तुमच्या बँक खात्यात. पीएम-किसानसह मिळून वर्षाला ₹10,000 पर्यंत.';
 
   @override
   String get schemeKaliaAbout =>
-      'ओडिशा सरकारची योजना, जी लहान आणि अल्पभूधारक शेतकऱ्यांना शेतीच्या खर्चात मदत करते.';
+      'ओडिशा सरकारची योजना, जिने कालियाची जागा घेतली. ती लहान आणि अल्पभूधारक शेतकऱ्यांना शेतीच्या खर्चात मदत करते.';
 
   @override
   String get schemeKaliaApply =>
-      'ग्रामपंचायत किंवा तालुका कृषी कार्यालयात अर्ज करा. आधार आणि बँक पासबुक सोबत ठेवा.';
+      'कृषक ओडिशा पोर्टलवर नोंदणी करा, मग cmkisan.odisha.gov.in वर किंवा तुमच्या तालुका कृषी कार्यालयात अर्ज करा. आधार आणि बँक पासबुक तयार ठेवा. हेल्पलाइन: 155333.';
 
   @override
   String get schemeOilseedsName => 'तेलबिया अभियान';
@@ -1330,7 +1330,7 @@ class AppLocalizationsMr extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nतुम्हाला मिळेल: $benefit\n\nअर्ज कसा करावा: $apply\n\nतयार ठेवा: $documents\n\nBhoomiIQ डेमोमधील नमुना माहिती, सध्याच्या नियमांशी पडताळलेली नाही.';
+    return '$name\n\nतुम्हाला मिळेल: $benefit\n\nअर्ज कसा करावा: $apply\n\nतयार ठेवा: $documents\n\nBhoomiIQ वरून पाठवले. अर्ज करण्यापूर्वी सध्याचे नियम तपासा.';
   }
 
   @override
@@ -1775,11 +1775,28 @@ class AppLocalizationsMr extends AppLocalizations {
   String get homeChangePlace => 'तुमचा जिल्हा निवडा';
 
   @override
-  String get stateOther => 'इतर राज्ये';
-
-  @override
   String get cropDoctorHelplineTitle => 'शेतकऱ्यांसाठी मोफत हेल्पलाइन';
 
   @override
   String get cropDoctorCallHelpline => 'हेल्पलाइनला कॉल करा';
+
+  @override
+  String get calendarDistrictNote =>
+      'सरकारच्या पीक दिनदर्शिकेतील (2018) तुमच्या जिल्ह्याचे महिने. तुमच्या KVK कडून खात्री करा.';
+
+  @override
+  String get calendarStateNote =>
+      'सरकारच्या पीक दिनदर्शिकेतील (2018) तुमच्या राज्यातील नेहमीचे महिने. तुमच्या KVK कडून खात्री करा.';
+
+  @override
+  String get calendarNone =>
+      'तुमच्या राज्याची अधिकृत पीक दिनदर्शिका अजून इथे नाही. तुमच्या KVK ला विचारा, किंवा किसान कॉल सेंटर 1800-180-1551 वर फोन करा.';
+
+  @override
+  String get calendarError =>
+      'दिनदर्शिका मिळाली नाही. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'जागतिक माती नकाशावरून (SoilGrids) अंदाज, तुमच्या शेताची तपासणी नाही. नत्र, स्फुरद आणि पालाशसाठी माती परीक्षण हवे. पिकांच्या गरजांची मूल्ये नमुना आहेत.';
 }

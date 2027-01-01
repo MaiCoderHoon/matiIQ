@@ -1,17 +1,25 @@
+import '../../core/app_language.dart';
+import '../../core/places.dart' show stateNameIn;
 import '../../l10n/app_localizations.dart';
 import '../soil_advisor/soil_crop_name.dart';
 import 'scheme_repository.dart';
 import 'schemes_controller.dart' show LandBand;
 
-// Every switch here stops compiling when a new SchemeId or IndiaState is added
-// without its strings.
+// A scheme's words come from the backend. The ones written here are for the
+// offline demo and for a server that sends none.
 
 String stateName(AppLocalizations l10n, IndiaState state) => switch (state) {
   IndiaState.odisha => l10n.stateOdisha,
   IndiaState.westBengal => l10n.stateWestBengal,
   IndiaState.telangana => l10n.stateTelangana,
   IndiaState.maharashtra => l10n.stateMaharashtra,
-  IndiaState.other => l10n.stateOther,
+  _ => stateNameIn(
+    state.name,
+    AppLanguage.values.firstWhere(
+      (language) => language.code == l10n.localeName,
+      orElse: () => AppLanguage.english,
+    ),
+  ),
 };
 
 /// The words on a land size choice. The numbers come from the same limit the
@@ -29,51 +37,70 @@ String landBandLabel(AppLocalizations l10n, LandBand band) {
   };
 }
 
-String schemeName(AppLocalizations l10n, SchemeId id) => switch (id) {
-  SchemeId.pmKisan => l10n.schemePmKisanName,
-  SchemeId.pmfby => l10n.schemePmfbyName,
-  SchemeId.kcc => l10n.schemeKccName,
-  SchemeId.soilHealthCard => l10n.schemeSoilCardName,
-  SchemeId.kalia => l10n.schemeKaliaName,
-  SchemeId.oilseedsMission => l10n.schemeOilseedsName,
-};
+String schemeName(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.name ??
+    switch (id) {
+      SchemeId.pmKisan => l10n.schemePmKisanName,
+      SchemeId.pmfby => l10n.schemePmfbyName,
+      SchemeId.kcc => l10n.schemeKccName,
+      SchemeId.soilHealthCard => l10n.schemeSoilCardName,
+      SchemeId.kalia => l10n.schemeKaliaName,
+      SchemeId.oilseedsMission => l10n.schemeOilseedsName,
+      _ => null,
+    } ??
+    scheme?.texts['en']?.name ??
+    id.name;
 
 /// What the farmer gets. Shown first on a scheme card.
-String schemeBenefit(AppLocalizations l10n, SchemeId id) => switch (id) {
-  SchemeId.pmKisan => l10n.schemePmKisanBenefit,
-  SchemeId.pmfby => l10n.schemePmfbyBenefit,
-  SchemeId.kcc => l10n.schemeKccBenefit,
-  SchemeId.soilHealthCard => l10n.schemeSoilCardBenefit,
-  SchemeId.kalia => l10n.schemeKaliaBenefit,
-  SchemeId.oilseedsMission => l10n.schemeOilseedsBenefit,
-};
+String schemeBenefit(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.benefit ??
+    switch (id) {
+      SchemeId.pmKisan => l10n.schemePmKisanBenefit,
+      SchemeId.pmfby => l10n.schemePmfbyBenefit,
+      SchemeId.kcc => l10n.schemeKccBenefit,
+      SchemeId.soilHealthCard => l10n.schemeSoilCardBenefit,
+      SchemeId.kalia => l10n.schemeKaliaBenefit,
+      SchemeId.oilseedsMission => l10n.schemeOilseedsBenefit,
+      _ => null,
+    } ??
+    scheme?.texts['en']?.benefit ??
+    id.name;
 
 /// A one-line description of the scheme.
-String schemeAbout(AppLocalizations l10n, SchemeId id) => switch (id) {
-  SchemeId.pmKisan => l10n.schemePmKisanAbout,
-  SchemeId.pmfby => l10n.schemePmfbyAbout,
-  SchemeId.kcc => l10n.schemeKccAbout,
-  SchemeId.soilHealthCard => l10n.schemeSoilCardAbout,
-  SchemeId.kalia => l10n.schemeKaliaAbout,
-  SchemeId.oilseedsMission => l10n.schemeOilseedsAbout,
-};
+String schemeAbout(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.about ??
+    switch (id) {
+      SchemeId.pmKisan => l10n.schemePmKisanAbout,
+      SchemeId.pmfby => l10n.schemePmfbyAbout,
+      SchemeId.kcc => l10n.schemeKccAbout,
+      SchemeId.soilHealthCard => l10n.schemeSoilCardAbout,
+      SchemeId.kalia => l10n.schemeKaliaAbout,
+      SchemeId.oilseedsMission => l10n.schemeOilseedsAbout,
+      _ => null,
+    } ??
+    scheme?.texts['en']?.about ??
+    id.name;
 
-String schemeHowToApply(AppLocalizations l10n, SchemeId id) => switch (id) {
-  SchemeId.pmKisan => l10n.schemePmKisanApply,
-  SchemeId.pmfby => l10n.schemePmfbyApply,
-  SchemeId.kcc => l10n.schemeKccApply,
-  SchemeId.soilHealthCard => l10n.schemeSoilCardApply,
-  SchemeId.kalia => l10n.schemeKaliaApply,
-  SchemeId.oilseedsMission => l10n.schemeOilseedsApply,
-};
+String schemeHowToApply(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.apply ??
+    switch (id) {
+      SchemeId.pmKisan => l10n.schemePmKisanApply,
+      SchemeId.pmfby => l10n.schemePmfbyApply,
+      SchemeId.kcc => l10n.schemeKccApply,
+      SchemeId.soilHealthCard => l10n.schemeSoilCardApply,
+      SchemeId.kalia => l10n.schemeKaliaApply,
+      SchemeId.oilseedsMission => l10n.schemeOilseedsApply,
+      _ => null,
+    } ??
+    scheme?.texts['en']?.apply ??
+    id.name;
 
 /// The question the "Ask by voice" button on a scheme types into the voice
 /// chat, or null for a scheme the scripted assistant has no answer about.
-String? schemeVoiceQuestion(AppLocalizations l10n, SchemeId id) =>
-    switch (id) {
-      SchemeId.pmKisan => l10n.schemePmKisanAskQuestion,
-      _ => null,
-    };
+String? schemeVoiceQuestion(AppLocalizations l10n, SchemeId id) => switch (id) {
+  SchemeId.pmKisan => l10n.schemePmKisanAskQuestion,
+  _ => null,
+};
 
 String schemeDocumentName(AppLocalizations l10n, SchemeDocument document) =>
     switch (document) {
@@ -86,13 +113,13 @@ String schemeDocumentName(AppLocalizations l10n, SchemeDocument document) =>
     };
 
 /// The message a farmer shares: the scheme in a few lines they can read out
-/// or forward. It says it is demo data, so a forwarded copy is not mistaken
-/// for the real notice.
+/// or forward. It asks them to check the rules, so a forwarded copy is not
+/// taken for the government's notice.
 String schemeShareText(AppLocalizations l10n, Scheme scheme) =>
     l10n.schemeShareMessage(
-      schemeName(l10n, scheme.id),
-      schemeBenefit(l10n, scheme.id),
-      schemeHowToApply(l10n, scheme.id),
+      schemeName(l10n, scheme.id, scheme),
+      schemeBenefit(l10n, scheme.id, scheme),
+      schemeHowToApply(l10n, scheme.id, scheme),
       [
         for (final d in scheme.documents) schemeDocumentName(l10n, d),
       ].join(', '),

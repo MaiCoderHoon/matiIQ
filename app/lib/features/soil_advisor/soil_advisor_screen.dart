@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
+import '../../core/app_language.dart';
+import '../../core/places.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../profile/place_picker.dart';
 import 'crop_requirements.dart';
 import 'soil_advisor_controller.dart';
 import 'soil_crop_name.dart';
@@ -15,9 +19,15 @@ import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
 
+/// Keys for the soil advisor, so tests reach them in any language.
+abstract final class SoilKeys {
+  static const district = Key('soil-district');
+}
+
 /// Soil and Crop Advisor: pick a district and a season and see which crops
-/// suit the soil there, best first, with a reason each. Demo mode: the soil
-/// values and the crops' needs are sample data.
+/// suit the soil there, best first, with a reason each. With a backend the
+/// district is any in India; the demo has three with sample soil. The crops'
+/// needs are sample values.
 class SoilAdvisorScreen extends ConsumerWidget {
   const SoilAdvisorScreen({super.key});
 
@@ -28,6 +38,7 @@ class SoilAdvisorScreen extends ConsumerWidget {
     final district = ref.watch(selectedDistrictProvider);
     final season = ref.watch(selectedSeasonProvider);
     final advice = ref.watch(adviceProvider);
+    final live = ref.watch(apiClientProvider) != null;
 
     return Scaffold(
       appBar: const BrandAppBar(),
@@ -50,19 +61,28 @@ class SoilAdvisorScreen extends ConsumerWidget {
             child: Text(l10n.soilAdvisorDistrictLabel, style: text.titleSmall),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final value in District.values)
-                ChoicePill(
-                  label: _districtName(l10n, value),
-                  selected: value == district,
-                  onTap: () =>
-                      ref.read(selectedDistrictProvider.notifier).state = value,
-                ),
-            ],
-          ),
+          if (live)
+            OutlinedButton.icon(
+              key: SoilKeys.district,
+              onPressed: () => _pickPlace(context, ref),
+              icon: const Icon(Icons.place_outlined),
+              label: Text(_placeName(context, ref, district)),
+            )
+          else
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final value in District.values)
+                  ChoicePill(
+                    label: _districtName(l10n, value),
+                    selected: value == district,
+                    onTap: () =>
+                        ref.read(selectedDistrictProvider.notifier).state =
+                            value,
+                  ),
+              ],
+            ),
           const SizedBox(height: AppSpacing.md),
           Semantics(
             header: true,
@@ -83,7 +103,10 @@ class SoilAdvisorScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(l10n.soilAdvisorDemoNote, style: text.bodySmall),
+          Text(
+            live ? l10n.soilAdvisorMapNote : l10n.soilAdvisorDemoNote,
+            style: text.bodySmall,
+          ),
           const SizedBox(height: AppSpacing.lg),
           advice.when(
             loading: () => const _Loading(),
@@ -98,12 +121,46 @@ class SoilAdvisorScreen extends ConsumerWidget {
   }
 }
 
+/// The three demo districts in the app's language, any other as it is listed.
 String _districtName(AppLocalizations l10n, District district) =>
-    switch (district) {
-      District.bargarh => l10n.districtBargarh,
-      District.sambalpur => l10n.districtSambalpur,
-      District.koraput => l10n.districtKoraput,
+    switch (district.name.toLowerCase()) {
+      'bargarh' => l10n.districtBargarh,
+      'sambalpur' => l10n.districtSambalpur,
+      'koraput' => l10n.districtKoraput,
+      _ => district.name,
     };
+
+/// "Pune, Maharashtra", with the state in the app's language.
+String _placeName(BuildContext context, WidgetRef ref, District district) {
+  final name = _districtName(AppLocalizations.of(context), district);
+  if (district.state.isEmpty) return name;
+  final language =
+      ref.watch(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+  return '$name, ${stateNameIn(district.state, language)}';
+}
+
+/// Asks for a state, then one of its districts.
+Future<void> _pickPlace(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  final language =
+      ref.read(selectedLanguageProvider) ?? AppLanguage.defaultLanguage;
+  final places = await ref.read(indiaPlacesProvider.future);
+  if (!context.mounted) return;
+  final state = await pickPlace(
+    context,
+    title: l10n.profileState,
+    names: places.states,
+    labelOf: (name) => stateNameIn(name, language),
+  );
+  if (state == null || !context.mounted) return;
+  final district = await pickPlace(
+    context,
+    title: l10n.profileDistrict,
+    names: places.districtsOf(state),
+  );
+  if (district == null || !context.mounted) return;
+  ref.read(selectedDistrictProvider.notifier).state = District(district, state);
+}
 
 String _seasonName(AppLocalizations l10n, Season season) => switch (season) {
   Season.kharif => l10n.seasonKharif,

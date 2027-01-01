@@ -2,17 +2,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/last_known_cache.dart';
+import '../../core/places.dart' show indiaStates;
 
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 
-/// The sample states the demo has schemes for. The screen words each one from
-/// the ARB files, so a new value here needs a new string there (the switch in
-/// the strings file stops compiling until it has one).
-enum IndiaState { odisha, westBengal, telangana, maharashtra, other }
+/// A state or union territory, by its English name.
+extension type const IndiaState(String name) implements Object {
+  static const odisha = IndiaState('Odisha');
+  static const westBengal = IndiaState('West Bengal');
+  static const telangana = IndiaState('Telangana');
+  static const maharashtra = IndiaState('Maharashtra');
 
-/// The schemes in the demo catalogue. Each value has its words in the ARB
-/// files, looked up in `scheme_strings.dart`.
-enum SchemeId { pmKisan, pmfby, kcc, soilHealthCard, kalia, oilseedsMission }
+  static List<IndiaState> get values => [
+    for (final name in indiaStates) IndiaState(name),
+  ];
+
+  /// The state [words] name, however they are spaced or capitalised, or null.
+  static IndiaState? tryParse(String words) {
+    final wanted = _squashed(words);
+    for (final name in indiaStates) {
+      if (_squashed(name) == wanted) return IndiaState(name);
+    }
+    return null;
+  }
+
+  static String _squashed(String words) =>
+      words.replaceAll(' ', '').toLowerCase();
+}
+
+/// A scheme's code, as the backend names it. The constants are the schemes the
+/// app has words of its own for; the backend can send others.
+extension type const SchemeId(String name) implements Object {
+  static const pmKisan = SchemeId('pmKisan');
+  static const pmfby = SchemeId('pmfby');
+  static const kcc = SchemeId('kcc');
+  static const soilHealthCard = SchemeId('soilHealthCard');
+  static const kalia = SchemeId('kalia');
+  static const oilseedsMission = SchemeId('oilseedsMission');
+
+  static const values = [
+    pmKisan,
+    pmfby,
+    kcc,
+    soilHealthCard,
+    kalia,
+    oilseedsMission,
+  ];
+}
 
 /// A paper a farmer keeps ready before applying. Each value has its words in
 /// the ARB files, looked up in `scheme_strings.dart`.
@@ -27,8 +63,49 @@ const double smallFarmMaxHectares = 2;
 /// are in hectares.
 const double acresPerHectare = 2.47105;
 
-/// A government scheme and who can get it. Only ids and numbers: the screen
-/// turns them into words in the language the farmer chose.
+/// A scheme's words in one language, as the backend sends them.
+class SchemeText {
+  const SchemeText({
+    required this.name,
+    required this.benefit,
+    required this.about,
+    required this.apply,
+  });
+
+  final String name;
+  final String benefit;
+  final String about;
+  final String apply;
+
+  /// The languages of a `texts` object that have all four parts.
+  static Map<String, SchemeText> byLanguage(Object? json) => {
+    if (json is Map)
+      for (final MapEntry(:key, :value) in json.entries)
+        if (key case final String language)
+          if (value case {
+            'name': final String name,
+            'benefit': final String benefit,
+            'about': final String about,
+            'apply': final String apply,
+          })
+            language: SchemeText(
+              name: name,
+              benefit: benefit,
+              about: about,
+              apply: apply,
+            ),
+  };
+
+  Map<String, String> toJson() => {
+    'name': name,
+    'benefit': benefit,
+    'about': about,
+    'apply': apply,
+  };
+}
+
+/// A government scheme and who can get it. The words come from the backend;
+/// without them the screen uses its own, in the language the farmer chose.
 class Scheme {
   const Scheme({
     required this.id,
@@ -36,6 +113,7 @@ class Scheme {
     this.crops = const {},
     this.maxLandHectares,
     this.documents = const [],
+    this.texts = const {},
   }) : assert(maxLandHectares == null || maxLandHectares > 0);
 
   final SchemeId id;
@@ -52,6 +130,9 @@ class Scheme {
 
   /// The papers to keep ready, in the order a farmer usually collects them.
   final List<SchemeDocument> documents;
+
+  /// The backend's words, by language code. Empty in the offline demo.
+  final Map<String, SchemeText> texts;
 }
 
 /// The catalogue could not be read.
@@ -157,8 +238,7 @@ class ScriptedSchemeRepository implements SchemeRepository {
 }
 
 /// The catalogue from the backend's `GET /schemes`. The backend holds the
-/// rules; the words for each scheme are in the app, so a scheme this version
-/// of the app has no words for is left out.
+/// rules and the words, so it can add a scheme without a new app release.
 class ApiSchemeRepository implements SchemeRepository {
   const ApiSchemeRepository(this._api);
 
@@ -167,21 +247,26 @@ class ApiSchemeRepository implements SchemeRepository {
   @override
   Future<List<Scheme>> allSchemes() async {
     final rows = await _api.getList('/schemes');
+    final schemes = [for (final row in rows) ?_scheme(row)];
+    // The app's own order first, then the server's for the ones it added.
     return [
       for (final id in SchemeId.values)
-        for (final row in rows)
-          if (row['code'] == id.name) ?_scheme(id, row),
+        ...schemes.where((scheme) => scheme.id == id),
+      ...schemes.where((scheme) => !SchemeId.values.contains(scheme.id)),
     ];
   }
 
-  /// Null when the scheme is only for states or crops the finder does not
-  /// offer. Dropping just the unknown part would open it to everyone.
-  static Scheme? _scheme(SchemeId id, Map<String, dynamic> json) {
+  /// Null for a scheme there are no words for, or one only for states or crops
+  /// the app cannot read. Dropping just the unknown part would open it to
+  /// everyone.
+  static Scheme? _scheme(Map<String, dynamic> json) {
+    final code = json['code'];
+    if (code is! String) return null;
+    final id = SchemeId(code);
+    final texts = SchemeText.byLanguage(json['texts']);
+    if (!SchemeId.values.contains(id) && !texts.containsKey('en')) return null;
     final state = json['state'] as String;
-    final states = {
-      for (final value in IndiaState.values)
-        if (value.name.toLowerCase() == state.replaceAll(' ', '')) value,
-    };
+    final states = {?IndiaState.tryParse(state)};
     if (states.isEmpty && state != 'all') return null;
     final names = (json['crops'] as List<dynamic>).cast<String>();
     final crops = {
@@ -193,11 +278,16 @@ class ApiSchemeRepository implements SchemeRepository {
       states: states,
       crops: crops,
       maxLandHectares: (json['maxLandHectares'] as num?)?.toDouble(),
-      // The backend holds the rules, not the paper list: that is in the app.
-      documents: [
-        for (final demo in _demoSchemes)
-          if (demo.id == id) ...demo.documents,
-      ],
+      documents: switch (json['documents']) {
+        final List<dynamic> sent => [
+          for (final name in sent) ?SchemeDocument.values.asNameMap()[name],
+        ],
+        _ => [
+          for (final demo in _demoSchemes)
+            if (demo.id == id) ...demo.documents,
+        ],
+      },
+      texts: texts,
     );
   }
 }
@@ -209,15 +299,18 @@ Object? schemeToJson(Scheme scheme) => {
   'crops': [for (final c in scheme.crops) c.name],
   'maxLandHectares': scheme.maxLandHectares,
   'documents': [for (final d in scheme.documents) d.name],
+  'texts': {
+    for (final MapEntry(:key, :value) in scheme.texts.entries)
+      key: value.toJson(),
+  },
 };
 
 Scheme schemeFromJson(Object? json) {
   final map = json! as Map<String, dynamic>;
   return Scheme(
-    id: SchemeId.values.byName(map['id'] as String),
+    id: SchemeId(map['id'] as String),
     states: {
-      for (final s in map['states'] as List)
-        IndiaState.values.byName(s as String),
+      for (final s in map['states'] as List) IndiaState.tryParse(s as String)!,
     },
     crops: {
       for (final c in map['crops'] as List) SoilCrop.values.byName(c as String),
@@ -227,6 +320,7 @@ Scheme schemeFromJson(Object? json) {
       for (final d in map['documents'] as List)
         SchemeDocument.values.byName(d as String),
     ],
+    texts: SchemeText.byLanguage(map['texts']),
   );
 }
 

@@ -693,7 +693,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get schemesResultHint =>
-      'ডেমো মোড। কাছের কমন সার্ভিস সেন্টার বা কৃষি দপ্তরে নিশ্চিত হয়ে নিন।';
+      'কাছের কমন সার্ভিস সেন্টার বা কৃষি দপ্তরে নিশ্চিত হয়ে নিন।';
 
   @override
   String get schemePmKisanName => 'পিএম-কিসান';
@@ -1099,19 +1099,19 @@ class AppLocalizationsBn extends AppLocalizations {
       'কৃষি দপ্তর বা কৃষি বিজ্ঞান কেন্দ্রে মাটির নমুনা দিন। পরীক্ষার পরে কার্ড দেওয়া হয়।';
 
   @override
-  String get schemeKaliaName => 'কালিয়া (ওড়িশা)';
+  String get schemeKaliaName => 'সিএম-কিষাণ (ওড়িশা)';
 
   @override
   String get schemeKaliaBenefit =>
-      'বীজ, সার ও অন্যান্য চাষের খরচের জন্য প্রতি বছর নগদ সহায়তা, সরাসরি আপনার ব্যাংক অ্যাকাউন্টে।';
+      'ক্ষুদ্র ও প্রান্তিক কৃষকদের বছরে ₹4,000, দুই কিস্তিতে আপনার ব্যাংক অ্যাকাউন্টে। পিএম-কিষাণের সঙ্গে মিলিয়ে বছরে ₹10,000 পর্যন্ত।';
 
   @override
   String get schemeKaliaAbout =>
-      'ওড়িশা সরকারের প্রকল্প, যা ক্ষুদ্র ও প্রান্তিক কৃষকদের চাষের খরচে সাহায্য করে।';
+      'ওড়িশা সরকারের প্রকল্প, যা কালিয়ার জায়গা নিয়েছে। এটি ক্ষুদ্র ও প্রান্তিক কৃষকদের চাষের খরচে সাহায্য করে।';
 
   @override
   String get schemeKaliaApply =>
-      'গ্রাম পঞ্চায়েত বা ব্লক কৃষি দপ্তরের মাধ্যমে আবেদন করুন। আধার ও ব্যাংকের পাসবই সঙ্গে রাখুন।';
+      'কৃষক ওড়িশা পোর্টালে নিবন্ধন করুন, তারপর cmkisan.odisha.gov.in-এ বা ব্লক কৃষি দপ্তরে আবেদন করুন। আধার ও ব্যাংক পাসবই তৈরি রাখুন। হেল্পলাইন: 155333।';
 
   @override
   String get schemeOilseedsName => 'তৈলবীজ মিশন';
@@ -1321,7 +1321,7 @@ class AppLocalizationsBn extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nআপনি পাবেন: $benefit\n\nকীভাবে আবেদন করবেন: $apply\n\nতৈরি রাখুন: $documents\n\nBhoomiIQ ডেমো থেকে নমুনা তথ্য, বর্তমান নিয়মের সঙ্গে মেলানো হয়নি।';
+    return '$name\n\nআপনি পাবেন: $benefit\n\nকীভাবে আবেদন করবেন: $apply\n\nতৈরি রাখুন: $documents\n\nBhoomiIQ থেকে পাঠানো। আবেদনের আগে বর্তমান নিয়ম যাচাই করুন।';
   }
 
   @override
@@ -1764,11 +1764,28 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeChangePlace => 'আপনার জেলা বেছে নিন';
 
   @override
-  String get stateOther => 'অন্য রাজ্য';
-
-  @override
   String get cropDoctorHelplineTitle => 'কৃষকদের বিনামূল্যের হেল্পলাইন';
 
   @override
   String get cropDoctorCallHelpline => 'হেল্পলাইনে কল করুন';
+
+  @override
+  String get calendarDistrictNote =>
+      'সরকারের ফসল ক্যালেন্ডার (2018) থেকে আপনার জেলার মাস। আপনার KVK-র কাছে জেনে নিন।';
+
+  @override
+  String get calendarStateNote =>
+      'সরকারের ফসল ক্যালেন্ডার (2018) থেকে আপনার রাজ্যের সাধারণ মাস। আপনার KVK-র কাছে জেনে নিন।';
+
+  @override
+  String get calendarNone =>
+      'আপনার রাজ্যের সরকারি ফসল ক্যালেন্ডার এখনও এখানে নেই। আপনার KVK-কে জিজ্ঞাসা করুন, বা কিষাণ কল সেন্টার 1800-180-1551 নম্বরে ফোন করুন।';
+
+  @override
+  String get calendarError =>
+      'ক্যালেন্ডার পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'বিশ্ব মাটি মানচিত্র (SoilGrids) থেকে অনুমান, আপনার জমির পরীক্ষা নয়। নাইট্রোজেন, ফসফরাস ও পটাশের জন্য মাটি পরীক্ষা দরকার। ফসলের চাহিদার মানগুলি নমুনা।';
 }

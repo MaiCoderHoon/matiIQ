@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/profile.dart';
 import '../sell_smart/mandi_repository.dart';
+import 'calendar_repository.dart';
 import 'crop_calendar.dart';
 
 /// Today's date. A provider so tests can pin the day.
@@ -20,6 +21,8 @@ final calendarEntriesProvider = Provider<List<CalendarEntry>>((ref) {
   return calendarFor(
     ref.watch(calendarCropsProvider),
     ref.watch(calendarTodayProvider),
+    // Empty until the server has answered, so no reminder is made up.
+    calendar: ref.watch(farmCalendarProvider).valueOrNull?.windows ?? const [],
   );
 });
 

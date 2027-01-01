@@ -7,16 +7,11 @@ import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import 'eligibility.dart';
 import 'scheme_repository.dart';
 
-/// The state on the profile, as the scheme list knows it. Odisha when none was
-/// picked, and "other" for a state with no scheme of its own on the list.
+/// The state on the profile, or Odisha when none was picked.
 final homeStateProvider = Provider<IndiaState>(
-  (ref) => switch (ref.watch(farmerPlaceProvider).stateOrHome) {
-    'Odisha' => IndiaState.odisha,
-    'West Bengal' => IndiaState.westBengal,
-    'Telangana' => IndiaState.telangana,
-    'Maharashtra' => IndiaState.maharashtra,
-    _ => IndiaState.other,
-  },
+  (ref) =>
+      IndiaState.tryParse(ref.watch(farmerPlaceProvider).stateOrHome) ??
+      IndiaState.odisha,
 );
 
 /// The state the farmer picked. The home state is preselected so the screen

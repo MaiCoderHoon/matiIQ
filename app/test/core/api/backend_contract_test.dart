@@ -13,6 +13,7 @@ import 'package:bhoomiiq/features/chat/voice_recorder.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:bhoomiiq/features/schemes/eligibility.dart';
 import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
+import 'package:bhoomiiq/features/schemes/scheme_strings.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart';
 import 'package:bhoomiiq/features/sell_smart/price_forecast.dart';
 import 'package:bhoomiiq/features/soil_advisor/crop_requirements.dart';
@@ -21,6 +22,7 @@ import 'package:bhoomiiq/features/soil_advisor/suitability.dart';
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -318,7 +320,46 @@ void main() {
       final demo = await const ScriptedSchemeRepository(
         delay: Duration.zero,
       ).allSchemes();
-      expect(schemes.map(row), demo.map(row));
+      // The demo's six, then the state schemes only the server has.
+      expect(schemes.take(demo.length).map(row), demo.map(row));
+      expect(schemes.length, greaterThan(demo.length));
+    });
+
+    test(
+      'a state scheme only the server knows is shown to that state',
+      () async {
+        backend.fixture('/schemes', 'schemes');
+        final schemes = await ApiSchemeRepository(backend.client).allSchemes();
+        final names =
+            eligibleSchemes(
+              schemes,
+              state: IndiaState.telangana,
+              crop: SoilCrop.paddy,
+            ).map(
+              (s) => schemeName(
+                lookupAppLocalizations(const Locale('en')),
+                s.id,
+                s,
+              ),
+            );
+        expect(names, contains('Rythu Bharosa'));
+        expect(names, isNot(contains('Krishak Bandhu')));
+      },
+    );
+
+    test('the words come from the server and are kept when saved', () async {
+      backend.fixture('/schemes', 'schemes');
+      final schemes = await ApiSchemeRepository(backend.client).allSchemes();
+      final saved = schemeFromJson(
+        jsonDecode(jsonEncode(schemeToJson(schemes.first))),
+      );
+      for (final language in ['en', 'hi', 'bn', 'mr', 'or', 'te']) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        expect(
+          schemeBenefit(l10n, saved.id, saved),
+          schemes.first.texts[language]!.benefit,
+        );
+      }
     });
 
     test('a rule the app cannot read never opens a scheme to all', () async {
@@ -333,7 +374,7 @@ void main() {
         'maxLandHectares': null,
       };
       backend.json('/schemes', [
-        scheme('kalia', 'punjab', []),
+        scheme('kalia', 'atlantis', []),
         scheme('oilseedsMission', 'all', ['sunflower']),
         scheme('brandNewScheme', 'all', []),
         scheme('pmfby', 'west bengal', ['paddy', 'jute']),
@@ -365,7 +406,7 @@ void main() {
       expect(result.confidencePercent, 85);
       expect(result.level, ConfidenceLevel.high);
       expect(result.treatment!.mlPerLitre, 1.5);
-      expect(result.kvk.phone, '06682-235238');
+      expect(result.kvk.phone, '9437414979');
       final file = (backend.requests.single.data as FormData).files.single;
       expect(file.key, 'photo');
       expect('${file.value.contentType}', 'image/jpeg');
@@ -377,13 +418,33 @@ void main() {
       final spot = await api.diagnose(jpeg);
       expect((spot.disease, spot.treatment), (Disease.brownSpot, null));
       expect(spot.level, ConfidenceLevel.medium);
-      expect(spot.kvk.phone, '06682-235238');
+      expect(spot.kvk.phone, '9437414979');
       // A blurred photo: not sure, no spray, and still the KVK to call.
       backend.fixture('/diagnose', 'diagnosis_unknown');
       final unclear = await api.diagnose(jpeg);
       expect((unclear.disease, unclear.treatment), (Disease.unknown, null));
       expect(unclear.level, ConfidenceLevel.low);
-      expect(unclear.kvk.phone, '06682-235238');
+      expect(unclear.kvk.phone, '9437414979');
+    });
+
+    test('the server is told where the farmer is, for their KVK', () async {
+      final answer =
+          jsonDecode(
+                File(
+                  'test/fixtures/backend/diagnosis_riceBlast.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      backend.json('/diagnose?district=Pune&state=Maharashtra', {
+        ...answer,
+        'kvk': null,
+      });
+      final result = await ApiDiagnosisRepository(
+        backend.client,
+        place: const {'district': 'Pune', 'state': 'Maharashtra'},
+      ).diagnose(jpeg);
+      // No KVK listed for the district, so the national helpline.
+      expect(result.kvk.phone, Kvk.helpline.phone);
     });
   });
 

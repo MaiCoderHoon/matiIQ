@@ -123,6 +123,16 @@ Future<void> _pick(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
+/// Opens the list of states and picks the one shown as [label].
+Future<void> _pickState(WidgetTester tester, String label) async {
+  await tapVisible(tester, find.byKey(SchemesKeys.state));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byKey(const Key('place-search')), label);
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(ListTile, label));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final language in reviewedLanguages) {
     group(language.englishName, () {
@@ -136,14 +146,9 @@ void main() {
         expect(find.text(l10n.schemesTitle), findsOneWidget);
         expect(find.text(l10n.schemesStateLabel), findsOneWidget);
         expect(find.text(l10n.schemesCropLabel), findsOneWidget);
-        for (final state in [
-          l10n.stateOdisha,
-          l10n.stateWestBengal,
-          l10n.stateTelangana,
-          l10n.stateMaharashtra,
-        ]) {
-          expect(find.text(state), findsOneWidget);
-        }
+        // The other states are in the list that opens from this one.
+        expect(find.text(l10n.stateOdisha), findsOneWidget);
+        expect(find.text(l10n.stateWestBengal), findsNothing);
         expect(find.text(l10n.cropGroundnut), findsOneWidget);
 
         expect(find.text(l10n.schemesResultTitle), findsOneWidget);
@@ -165,14 +170,14 @@ void main() {
       ) async {
         await _pump(tester, language: language);
 
-        await _pick(tester, l10n.stateTelangana);
+        await _pickState(tester, l10n.stateTelangana);
         expect(find.text(l10n.schemeKaliaName), findsNothing);
         expect(find.text(l10n.schemePmKisanName), findsOneWidget);
 
         await _pick(tester, l10n.cropGroundnut);
         expect(find.text(l10n.schemeOilseedsName), findsOneWidget);
 
-        await _pick(tester, l10n.stateOdisha);
+        await _pickState(tester, l10n.stateOdisha);
         expect(find.text(l10n.schemeKaliaName), findsOneWidget);
         expect(find.text(l10n.schemeOilseedsName), findsOneWidget);
       });
@@ -310,14 +315,14 @@ void main() {
         );
         expect(find.text(l10n.schemeKaliaName), findsOneWidget);
 
-        await _pick(tester, l10n.stateMaharashtra);
+        await _pickState(tester, l10n.stateMaharashtra);
         expect(find.text(l10n.schemesNoMatch), findsOneWidget);
         expect(find.text(l10n.schemesEmpty), findsNothing);
         expect(find.text(l10n.schemeKaliaName), findsNothing);
         // The pickers stay, so the farmer can try another state.
-        expect(find.text(l10n.stateOdisha), findsOneWidget);
+        expect(find.byKey(SchemesKeys.state), findsOneWidget);
 
-        await _pick(tester, l10n.stateOdisha);
+        await _pickState(tester, l10n.stateOdisha);
         expect(find.text(l10n.schemesNoMatch), findsNothing);
         expect(find.text(l10n.schemeKaliaName), findsOneWidget);
       });
@@ -448,9 +453,11 @@ void main() {
       ) async {
         await _pump(tester, language: language);
 
+        expect(
+          tester.getSize(find.byKey(SchemesKeys.state)).height,
+          greaterThanOrEqualTo(56),
+        );
         for (final label in [
-          l10n.stateOdisha,
-          l10n.stateMaharashtra,
           l10n.cropPaddy,
           l10n.cropMoong,
           l10n.schemesLandNotSure,
@@ -500,7 +507,7 @@ void main() {
       en.stateMaharashtra,
       en.stateOdisha,
     ]) {
-      await _pick(tester, state);
+      await _pickState(tester, state);
       expect(tester.takeException(), isNull, reason: state);
     }
     for (final crop in SoilCrop.values) {
