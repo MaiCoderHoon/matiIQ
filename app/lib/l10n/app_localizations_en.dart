@@ -1144,9 +1144,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get languageDraftLabel => 'Draft translation, not yet reviewed';
-
-  @override
   String get cropDoctorDiseaseBrownSpot => 'Brown spot';
 
   @override

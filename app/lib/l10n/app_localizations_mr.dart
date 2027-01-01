@@ -1149,9 +1149,6 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get languageDraftLabel => 'मसुदा भाषांतर, अजून तपासलेले नाही';
-
-  @override
   String get cropDoctorDiseaseBrownSpot => 'तपकिरी ठिपके रोग';
 
   @override

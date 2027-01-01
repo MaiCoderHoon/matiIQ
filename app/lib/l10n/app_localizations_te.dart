@@ -1146,9 +1146,6 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get languageDraftLabel => 'ముసాయిదా అనువాదం, ఇంకా సమీక్షించలేదు';
-
-  @override
   String get cropDoctorDiseaseBrownSpot => 'గోధుమ రంగు మచ్చ తెగులు';
 
   @override

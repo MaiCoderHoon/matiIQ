@@ -61,21 +61,15 @@ void main() {
   final en = _l10n(AppLanguage.english);
 
   group('the language list', () {
-    testWidgets('has six languages and labels only the four drafts', (
-      tester,
-    ) async {
+    testWidgets('has all six languages', (tester) async {
       await _pumpApp(tester, size: const Size(800, 2400));
-      final hindi = _l10n(AppLanguage.hindi);
 
       for (final language in AppLanguage.values) {
         expect(find.text(language.nativeName), findsOneWidget);
       }
-      expect(find.text(hindi.languageDraftLabel), findsNWidgets(4));
     });
 
-    testWidgets('picking a draft language shows its words and its label', (
-      tester,
-    ) async {
+    testWidgets('picking a draft language shows its words', (tester) async {
       await _pumpApp(tester, size: const Size(800, 2400));
 
       await tester.tap(find.text(AppLanguage.odia.nativeName));
@@ -83,7 +77,6 @@ void main() {
       final odia = _l10n(AppLanguage.odia);
 
       expect(find.text(odia.languageTitle), findsOneWidget);
-      expect(find.text(odia.languageDraftLabel), findsNWidgets(4));
       expect(odia.languageTitle, isNot(en.languageTitle));
     });
   });
@@ -212,10 +205,11 @@ void main() {
         if (language == AppLanguage.odia) {
           final questions = assistant.exampleQuestions(language);
           expect(questions, everyElement(matches(RegExp('[\u0b00-\u0b7f]'))));
-          expect(
-            questions.map(matchScriptedQuestion),
-            ['paddy_price', 'sell_or_wait', 'yellow_leaves'],
-          );
+          expect(questions.map(matchScriptedQuestion), [
+            'paddy_price',
+            'sell_or_wait',
+            'yellow_leaves',
+          ]);
           return;
         }
         expect(
