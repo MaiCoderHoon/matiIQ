@@ -691,7 +691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schemesResultHint =>
-      'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.';
+      'Confirm at your nearest Common Service Centre or agriculture office.';
 
   @override
   String get schemePmKisanName => 'PM-KISAN';
@@ -1098,19 +1098,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ask your agriculture office or Krishi Vigyan Kendra to take a soil sample. The card is issued after the test.';
 
   @override
-  String get schemeKaliaName => 'KALIA (Odisha)';
+  String get schemeKaliaName => 'CM-KISAN (Odisha)';
 
   @override
   String get schemeKaliaBenefit =>
-      'Cash help every year for seed, fertiliser and other farm costs, paid to your bank account.';
+      '₹4,000 a year for small and marginal farmers, paid in two parts to your bank account. With PM-KISAN it adds up to ₹10,000 a year.';
 
   @override
   String get schemeKaliaAbout =>
-      'An Odisha state scheme that helps small and marginal farmers with the cost of farming.';
+      'An Odisha state scheme that replaced KALIA. It helps small and marginal farmers with the cost of farming.';
 
   @override
   String get schemeKaliaApply =>
-      'Apply through your Gram Panchayat or block agriculture office. Keep your Aadhaar and bank passbook ready.';
+      'Register on Krushak Odisha, then apply at cmkisan.odisha.gov.in or your block agriculture office. Keep your Aadhaar and bank passbook ready. Helpline: 155333.';
 
   @override
   String get schemeOilseedsName => 'Oilseeds Mission';
@@ -1323,7 +1323,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nYou get: $benefit\n\nHow to apply: $apply\n\nKeep ready: $documents\n\nSample information from the BhoomiIQ demo, not checked against the current rules.';
+    return '$name\n\nYou get: $benefit\n\nHow to apply: $apply\n\nKeep ready: $documents\n\nShared from BhoomiIQ. Check the current rules before you apply.';
   }
 
   @override

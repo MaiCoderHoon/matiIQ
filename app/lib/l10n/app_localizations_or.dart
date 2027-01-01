@@ -696,7 +696,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get schemesResultHint =>
-      'ଡେମୋ ମୋଡ୍। ନିକଟସ୍ଥ କମନ୍ ସର୍ଭିସ୍ ସେଣ୍ଟର୍ କିମ୍ବା କୃଷି କାର୍ଯ୍ୟାଳୟରେ ନିଶ୍ଚିତ କରନ୍ତୁ।';
+      'ନିକଟସ୍ଥ କମନ୍ ସର୍ଭିସ୍ ସେଣ୍ଟର୍ କିମ୍ବା କୃଷି କାର୍ଯ୍ୟାଳୟରେ ନିଶ୍ଚିତ କରନ୍ତୁ।';
 
   @override
   String get schemePmKisanName => 'ପିଏମ୍-କିଷାନ';
@@ -1106,19 +1106,19 @@ class AppLocalizationsOr extends AppLocalizations {
       'କୃଷି କାର୍ଯ୍ୟାଳୟ କିମ୍ବା କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ରରେ ମାଟି ନମୁନା ଦିଅନ୍ତୁ। ପରୀକ୍ଷା ପରେ କାର୍ଡ ମିଳେ।';
 
   @override
-  String get schemeKaliaName => 'କାଳିଆ (ଓଡ଼ିଶା)';
+  String get schemeKaliaName => 'ସିଏମ-କିଷାନ (ଓଡ଼ିଶା)';
 
   @override
   String get schemeKaliaBenefit =>
-      'ବିହନ, ସାର ଓ ଅନ୍ୟ ଚାଷ ଖର୍ଚ୍ଚ ପାଇଁ ପ୍ରତି ବର୍ଷ ନଗଦ ସହାୟତା, ସିଧା ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ଖାତାକୁ।';
+      'କ୍ଷୁଦ୍ର ଓ ସୀମାନ୍ତ ଚାଷୀଙ୍କୁ ବର୍ଷକୁ ₹4,000, ଦୁଇ କିସ୍ତିରେ ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ଖାତାକୁ। ପିଏମ-କିଷାନ ସହ ମିଶି ବର୍ଷକୁ ₹10,000 ପର୍ଯ୍ୟନ୍ତ।';
 
   @override
   String get schemeKaliaAbout =>
-      'କ୍ଷୁଦ୍ର ଓ ସୀମାନ୍ତ ଚାଷୀଙ୍କୁ ଚାଷ ଖର୍ଚ୍ଚରେ ସାହାଯ୍ୟ କରୁଥିବା ଓଡ଼ିଶା ସରକାରଙ୍କ ଯୋଜନା।';
+      'ଓଡ଼ିଶା ସରକାରଙ୍କ ଯୋଜନା, ଯାହା କାଳିଆର ସ୍ଥାନ ନେଇଛି। ଏହା କ୍ଷୁଦ୍ର ଓ ସୀମାନ୍ତ ଚାଷୀଙ୍କୁ ଚାଷ ଖର୍ଚ୍ଚରେ ସାହାଯ୍ୟ କରେ।';
 
   @override
   String get schemeKaliaApply =>
-      'ଗ୍ରାମ ପଞ୍ଚାୟତ କିମ୍ବା ବ୍ଲକ୍ କୃଷି କାର୍ଯ୍ୟାଳୟ ମାଧ୍ୟମରେ ଆବେଦନ କରନ୍ତୁ। ଆଧାର ଓ ବ୍ୟାଙ୍କ ପାସବୁକ୍ ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ।';
+      'କୃଷକ ଓଡ଼ିଶା ପୋର୍ଟାଲରେ ପଞ୍ଜୀକରଣ କରନ୍ତୁ, ତା\'ପରେ cmkisan.odisha.gov.in ରେ କିମ୍ବା ବ୍ଲକ୍ କୃଷି କାର୍ଯ୍ୟାଳୟରେ ଆବେଦନ କରନ୍ତୁ। ଆଧାର ଓ ବ୍ୟାଙ୍କ ପାସବୁକ୍ ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ। ହେଲ୍ପଲାଇନ୍: 155333।';
 
   @override
   String get schemeOilseedsName => 'ତୈଳବୀଜ ମିଶନ୍';
@@ -1331,7 +1331,7 @@ class AppLocalizationsOr extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nଆପଣ ପାଇବେ: $benefit\n\nକିପରି ଆବେଦନ କରିବେ: $apply\n\nପ୍ରସ୍ତୁତ ରଖନ୍ତୁ: $documents\n\nBhoomiIQ ଡେମୋରୁ ନମୁନା ତଥ୍ୟ, ବର୍ତ୍ତମାନର ନିୟମ ସହ ମିଳାଯାଇ ନାହିଁ।';
+    return '$name\n\nଆପଣ ପାଇବେ: $benefit\n\nକିପରି ଆବେଦନ କରିବେ: $apply\n\nପ୍ରସ୍ତୁତ ରଖନ୍ତୁ: $documents\n\nBhoomiIQ ରୁ ପଠାଯାଇଛି। ଆବେଦନ ପୂର୍ବରୁ ବର୍ତ୍ତମାନର ନିୟମ ଯାଞ୍ଚ କରନ୍ତୁ।';
   }
 
   @override

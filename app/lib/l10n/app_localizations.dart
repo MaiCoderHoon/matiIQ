@@ -1176,7 +1176,7 @@ abstract class AppLocalizations {
   /// Note under the results.
   ///
   /// In en, this message translates to:
-  /// **'Demo mode. Confirm at your nearest Common Service Centre or agriculture office.'**
+  /// **'Confirm at your nearest Common Service Centre or agriculture office.'**
   String get schemesResultHint;
 
   /// Scheme name.
@@ -1854,25 +1854,25 @@ abstract class AppLocalizations {
   /// Scheme name.
   ///
   /// In en, this message translates to:
-  /// **'KALIA (Odisha)'**
+  /// **'CM-KISAN (Odisha)'**
   String get schemeKaliaName;
 
-  /// KALIA benefit.
+  /// CM-KISAN benefit (the Odisha scheme that replaced KALIA).
   ///
   /// In en, this message translates to:
-  /// **'Cash help every year for seed, fertiliser and other farm costs, paid to your bank account.'**
+  /// **'₹4,000 a year for small and marginal farmers, paid in two parts to your bank account. With PM-KISAN it adds up to ₹10,000 a year.'**
   String get schemeKaliaBenefit;
 
-  /// What KALIA is, in one line.
+  /// What CM-KISAN is, in one line.
   ///
   /// In en, this message translates to:
-  /// **'An Odisha state scheme that helps small and marginal farmers with the cost of farming.'**
+  /// **'An Odisha state scheme that replaced KALIA. It helps small and marginal farmers with the cost of farming.'**
   String get schemeKaliaAbout;
 
-  /// How to apply for KALIA.
+  /// How to apply for CM-KISAN.
   ///
   /// In en, this message translates to:
-  /// **'Apply through your Gram Panchayat or block agriculture office. Keep your Aadhaar and bank passbook ready.'**
+  /// **'Register on Krushak Odisha, then apply at cmkisan.odisha.gov.in or your block agriculture office. Keep your Aadhaar and bank passbook ready. Helpline: 155333.'**
   String get schemeKaliaApply;
 
   /// Scheme name.
@@ -2232,7 +2232,7 @@ abstract class AppLocalizations {
   /// The text shared from a scheme. name is the scheme, benefit what it gives, apply how to apply, documents the papers to keep ready.
   ///
   /// In en, this message translates to:
-  /// **'{name}\n\nYou get: {benefit}\n\nHow to apply: {apply}\n\nKeep ready: {documents}\n\nSample information from the BhoomiIQ demo, not checked against the current rules.'**
+  /// **'{name}\n\nYou get: {benefit}\n\nHow to apply: {apply}\n\nKeep ready: {documents}\n\nShared from BhoomiIQ. Check the current rules before you apply.'**
   String schemeShareMessage(
     String name,
     String benefit,

@@ -690,7 +690,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get schemesResultHint =>
-      'डेमो मोड। पास के जन सेवा केंद्र या कृषि कार्यालय में पक्का करें।';
+      'पास के जन सेवा केंद्र या कृषि कार्यालय में पक्का करें।';
 
   @override
   String get schemePmKisanName => 'पीएम-किसान';
@@ -1095,19 +1095,19 @@ class AppLocalizationsHi extends AppLocalizations {
       'कृषि कार्यालय या कृषि विज्ञान केंद्र में मिट्टी का नमूना दें। जाँच के बाद कार्ड मिलता है।';
 
   @override
-  String get schemeKaliaName => 'कालिया (ओडिशा)';
+  String get schemeKaliaName => 'सीएम-किसान (ओडिशा)';
 
   @override
   String get schemeKaliaBenefit =>
-      'बीज, खाद और खेती के दूसरे खर्च के लिए हर साल नकद मदद, सीधे आपके बैंक खाते में।';
+      'छोटे और सीमांत किसानों को साल में ₹4,000, दो किस्तों में आपके बैंक खाते में। पीएम-किसान के साथ मिलाकर साल में ₹10,000 तक।';
 
   @override
   String get schemeKaliaAbout =>
-      'ओडिशा सरकार की योजना, जो छोटे और सीमांत किसानों को खेती के खर्च में मदद देती है।';
+      'ओडिशा सरकार की योजना, जिसने कालिया की जगह ली। यह छोटे और सीमांत किसानों को खेती के खर्च में मदद करती है।';
 
   @override
   String get schemeKaliaApply =>
-      'ग्राम पंचायत या ब्लॉक कृषि कार्यालय में आवेदन करें। आधार और बैंक पासबुक साथ रखें।';
+      'कृषक ओडिशा पर पंजीकरण करें, फिर cmkisan.odisha.gov.in पर या अपने ब्लॉक कृषि कार्यालय में आवेदन करें। आधार और बैंक पासबुक तैयार रखें। हेल्पलाइन: 155333।';
 
   @override
   String get schemeOilseedsName => 'तिलहन मिशन';
@@ -1320,7 +1320,7 @@ class AppLocalizationsHi extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nआपको मिलेगा: $benefit\n\nआवेदन कैसे करें: $apply\n\nतैयार रखें: $documents\n\nयह BhoomiIQ डेमो की नमूना जानकारी है, मौजूदा नियमों से जाँची नहीं गई है।';
+    return '$name\n\nआपको मिलेगा: $benefit\n\nआवेदन कैसे करें: $apply\n\nतैयार रखें: $documents\n\nBhoomiIQ से भेजा गया। आवेदन से पहले मौजूदा नियम जाँच लें।';
   }
 
   @override

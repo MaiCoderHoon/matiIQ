@@ -692,7 +692,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get schemesResultHint =>
-      'డెమో మోడ్. సమీపంలోని కామన్ సర్వీస్ సెంటర్ లేదా వ్యవసాయ కార్యాలయంలో నిర్ధారించుకోండి.';
+      'సమీపంలోని కామన్ సర్వీస్ సెంటర్ లేదా వ్యవసాయ కార్యాలయంలో నిర్ధారించుకోండి.';
 
   @override
   String get schemePmKisanName => 'పీఎం-కిసాన్';
@@ -1100,19 +1100,19 @@ class AppLocalizationsTe extends AppLocalizations {
       'వ్యవసాయ కార్యాలయం లేదా కృషి విజ్ఞాన కేంద్రంలో మట్టి నమూనా ఇవ్వండి. పరీక్ష తర్వాత కార్డు ఇస్తారు.';
 
   @override
-  String get schemeKaliaName => 'కాలియా (ఒడిశా)';
+  String get schemeKaliaName => 'సీఎం-కిసాన్ (ఒడిశా)';
 
   @override
   String get schemeKaliaBenefit =>
-      'విత్తనాలు, ఎరువులు, ఇతర వ్యవసాయ ఖర్చుల కోసం ప్రతి సంవత్సరం నగదు సహాయం, నేరుగా మీ బ్యాంకు ఖాతాకు.';
+      'చిన్న, సన్నకారు రైతులకు ఏటా ₹4,000, రెండు విడతల్లో మీ బ్యాంకు ఖాతాకు. పీఎం-కిసాన్‌తో కలిపి ఏటా ₹10,000 వరకు.';
 
   @override
   String get schemeKaliaAbout =>
-      'చిన్న, సన్నకారు రైతుల సాగు ఖర్చులకు సహాయం చేసే ఒడిశా రాష్ట్ర పథకం.';
+      'కాలియా స్థానంలో వచ్చిన ఒడిశా రాష్ట్ర పథకం. ఇది చిన్న, సన్నకారు రైతుల సాగు ఖర్చులకు సహాయం చేస్తుంది.';
 
   @override
   String get schemeKaliaApply =>
-      'గ్రామ పంచాయతీ లేదా బ్లాక్ వ్యవసాయ కార్యాలయం ద్వారా దరఖాస్తు చేయండి. ఆధార్, బ్యాంకు పాస్‌బుక్ సిద్ధంగా ఉంచుకోండి.';
+      'కృషక్ ఒడిశా పోర్టల్‌లో నమోదు చేసుకోండి, తర్వాత cmkisan.odisha.gov.in లో లేదా బ్లాక్ వ్యవసాయ కార్యాలయంలో దరఖాస్తు చేయండి. ఆధార్, బ్యాంకు పాస్‌బుక్ సిద్ధంగా ఉంచండి. హెల్ప్‌లైన్: 155333.';
 
   @override
   String get schemeOilseedsName => 'నూనెగింజల మిషన్';
@@ -1327,7 +1327,7 @@ class AppLocalizationsTe extends AppLocalizations {
     String apply,
     String documents,
   ) {
-    return '$name\n\nమీకు లభించేది: $benefit\n\nఎలా దరఖాస్తు చేయాలి: $apply\n\nసిద్ధంగా ఉంచండి: $documents\n\nBhoomiIQ డెమో నుండి నమూనా సమాచారం, ప్రస్తుత నియమాలతో సరిచూడలేదు.';
+    return '$name\n\nమీకు లభించేది: $benefit\n\nఎలా దరఖాస్తు చేయాలి: $apply\n\nసిద్ధంగా ఉంచండి: $documents\n\nBhoomiIQ నుండి పంపబడింది. దరఖాస్తు చేసే ముందు ప్రస్తుత నియమాలు సరిచూసుకోండి.';
   }
 
   @override
