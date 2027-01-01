@@ -1794,4 +1794,46 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get soilAdvisorMapNote =>
       'ప్రపంచ నేల పటం (SoilGrids) నుండి అంచనా, మీ పొలం పరీక్ష కాదు. నత్రజని, భాస్వరం, పొటాష్ కోసం నేల పరీక్ష అవసరం. పంటల అవసరాల విలువలు నమూనావి.';
+
+  @override
+  String chatOfflineSaved(String when) {
+    return 'ఇంటర్నెట్ లేదు. ఈ సమాచారం $when న సేవ్ చేయబడింది.';
+  }
+
+  @override
+  String chatOfflinePrice(String crop, String price, String mandi, String day) {
+    return '$day న $mandi మండిలో $crop ధర క్వింటాల్‌కు $price.';
+  }
+
+  @override
+  String chatOfflineGovernment(String crop, String price) {
+    return 'ప్రభుత్వం $cropను క్వింటాల్‌కు $price చొప్పున కొంటుంది. ముందుగా కొనుగోలు కేంద్రంలో నమోదు చేసుకోండి.';
+  }
+
+  @override
+  String get chatOfflineOldPrice =>
+      'ఈ ధర వారం కంటే పాతది. అమ్మాలని నిర్ణయించే ముందు ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి.';
+
+  @override
+  String chatOfflineNearest(String mandi, int km) {
+    return 'దగ్గరి మండి $mandi, $km కి.మీ. దూరంలో ఉంది.';
+  }
+
+  @override
+  String chatOfflineRain(int low, int high) {
+    return 'ఈ రోజు అంచనా: $low నుండి $high°C, వర్షంతో.';
+  }
+
+  @override
+  String chatOfflineDry(int low, int high) {
+    return 'ఈ రోజు అంచనా: $low నుండి $high°C, వర్షం లేదు.';
+  }
+
+  @override
+  String get chatOfflineCannot =>
+      'దీనికి సమాధానం ఇవ్వడానికి ఇంటర్నెట్ కావాలి. ఇంటర్నెట్ లేకుండా ఇవి అడగవచ్చు:';
+
+  @override
+  String get chatOfflineVoice =>
+      'ఇంటర్నెట్ లేకుండా నేను మాటలను అర్థం చేసుకోలేను. ప్రశ్న టైప్ చేయండి లేదా వీటిలో ఒకటి నొక్కండి:';
 }

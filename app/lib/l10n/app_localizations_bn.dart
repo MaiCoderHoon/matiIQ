@@ -1788,4 +1788,46 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get soilAdvisorMapNote =>
       'বিশ্ব মাটি মানচিত্র (SoilGrids) থেকে অনুমান, আপনার জমির পরীক্ষা নয়। নাইট্রোজেন, ফসফরাস ও পটাশের জন্য মাটি পরীক্ষা দরকার। ফসলের চাহিদার মানগুলি নমুনা।';
+
+  @override
+  String chatOfflineSaved(String when) {
+    return 'ইন্টারনেট নেই। এই তথ্য $when তারিখে সংরক্ষিত।';
+  }
+
+  @override
+  String chatOfflinePrice(String crop, String price, String mandi, String day) {
+    return '$day তারিখে $mandi মান্ডিতে $crop-এর দাম ছিল প্রতি কুইন্টাল $price।';
+  }
+
+  @override
+  String chatOfflineGovernment(String crop, String price) {
+    return 'সরকার প্রতি কুইন্টাল $price দরে $crop কেনে। আগে সংগ্রহ কেন্দ্রে নাম নথিভুক্ত করুন।';
+  }
+
+  @override
+  String get chatOfflineOldPrice =>
+      'এই দাম এক সপ্তাহের বেশি পুরোনো। বিক্রির সিদ্ধান্তের আগে ইন্টারনেটে যুক্ত হন।';
+
+  @override
+  String chatOfflineNearest(String mandi, int km) {
+    return 'সবচেয়ে কাছের মান্ডি $mandi, $km কিমি দূরে।';
+  }
+
+  @override
+  String chatOfflineRain(int low, int high) {
+    return 'আজকের পূর্বাভাস: $low থেকে $high°C, বৃষ্টি সহ।';
+  }
+
+  @override
+  String chatOfflineDry(int low, int high) {
+    return 'আজকের পূর্বাভাস: $low থেকে $high°C, বৃষ্টি নেই।';
+  }
+
+  @override
+  String get chatOfflineCannot =>
+      'এর উত্তর দিতে ইন্টারনেট লাগবে। ইন্টারনেট ছাড়া আপনি এগুলো জিজ্ঞাসা করতে পারেন:';
+
+  @override
+  String get chatOfflineVoice =>
+      'ইন্টারনেট ছাড়া আমি কথা বুঝতে পারি না। প্রশ্ন লিখুন বা এগুলোর একটি বেছে নিন:';
 }

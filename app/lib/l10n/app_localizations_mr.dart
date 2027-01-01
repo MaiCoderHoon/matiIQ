@@ -1799,4 +1799,46 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get soilAdvisorMapNote =>
       'जागतिक माती नकाशावरून (SoilGrids) अंदाज, तुमच्या शेताची तपासणी नाही. नत्र, स्फुरद आणि पालाशसाठी माती परीक्षण हवे. पिकांच्या गरजांची मूल्ये नमुना आहेत.';
+
+  @override
+  String chatOfflineSaved(String when) {
+    return 'इंटरनेट नाही. ही माहिती $when रोजी जतन केली होती.';
+  }
+
+  @override
+  String chatOfflinePrice(String crop, String price, String mandi, String day) {
+    return '$day रोजी $mandi बाजारात $crop चा भाव प्रति क्विंटल $price होता.';
+  }
+
+  @override
+  String chatOfflineGovernment(String crop, String price) {
+    return 'सरकार $crop प्रति क्विंटल $price दराने खरेदी करते. आधी खरेदी केंद्रावर नोंदणी करा.';
+  }
+
+  @override
+  String get chatOfflineOldPrice =>
+      'हा भाव एका आठवड्यापेक्षा जुना आहे. विकण्याचा निर्णय घेण्यापूर्वी इंटरनेटशी जोडा.';
+
+  @override
+  String chatOfflineNearest(String mandi, int km) {
+    return 'सर्वात जवळचा बाजार $mandi आहे, $km किमी दूर.';
+  }
+
+  @override
+  String chatOfflineRain(int low, int high) {
+    return 'आजचा अंदाज: $low ते $high°C, पावसासह.';
+  }
+
+  @override
+  String chatOfflineDry(int low, int high) {
+    return 'आजचा अंदाज: $low ते $high°C, पाऊस नाही.';
+  }
+
+  @override
+  String get chatOfflineCannot =>
+      'याचे उत्तर देण्यासाठी इंटरनेट लागते. इंटरनेटशिवाय तुम्ही हे विचारू शकता:';
+
+  @override
+  String get chatOfflineVoice =>
+      'इंटरनेटशिवाय मला बोललेले समजत नाही. प्रश्न लिहा किंवा यांपैकी एक निवडा:';
 }

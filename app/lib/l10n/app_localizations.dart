@@ -2964,6 +2964,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Estimated from a world soil map (SoilGrids), not a test of your field. Nitrogen, phosphorus and potassium need a soil test. Crop needs are sample values.'**
   String get soilAdvisorMapNote;
+
+  /// First sentence of an offline answer: when the data in it was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. This was saved on {when}.'**
+  String chatOfflineSaved(String when);
+
+  /// Offline answer about a price.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} was {price} per quintal at {mandi} mandi on {day}.'**
+  String chatOfflinePrice(String crop, String price, String mandi, String day);
+
+  /// Offline answer: the government buying rate.
+  ///
+  /// In en, this message translates to:
+  /// **'The government buys {crop} at {price} per quintal. Register at the procurement centre first.'**
+  String chatOfflineGovernment(String crop, String price);
+
+  /// Offline answer to whether to sell, when the saved price is too old for advice.
+  ///
+  /// In en, this message translates to:
+  /// **'This price is more than a week old. Connect to the internet before you decide to sell.'**
+  String get chatOfflineOldPrice;
+
+  /// Offline answer about the nearest mandi.
+  ///
+  /// In en, this message translates to:
+  /// **'The nearest mandi is {mandi}, {km} km away.'**
+  String chatOfflineNearest(String mandi, int km);
+
+  /// Offline answer: saved forecast for today, with rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for today: {low} to {high}°C, with rain.'**
+  String chatOfflineRain(int low, int high);
+
+  /// Offline answer: saved forecast for today, no rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast for today: {low} to {high}°C, no rain.'**
+  String chatOfflineDry(int low, int high);
+
+  /// Offline answer when the question needs the internet. Example questions follow.
+  ///
+  /// In en, this message translates to:
+  /// **'I need the internet to answer that. Without it, you can ask:'**
+  String get chatOfflineCannot;
+
+  /// Offline answer to a spoken question. Example questions follow.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot understand speech without the internet. Type your question or tap one of these:'**
+  String get chatOfflineVoice;
 }
 
 class _AppLocalizationsDelegate
