@@ -1770,9 +1770,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get homeChangePlace => 'మీ జిల్లాను ఎంచుకోండి';
 
   @override
-  String get stateOther => 'ఇతర రాష్ట్రాలు';
-
-  @override
   String get cropDoctorHelplineTitle => 'రైతుల ఉచిత హెల్ప్‌లైన్';
 
   @override

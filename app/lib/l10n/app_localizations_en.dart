@@ -1767,9 +1767,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeChangePlace => 'Choose your district';
 
   @override
-  String get stateOther => 'Other states';
-
-  @override
   String get cropDoctorHelplineTitle => 'Free farmer helpline';
 
   @override

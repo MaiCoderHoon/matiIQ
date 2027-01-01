@@ -1774,9 +1774,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get homeChangePlace => 'ନିଜ ଜିଲ୍ଲା ବାଛନ୍ତୁ';
 
   @override
-  String get stateOther => 'ଅନ୍ୟ ରାଜ୍ୟ';
-
-  @override
   String get cropDoctorHelplineTitle => 'କୃଷକଙ୍କ ପାଇଁ ମାଗଣା ହେଲ୍ପଲାଇନ';
 
   @override

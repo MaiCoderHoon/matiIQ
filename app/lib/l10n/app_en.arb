@@ -990,8 +990,6 @@
   "@profileSearchEmpty": {"description": "Shown when no state or district matches the search."},
   "homeChangePlace": "Choose your district",
   "@homeChangePlace": {"description": "Tap hint on the weather line, which opens the profile; also shown when there is no weather."},
-  "stateOther": "Other states",
-  "@stateOther": {"description": "State choice for every state with no scheme of its own on the list."},
   "cropDoctorHelplineTitle": "Free farmer helpline",
   "@cropDoctorHelplineTitle": {"description": "Heading over the national Kisan Call Centre number."},
   "cropDoctorCallHelpline": "Call the helpline",

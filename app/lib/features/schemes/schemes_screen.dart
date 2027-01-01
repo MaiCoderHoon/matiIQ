@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/places.dart' show indiaStates;
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -10,6 +11,7 @@ import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
+import '../profile/place_picker.dart';
 import '../soil_advisor/crop_requirements.dart' show SoilCrop;
 import '../soil_advisor/soil_crop_name.dart';
 import 'scheme_repository.dart';
@@ -20,11 +22,11 @@ import 'schemes_controller.dart';
 /// Keys for Scheme Finder's controls that tests tap.
 abstract final class SchemesKeys {
   static const askByVoice = Key('schemes-ask-by-voice');
+  static const state = Key('schemes-state');
 }
 
 /// Scheme Finder: pick a state and a crop and see the government schemes the
-/// farmer can get, the benefit first. Each scheme opens a detail view. Demo
-/// mode: the schemes are sample data.
+/// farmer can get, the benefit first. Each scheme opens a detail view.
 class SchemesScreen extends ConsumerWidget {
   const SchemesScreen({super.key});
 
@@ -66,18 +68,14 @@ class SchemesScreen extends ConsumerWidget {
             child: Text(l10n.schemesStateLabel, style: text.titleSmall),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final value in IndiaState.values)
-                ChoicePill(
-                  label: stateName(l10n, value),
-                  selected: value == state,
-                  onTap: () =>
-                      ref.read(selectedStateProvider.notifier).state = value,
-                ),
-            ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              key: SchemesKeys.state,
+              onPressed: () => _pickState(context, ref),
+              icon: const Icon(Icons.arrow_drop_down),
+              label: Text(stateName(l10n, state)),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           Semantics(
@@ -138,6 +136,20 @@ class SchemesScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+Future<void> _pickState(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  // Held while the list is open, so the pick is not lost with the screen's
+  // own auto-disposed choice.
+  final chosen = ref.read(selectedStateProvider.notifier);
+  final name = await pickPlace(
+    context,
+    title: l10n.schemesStateLabel,
+    names: indiaStates,
+    labelOf: (name) => stateName(l10n, IndiaState(name)),
+  );
+  if (name != null && context.mounted) chosen.state = IndiaState(name);
 }
 
 /// Says the list was matched with the land on the profile. Shown only until

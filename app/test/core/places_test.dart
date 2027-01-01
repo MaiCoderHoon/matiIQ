@@ -60,7 +60,7 @@ void main() {
       landAcres: null,
       crops: {},
     );
-    expect(container.read(homeStateProvider), IndiaState.other);
+    expect(container.read(homeStateProvider), const IndiaState('Punjab'));
   });
 
   test('a profile saved before states existed still opens', () async {

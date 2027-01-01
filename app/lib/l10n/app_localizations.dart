@@ -2923,12 +2923,6 @@ abstract class AppLocalizations {
   /// **'Choose your district'**
   String get homeChangePlace;
 
-  /// State choice for every state with no scheme of its own on the list.
-  ///
-  /// In en, this message translates to:
-  /// **'Other states'**
-  String get stateOther;
-
   /// Heading over the national Kisan Call Centre number.
   ///
   /// In en, this message translates to:

@@ -93,6 +93,9 @@ String stateNameIn(String state, AppLanguage language) {
   return names == null || at < 0 ? state : names[at];
 }
 
+/// Every state and union territory, in English.
+List<String> get indiaStates => _stateNames.keys.toList();
+
 /// Hindi, Odia, Bengali, Telugu, Marathi.
 const _stateNames = {
   'Andaman and Nicobar Islands': [

@@ -1761,9 +1761,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeChangePlace => 'अपना ज़िला चुनें';
 
   @override
-  String get stateOther => 'दूसरे राज्य';
-
-  @override
   String get cropDoctorHelplineTitle => 'किसानों की मुफ़्त हेल्पलाइन';
 
   @override

@@ -142,7 +142,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: ':id',
             builder: (context, state) => SchemeDetailScreen(
               // An unknown id opens the not-found message.
-              schemeId: SchemeId.values.asNameMap()[state.pathParameters['id']],
+              schemeId: switch (state.pathParameters['id']) {
+                final id? => SchemeId(id),
+                null => null,
+              },
             ),
           ),
         ],

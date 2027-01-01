@@ -320,8 +320,32 @@ void main() {
       final demo = await const ScriptedSchemeRepository(
         delay: Duration.zero,
       ).allSchemes();
-      expect(schemes.map(row), demo.map(row));
+      // The demo's six, then the state schemes only the server has.
+      expect(schemes.take(demo.length).map(row), demo.map(row));
+      expect(schemes.length, greaterThan(demo.length));
     });
+
+    test(
+      'a state scheme only the server knows is shown to that state',
+      () async {
+        backend.fixture('/schemes', 'schemes');
+        final schemes = await ApiSchemeRepository(backend.client).allSchemes();
+        final names =
+            eligibleSchemes(
+              schemes,
+              state: IndiaState.telangana,
+              crop: SoilCrop.paddy,
+            ).map(
+              (s) => schemeName(
+                lookupAppLocalizations(const Locale('en')),
+                s.id,
+                s,
+              ),
+            );
+        expect(names, contains('Rythu Bharosa'));
+        expect(names, isNot(contains('Krishak Bandhu')));
+      },
+    );
 
     test('the words come from the server and are kept when saved', () async {
       backend.fixture('/schemes', 'schemes');
@@ -350,7 +374,7 @@ void main() {
         'maxLandHectares': null,
       };
       backend.json('/schemes', [
-        scheme('kalia', 'punjab', []),
+        scheme('kalia', 'atlantis', []),
         scheme('oilseedsMission', 'all', ['sunflower']),
         scheme('brandNewScheme', 'all', []),
         scheme('pmfby', 'west bengal', ['paddy', 'jute']),

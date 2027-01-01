@@ -1764,9 +1764,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeChangePlace => 'আপনার জেলা বেছে নিন';
 
   @override
-  String get stateOther => 'অন্য রাজ্য';
-
-  @override
   String get cropDoctorHelplineTitle => 'কৃষকদের বিনামূল্যের হেল্পলাইন';
 
   @override
