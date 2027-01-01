@@ -10,6 +10,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../features/calendar/calendar_controller.dart';
 import '../../features/chat/chat_controller.dart';
+import '../../features/chat/chat_screen.dart' show SuggestionChip;
 import '../../features/sell_smart/mandi_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../motion/count_up.dart';
@@ -282,9 +283,9 @@ class _VoiceCard extends ConsumerWidget {
             runSpacing: AppSpacing.sm,
             children: [
               for (final question in examples)
-                ActionChip(
-                  label: Text(question),
-                  onPressed: () => context.push(AppRoutes.chatWith(question)),
+                SuggestionChip(
+                  text: question,
+                  onTap: () => context.push(AppRoutes.chatWith(question)),
                 ),
             ],
           ),

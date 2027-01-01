@@ -18,6 +18,7 @@ import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/feature_tile.dart';
 import 'package:bhoomiiq/shared/widgets/home_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -299,21 +300,50 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
-    final chip = find.byType(ActionChip).first;
+    final chip = find.byType(SuggestionChip).first;
     await tester.ensureVisible(chip);
     await tester.pumpAndSettle();
-    final question = tester.widget<ActionChip>(chip).label as Text;
+    final question = tester.widget<SuggestionChip>(chip).text;
     await tester.tap(chip);
     await tester.pumpAndSettle();
     expect(find.byType(ChatScreen), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(TextField),
-        matching: find.text(question.data!),
+        matching: find.text(question),
       ),
       findsOneWidget,
     );
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('example questions are shown whole at ${scale}x text', (
+      tester,
+    ) async {
+      await _pump(tester, textScale: scale);
+      await _reveal(tester, find.byKey(const Key('home-mic')));
+      final labels = find.descendant(
+        of: find.byType(SuggestionChip, skipOffstage: false),
+        matching: find.byType(RichText, skipOffstage: false),
+        skipOffstage: false,
+      );
+      expect(labels, findsWidgets);
+      for (final label in tester.renderObjectList<RenderParagraph>(labels)) {
+        final words = label.text.toPlainText();
+        expect(
+          label.size.height,
+          greaterThanOrEqualTo(label.getMinIntrinsicHeight(label.size.width)),
+          reason: words,
+        );
+        expect(
+          label.softWrap ||
+              label.getMaxIntrinsicWidth(double.infinity) <= label.size.width,
+          isTrue,
+          reason: words,
+        );
+      }
+    });
+  }
 
   // Value: protects=Home reflows at the text sizes CLAUDE.md requires, in both reviewed languages; fails_when=a fixed height clips a tile, the banner or the voice card; why_new=Home rebuilt; seam=none; no_claim=real device fonts (test font)
   for (final language in reviewedLanguages) {

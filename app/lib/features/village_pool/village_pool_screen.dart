@@ -14,6 +14,7 @@ import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel, formatRupees;
 import '../sell_smart/mandi_repository.dart' show Crop;
+import '../welcome/welcome_scenes.dart';
 import 'pool_controller.dart';
 import 'pool_repository.dart';
 import '../../shared/widgets/app_nav_bar.dart';
@@ -48,18 +49,7 @@ class VillagePoolScreen extends ConsumerWidget {
           ),
         ),
         data: (pools) => pools.isEmpty
-            ? PoolMessage(
-                text: l10n.poolsEmptyTitle,
-                hint: l10n.poolsEmptyHint,
-                icon: const AppIcon(AppIcons.villagePool, size: 64),
-                // With no pool at all, starting one is the way forward.
-                action: OutlinedButton.icon(
-                  key: PoolKeys.create,
-                  onPressed: () => _showCreateSheet(context, Crop.fieldCrops),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.poolCreate),
-                ),
-              )
+            ? const _NoPools()
             : _PoolList(pools: pools, initialCrop: initialCrop),
       ),
     );
@@ -76,6 +66,69 @@ abstract final class PoolKeys {
 }
 
 enum _PoolTab { mine, nearby }
+
+/// No pool anywhere yet: a tractor still on its way through the village, and
+/// the button that starts the first pool.
+class _NoPools extends StatelessWidget {
+  const _NoPools();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return BandedList(
+      band: TitleBand(
+        title: l10n.poolTitle,
+        subtitle: l10n.poolSubtitle,
+        art: BandArt.village,
+      ),
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+      ),
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.hero),
+          child: const SizedBox(
+            height: 200,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppSkyColors.poolTop, AppSkyColors.poolLow],
+                ),
+              ),
+              child: WelcomeSceneView(scene: WelcomeScene.pool, delta: 0),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          l10n.poolsEmptyTitle,
+          textAlign: TextAlign.center,
+          style: text.titleLarge,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          l10n.poolsEmptyHint,
+          textAlign: TextAlign.center,
+          style: text.bodyLarge,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        // With no pool at all, starting one is the way forward.
+        FilledButton.icon(
+          key: PoolKeys.create,
+          onPressed: () => _showCreateSheet(context, Crop.fieldCrops),
+          icon: const Icon(Icons.add),
+          label: Text(l10n.poolCreate),
+        ),
+      ],
+    );
+  }
+}
 
 class _PoolList extends ConsumerStatefulWidget {
   const _PoolList({required this.pools, this.initialCrop});
@@ -757,20 +810,11 @@ class _PoolJoinButtonState extends ConsumerState<PoolJoinButton> {
   }
 }
 
-/// A centred message for the empty and error states, with an optional hint,
-/// icon and action.
+/// A centred message when there is nothing to show, with an optional action.
 class PoolMessage extends StatelessWidget {
-  const PoolMessage({
-    super.key,
-    required this.text,
-    this.hint,
-    this.icon,
-    this.action,
-  });
+  const PoolMessage({super.key, required this.text, this.action});
 
   final String text;
-  final String? hint;
-  final Widget? icon;
   final Widget? action;
 
   @override
@@ -782,12 +826,7 @@ class PoolMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[icon!, const SizedBox(height: AppSpacing.md)],
             Text(text, textAlign: TextAlign.center, style: theme.titleMedium),
-            if (hint != null) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(hint!, textAlign: TextAlign.center, style: theme.bodyLarge),
-            ],
             if (action != null) ...[
               const SizedBox(height: AppSpacing.lg),
               action!,
