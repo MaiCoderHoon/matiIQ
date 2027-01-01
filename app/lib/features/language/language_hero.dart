@@ -8,6 +8,7 @@ import '../../shared/motion/looping.dart';
 import '../../shared/motion/motion.dart';
 import '../../shared/widgets/art.dart';
 import '../../shared/widgets/brand_app_bar.dart' show BrandMark;
+import '../../shared/widgets/living_art.dart';
 import '../../shared/widgets/sky.dart';
 
 /// The app's opening picture: a morning sky over the fields, with the first
@@ -35,7 +36,7 @@ class LanguageHero extends StatelessWidget {
                 left: 0,
                 right: 0,
                 bottom: 0,
-                height: 84,
+                height: 64,
                 child: HillsArt(),
               ),
               const Positioned(
@@ -44,7 +45,7 @@ class LanguageHero extends StatelessWidget {
                 child: Entrance.onOpen(
                   order: 2,
                   offset: Offset(0, 90),
-                  child: PaddyArt(size: 120),
+                  child: PaddyArt(size: 132, left: true),
                 ),
               ),
               const Positioned(
@@ -53,7 +54,7 @@ class LanguageHero extends StatelessWidget {
                 child: Entrance.onOpen(
                   order: 3,
                   offset: Offset(0, 90),
-                  child: PaddyArt(size: 96),
+                  child: PaddyArt(size: 112),
                 ),
               ),
               Align(
@@ -122,29 +123,30 @@ class LanguageHero extends StatelessWidget {
   }
 }
 
-/// One letter each from the scripts the app speaks.
+/// One letter each from the scripts the app speaks, on hot-air balloons.
 class _LetterBalloons extends StatelessWidget {
   const _LetterBalloons();
 
   static const _balloons = [
-    ('अ', 0.14, 0.00, 1.0, AppColors.accent),
-    ('ଅ', 0.34, 0.42, 0.8, AppArtColors.turban),
-    ('A', 0.52, 0.74, 0.7, AppColors.primary),
-    ('অ', 0.68, 0.22, 0.9, AppColors.soil),
-    ('అ', 0.88, 0.58, 1.0, AppColors.secondary),
+    ('अ', 0.13, 0.00, 1.0, Art.balloonRed),
+    ('ଅ', 0.34, 0.42, 0.78, Art.balloonGold),
+    ('A', 0.53, 0.76, 0.66, Art.balloonGreen),
+    ('অ', 0.69, 0.22, 0.84, Art.balloonBlue),
+    ('అ', 0.88, 0.58, 1.0, Art.balloonLime),
   ];
+
+  static const double _width = 62;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: LayoutBuilder(
       builder: (context, box) => Looping(
-        period: const Duration(seconds: 16),
+        period: const Duration(seconds: 26),
         rest: 0.5,
         builder: (context, t, _) => Stack(
-          clipBehavior: Clip.hardEdge,
           children: [
-            for (final (letter, x, phase, scale, color) in _balloons)
-              _place(context, box, (t + phase) % 1, x, scale, color, letter),
+            for (final (letter, x, phase, scale, art) in _balloons)
+              _place(context, box, (t + phase) % 1, x, scale, art, letter),
           ],
         ),
       ),
@@ -157,76 +159,46 @@ class _LetterBalloons extends StatelessWidget {
     double p,
     double x,
     double scale,
-    Color color,
+    Art art,
     String letter,
   ) {
-    final sway = 10 * math.sin(p * math.pi * 6);
+    final sway = math.sin(p * math.pi * 6);
+    final width = _width * scale;
     return Positioned(
-      left: box.maxWidth * x - 20 + sway,
-      top: box.maxHeight - (box.maxHeight + 80) * p,
+      left: box.maxWidth * x - width / 2 + 9 * sway,
+      top: box.maxHeight - (box.maxHeight + 90) * p,
       child: Transform.rotate(
-        angle: sway * 0.012,
-        child: Transform.scale(
-          scale: scale,
-          child: CustomPaint(
-            painter: _BalloonPainter(color),
-            child: SizedBox(
-              width: 40,
-              height: 48,
-              child: Center(
+        angle: 0.05 * sway,
+        child: SizedBox(
+          width: width,
+          height: width * art.ratio,
+          child: Stack(
+            children: [
+              ArtImage(art, width: width),
+              Align(
+                alignment: const Alignment(0, -0.5),
                 child: Text(
                   letter,
                   textScaler: TextScaler.noScaling,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: color == AppColors.accent
-                        ? AppColors.ink
-                        : AppColors.onPrimary,
+                    color: AppColors.surface,
+                    fontSize: 26 * scale,
+                    fontWeight: FontWeight.w800,
                     height: 1.2,
+                    shadows: const [
+                      Shadow(
+                        color: AppColors.ink,
+                        blurRadius: 5,
+                        offset: Offset(0, 1),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
     );
   }
-}
-
-class _BalloonPainter extends CustomPainter {
-  const _BalloonPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w / 2, h)
-        ..quadraticBezierTo(w / 2 - 8, h + 14, w / 2, h + 26),
-      Paint()
-        ..color = AppColors.inkSecondary
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
-    );
-    final paint = Paint()..color = color;
-    canvas.drawOval(Offset.zero & size, paint);
-    canvas.drawPath(
-      Path()
-        ..moveTo(w / 2, h - 3)
-        ..lineTo(w / 2 - 5, h + 4)
-        ..lineTo(w / 2 + 5, h + 4)
-        ..close(),
-      paint,
-    );
-    canvas.drawOval(
-      Rect.fromLTWH(w * 0.18, h * 0.14, w * 0.2, h * 0.24),
-      Paint()..color = AppSkyColors.cloud.withValues(alpha: 0.45),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_BalloonPainter old) => old.color != color;
 }
