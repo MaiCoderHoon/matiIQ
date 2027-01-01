@@ -406,7 +406,7 @@ void main() {
       expect(result.confidencePercent, 85);
       expect(result.level, ConfidenceLevel.high);
       expect(result.treatment!.mlPerLitre, 1.5);
-      expect(result.kvk.phone, '06682-235238');
+      expect(result.kvk.phone, '9437414979');
       final file = (backend.requests.single.data as FormData).files.single;
       expect(file.key, 'photo');
       expect('${file.value.contentType}', 'image/jpeg');
@@ -418,13 +418,33 @@ void main() {
       final spot = await api.diagnose(jpeg);
       expect((spot.disease, spot.treatment), (Disease.brownSpot, null));
       expect(spot.level, ConfidenceLevel.medium);
-      expect(spot.kvk.phone, '06682-235238');
+      expect(spot.kvk.phone, '9437414979');
       // A blurred photo: not sure, no spray, and still the KVK to call.
       backend.fixture('/diagnose', 'diagnosis_unknown');
       final unclear = await api.diagnose(jpeg);
       expect((unclear.disease, unclear.treatment), (Disease.unknown, null));
       expect(unclear.level, ConfidenceLevel.low);
-      expect(unclear.kvk.phone, '06682-235238');
+      expect(unclear.kvk.phone, '9437414979');
+    });
+
+    test('the server is told where the farmer is, for their KVK', () async {
+      final answer =
+          jsonDecode(
+                File(
+                  'test/fixtures/backend/diagnosis_riceBlast.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      backend.json('/diagnose?district=Pune&state=Maharashtra', {
+        ...answer,
+        'kvk': null,
+      });
+      final result = await ApiDiagnosisRepository(
+        backend.client,
+        place: const {'district': 'Pune', 'state': 'Maharashtra'},
+      ).diagnose(jpeg);
+      // No KVK listed for the district, so the national helpline.
+      expect(result.kvk.phone, Kvk.helpline.phone);
     });
   });
 

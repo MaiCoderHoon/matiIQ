@@ -181,19 +181,22 @@ class ScriptedDiagnosisRepository implements DiagnosisRepository {
 /// Diagnoses from the backend's `POST /diagnose`, which shows the photo to an
 /// AI model. The sprays come from the backend's reviewed list, not the model.
 class ApiDiagnosisRepository implements DiagnosisRepository {
-  const ApiDiagnosisRepository(this._api, {this.nearBargarh = true});
+  const ApiDiagnosisRepository(this._api, {this.place = const {}});
 
   final ApiClient _api;
 
-  /// The only KVK the server has a number for is Bargarh's.
-  final bool nearBargarh;
+  /// The farmer's district and state, so the server names their KVK.
+  final Map<String, String> place;
 
   @override
   Future<Diagnosis> diagnose(Uint8List photo) async {
     if (photo.isEmpty) throw const DiagnosisException('the photo is empty');
     final isPng = photo.length > 1 && photo[0] == 0x89 && photo[1] == 0x50;
     final json = await _api.post(
-      '/diagnose',
+      Uri(
+        path: '/diagnose',
+        queryParameters: place.isEmpty ? null : place,
+      ).toString(),
       FormData.fromMap({
         'photo': MultipartFile.fromBytes(
           photo,
@@ -202,19 +205,20 @@ class ApiDiagnosisRepository implements DiagnosisRepository {
         ),
       }),
     );
-    final kvk = json['kvk'] as Map<String, dynamic>;
+    // Null where the directory has no KVK for the district.
+    final kvk = json['kvk'] as Map<String, dynamic>?;
     return Diagnosis(
       disease: Disease.values.asNameMap()[json['disease']] ?? Disease.unknown,
       confidence: (json['confidence'] as num).toDouble(),
       treatment: _treatment(json['treatment'] as Map<String, dynamic>?),
-      kvk: nearBargarh
-          ? Kvk(
+      kvk: kvk == null
+          ? Kvk.helpline
+          : Kvk(
               names: namesFromJson(kvk['names']),
               phone: kvk['phone'] as String,
-              // The server's distance is a sample, not this farmer's.
-              distanceKm: 0,
-            )
-          : Kvk.helpline,
+              // 0 is a distance the server does not know.
+              distanceKm: (kvk['distanceKm'] as num?)?.toInt() ?? 0,
+            ),
     );
   }
 
@@ -236,6 +240,6 @@ final diagnosisRepositoryProvider = Provider<DiagnosisRepository>((ref) {
       ? const ScriptedDiagnosisRepository()
       : ApiDiagnosisRepository(
           api,
-          nearBargarh: ref.watch(farmerPlaceProvider).isBargarh,
+          place: ref.watch(farmerPlaceProvider).query,
         );
 });
