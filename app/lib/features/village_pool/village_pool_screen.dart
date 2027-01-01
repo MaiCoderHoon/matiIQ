@@ -703,6 +703,8 @@ class PoolProgress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(title, style: text.titleMedium),
+        if (pool.villageUnverified)
+          Text(l10n.villageNotVerified, style: text.bodySmall),
         const SizedBox(height: AppSpacing.sm),
         TractorProgress(
           value: (pool.totalKg / pool.targetKg).clamp(0.0, 1.0),
