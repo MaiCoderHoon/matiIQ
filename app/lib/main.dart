@@ -6,6 +6,7 @@ import 'core/api/api_client.dart';
 import 'core/api/user_id.dart';
 import 'core/app_language.dart';
 import 'core/last_known_cache.dart';
+import 'core/offline_copies.dart';
 import 'core/router/app_router.dart';
 import 'core/saved_farmer.dart';
 import 'core/theme/app_theme.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
   // Asked for now, while the farmer picks a language, so a sleeping server is
   // awake by the time Home needs it.
   container.read(dataSourceProvider);
+  if (api != null) keepOfflineCopies(container);
   runApp(
     UncontrolledProviderScope(
       container: container,
