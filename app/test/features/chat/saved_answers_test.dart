@@ -193,6 +193,22 @@ void main() {
       expect(ask('Will it rain tomorrow?'), isNull);
     });
 
+    test('yellow leaves is read by the phone, not by a silent clip', () {
+      for (final (language, spoken) in [
+        (AppLanguage.english, AppLanguage.english),
+        (AppLanguage.hindi, AppLanguage.hindi),
+        (AppLanguage.odia, AppLanguage.english),
+      ]) {
+        final answer = ask(
+          'Why are my paddy leaves turning yellow?',
+          language: language,
+        )!;
+        expect(answer.clipAsset, isNull);
+        expect(answer.readAloudIn, spoken);
+        expect(answer.text, contains('KVK'));
+      }
+    });
+
     test('a crop or a topic it does not know is left alone', () async {
       await sync();
       expect(ask('What is the price of potato?'), isNull);

@@ -70,9 +70,16 @@ class SavedAnswers {
     ];
     final crop = crops.length == 1 ? crops.single : null;
 
-    // General advice that is the same every day, with its own recording.
+    // General advice that is the same every day. The phone reads it aloud: the
+    // bundled clips are silent stand-ins. Only Hindi and English have it.
     if (any(_leafWords) && (crop == null || crop == Crop.paddy)) {
-      return ScriptedVoiceAssistant.answerById('yellow_leaves', language);
+      final spoken = language == AppLanguage.hindi
+          ? AppLanguage.hindi
+          : AppLanguage.english;
+      return VoiceAnswer(
+        text: ScriptedVoiceAssistant.answerById('yellow_leaves', spoken).text,
+        readAloudIn: spoken,
+      );
     }
     if (any(_sellWords)) {
       return crop == null ? null : _price(crop, l10n, language, advise: true);
