@@ -19,7 +19,7 @@ import 'pool_repository.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
-import '../../shared/widgets/truck_progress.dart';
+import '../../shared/widgets/tractor_progress.dart';
 
 /// Village Pool: farmers in one village pool small lots of one crop to fill a
 /// truck for one buyer. In demo mode the pools, members and offers are
@@ -651,7 +651,7 @@ class PoolProgress extends StatelessWidget {
       children: [
         Text(title, style: text.titleMedium),
         const SizedBox(height: AppSpacing.sm),
-        TruckProgress(
+        TractorProgress(
           value: (pool.totalKg / pool.targetKg).clamp(0.0, 1.0),
           color: pool.isFull ? AppColors.secondary : AppColors.primary,
         ),
