@@ -1774,4 +1774,24 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get cropDoctorCallHelpline => 'హెల్ప్‌లైన్‌కు కాల్ చేయండి';
+
+  @override
+  String get calendarDistrictNote =>
+      'ప్రభుత్వ పంట క్యాలెండర్ (2018) ప్రకారం మీ జిల్లా నెలలు. మీ KVKని అడిగి నిర్ధారించుకోండి.';
+
+  @override
+  String get calendarStateNote =>
+      'ప్రభుత్వ పంట క్యాలెండర్ (2018) ప్రకారం మీ రాష్ట్రంలో సాధారణ నెలలు. మీ KVKని అడిగి నిర్ధారించుకోండి.';
+
+  @override
+  String get calendarNone =>
+      'మీ రాష్ట్రానికి అధికారిక పంట క్యాలెండర్ ఇంకా ఇక్కడ లేదు. మీ KVKని అడగండి, లేదా కిసాన్ కాల్ సెంటర్ 1800-180-1551కి ఫోన్ చేయండి.';
+
+  @override
+  String get calendarError =>
+      'క్యాలెండర్‌ను చదవలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'ప్రపంచ నేల పటం (SoilGrids) నుండి అంచనా, మీ పొలం పరీక్ష కాదు. నత్రజని, భాస్వరం, పొటాష్ కోసం నేల పరీక్ష అవసరం. పంటల అవసరాల విలువలు నమూనావి.';
 }

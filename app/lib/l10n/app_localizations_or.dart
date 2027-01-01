@@ -1778,4 +1778,24 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get cropDoctorCallHelpline => 'ହେଲ୍ପଲାଇନକୁ କଲ୍ କରନ୍ତୁ';
+
+  @override
+  String get calendarDistrictNote =>
+      'ସରକାରଙ୍କ ଫସଲ କ୍ୟାଲେଣ୍ଡର (2018)ରୁ ଆପଣଙ୍କ ଜିଲ୍ଲାର ମାସ। ଆପଣଙ୍କ KVK ସହ ପରାମର୍ଶ କରନ୍ତୁ।';
+
+  @override
+  String get calendarStateNote =>
+      'ସରକାରଙ୍କ ଫସଲ କ୍ୟାଲେଣ୍ଡର (2018)ରୁ ଆପଣଙ୍କ ରାଜ୍ୟର ସାଧାରଣ ମାସ। ଆପଣଙ୍କ KVK ସହ ପରାମର୍ଶ କରନ୍ତୁ।';
+
+  @override
+  String get calendarNone =>
+      'ଆପଣଙ୍କ ରାଜ୍ୟର ସରକାରୀ ଫସଲ କ୍ୟାଲେଣ୍ଡର ଏପର୍ଯ୍ୟନ୍ତ ଏଠାରେ ନାହିଁ। ଆପଣଙ୍କ KVKକୁ ପଚାରନ୍ତୁ, କିମ୍ବା କିସାନ କଲ୍ ସେଣ୍ଟର 1800-180-1551କୁ ଫୋନ୍ କରନ୍ତୁ।';
+
+  @override
+  String get calendarError =>
+      'କ୍ୟାଲେଣ୍ଡର ମିଳିପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'ବିଶ୍ୱ ମାଟି ମାନଚିତ୍ର (SoilGrids)ରୁ ଆକଳନ, ଆପଣଙ୍କ ଜମିର ପରୀକ୍ଷା ନୁହେଁ। ନାଇଟ୍ରୋଜେନ୍, ଫସଫରସ୍ ଓ ପଟାସ୍ ପାଇଁ ମାଟି ପରୀକ୍ଷା ଦରକାର। ଫସଲର ଆବଶ୍ୟକତା ନମୁନା ମୂଲ୍ୟ।';
 }

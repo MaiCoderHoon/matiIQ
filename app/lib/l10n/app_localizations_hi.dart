@@ -1765,4 +1765,23 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cropDoctorCallHelpline => 'हेल्पलाइन को फ़ोन करें';
+
+  @override
+  String get calendarDistrictNote =>
+      'आपके ज़िले के महीने, सरकार के फ़सल कैलेंडर (2018) से। अपने KVK से पूछ लें।';
+
+  @override
+  String get calendarStateNote =>
+      'आपके राज्य के आम महीने, सरकार के फ़सल कैलेंडर (2018) से। अपने KVK से पूछ लें।';
+
+  @override
+  String get calendarNone =>
+      'आपके राज्य का सरकारी फ़सल कैलेंडर अभी यहाँ नहीं है। अपने KVK से पूछें, या किसान कॉल सेंटर 1800-180-1551 पर फ़ोन करें।';
+
+  @override
+  String get calendarError => 'कैलेंडर नहीं मिल सका। कृपया फिर कोशिश करें।';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'विश्व मिट्टी नक्शे (SoilGrids) से अनुमान, आपके खेत की जाँच नहीं। नाइट्रोजन, फ़ॉस्फ़ोरस और पोटाश के लिए मिट्टी जाँच ज़रूरी है। फ़सलों की ज़रूरत के आँकड़े नमूना हैं।';
 }

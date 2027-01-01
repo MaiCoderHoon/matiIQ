@@ -1779,4 +1779,24 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get cropDoctorCallHelpline => 'हेल्पलाइनला कॉल करा';
+
+  @override
+  String get calendarDistrictNote =>
+      'सरकारच्या पीक दिनदर्शिकेतील (2018) तुमच्या जिल्ह्याचे महिने. तुमच्या KVK कडून खात्री करा.';
+
+  @override
+  String get calendarStateNote =>
+      'सरकारच्या पीक दिनदर्शिकेतील (2018) तुमच्या राज्यातील नेहमीचे महिने. तुमच्या KVK कडून खात्री करा.';
+
+  @override
+  String get calendarNone =>
+      'तुमच्या राज्याची अधिकृत पीक दिनदर्शिका अजून इथे नाही. तुमच्या KVK ला विचारा, किंवा किसान कॉल सेंटर 1800-180-1551 वर फोन करा.';
+
+  @override
+  String get calendarError =>
+      'दिनदर्शिका मिळाली नाही. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'जागतिक माती नकाशावरून (SoilGrids) अंदाज, तुमच्या शेताची तपासणी नाही. नत्र, स्फुरद आणि पालाशसाठी माती परीक्षण हवे. पिकांच्या गरजांची मूल्ये नमुना आहेत.';
 }

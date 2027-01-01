@@ -1771,4 +1771,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cropDoctorCallHelpline => 'Call the helpline';
+
+  @override
+  String get calendarDistrictNote =>
+      'Months for your district from the government\'s crop calendar (2018). Check with your KVK.';
+
+  @override
+  String get calendarStateNote =>
+      'Usual months in your state from the government\'s crop calendar (2018). Check with your KVK.';
+
+  @override
+  String get calendarNone =>
+      'There is no official crop calendar for your state here yet. Ask your KVK, or call the Kisan Call Centre on 1800-180-1551.';
+
+  @override
+  String get calendarError =>
+      'We could not read the calendar. Please try again.';
+
+  @override
+  String get soilAdvisorMapNote =>
+      'Estimated from a world soil map (SoilGrids), not a test of your field. Nitrogen, phosphorus and potassium need a soil test. Crop needs are sample values.';
 }

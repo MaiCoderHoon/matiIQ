@@ -2934,6 +2934,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call the helpline'**
   String get cropDoctorCallHelpline;
+
+  /// No description provided for @calendarDistrictNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Months for your district from the government\'s crop calendar (2018). Check with your KVK.'**
+  String get calendarDistrictNote;
+
+  /// No description provided for @calendarStateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual months in your state from the government\'s crop calendar (2018). Check with your KVK.'**
+  String get calendarStateNote;
+
+  /// No description provided for @calendarNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no official crop calendar for your state here yet. Ask your KVK, or call the Kisan Call Centre on 1800-180-1551.'**
+  String get calendarNone;
+
+  /// No description provided for @calendarError.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read the calendar. Please try again.'**
+  String get calendarError;
+
+  /// No description provided for @soilAdvisorMapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from a world soil map (SoilGrids), not a test of your field. Nitrogen, phosphorus and potassium need a soil test. Crop needs are sample values.'**
+  String get soilAdvisorMapNote;
 }
 
 class _AppLocalizationsDelegate
