@@ -62,18 +62,38 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     return _pages.page ?? _page.toDouble();
   }
 
-  static const _washes = [
-    AppSkyColors.speak,
-    AppSkyColors.sell,
-    AppSkyColors.pool,
+  static const _skies = [
+    (AppSkyColors.speakTop, AppSkyColors.speakLow),
+    (AppSkyColors.sellTop, AppSkyColors.sellLow),
+    (AppSkyColors.poolTop, AppSkyColors.poolLow),
   ];
 
-  /// The page colour, blended between the two pages the swipe is between.
-  static Color _wash(double position) {
+  /// The sky, blended between the two pages the swipe is between.
+  static LinearGradient _sky(double position) {
     final at = position.clamp(0.0, _count - 1.0);
     final from = at.floor();
-    final to = math.min(from + 1, _count - 1);
-    return Color.lerp(_washes[from], _washes[to], at - from)!;
+    final (top, low) = _skies[from];
+    final (nextTop, nextLow) = _skies[math.min(from + 1, _count - 1)];
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        Color.lerp(top, nextTop, at - from)!,
+        Color.lerp(low, nextLow, at - from)!,
+      ],
+      stops: const [0, 0.5],
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // So no page opens before its pictures are ready.
+    for (final scene in WelcomeScene.values) {
+      for (final art in scene.art) {
+        precacheImage(art.image, context);
+      }
+    }
   }
 
   @override
@@ -90,82 +110,85 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       animation: _pages,
       builder: (context, _) {
         final position = _position;
-        return Scaffold(
-          backgroundColor: _wash(position),
-          appBar: AppBar(
+        return DecoratedBox(
+          decoration: BoxDecoration(gradient: _sky(position)),
+          child: Scaffold(
             backgroundColor: Colors.transparent,
-            title: const BrandMark(),
-            centerTitle: false,
-            automaticallyImplyLeading: false,
-            actions: [
-              if (!last)
-                // At 2x a long word for Skip would run off a small phone.
-                MediaQuery.withClampedTextScaling(
-                  maxScaleFactor: 1.3,
-                  child: TextButton(
-                    key: const Key('welcome-skip'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primaryDark,
-                      minimumSize: const Size(
-                        AppSizes.tapTarget,
-                        AppSizes.tapTarget,
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              title: const BrandMark(),
+              centerTitle: false,
+              automaticallyImplyLeading: false,
+              actions: [
+                if (!last)
+                  // At 2x a long word for Skip would run off a small phone.
+                  MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.3,
+                    child: TextButton(
+                      key: const Key('welcome-skip'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primaryDark,
+                        minimumSize: const Size(
+                          AppSizes.tapTarget,
+                          AppSizes.tapTarget,
+                        ),
                       ),
+                      onPressed: _finish,
+                      child: Text(l10n.welcomeSkip),
                     ),
-                    onPressed: _finish,
-                    child: Text(l10n.welcomeSkip),
+                  ),
+                const SizedBox(width: AppSpacing.sm),
+              ],
+            ),
+            body: Column(
+              children: [
+                Expanded(
+                  child: PageView(
+                    controller: _pages,
+                    onPageChanged: (page) => setState(() => _page = page),
+                    children: [
+                      for (final (i, (scene, title, body)) in pages.indexed)
+                        _WelcomePage(
+                          scene: scene,
+                          delta: (i - position).clamp(-1.0, 1.0),
+                          title: title,
+                          body: body,
+                        ),
+                    ],
                   ),
                 ),
-              const SizedBox(width: AppSpacing.sm),
-            ],
-          ),
-          body: Column(
-            children: [
-              Expanded(
-                child: PageView(
-                  controller: _pages,
-                  onPageChanged: (page) => setState(() => _page = page),
-                  children: [
-                    for (final (i, (scene, title, body)) in pages.indexed)
-                      _WelcomePage(
-                        scene: scene,
-                        delta: (i - position).clamp(-1.0, 1.0),
-                        title: title,
-                        body: body,
-                      ),
-                  ],
-                ),
-              ),
-              ColoredBox(
-                color: AppColors.surface,
-                child: SafeArea(
-                  top: false,
-                  child: Column(
-                    children: [
-                      Semantics(
-                        label: l10n.welcomePage(_page + 1, _count),
-                        excludeSemantics: true,
-                        child: _Dots(position: position, count: _count),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(AppSpacing.md),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: Pressable(
-                            child: FilledButton(
-                              key: const Key('welcome-next'),
-                              onPressed: _next,
-                              child: Text(
-                                last ? l10n.welcomeStart : l10n.welcomeNext,
+                ColoredBox(
+                  color: AppColors.surface,
+                  child: SafeArea(
+                    top: false,
+                    child: Column(
+                      children: [
+                        Semantics(
+                          label: l10n.welcomePage(_page + 1, _count),
+                          excludeSemantics: true,
+                          child: _Dots(position: position, count: _count),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: Pressable(
+                              child: FilledButton(
+                                key: const Key('welcome-next'),
+                                onPressed: _next,
+                                child: Text(
+                                  last ? l10n.welcomeStart : l10n.welcomeNext,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -241,8 +264,8 @@ class _WelcomePage extends StatelessWidget {
               // The ground shows behind the sheet's round corners.
               ColoredBox(
                 color: scene == WelcomeScene.pool
-                    ? AppColors.soil
-                    : AppArtColors.fieldNear,
+                    ? AppArtColors.roadNear
+                    : AppArtColors.fieldShade,
                 child: Container(
                   width: double.infinity,
                   constraints: BoxConstraints(minHeight: box.maxHeight * 0.38),

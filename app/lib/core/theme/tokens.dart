@@ -49,29 +49,23 @@ abstract final class AppColors {
 /// never carry text and never style a control.
 abstract final class AppArtColors {
   static const Color grain = Color(0xFFE0AE36);
-  static const Color grainEdge = Color(0xFFB9861E);
   static const Color stalk = Color(0xFFC99A2E);
-  static const Color bladeLight = Color(0xFF8CC065);
-  static const Color blade = Color(0xFF7DB15A);
-  static const Color bladeMid = Color(0xFF6EA34E);
-  static const Color bladeDark = Color(0xFF5E9142);
-  static const Color hillFar = Color(0xFFD9E6C7);
   static const Color hillNear = Color(0xFFC8DBB1);
   static const Color fieldFar = Color(0xFFB9D59A);
-  static const Color fieldNear = Color(0xFF9DC679);
-  static const Color treeLight = Color(0xFF9CC86F);
-  static const Color tree = Color(0xFF8CBF62);
-  static const Color treeDark = Color(0xFF76AD4F);
   static const Color trunk = Color(0xFF7A5A3A);
-  static const Color roof = Color(0xFFA0522D);
   static const Color wall = Color(0xFFF3E7CF);
-  static const Color door = Color(0xFF8A5A34);
-  static const Color window = Color(0xFF9CB6C9);
-  static const Color skin = Color(0xFFC68A5B);
-  static const Color skinShade = Color(0xFFAD7347);
-  static const Color mouth = Color(0xFF7A2E2A);
-  static const Color turban = Color(0xFFE4572E);
-  static const Color turbanShade = Color(0xFFBF3F1C);
+
+  // Painted around the pictures, in their own light.
+  static const Color fieldSun = Color(0xFF90AC29);
+  static const Color fieldShade = Color(0xFF55791F);
+  static const Color rain = Color(0xFF4F8FBF);
+  static const Color goldLight = Color(0xFFFFE48A);
+  static const Color gold = Color(0xFFE0A526);
+  static const Color goldDark = Color(0xFF8F5F0E);
+  static const Color roadFar = Color(0xFFB98E5E);
+  static const Color roadNear = Color(0xFF8A603A);
+  static const Color roadRut = Color(0xFF5F3F24);
+  static const Color dust = Color(0xFFD9BC92);
 }
 
 /// The circle behind each Home tile's icon.
@@ -93,14 +87,16 @@ abstract final class AppSkyColors {
   static const Color duskTop = Color(0xFFF6C9A8);
   static const Color duskLow = Color(0xFFFCEBC9);
   static const Color sun = Color(0xFFFFC94D);
-  static const Color sunGlow = Color(0x55FFC94D);
   static const Color cloud = Color(0xE6FFFFFF);
   static const Color bird = Color(0xFF4A6A55);
 
-  /// One wash per welcome page.
-  static const Color speak = Color(0xFFDDF0D2);
-  static const Color sell = Color(0xFFFFEBBE);
-  static const Color pool = Color(0xFFD5ECF5);
+  /// One sky per welcome page: overhead, then near the hills.
+  static const Color speakTop = Color(0xFF8CC8EA);
+  static const Color speakLow = Color(0xFFE9F4EC);
+  static const Color sellTop = Color(0xFFFFC46B);
+  static const Color sellLow = Color(0xFFFFF0CF);
+  static const Color poolTop = Color(0xFF7DBDE8);
+  static const Color poolLow = Color(0xFFFCEFD3);
 }
 
 /// 4 / 8 / 16 / 24 spacing scale.
