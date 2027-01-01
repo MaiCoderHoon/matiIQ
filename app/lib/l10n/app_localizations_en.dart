@@ -1791,4 +1791,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get soilAdvisorMapNote =>
       'Estimated from a world soil map (SoilGrids), not a test of your field. Nitrogen, phosphorus and potassium need a soil test. Crop needs are sample values.';
+
+  @override
+  String chatOfflineSaved(String when) {
+    return 'No internet. This was saved on $when.';
+  }
+
+  @override
+  String chatOfflinePrice(String crop, String price, String mandi, String day) {
+    return '$crop was $price per quintal at $mandi mandi on $day.';
+  }
+
+  @override
+  String chatOfflineGovernment(String crop, String price) {
+    return 'The government buys $crop at $price per quintal. Register at the procurement centre first.';
+  }
+
+  @override
+  String get chatOfflineOldPrice =>
+      'This price is more than a week old. Connect to the internet before you decide to sell.';
+
+  @override
+  String chatOfflineNearest(String mandi, int km) {
+    return 'The nearest mandi is $mandi, $km km away.';
+  }
+
+  @override
+  String chatOfflineRain(int low, int high) {
+    return 'Forecast for today: $low to $high°C, with rain.';
+  }
+
+  @override
+  String chatOfflineDry(int low, int high) {
+    return 'Forecast for today: $low to $high°C, no rain.';
+  }
+
+  @override
+  String get chatOfflineCannot =>
+      'I need the internet to answer that. Without it, you can ask:';
+
+  @override
+  String get chatOfflineVoice =>
+      'I cannot understand speech without the internet. Type your question or tap one of these:';
 }

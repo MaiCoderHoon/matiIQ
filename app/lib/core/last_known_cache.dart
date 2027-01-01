@@ -96,6 +96,21 @@ class LastKnownCache {
     }
   }
 
+  /// The saved copy for [key] and when it was saved, without asking the
+  /// network. Null when nothing readable is saved.
+  ({DateTime savedAt, T value})? saved<T>(
+    String key,
+    T Function(Object? json) decode,
+  ) {
+    final copy = _read(key);
+    if (copy == null) return null;
+    try {
+      return (savedAt: copy.savedAt, value: decode(copy.json));
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// When the data now showing for [key] was saved, or null when it is fresh
   /// (or has not been read).
   DateTime? staleSince(String key) => _stale[key];

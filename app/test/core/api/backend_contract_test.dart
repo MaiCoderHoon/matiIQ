@@ -5,9 +5,11 @@ import 'dart:typed_data';
 import 'package:bhoomiiq/core/api/api_client.dart';
 import 'package:bhoomiiq/core/api/weather_now.dart';
 import 'package:bhoomiiq/core/app_language.dart';
+import 'package:bhoomiiq/core/last_known_cache.dart';
 import 'package:bhoomiiq/features/alerts/alerts_screen.dart';
 import 'package:bhoomiiq/features/chat/api_voice_assistant.dart';
 import 'package:bhoomiiq/features/chat/chat_controller.dart';
+import 'package:bhoomiiq/features/chat/saved_answers.dart';
 import 'package:bhoomiiq/features/chat/voice_assistant.dart';
 import 'package:bhoomiiq/features/chat/voice_recorder.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
@@ -60,7 +62,11 @@ void main() {
       isA<ApiSchemeRepository>(),
     );
     expect(c.read(diagnosisRepositoryProvider), isA<ApiDiagnosisRepository>());
-    expect(c.read(voiceAssistantProvider), isA<ApiVoiceAssistant>());
+    expect(c.read(voiceAssistantProvider), isA<OfflineReadyAssistant>().having(
+        (a) => a.inner,
+        'inner',
+        isA<ApiVoiceAssistant>(),
+      ));
   });
 
   test('without one the app is the demo and the mic never records', () {
@@ -255,6 +261,7 @@ void main() {
     backend.fixture('/soil/profile', 'soil_koraput');
     final soil = await ApiSoilRepository(
       backend.client,
+      LastKnownCache(MemoryKeyValueStore()),
     ).profileFor(District.koraput);
     final demo = await const ScriptedSoilRepository(
       delay: Duration.zero,

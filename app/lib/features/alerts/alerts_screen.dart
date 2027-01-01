@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 import '../../core/places.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
@@ -12,6 +13,7 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/choice_pill.dart';
+import '../../shared/widgets/offline_notice.dart';
 import '../../shared/widgets/title_band.dart';
 import '../calendar/calendar_controller.dart';
 import '../calendar/calendar_strings.dart';
@@ -93,18 +95,30 @@ FarmAlert alertFromJson(Map<String, dynamic> json) {
   );
 }
 
+/// The cache key of the saved alerts for [place].
+String alertsCacheKey(FarmerPlace place) =>
+    'alerts${place.query.values.map((name) => '-$name').join()}';
+
 /// The alerts on screen: worked out by the backend from the forecast and the
 /// prices, or the demo alerts in demo mode.
 final alertsProvider = FutureProvider<List<FarmAlert>>((ref) {
   final api = ref.watch(apiClientProvider);
   if (api == null) return SynchronousFuture(demoAlerts);
   final place = ref.watch(farmerPlaceProvider);
+  final cache = ref.watch(lastKnownCacheProvider);
+  final key = alertsCacheKey(place);
   return readLive(
     ref,
     () async => [
-      for (final json in await api.getList('/alerts', place.query))
+      for (final json in await cache.fetch(
+        key,
+        () => api.getList('/alerts', place.query),
+        encode: (rows) => rows,
+        decode: (rows) => (rows! as List).cast<Map<String, dynamic>>(),
+      ))
         alertFromJson(json),
     ],
+    isSaved: (_) => cache.staleSince(key) != null,
   );
 });
 
@@ -200,7 +214,14 @@ class _AlertsScreenState extends ConsumerState<AlertsScreen> {
                     for (final alert in all)
                       if (_filter == null || alert.kind == _filter) alert,
                   ];
+                  final savedAt = ref
+                      .read(lastKnownCacheProvider)
+                      .staleSince(alertsCacheKey(ref.read(farmerPlaceProvider)));
                   return [
+                    if (savedAt != null) ...[
+                      OfflineNotice(savedAt: savedAt),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
                     if (shown.isEmpty)
                       Text(
                         all.isEmpty ? l10n.alertsEmpty : l10n.alertsFilterEmpty,

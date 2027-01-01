@@ -1798,4 +1798,46 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String get soilAdvisorMapNote =>
       'ବିଶ୍ୱ ମାଟି ମାନଚିତ୍ର (SoilGrids)ରୁ ଆକଳନ, ଆପଣଙ୍କ ଜମିର ପରୀକ୍ଷା ନୁହେଁ। ନାଇଟ୍ରୋଜେନ୍, ଫସଫରସ୍ ଓ ପଟାସ୍ ପାଇଁ ମାଟି ପରୀକ୍ଷା ଦରକାର। ଫସଲର ଆବଶ୍ୟକତା ନମୁନା ମୂଲ୍ୟ।';
+
+  @override
+  String chatOfflineSaved(String when) {
+    return 'ଇଣ୍ଟରନେଟ୍ ନାହିଁ। ଏହି ତଥ୍ୟ $when ରେ ସେଭ୍ ହୋଇଥିଲା।';
+  }
+
+  @override
+  String chatOfflinePrice(String crop, String price, String mandi, String day) {
+    return '$day ରେ $mandi ମଣ୍ଡିରେ $crop ର ଦର କ୍ୱିଣ୍ଟାଲ ପ୍ରତି $price ଥିଲା।';
+  }
+
+  @override
+  String chatOfflineGovernment(String crop, String price) {
+    return 'ସରକାର $crop କ୍ୱିଣ୍ଟାଲ ପ୍ରତି $price ରେ କିଣନ୍ତି। ପ୍ରଥମେ କ୍ରୟ କେନ୍ଦ୍ରରେ ପଞ୍ଜିକରଣ କରନ୍ତୁ।';
+  }
+
+  @override
+  String get chatOfflineOldPrice =>
+      'ଏହି ଦର ଏକ ସପ୍ତାହରୁ ଅଧିକ ପୁରୁଣା। ବିକିବା ନିଷ୍ପତ୍ତି ପୂର୍ବରୁ ଇଣ୍ଟରନେଟ୍ ସହ ସଂଯୋଗ କରନ୍ତୁ।';
+
+  @override
+  String chatOfflineNearest(String mandi, int km) {
+    return 'ସବୁଠାରୁ ନିକଟ ମଣ୍ଡି $mandi, $km କିମି ଦୂର।';
+  }
+
+  @override
+  String chatOfflineRain(int low, int high) {
+    return 'ଆଜିର ପୂର୍ବାନୁମାନ: $low ରୁ $high°C, ବର୍ଷା ସହିତ।';
+  }
+
+  @override
+  String chatOfflineDry(int low, int high) {
+    return 'ଆଜିର ପୂର୍ବାନୁମାନ: $low ରୁ $high°C, ବର୍ଷା ନାହିଁ।';
+  }
+
+  @override
+  String get chatOfflineCannot =>
+      'ଏହାର ଉତ୍ତର ପାଇଁ ଇଣ୍ଟରନେଟ୍ ଦରକାର। ଇଣ୍ଟରନେଟ୍ ବିନା ଆପଣ ଏହା ପଚାରିପାରିବେ:';
+
+  @override
+  String get chatOfflineVoice =>
+      'ଇଣ୍ଟରନେଟ୍ ବିନା ମୁଁ କଥା ବୁଝିପାରିବି ନାହିଁ। ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ କିମ୍ବା ଏଥିରୁ ଗୋଟିଏ ବାଛନ୍ତୁ:';
 }

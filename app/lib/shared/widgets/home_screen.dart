@@ -22,6 +22,7 @@ import 'app_nav_bar.dart';
 import 'brand_app_bar.dart';
 import 'feature_tile.dart';
 import 'hero_banner.dart';
+import 'offline_notice.dart';
 import 'sky.dart';
 import 'title_band.dart';
 import 'today_card.dart';
@@ -78,6 +79,7 @@ class HomeScreen extends ConsumerWidget {
             subtitleTapHint: l10n.homeChangePlace,
             sky: SkyTime.of(DateTime.now()),
           ),
+          const _HomeOfflineNotice(),
           const Entrance.onOpen(order: 1, child: _PriceBanner()),
           const Entrance.onOpen(order: 2, child: _VoiceCard()),
           // Below the mic: Home is voice first, so nothing pushes it down.
@@ -101,6 +103,31 @@ class HomeScreen extends ConsumerWidget {
         ],
       ),
       bottomNavigationBar: const AppNavBar(current: AppTab.home),
+    );
+  }
+}
+
+/// Says that Home shows saved prices because there is no connection. Not in
+/// demo mode, where the price banner's own caption says it.
+class _HomeOfflineNotice extends ConsumerWidget {
+  const _HomeOfflineNotice();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(apiClientProvider) == null) return const SizedBox.shrink();
+    final savedAt = ref
+        .watch(cropMarketProvider(Crop.paddy))
+        .valueOrNull
+        ?.cachedAt;
+    if (savedAt == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        0,
+      ),
+      child: OfflineNotice(savedAt: savedAt),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/last_known_cache.dart';
 
 /// A district to read the soil of. An empty [state] means the home state.
 class District {
@@ -135,18 +136,25 @@ class ScriptedSoilRepository implements SoilRepository {
   }
 }
 
-/// Soil profiles from the backend's `GET /soil/profile`.
+/// Soil profiles from the backend's `GET /soil/profile`. A district read once
+/// can be read again with no connection; its soil does not change.
 class ApiSoilRepository implements SoilRepository {
-  const ApiSoilRepository(this._api);
+  const ApiSoilRepository(this._api, this._cache);
 
   final ApiClient _api;
+  final LastKnownCache _cache;
 
   @override
   Future<SoilProfile> profileFor(District district) async {
-    final json = await _api.getMap('/soil/profile', {
-      'district': district.name,
-      if (district.state.isNotEmpty) 'state': district.state,
-    });
+    final json = await _cache.fetch(
+      'soil-${district.state}-${district.name}',
+      () => _api.getMap('/soil/profile', {
+        'district': district.name,
+        if (district.state.isNotEmpty) 'state': district.state,
+      }),
+      encode: (value) => value,
+      decode: (saved) => saved! as Map<String, dynamic>,
+    );
     double number(String key) => (json[key] as num).toDouble();
     final texture = SoilTexture.values.asNameMap()[json['texture']];
     if (texture == null) {
@@ -164,5 +172,7 @@ class ApiSoilRepository implements SoilRepository {
 
 final soilRepositoryProvider = Provider<SoilRepository>((ref) {
   final api = ref.watch(apiClientProvider);
-  return api == null ? const ScriptedSoilRepository() : ApiSoilRepository(api);
+  return api == null
+      ? const ScriptedSoilRepository()
+      : ApiSoilRepository(api, ref.watch(lastKnownCacheProvider));
 });

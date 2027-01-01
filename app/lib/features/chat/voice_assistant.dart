@@ -305,22 +305,28 @@ final _wordSeparators = RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true);
 
 bool _isLatin(String keyword) => keyword.codeUnits.every((c) => c < 128);
 
+/// Tells whether a keyword, in normalised form, is in [text]: a whole word for
+/// Latin letters, anywhere in the text for other scripts.
+bool Function(String keyword) keywordMatcher(String text) {
+  final normal = _normalise(text).trim();
+  final words = normal
+      .split(_wordSeparators)
+      .where((w) => w.isNotEmpty)
+      .toSet();
+  return (keyword) =>
+      _isLatin(keyword) ? words.contains(keyword) : normal.contains(keyword);
+}
+
 /// Returns the id of the scripted question that best matches [text], or null
 /// when nothing matches. Works for both languages whatever the selected
 /// language is, because a Hindi-speaking user may type English. The entry with
 /// the most keyword hits wins; a tie goes to the first entry.
 String? matchScriptedQuestion(String text) {
-  final normal = _normalise(text).trim();
-  if (normal.isEmpty) return null;
-  final words = normal
-      .split(_wordSeparators)
-      .where((w) => w.isNotEmpty)
-      .toSet();
+  if (text.trim().isEmpty) return null;
+  final matches = keywordMatcher(text);
 
   String? bestId;
   var bestScore = 0;
-  bool matches(String keyword) =>
-      _isLatin(keyword) ? words.contains(keyword) : normal.contains(keyword);
 
   for (final entry in _entries) {
     if (entry.mustMatchOneOf.isNotEmpty && !entry.mustMatchOneOf.any(matches)) {
@@ -370,6 +376,11 @@ class ScriptedVoiceAssistant implements VoiceAssistant {
         suggestions: exampleQuestions(language),
       );
     }
+    return answerById(id, language);
+  }
+
+  /// The scripted answer called [id].
+  static VoiceAnswer answerById(String id, AppLanguage language) {
     final entry = _entries.firstWhere((e) => e.id == id);
     return VoiceAnswer(
       text: entry.answerFor(language),
