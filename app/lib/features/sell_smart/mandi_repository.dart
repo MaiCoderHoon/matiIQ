@@ -631,6 +631,13 @@ class DemoOfflineMandiRepository implements MandiRepository {
       isOffline() ? Future.error(const OfflineException()) : inner.market(crop);
 }
 
+/// The cache key of the saved prices of [crop] in [place].
+String mandiCacheKey(Crop crop, String place) => 'mandi-${crop.name}$place';
+
+/// [query], from a farmer's place, as the end of a cache key.
+String placeCacheSuffix(Map<String, String> query) =>
+    query.values.map((name) => '-$name').join();
+
 /// Keeps the last good prices. When a read fails and prices were saved, gives
 /// them back marked with when they were saved ([CropMarket.cachedAt]).
 class CachingMandiRepository implements MandiRepository {
@@ -645,7 +652,7 @@ class CachingMandiRepository implements MandiRepository {
 
   @override
   Future<CropMarket> market(Crop crop) async {
-    final key = 'mandi-${crop.name}$place';
+    final key = mandiCacheKey(crop, place);
     final market = await cache.fetch(
       key,
       () => inner.market(crop),
@@ -666,7 +673,7 @@ final mandiRepositoryProvider = Provider<MandiRepository>((ref) {
     return CachingMandiRepository(
       ApiMandiRepository(api, place: place),
       ref.watch(lastKnownCacheProvider),
-      place: place.values.map((name) => '-$name').join(),
+      place: placeCacheSuffix(place),
     );
   }
   return CachingMandiRepository(
@@ -687,5 +694,9 @@ final cropMarketProvider = FutureProvider.family<CropMarket, Crop>((ref, crop) {
   final repository = ref.watch(mandiRepositoryProvider);
   return ref.watch(apiClientProvider) == null
       ? repository.market(crop)
-      : readLive(ref, () => repository.market(crop));
+      : readLive(
+          ref,
+          () => repository.market(crop),
+          isSaved: (market) => market.cachedAt != null,
+        );
 });

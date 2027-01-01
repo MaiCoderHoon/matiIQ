@@ -149,11 +149,17 @@ extension RefreshAfter on Ref<Object?> {
 
 /// Reads live data that goes out of date: again after [liveRefresh], or after
 /// [retryRefresh] when it failed, so a phone that was offline recovers by
-/// itself.
-Future<T> readLive<T>(Ref<Object?> ref, Future<T> Function() read) async {
+/// itself. A value that [isSaved] says is a saved copy counts as failed too:
+/// it is shown, and the server is soon asked again.
+Future<T> readLive<T>(
+  Ref<Object?> ref,
+  Future<T> Function() read, {
+  bool Function(T value)? isSaved,
+}) async {
   try {
     final value = await read();
-    ref.refreshAfter(liveRefresh);
+    final saved = isSaved?.call(value) ?? false;
+    ref.refreshAfter(saved ? retryRefresh : liveRefresh);
     return value;
   } catch (_) {
     ref.refreshAfter(retryRefresh);
