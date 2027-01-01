@@ -7,11 +7,13 @@ import 'package:just_audio/just_audio.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
+import '../../core/last_known_cache.dart';
 import '../../core/places.dart';
 import '../../shared/widgets/mic_button.dart' show MicState;
 import '../sell_smart/mandi_repository.dart' show Crop;
 import 'answer_speaker.dart';
 import 'api_voice_assistant.dart';
+import 'saved_answers.dart';
 import 'voice_assistant.dart';
 import 'voice_recorder.dart';
 
@@ -152,9 +154,10 @@ class JustAudioAnswerPlayer implements AnswerPlayer {
 final voiceAssistantProvider = Provider<VoiceAssistant>((ref) {
   final api = ref.watch(apiClientProvider);
   if (api == null) return const ScriptedVoiceAssistant();
-  return ApiVoiceAssistant(
-    api,
-    place: ref.watch(farmerPlaceProvider).query,
+  final place = ref.watch(farmerPlaceProvider);
+  return OfflineReadyAssistant(
+    ApiVoiceAssistant(api, place: place.query),
+    SavedAnswers(ref.watch(lastKnownCacheProvider), place: place),
   );
 });
 
