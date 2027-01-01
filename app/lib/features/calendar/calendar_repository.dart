@@ -1,0 +1,55 @@
+import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/api/api_client.dart';
+import '../../core/places.dart';
+import '../sell_smart/mandi_repository.dart';
+import 'crop_calendar.dart';
+
+/// Whose months a calendar holds: the demo's samples, the farmer's district,
+/// the usual ones of their state, or nothing because the government's table
+/// does not cover the state.
+enum CalendarLevel { sample, district, state, none }
+
+class FarmCalendar {
+  const FarmCalendar(this.level, this.windows);
+
+  static const sample = FarmCalendar(CalendarLevel.sample, demoCalendar);
+
+  final CalendarLevel level;
+  final List<CalendarWindow> windows;
+
+  /// From the backend's `GET /calendar`. A crop or job this version does not
+  /// know is left out.
+  factory FarmCalendar.fromJson(Map<String, dynamic> json) {
+    final windows = <CalendarWindow>[];
+    for (final item in json['windows'] as List<dynamic>) {
+      final window = item as Map<String, dynamic>;
+      final crop = Crop.tryParse(window['crop'] as String);
+      final task = CalendarTask.values.asNameMap()[window['task']];
+      if (crop == null || task == null) continue;
+      windows.add(
+        CalendarWindow(
+          crop,
+          task,
+          window['startMonth'] as int,
+          window['endMonth'] as int,
+        ),
+      );
+    }
+    final level = CalendarLevel.values.asNameMap()[json['level']];
+    return FarmCalendar(
+      windows.isEmpty ? CalendarLevel.none : level ?? CalendarLevel.state,
+      windows,
+    );
+  }
+}
+
+/// The calendar where the farmer is: the government's months from the
+/// backend, or the samples in demo mode.
+final farmCalendarProvider = FutureProvider<FarmCalendar>((ref) {
+  final api = ref.watch(apiClientProvider);
+  if (api == null) return SynchronousFuture(FarmCalendar.sample);
+  final place = ref.watch(farmerPlaceProvider);
+  return api.getMap('/calendar', place.query).then(FarmCalendar.fromJson);
+});

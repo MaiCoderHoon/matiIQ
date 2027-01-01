@@ -9,9 +9,6 @@ enum CalendarStatus { now, soon, later }
 /// When one job is done for one crop, as a run of months. [endMonth] may be
 /// before [startMonth] when the run crosses new year (Nov to Feb).
 ///
-/// DEMO DATA: these are rough national seasons for the three demo crops, not
-/// advice for any district. Real dates depend on the state, the variety and
-/// the monsoon.
 class CalendarWindow {
   const CalendarWindow(this.crop, this.task, this.startMonth, this.endMonth)
     : assert(startMonth >= 1 && startMonth <= 12),
@@ -30,7 +27,9 @@ class CalendarWindow {
       : month >= startMonth || month <= endMonth;
 }
 
-/// The demo calendar, in the order a farmer works through it.
+/// The demo calendar, in the order a farmer works through it. DEMO DATA: rough
+/// national seasons, not advice for any district. With a backend the months
+/// come from the government's table instead.
 const demoCalendar = <CalendarWindow>[
   CalendarWindow(Crop.paddy, CalendarTask.sow, 6, 7),
   CalendarWindow(Crop.paddy, CalendarTask.care, 8, 9),

@@ -1,0 +1,42 @@
+{
+ "level": "district",
+ "windows": [
+  {
+   "crop": "paddy",
+   "task": "sow",
+   "startMonth": 5,
+   "endMonth": 6
+  },
+  {
+   "crop": "paddy",
+   "task": "care",
+   "startMonth": 7,
+   "endMonth": 8
+  },
+  {
+   "crop": "paddy",
+   "task": "harvest",
+   "startMonth": 9,
+   "endMonth": 10
+  },
+  {
+   "crop": "maize",
+   "task": "sow",
+   "startMonth": 5,
+   "endMonth": 6
+  },
+  {
+   "crop": "maize",
+   "task": "care",
+   "startMonth": 7,
+   "endMonth": 7
+  },
+  {
+   "crop": "maize",
+   "task": "harvest",
+   "startMonth": 8,
+   "endMonth": 9
+  }
+ ],
+ "source": "https://pmfby.gov.in/pdf/New_Crop_Calendar_20.09.18.pdf"
+}
