@@ -10,7 +10,7 @@ enum MicState { idle, listening, thinking, speaking }
 
 /// The mic: one authored motion per state (design decision 4A).
 ///
-/// idle = still mic, listening = one soft ring, thinking = three dots fading
+/// idle = still mic, listening = three rings spreading out, thinking = three dots fading
 /// in turn, speaking = four equalizer bars. Under reduce-motion it shows a
 /// static icon per state instead. It holds no state of its own beyond the
 /// animation clock; [state] and [onPressed] come from the chat controller.
@@ -96,16 +96,16 @@ class _MicButtonState extends State<MicButton>
     );
   }
 
-  Widget _ring() {
+  Widget _ring(double phase) {
     return AnimatedBuilder(
       animation: _clock,
       builder: (context, _) {
-        final t = Curves.easeOut.transform(_clock.value);
+        final t = Curves.easeOut.transform((_clock.value + phase) % 1);
         return Opacity(
           opacity: 1 - t,
           child: Container(
-            width: AppSizes.micButton * (1 + 0.6 * t),
-            height: AppSizes.micButton * (1 + 0.6 * t),
+            width: AppSizes.micButton * (1 + 0.7 * t),
+            height: AppSizes.micButton * (1 + 0.7 * t),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.secondary, width: 3),
@@ -133,7 +133,8 @@ class _MicButtonState extends State<MicButton>
           alignment: Alignment.center,
           clipBehavior: Clip.none,
           children: [
-            if (widget.state == MicState.listening && !reduceMotion) _ring(),
+            if (widget.state == MicState.listening && !reduceMotion)
+              for (final phase in const [0.0, 1 / 3, 2 / 3]) _ring(phase),
             Material(
               color: _fill,
               shape: const CircleBorder(),
@@ -206,7 +207,8 @@ class _Bars extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 2),
             child: Container(
               width: 4,
-              height: 8 + 20 * math.sin(math.pi * ((t * 2 + i * 0.25) % 1)).abs(),
+              height:
+                  8 + 20 * math.sin(math.pi * ((t * 2 + i * 0.25) % 1)).abs(),
               decoration: BoxDecoration(
                 color: color,
                 borderRadius: BorderRadius.circular(AppRadius.sm / 2),

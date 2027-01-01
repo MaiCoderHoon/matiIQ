@@ -8,6 +8,8 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/motion/entrance.dart';
+import '../../shared/motion/motion.dart';
 import '../../shared/widgets/art.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/mic_button.dart';
@@ -198,42 +200,49 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 final speaking =
                     chat.mic == MicState.speaking &&
                     chat.speakingMessageId == message.id;
-                return _Bubble(
-                  role: message.role,
-                  text: switch (message.problem) {
-                    null => message.text,
-                    final problem => _problemText(l10n, problem),
-                  },
-                  note: switch (message.noVoiceIn) {
-                    null => null,
-                    final target => l10n.chatNoVoice(
-                      _languageName(language, target),
+                return Entrance(
+                  key: ValueKey(message.id),
+                  // From the side of whoever is speaking.
+                  offset: Offset(message.role == ChatRole.user ? 50 : -50, 16),
+                  scaleFrom: 0.85,
+                  curve: Motion.overshoot,
+                  child: _Bubble(
+                    role: message.role,
+                    text: switch (message.problem) {
+                      null => message.text,
+                      final problem => _problemText(l10n, problem),
+                    },
+                    note: switch (message.noVoiceIn) {
+                      null => null,
+                      final target => l10n.chatNoVoice(
+                        _languageName(language, target),
+                      ),
+                    },
+                    action: _actionFor(
+                      l10n,
+                      message,
+                      newest: index == chat.messages.length,
+                      idle: chat.mic == MicState.idle,
+                      retry: controller.tapMic,
                     ),
-                  },
-                  action: _actionFor(
-                    l10n,
-                    message,
-                    newest: index == chat.messages.length,
-                    idle: chat.mic == MicState.idle,
-                    retry: controller.tapMic,
+                    suggestions: message.suggestions,
+                    onSuggestion: _submit,
+                    verdictCrop: message.verdictCrop,
+                    // Only the newest answer pulls the list down when its card
+                    // arrives; an older card resolving must not move the user.
+                    onVerdictResolved: index == chat.messages.length
+                        ? _scrollToEnd
+                        : null,
+                    replay: !message.hasSound
+                        ? null
+                        : _Replay(
+                            playing: speaking,
+                            label: speaking
+                                ? l10n.chatStopReplay
+                                : l10n.chatReplay,
+                            onPressed: () => controller.replay(message.id),
+                          ),
                   ),
-                  suggestions: message.suggestions,
-                  onSuggestion: _submit,
-                  verdictCrop: message.verdictCrop,
-                  // Only the newest answer pulls the list down when its card
-                  // arrives; an older card resolving must not move the user.
-                  onVerdictResolved: index == chat.messages.length
-                      ? _scrollToEnd
-                      : null,
-                  replay: !message.hasSound
-                      ? null
-                      : _Replay(
-                          playing: speaking,
-                          label: speaking
-                              ? l10n.chatStopReplay
-                              : l10n.chatReplay,
-                          onPressed: () => controller.replay(message.id),
-                        ),
                 );
               },
             ),
