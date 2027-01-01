@@ -1761,6 +1761,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get profileSearchEmpty => 'কিছু পাওয়া যায়নি। অন্য বানানে খুঁজুন।';
 
   @override
+  String villageUseTyped(String name) {
+    return '“$name” রাখুন';
+  }
+
+  @override
+  String get villageNotVerified => 'যাচাই করা নয়: সরকারি গ্রাম তালিকায় নেই';
+
+  @override
+  String get villageListMissing =>
+      'গ্রামের তালিকা খোলা যায়নি। উপরে আপনার গ্রামের নাম লিখুন।';
+
+  @override
   String get homeChangePlace => 'আপনার জেলা বেছে নিন';
 
   @override

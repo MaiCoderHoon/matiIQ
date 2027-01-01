@@ -1767,6 +1767,19 @@ class AppLocalizationsTe extends AppLocalizations {
   String get profileSearchEmpty => 'ఏమీ దొరకలేదు. వేరే స్పెల్లింగ్‌తో వెతకండి.';
 
   @override
+  String villageUseTyped(String name) {
+    return '“$name” వాడండి';
+  }
+
+  @override
+  String get villageNotVerified =>
+      'ధృవీకరించలేదు: ప్రభుత్వ గ్రామాల జాబితాలో లేదు';
+
+  @override
+  String get villageListMissing =>
+      'గ్రామాల జాబితా తెరుచుకోలేదు. పైన మీ గ్రామం పేరు రాయండి.';
+
+  @override
   String get homeChangePlace => 'మీ జిల్లాను ఎంచుకోండి';
 
   @override

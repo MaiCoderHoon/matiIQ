@@ -1758,6 +1758,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileSearchEmpty => 'कुछ नहीं मिला। दूसरी वर्तनी से खोजें।';
 
   @override
+  String villageUseTyped(String name) {
+    return '“$name” ही रखें';
+  }
+
+  @override
+  String get villageNotVerified =>
+      'सत्यापित नहीं: सरकारी गाँव सूची में नहीं है';
+
+  @override
+  String get villageListMissing =>
+      'गाँवों की सूची नहीं खुली। ऊपर अपने गाँव का नाम लिखें।';
+
+  @override
   String get homeChangePlace => 'अपना ज़िला चुनें';
 
   @override

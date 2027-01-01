@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/last_known_cache.dart';
+import '../../core/profile.dart';
 import '../sell_smart/mandi_repository.dart' show Crop;
 
 /// One farmer's lot in a pool.
@@ -38,6 +39,7 @@ class Pool {
     required this.id,
     required this.crop,
     required this.villageNames,
+    this.villageUnverified = false,
     required this.targetKg,
     required this.members,
     this.offerPaisePerKg,
@@ -59,6 +61,10 @@ class Pool {
 
   /// The village's name in each language, English as the fallback.
   final Map<AppLanguage, String> villageNames;
+
+  /// True when the farmer who started the pool typed the village and it is not
+  /// from the government's list.
+  final bool villageUnverified;
 
   /// A full truckload, in kilograms.
   final int targetKg;
@@ -130,6 +136,7 @@ class Pool {
     id: id,
     crop: crop,
     villageNames: villageNames,
+    villageUnverified: villageUnverified,
     targetKg: targetKg,
     offerPaisePerKg: offerPaisePerKg,
     mandiPaisePerKg: mandiPaisePerKg,
@@ -386,12 +393,16 @@ List<Pool> _seedPools() => [
 
 /// Seeded pools held in memory. Joins last until the app closes.
 class ScriptedPoolRepository implements PoolRepository {
-  ScriptedPoolRepository({List<Pool>? pools}) : _pools = pools ?? _seedPools();
+  ScriptedPoolRepository({List<Pool>? pools, this.village})
+    : _pools = pools ?? _seedPools();
 
   final List<Pool> _pools;
+
+  /// Reads the farmer's village. The sample farmer's is used without one.
+  final String Function()? village;
   int _created = 0;
 
-  /// The farmer's own village, where a new pool starts.
+  /// The sample farmer's village.
   static const _home = {
     AppLanguage.english: 'Bheden',
     AppLanguage.hindi: 'भेडेन',
@@ -427,10 +438,11 @@ class ScriptedPoolRepository implements PoolRepository {
   Future<Pool> create(Crop crop, {required int quantityKg}) {
     if (quantityKg <= 0) return _refuse(PoolJoinFailure.invalidQuantity);
     _created++;
+    final own = village?.call() ?? '';
     final pool = Pool(
       id: 'new-${crop.name}-$_created',
       crop: crop,
-      villageNames: _home,
+      villageNames: own.isEmpty ? _home : {AppLanguage.english: own},
       targetKg: newPoolTargetKg,
       truckCostRupees: 4500,
       soloRupeesPerQuintal: 90,
@@ -452,9 +464,12 @@ class ScriptedPoolRepository implements PoolRepository {
 
 /// Pools shared by every farmer, from the backend's `/pools`.
 class ApiPoolRepository implements PoolRepository {
-  const ApiPoolRepository(this._api);
+  const ApiPoolRepository(this._api, {this.farmer});
 
   final ApiClient _api;
+
+  /// Reads the farmer's profile, for the village of a new pool.
+  final FarmerProfile? Function()? farmer;
 
   @override
   Future<List<Pool>> pools() async => [
@@ -468,8 +483,16 @@ class ApiPoolRepository implements PoolRepository {
   );
 
   @override
-  Future<Pool> create(Crop crop, {required int quantityKg}) =>
-      _send('/pools', {'crop': crop.name, 'quantityKg': quantityKg});
+  Future<Pool> create(Crop crop, {required int quantityKg}) {
+    final profile = farmer?.call();
+    return _send('/pools', {
+      'crop': crop.name,
+      'quantityKg': quantityKg,
+      if (profile != null && profile.village.isNotEmpty)
+        'villageName': profile.village,
+      'villageCode': ?profile?.villageCode,
+    });
+  }
 
   Future<Pool> _send(String path, Map<String, Object> body) async {
     try {
@@ -493,6 +516,8 @@ Pool poolFromJson(Map<String, dynamic> json) => Pool(
   id: json['id'] as String,
   crop: Crop.values.byName(json['crop'] as String),
   villageNames: namesFromJson(json['villageNames']),
+  // Missing from an older server or a saved copy.
+  villageUnverified: json['villageUnverified'] as bool? ?? false,
   targetKg: json['targetKg'] as int,
   offerPaisePerKg: json['offerPaisePerKg'] as int?,
   mandiPaisePerKg: json['mandiPaisePerKg'] as int?,
@@ -527,6 +552,7 @@ Map<String, Object?> poolToJson(Pool pool) {
     'id': pool.id,
     'crop': pool.crop.name,
     'villageNames': names(pool.villageNames),
+    'villageUnverified': pool.villageUnverified,
     'targetKg': pool.targetKg,
     'offerPaisePerKg': pool.offerPaisePerKg,
     'mandiPaisePerKg': pool.mandiPaisePerKg,
@@ -581,9 +607,11 @@ class CachingPoolRepository implements PoolRepository {
 final poolRepositoryProvider = Provider<PoolRepository>((ref) {
   final api = ref.watch(apiClientProvider);
   return api == null
-      ? ScriptedPoolRepository()
+      ? ScriptedPoolRepository(
+          village: () => ref.read(farmerProfileProvider)?.village ?? '',
+        )
       : CachingPoolRepository(
-          ApiPoolRepository(api),
+          ApiPoolRepository(api, farmer: () => ref.read(farmerProfileProvider)),
           ref.watch(lastKnownCacheProvider),
         );
 });

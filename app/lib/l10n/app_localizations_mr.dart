@@ -1772,6 +1772,18 @@ class AppLocalizationsMr extends AppLocalizations {
   String get profileSearchEmpty => 'काही सापडले नाही. दुसऱ्या स्पेलिंगने शोधा.';
 
   @override
+  String villageUseTyped(String name) {
+    return '“$name” हेच ठेवा';
+  }
+
+  @override
+  String get villageNotVerified => 'पडताळलेले नाही: सरकारी गाव यादीत नाही';
+
+  @override
+  String get villageListMissing =>
+      'गावांची यादी उघडली नाही. वर तुमच्या गावाचे नाव लिहा.';
+
+  @override
   String get homeChangePlace => 'तुमचा जिल्हा निवडा';
 
   @override
