@@ -1764,6 +1764,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSearchEmpty => 'Nothing found. Try another spelling.';
 
   @override
+  String villageUseTyped(String name) {
+    return 'Use “$name”';
+  }
+
+  @override
+  String get villageNotVerified =>
+      'Not verified: not in the government\'s village list';
+
+  @override
+  String get villageListMissing =>
+      'The village list could not be loaded. Type your village\'s name above.';
+
+  @override
   String get homeChangePlace => 'Choose your district';
 
   @override

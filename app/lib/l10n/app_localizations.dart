@@ -2917,6 +2917,24 @@ abstract class AppLocalizations {
   /// **'Nothing found. Try another spelling.'**
   String get profileSearchEmpty;
 
+  /// Keeps a village name that is not in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “{name}”'**
+  String villageUseTyped(String name);
+
+  /// Under a village name the farmer typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified: not in the government\'s village list'**
+  String get villageNotVerified;
+
+  /// Shown when the villages of a district cannot be read or are not loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The village list could not be loaded. Type your village\'s name above.'**
+  String get villageListMissing;
+
   /// Tap hint on the weather line, which opens the profile; also shown when there is no weather.
   ///
   /// In en, this message translates to:

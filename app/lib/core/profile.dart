@@ -1,11 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// What the farmer told us on the profile screen. It is kept on the phone;
-/// only the state and district are sent, to the backend when there is one.
+/// the backend, when there is one, gets the state and district, and the village
+/// of a pool the farmer starts.
 class FarmerProfile {
   const FarmerProfile({
     required this.name,
     required this.village,
+    this.villageCode,
     required this.district,
     this.state = '',
     required this.landAcres,
@@ -14,6 +16,10 @@ class FarmerProfile {
 
   final String name;
   final String village;
+
+  /// The village's number in the government's directory. Null for a name the
+  /// farmer typed, which nobody has checked.
+  final int? villageCode;
   final String district;
 
   /// The state, by its English name. Empty when not picked.

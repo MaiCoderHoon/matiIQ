@@ -1771,6 +1771,18 @@ class AppLocalizationsOr extends AppLocalizations {
   String get profileSearchEmpty => 'କିଛି ମିଳିଲା ନାହିଁ। ଅନ୍ୟ ବନାନରେ ଖୋଜନ୍ତୁ।';
 
   @override
+  String villageUseTyped(String name) {
+    return '“$name” ରଖନ୍ତୁ';
+  }
+
+  @override
+  String get villageNotVerified => 'ଯାଞ୍ଚ ହୋଇନାହିଁ: ସରକାରୀ ଗାଁ ତାଲିକାରେ ନାହିଁ';
+
+  @override
+  String get villageListMissing =>
+      'ଗାଁ ତାଲିକା ଖୋଲିଲା ନାହିଁ। ଉପରେ ନିଜ ଗାଁର ନାମ ଲେଖନ୍ତୁ।';
+
+  @override
   String get homeChangePlace => 'ନିଜ ଜିଲ୍ଲା ବାଛନ୍ତୁ';
 
   @override

@@ -43,6 +43,7 @@ void keepFarmer(ProviderContainer container) {
 String _profileToText(FarmerProfile profile) => jsonEncode({
   'name': profile.name,
   'village': profile.village,
+  'villageCode': profile.villageCode,
   'district': profile.district,
   'state': profile.state,
   'landAcres': profile.landAcres,
@@ -56,6 +57,7 @@ FarmerProfile? _profileFromText(String? text) {
     return FarmerProfile(
       name: json['name'] as String,
       village: json['village'] as String,
+      villageCode: json['villageCode'] as int?,
       district: json['district'] as String,
       // Missing on a profile saved by an older version.
       state: json['state'] as String? ?? '',

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/app_language.dart';
 import '../../core/places.dart';
 import '../../core/profile.dart';
@@ -15,6 +16,7 @@ import '../../shared/widgets/choice_pill.dart';
 import '../../shared/widgets/title_band.dart';
 import '../../shared/widgets/verdict_card.dart' show CropLabel;
 import 'place_picker.dart';
+import 'village_picker.dart';
 
 /// The farmer's name, village, state, district, land and crops. Only the name is needed to
 /// save; everything can be skipped. It is kept on the phone.
@@ -30,6 +32,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   late final TextEditingController _village;
   late final TextEditingController _land;
   late final Set<String> _crops;
+  int? _villageCode;
   late String _state;
   late String _district;
   bool _nameMissing = false;
@@ -41,6 +44,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final saved = ref.read(farmerProfileProvider);
     _name = TextEditingController(text: saved?.name);
     _village = TextEditingController(text: saved?.village);
+    _villageCode = saved?.villageCode;
     _district = saved?.district ?? '';
     // An older version asked only for the district, and only knew Odisha's.
     _state = saved == null || saved.state.isNotEmpty || _district.isEmpty
@@ -87,6 +91,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     ref.read(farmerProfileProvider.notifier).state = FarmerProfile(
       name: name,
       village: _village.text.trim(),
+      villageCode: _villageCode,
       district: _district,
       state: _state,
       landAcres: double.tryParse(_land.text),
@@ -108,6 +113,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     setState(() {
       _state = state;
       _district = '';
+      _clearVillage();
     });
     await _pickDistrict(l10n);
   }
@@ -122,8 +128,36 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
     if (district == null || !mounted) return;
     setState(() {
+      if (district != _district) _clearVillage();
       _district = district;
       _districtMissing = false;
+    });
+  }
+
+  /// A village belongs to its district. In demo mode it is only typed, and
+  /// kept.
+  void _clearVillage() {
+    if (ref.read(apiClientProvider) == null) return;
+    _village.clear();
+    _villageCode = null;
+  }
+
+  /// The villages depend on the district, so that is asked first.
+  Future<void> _pickVillage(AppLocalizations l10n, AppLanguage language) async {
+    if (_state.isEmpty) {
+      await _pickState(l10n, language);
+    } else if (_district.isEmpty) {
+      await _pickDistrict(l10n);
+    }
+    if (!mounted || _district.isEmpty) return;
+    final village = await pickVillage(context, (
+      state: _state,
+      district: _district,
+    ));
+    if (village == null || !mounted) return;
+    setState(() {
+      _village.text = village.name;
+      _villageCode = village.code;
     });
   }
 
@@ -159,6 +193,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       required Key key,
       required VoidCallback onTap,
       String? error,
+      String? helper,
     }) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Semantics(
@@ -171,6 +206,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             decoration: InputDecoration(
               labelText: label,
               errorText: error,
+              helperText: helper,
+              helperMaxLines: 2,
               suffixIcon: const Icon(Icons.arrow_drop_down),
             ),
             child: value.isEmpty ? null : Text(value, style: text.bodyLarge),
@@ -193,11 +230,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             key: const Key('profile-name'),
             error: _nameMissing ? l10n.profileNameError : null,
           ),
-          field(
-            _village,
-            l10n.profileVillage,
-            key: const Key('profile-village'),
-          ),
           choice(
             stateNameIn(_state, language),
             l10n.profileState,
@@ -214,6 +246,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ? _pickState(l10n, language)
                 : _pickDistrict(l10n),
           ),
+          if (ref.watch(apiClientProvider) == null)
+            field(
+              _village,
+              l10n.profileVillage,
+              key: const Key('profile-village'),
+            )
+          else
+            choice(
+              _village.text,
+              l10n.profileVillage,
+              key: const Key('profile-village'),
+              helper: _village.text.isNotEmpty && _villageCode == null
+                  ? l10n.villageNotVerified
+                  : null,
+              onTap: () => _pickVillage(l10n, language),
+            ),
           field(
             _land,
             l10n.profileLand,
