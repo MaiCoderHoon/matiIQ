@@ -29,7 +29,9 @@ String landBandLabel(AppLocalizations l10n, LandBand band) {
   };
 }
 
-String schemeName(AppLocalizations l10n, SchemeId id) => switch (id) {
+String schemeName(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.name ??
+    switch (id) {
   SchemeId.pmKisan => l10n.schemePmKisanName,
   SchemeId.pmfby => l10n.schemePmfbyName,
   SchemeId.kcc => l10n.schemeKccName,
@@ -39,7 +41,9 @@ String schemeName(AppLocalizations l10n, SchemeId id) => switch (id) {
 };
 
 /// What the farmer gets. Shown first on a scheme card.
-String schemeBenefit(AppLocalizations l10n, SchemeId id) => switch (id) {
+String schemeBenefit(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.benefit ??
+    switch (id) {
   SchemeId.pmKisan => l10n.schemePmKisanBenefit,
   SchemeId.pmfby => l10n.schemePmfbyBenefit,
   SchemeId.kcc => l10n.schemeKccBenefit,
@@ -49,7 +53,9 @@ String schemeBenefit(AppLocalizations l10n, SchemeId id) => switch (id) {
 };
 
 /// A one-line description of the scheme.
-String schemeAbout(AppLocalizations l10n, SchemeId id) => switch (id) {
+String schemeAbout(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.about ??
+    switch (id) {
   SchemeId.pmKisan => l10n.schemePmKisanAbout,
   SchemeId.pmfby => l10n.schemePmfbyAbout,
   SchemeId.kcc => l10n.schemeKccAbout,
@@ -58,7 +64,9 @@ String schemeAbout(AppLocalizations l10n, SchemeId id) => switch (id) {
   SchemeId.oilseedsMission => l10n.schemeOilseedsAbout,
 };
 
-String schemeHowToApply(AppLocalizations l10n, SchemeId id) => switch (id) {
+String schemeHowToApply(AppLocalizations l10n, SchemeId id, [Scheme? scheme]) =>
+    scheme?.texts[l10n.localeName]?.apply ??
+    switch (id) {
   SchemeId.pmKisan => l10n.schemePmKisanApply,
   SchemeId.pmfby => l10n.schemePmfbyApply,
   SchemeId.kcc => l10n.schemeKccApply,
@@ -86,13 +94,13 @@ String schemeDocumentName(AppLocalizations l10n, SchemeDocument document) =>
     };
 
 /// The message a farmer shares: the scheme in a few lines they can read out
-/// or forward. It says it is demo data, so a forwarded copy is not mistaken
-/// for the real notice.
+/// or forward. It asks them to check the rules, so a forwarded copy is not
+/// taken for the government's notice.
 String schemeShareText(AppLocalizations l10n, Scheme scheme) =>
     l10n.schemeShareMessage(
-      schemeName(l10n, scheme.id),
-      schemeBenefit(l10n, scheme.id),
-      schemeHowToApply(l10n, scheme.id),
+      schemeName(l10n, scheme.id, scheme),
+      schemeBenefit(l10n, scheme.id, scheme),
+      schemeHowToApply(l10n, scheme.id, scheme),
       [
         for (final d in scheme.documents) schemeDocumentName(l10n, d),
       ].join(', '),

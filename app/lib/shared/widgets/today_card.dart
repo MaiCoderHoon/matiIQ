@@ -89,8 +89,8 @@ class TodayCard extends ConsumerWidget {
               _TodayRow(
                 key: TodayKeys.scheme,
                 icon: const AppIcon(AppIcons.schemes),
-                title: l10n.homeTodayScheme(schemeName(l10n, scheme.id)),
-                detail: schemeBenefit(l10n, scheme.id),
+                title: l10n.homeTodayScheme(schemeName(l10n, scheme.id, scheme)),
+                detail: schemeBenefit(l10n, scheme.id, scheme),
                 onTap: () => context.push(AppRoutes.schemeDetail(scheme.id)),
               ),
           ],

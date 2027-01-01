@@ -228,7 +228,7 @@ class _SchemeCard extends StatelessWidget {
                   vertical: AppSpacing.sm,
                 ),
                 child: Text(
-                  schemeBenefit(l10n, scheme.id),
+                  schemeBenefit(l10n, scheme.id, scheme),
                   style: text.titleMedium?.copyWith(
                     color: AppColors.primaryDark,
                   ),
@@ -236,9 +236,9 @@ class _SchemeCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Text(schemeName(l10n, scheme.id), style: text.titleLarge),
+            Text(schemeName(l10n, scheme.id, scheme), style: text.titleLarge),
             const SizedBox(height: AppSpacing.xs),
-            Text(schemeAbout(l10n, scheme.id), style: text.bodyLarge),
+            Text(schemeAbout(l10n, scheme.id, scheme), style: text.bodyLarge),
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [

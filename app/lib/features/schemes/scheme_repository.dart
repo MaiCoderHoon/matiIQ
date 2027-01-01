@@ -27,8 +27,49 @@ const double smallFarmMaxHectares = 2;
 /// are in hectares.
 const double acresPerHectare = 2.47105;
 
-/// A government scheme and who can get it. Only ids and numbers: the screen
-/// turns them into words in the language the farmer chose.
+/// A scheme's words in one language, as the backend sends them.
+class SchemeText {
+  const SchemeText({
+    required this.name,
+    required this.benefit,
+    required this.about,
+    required this.apply,
+  });
+
+  final String name;
+  final String benefit;
+  final String about;
+  final String apply;
+
+  /// The languages of a `texts` object that have all four parts.
+  static Map<String, SchemeText> byLanguage(Object? json) => {
+    if (json is Map)
+      for (final MapEntry(:key, :value) in json.entries)
+        if (key case final String language)
+          if (value case {
+            'name': final String name,
+            'benefit': final String benefit,
+            'about': final String about,
+            'apply': final String apply,
+          })
+            language: SchemeText(
+              name: name,
+              benefit: benefit,
+              about: about,
+              apply: apply,
+            ),
+  };
+
+  Map<String, String> toJson() => {
+    'name': name,
+    'benefit': benefit,
+    'about': about,
+    'apply': apply,
+  };
+}
+
+/// A government scheme and who can get it. The words come from the backend;
+/// without them the screen uses its own, in the language the farmer chose.
 class Scheme {
   const Scheme({
     required this.id,
@@ -36,6 +77,7 @@ class Scheme {
     this.crops = const {},
     this.maxLandHectares,
     this.documents = const [],
+    this.texts = const {},
   }) : assert(maxLandHectares == null || maxLandHectares > 0);
 
   final SchemeId id;
@@ -52,6 +94,9 @@ class Scheme {
 
   /// The papers to keep ready, in the order a farmer usually collects them.
   final List<SchemeDocument> documents;
+
+  /// The backend's words, by language code. Empty in the offline demo.
+  final Map<String, SchemeText> texts;
 }
 
 /// The catalogue could not be read.
@@ -157,8 +202,8 @@ class ScriptedSchemeRepository implements SchemeRepository {
 }
 
 /// The catalogue from the backend's `GET /schemes`. The backend holds the
-/// rules; the words for each scheme are in the app, so a scheme this version
-/// of the app has no words for is left out.
+/// rules and the words. A scheme this version of the app does not know is left
+/// out.
 class ApiSchemeRepository implements SchemeRepository {
   const ApiSchemeRepository(this._api);
 
@@ -198,6 +243,7 @@ class ApiSchemeRepository implements SchemeRepository {
         for (final demo in _demoSchemes)
           if (demo.id == id) ...demo.documents,
       ],
+      texts: SchemeText.byLanguage(json['texts']),
     );
   }
 }
@@ -209,6 +255,10 @@ Object? schemeToJson(Scheme scheme) => {
   'crops': [for (final c in scheme.crops) c.name],
   'maxLandHectares': scheme.maxLandHectares,
   'documents': [for (final d in scheme.documents) d.name],
+  'texts': {
+    for (final MapEntry(:key, :value) in scheme.texts.entries)
+      key: value.toJson(),
+  },
 };
 
 Scheme schemeFromJson(Object? json) {
@@ -227,6 +277,7 @@ Scheme schemeFromJson(Object? json) {
       for (final d in map['documents'] as List)
         SchemeDocument.values.byName(d as String),
     ],
+    texts: SchemeText.byLanguage(map['texts']),
   );
 }
 

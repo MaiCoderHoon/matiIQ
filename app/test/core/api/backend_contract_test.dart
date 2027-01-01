@@ -13,6 +13,7 @@ import 'package:bhoomiiq/features/chat/voice_recorder.dart';
 import 'package:bhoomiiq/features/crop_doctor/diagnosis_repository.dart';
 import 'package:bhoomiiq/features/schemes/eligibility.dart';
 import 'package:bhoomiiq/features/schemes/scheme_repository.dart';
+import 'package:bhoomiiq/features/schemes/scheme_strings.dart';
 import 'package:bhoomiiq/features/sell_smart/mandi_repository.dart';
 import 'package:bhoomiiq/features/sell_smart/price_forecast.dart';
 import 'package:bhoomiiq/features/soil_advisor/crop_requirements.dart';
@@ -21,6 +22,7 @@ import 'package:bhoomiiq/features/soil_advisor/suitability.dart';
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -319,6 +321,21 @@ void main() {
         delay: Duration.zero,
       ).allSchemes();
       expect(schemes.map(row), demo.map(row));
+    });
+
+    test('the words come from the server and are kept when saved', () async {
+      backend.fixture('/schemes', 'schemes');
+      final schemes = await ApiSchemeRepository(backend.client).allSchemes();
+      final saved = schemeFromJson(
+        jsonDecode(jsonEncode(schemeToJson(schemes.first))),
+      );
+      for (final language in ['en', 'hi', 'bn', 'mr', 'or', 'te']) {
+        final l10n = lookupAppLocalizations(Locale(language));
+        expect(
+          schemeBenefit(l10n, saved.id, saved),
+          schemes.first.texts[language]!.benefit,
+        );
+      }
     });
 
     test('a rule the app cannot read never opens a scheme to all', () async {

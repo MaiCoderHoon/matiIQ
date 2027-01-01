@@ -64,7 +64,7 @@ class SchemeDetailScreen extends ConsumerWidget {
               children: [SchemeMessage(l10n.schemeDetailNotFound)],
             )
           : _Page(
-              title: schemeName(l10n, id),
+              title: schemeName(l10n, id, scheme),
               padding: padding,
               children: _sections(context, ref, scheme),
             ),
@@ -83,14 +83,14 @@ class SchemeDetailScreen extends ConsumerWidget {
       _Section(
         heading: l10n.schemeDetailBenefit,
         child: Text(
-          schemeBenefit(l10n, scheme.id),
+          schemeBenefit(l10n, scheme.id, scheme),
           style: text.titleLarge?.copyWith(color: AppColors.primaryDark),
         ),
       ),
       const SizedBox(height: AppSpacing.sm),
       _Section(
         heading: l10n.schemeDetailAbout,
-        child: Text(schemeAbout(l10n, scheme.id), style: text.bodyLarge),
+        child: Text(schemeAbout(l10n, scheme.id, scheme), style: text.bodyLarge),
       ),
       const SizedBox(height: AppSpacing.sm),
       _Section(
@@ -127,7 +127,7 @@ class SchemeDetailScreen extends ConsumerWidget {
       const SizedBox(height: AppSpacing.sm),
       _Section(
         heading: l10n.schemeDetailHowToApply,
-        child: Text(schemeHowToApply(l10n, scheme.id), style: text.bodyLarge),
+        child: Text(schemeHowToApply(l10n, scheme.id, scheme), style: text.bodyLarge),
       ),
       if (scheme.documents.isNotEmpty) ...[
         const SizedBox(height: AppSpacing.sm),
