@@ -21,8 +21,8 @@ import 'app_icon.dart';
 import 'app_nav_bar.dart';
 import 'brand_app_bar.dart';
 import 'feature_tile.dart';
-import 'hero_banner.dart';
 import 'offline_notice.dart';
+import 'price_card.dart';
 import 'sky.dart';
 import 'title_band.dart';
 import 'today_card.dart';
@@ -154,9 +154,9 @@ class _PriceBanner extends ConsumerWidget {
           AppSpacing.md,
           0,
         ),
-        child: HeroBanner(
+        child: PriceCard(
           key: HomeKeys.price,
-          icon: const AppIcon(AppIcons.mandiPrices),
+          icon: const Icon(Icons.account_balance_outlined),
           title: l10n.homeGovernmentRate(market.crop.label(l10n)),
           amount: l10n.homePriceAmount(formatRupees(l10n, support.price)),
           amountBuilder: (style) => CountUp(
@@ -193,9 +193,9 @@ class _PriceBanner extends ConsumerWidget {
         AppSpacing.md,
         0,
       ),
-      child: HeroBanner(
+      child: PriceCard(
         key: HomeKeys.price,
-        icon: const AppIcon(AppIcons.mandiPrices),
+        icon: const Icon(Icons.trending_up_rounded),
         title: day == null
             ? l10n.homeBestPrice(crop)
             : l10n.homeLatestPrice(crop, day),
