@@ -156,7 +156,7 @@ class _PriceBanner extends ConsumerWidget {
         ),
         child: PriceCard(
           key: HomeKeys.price,
-          icon: const AppIcon(AppIcons.mandiPrices),
+          icon: const Icon(Icons.account_balance_outlined),
           title: l10n.homeGovernmentRate(market.crop.label(l10n)),
           amount: l10n.homePriceAmount(formatRupees(l10n, support.price)),
           amountBuilder: (style) => CountUp(
@@ -195,7 +195,7 @@ class _PriceBanner extends ConsumerWidget {
       ),
       child: PriceCard(
         key: HomeKeys.price,
-        icon: const AppIcon(AppIcons.mandiPrices),
+        icon: const Icon(Icons.trending_up_rounded),
         title: day == null
             ? l10n.homeBestPrice(crop)
             : l10n.homeLatestPrice(crop, day),
