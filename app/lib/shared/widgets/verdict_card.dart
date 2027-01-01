@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import '../../core/theme/tokens.dart';
 import '../../features/sell_smart/mandi_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../motion/count_up.dart';
+import '../motion/entrance.dart';
 import 'app_icon.dart';
 
 /// A crop's name in the current language.
@@ -96,9 +98,15 @@ class VerdictCard extends StatelessWidget {
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Row(
                 children: [
-                  Icon(
-                    sellNow ? Icons.check_circle : Icons.pause_circle,
-                    color: AppColors.onPrimary,
+                  Entrance(
+                    order: 3,
+                    offset: Offset.zero,
+                    scaleFrom: 0,
+                    curve: Curves.elasticOut,
+                    child: Icon(
+                      sellNow ? Icons.check_circle : Icons.pause_circle,
+                      color: AppColors.onPrimary,
+                    ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
@@ -125,8 +133,9 @@ class VerdictCard extends StatelessWidget {
                         bottom: BorderSide(color: AppColors.accent, width: 4),
                       ),
                     ),
-                    child: Text(
-                      formatRupees(l10n, price),
+                    child: CountUp(
+                      value: price,
+                      format: (v) => formatRupees(l10n, v),
                       style: text.displayLarge,
                     ),
                   ),
