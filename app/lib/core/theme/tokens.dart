@@ -67,6 +67,40 @@ abstract final class AppArtColors {
   static const Color wall = Color(0xFFF3E7CF);
   static const Color door = Color(0xFF8A5A34);
   static const Color window = Color(0xFF9CB6C9);
+  static const Color skin = Color(0xFFC68A5B);
+  static const Color skinShade = Color(0xFFAD7347);
+  static const Color mouth = Color(0xFF7A2E2A);
+  static const Color turban = Color(0xFFE4572E);
+  static const Color turbanShade = Color(0xFFBF3F1C);
+}
+
+/// The circle behind each Home tile's icon.
+abstract final class AppTileColors {
+  static const Color sell = Color(0xFFFFE9B8);
+  static const Color pool = Color(0xFFD3EAF4);
+  static const Color doctor = Color(0xFFDDF0D2);
+  static const Color soil = Color(0xFFF1DDCB);
+  static const Color schemes = Color(0xFFE6E0F5);
+  static const Color alerts = Color(0xFFFBD9CF);
+}
+
+/// The living sky and the washes behind the first-run screens. Decoration only.
+abstract final class AppSkyColors {
+  static const Color dawnTop = Color(0xFFBFE3F2);
+  static const Color dawnLow = Color(0xFFFDEBC4);
+  static const Color noonTop = Color(0xFFA9DAF0);
+  static const Color noonLow = Color(0xFFE7F4E4);
+  static const Color duskTop = Color(0xFFF6C9A8);
+  static const Color duskLow = Color(0xFFFCEBC9);
+  static const Color sun = Color(0xFFFFC94D);
+  static const Color sunGlow = Color(0x55FFC94D);
+  static const Color cloud = Color(0xE6FFFFFF);
+  static const Color bird = Color(0xFF4A6A55);
+
+  /// One wash per welcome page.
+  static const Color speak = Color(0xFFDDF0D2);
+  static const Color sell = Color(0xFFFFEBBE);
+  static const Color pool = Color(0xFFD5ECF5);
 }
 
 /// 4 / 8 / 16 / 24 spacing scale.

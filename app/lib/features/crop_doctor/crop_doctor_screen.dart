@@ -11,6 +11,7 @@ import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import 'crop_doctor_controller.dart';
 import 'diagnosis_repository.dart';
+import 'leaf_scanner.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
@@ -171,8 +172,12 @@ class _FramingGuide extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.hero),
                   border: Border.all(color: AppColors.primary, width: 3),
                 ),
-                child: const Center(
-                  child: AppIcon(AppIcons.cropDoctor, size: 96),
+                child: const Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Center(child: AppIcon(AppIcons.cropDoctor, size: 96)),
+                    LeafScanner(),
+                  ],
                 ),
               ),
             ),
@@ -249,7 +254,7 @@ class _PhotoView extends StatelessWidget {
                       ),
                 ),
               ),
-              if (analysing)
+              if (analysing) ...[
                 ColoredBox(
                   color: AppColors.ink.withValues(alpha: 0.6),
                   child: Semantics(
@@ -273,6 +278,8 @@ class _PhotoView extends StatelessWidget {
                     ),
                   ),
                 ),
+                const LeafScanner(color: AppColors.accent),
+              ],
             ],
           ),
         ),

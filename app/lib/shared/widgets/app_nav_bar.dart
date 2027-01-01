@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../motion/entrance.dart';
+import '../motion/motion.dart';
 import 'app_icon.dart';
 
 /// The four tabs of the bottom navigation, in order.
@@ -41,25 +43,24 @@ class AppNavBar extends StatelessWidget {
         destinations: [
           NavigationDestination(
             icon: const AppIcon(AppIcons.home, color: AppColors.inkSecondary),
-            selectedIcon: const AppIcon(
-              AppIcons.home,
-              color: AppColors.primaryDark,
+            selectedIcon: const _Popped(
+              AppIcon(AppIcons.home, color: AppColors.primaryDark),
             ),
             label: l10n.navHome,
           ),
           NavigationDestination(
             icon: const _Resting(AppIcons.sellSmart),
-            selectedIcon: const AppIcon(AppIcons.sellSmart),
+            selectedIcon: const _Popped(AppIcon(AppIcons.sellSmart)),
             label: l10n.navSell,
           ),
           NavigationDestination(
             icon: const _Resting(AppIcons.villagePool),
-            selectedIcon: const AppIcon(AppIcons.villagePool),
+            selectedIcon: const _Popped(AppIcon(AppIcons.villagePool)),
             label: l10n.navVillage,
           ),
           NavigationDestination(
             icon: const _Resting(AppIcons.cropDoctor),
-            selectedIcon: const AppIcon(AppIcons.cropDoctor),
+            selectedIcon: const _Popped(AppIcon(AppIcons.cropDoctor)),
             label: l10n.navDoctor,
           ),
         ],
@@ -78,4 +79,19 @@ class _Resting extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Opacity(opacity: 0.6, child: AppIcon(icon));
+}
+
+/// The current tab's icon, which jumps up when its screen opens.
+class _Popped extends StatelessWidget {
+  const _Popped(this.icon);
+
+  final Widget icon;
+
+  @override
+  Widget build(BuildContext context) => Entrance(
+    offset: const Offset(0, 14),
+    scaleFrom: 0.5,
+    curve: Motion.overshoot,
+    child: icon,
+  );
 }

@@ -64,7 +64,7 @@ Future<_Env> _pump(
       ),
     ),
   );
-  await tester.pump();
+  await tester.pumpAndSettle();
   return env;
 }
 
@@ -177,7 +177,9 @@ void main() {
 
           expect(find.text(l10n.cropDoctorDiseaseRiceBlast), findsOneWidget);
           expect(
-            find.text('${l10n.cropDoctorConfHigh} · ${l10n.cropDoctorConfidence(87)}'),
+            find.text(
+              '${l10n.cropDoctorConfHigh} · ${l10n.cropDoctorConfidence(87)}',
+            ),
             findsOneWidget,
           );
           expect(find.byKey(cropDoctorNotSureKey), findsNothing);
@@ -469,6 +471,7 @@ void main() {
           list,
           const Offset(0, -200),
         );
+        await tester.pumpAndSettle();
         await tapVisible(
           tester,
           find.text(_l10n(AppLanguage.english).cropDoctorTakePhoto),

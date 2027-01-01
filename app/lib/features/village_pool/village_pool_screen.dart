@@ -19,6 +19,7 @@ import 'pool_repository.dart';
 import '../../shared/widgets/app_nav_bar.dart';
 import '../../shared/widgets/brand_app_bar.dart';
 import '../../shared/widgets/title_band.dart';
+import '../../shared/widgets/truck_progress.dart';
 
 /// Village Pool: farmers in one village pool small lots of one crop to fill a
 /// truck for one buyer. In demo mode the pools, members and offers are
@@ -105,7 +106,9 @@ class _PoolListState extends ConsumerState<_PoolList> {
       for (final pool in local)
         if (!pool.isFull) pool.crop,
     };
-    final newCrops = Crop.fieldCrops.where((c) => !openCrops.contains(c)).toList();
+    final newCrops = Crop.fieldCrops
+        .where((c) => !openCrops.contains(c))
+        .toList();
 
     Widget gap(Widget child) => Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -648,14 +651,9 @@ class PoolProgress extends StatelessWidget {
       children: [
         Text(title, style: text.titleMedium),
         const SizedBox(height: AppSpacing.sm),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
-          child: LinearProgressIndicator(
-            minHeight: 12,
-            value: (pool.totalKg / pool.targetKg).clamp(0.0, 1.0),
-            backgroundColor: AppColors.line,
-            color: pool.isFull ? AppColors.secondary : AppColors.primary,
-          ),
+        TruckProgress(
+          value: (pool.totalKg / pool.targetKg).clamp(0.0, 1.0),
+          color: pool.isFull ? AppColors.secondary : AppColors.primary,
         ),
         const SizedBox(height: AppSpacing.sm),
         Wrap(

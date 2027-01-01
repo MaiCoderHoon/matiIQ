@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
+import '../motion/looping.dart';
 
 /// Decorative artwork drawn in code from [AppArtColors], so it needs no image
 /// assets and no extra package. None of it carries meaning: every piece is
@@ -31,7 +34,19 @@ class PaddyArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(size: Size.square(size), painter: const _PaddyPainter()),
+    child: Looping(
+      period: const Duration(seconds: 4),
+      child: CustomPaint(
+        size: Size.square(size),
+        painter: const _PaddyPainter(),
+      ),
+      // The stalks sway from the root, as in a light wind.
+      builder: (context, t, paddy) => Transform.rotate(
+        angle: 0.06 * math.sin(t * math.pi * 2),
+        alignment: Alignment.bottomCenter,
+        child: paddy,
+      ),
+    ),
   );
 }
 
@@ -296,8 +311,8 @@ class _VillagePainter extends CustomPainter {
     );
     canvas.drawPath(
       Path()
-        ..moveTo(0, 92)
-        ..cubicTo(30, 80, 60, 86, 90, 84)
+        ..moveTo(0, 110)
+        ..cubicTo(24, 84, 60, 86, 90, 84)
         ..cubicTo(120, 82, 135, 78, 150, 80)
         ..lineTo(150, 110)
         ..lineTo(0, 110)
@@ -306,8 +321,8 @@ class _VillagePainter extends CustomPainter {
     );
     canvas.drawPath(
       Path()
-        ..moveTo(0, 100)
-        ..cubicTo(40, 92, 90, 98, 150, 92)
+        ..moveTo(0, 110)
+        ..cubicTo(36, 94, 90, 98, 150, 92)
         ..lineTo(150, 110)
         ..lineTo(0, 110)
         ..close(),

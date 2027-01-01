@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
+import '../motion/entrance.dart';
 import 'art.dart';
+import 'sky.dart';
 
 /// Which drawing sits at the right of a [TitleBand].
 enum BandArt { paddy, village, none }
@@ -18,6 +20,7 @@ class TitleBand extends StatelessWidget {
     this.onSubtitleTap,
     this.subtitleTapHint,
     this.art = BandArt.paddy,
+    this.sky = SkyTime.dawn,
   });
 
   final String title;
@@ -27,6 +30,7 @@ class TitleBand extends StatelessWidget {
   final VoidCallback? onSubtitleTap;
   final String? subtitleTapHint;
   final BandArt art;
+  final SkyTime sky;
 
   static const double _artSize = 112;
   static const double _hillsHeight = 40;
@@ -34,16 +38,13 @@ class TitleBand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [AppColors.background, AppColors.sageSoft],
-        ),
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(
+        bottom: Radius.circular(AppRadius.hero),
       ),
       child: Stack(
         children: [
+          Positioned.fill(child: LivingSky(time: sky)),
           const Positioned(
             left: 0,
             right: 0,
@@ -68,43 +69,49 @@ class TitleBand extends StatelessWidget {
                 art == BandArt.none ? AppSpacing.md : _artSize + AppSpacing.sm,
                 _hillsHeight + AppSpacing.sm,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(title, style: text.headlineSmall),
-                  ),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: AppSpacing.xs),
-                    if (onSubtitleTap == null)
-                      Text(subtitle!, style: text.bodySmall)
-                    else
-                      Semantics(
-                        button: true,
-                        hint: subtitleTapHint,
-                        child: InkWell(
-                          onTap: onSubtitleTap,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              minHeight: AppSizes.tapTarget,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Flexible(
-                                  child: Text(subtitle!, style: text.bodySmall),
-                                ),
-                                const SizedBox(width: AppSpacing.xs),
-                                const Icon(Icons.edit_location_alt_outlined),
-                              ],
+              child: Entrance.onOpen(
+                offset: const Offset(-24, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(title, style: text.headlineSmall),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      if (onSubtitleTap == null)
+                        Text(subtitle!, style: text.bodyMedium)
+                      else
+                        Semantics(
+                          button: true,
+                          hint: subtitleTapHint,
+                          child: InkWell(
+                            onTap: onSubtitleTap,
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                minHeight: AppSizes.tapTarget,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      subtitle!,
+                                      style: text.bodyMedium,
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.xs),
+                                  const Icon(Icons.edit_location_alt_outlined),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -139,7 +146,11 @@ class BandedList extends StatelessWidget {
        _itemCount = itemCount,
        _itemBuilder = itemBuilder;
 
-  final TitleBand band;
+  /// How many children at the top arrive one after another.
+  static const _staggered = 8;
+
+  /// Usually a [TitleBand].
+  final Widget band;
   final EdgeInsetsGeometry padding;
   final ScrollController? controller;
   final List<Widget>? _children;
@@ -156,7 +167,20 @@ class BandedList extends StatelessWidget {
         SliverPadding(
           padding: padding,
           sliver: children != null
-              ? SliverList.list(children: children)
+              ? SliverList.list(
+                  children: [
+                    for (final (i, child) in children.indexed)
+                      if (i < _staggered)
+                        Entrance.onOpen(
+                          key: child.key == null ? null : ValueKey(child.key),
+                          order: i + 1,
+                          scaleFrom: 1,
+                          child: child,
+                        )
+                      else
+                        child,
+                  ],
+                )
               : SliverList.builder(
                   itemCount: _itemCount,
                   itemBuilder: _itemBuilder!,

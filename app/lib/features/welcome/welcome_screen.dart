@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,11 +8,12 @@ import '../../core/api/api_client.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/app_icon.dart';
-import '../../shared/widgets/art.dart';
+import '../../shared/motion/motion.dart';
+import '../../shared/motion/pressable.dart';
 import '../../shared/widgets/brand_app_bar.dart';
+import 'welcome_scenes.dart';
 
-/// Three short pages on what the app does, shown once after the language is
+/// Three moving pages on what the app does, shown once after the language is
 /// picked. Skip and the last page's button both lead to sign in.
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -41,10 +44,36 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       _finish();
       return;
     }
+    if (Motion.reduced(context)) {
+      _pages.jumpToPage(_page + 1);
+      return;
+    }
     _pages.nextPage(
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 650),
+      curve: Curves.easeInOutCubic,
     );
+  }
+
+  /// Where the swipe is, between 0 and the last page.
+  double get _position {
+    if (!_pages.hasClients || !_pages.position.haveDimensions) {
+      return _page.toDouble();
+    }
+    return _pages.page ?? _page.toDouble();
+  }
+
+  static const _washes = [
+    AppSkyColors.speak,
+    AppSkyColors.sell,
+    AppSkyColors.pool,
+  ];
+
+  /// The page colour, blended between the two pages the swipe is between.
+  static Color _wash(double position) {
+    final at = position.clamp(0.0, _count - 1.0);
+    final from = at.floor();
+    final to = math.min(from + 1, _count - 1);
+    return Color.lerp(_washes[from], _washes[to], at - from)!;
   }
 
   @override
@@ -52,170 +81,214 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final l10n = AppLocalizations.of(context);
     final last = _page == _count - 1;
     final pages = [
-      (
-        const AppIcon(AppIcons.voiceChat),
-        l10n.welcomeSpeakTitle,
-        l10n.welcomeSpeakBody,
-      ),
-      (
-        const AppIcon(AppIcons.sellSmart),
-        l10n.welcomeSellTitle,
-        l10n.welcomeSellBody,
-      ),
-      (
-        const AppIcon(AppIcons.villagePool),
-        l10n.welcomePoolTitle,
-        l10n.welcomePoolBody,
-      ),
+      (WelcomeScene.speak, l10n.welcomeSpeakTitle, l10n.welcomeSpeakBody),
+      (WelcomeScene.sell, l10n.welcomeSellTitle, l10n.welcomeSellBody),
+      (WelcomeScene.pool, l10n.welcomePoolTitle, l10n.welcomePoolBody),
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const BrandMark(),
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        actions: [
-          if (!last)
-            TextButton(
-              key: const Key('welcome-skip'),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(AppSizes.tapTarget, AppSizes.tapTarget),
-              ),
-              onPressed: _finish,
-              child: Text(l10n.welcomeSkip),
-            ),
-          const SizedBox(width: AppSpacing.sm),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView(
-                controller: _pages,
-                onPageChanged: (page) => setState(() => _page = page),
-                children: [
-                  for (final (i, (icon, title, body)) in pages.indexed)
-                    _WelcomePage(
-                      index: i,
-                      icon: icon,
-                      title: title,
-                      body: body,
-                    ),
-                ],
-              ),
-            ),
-            Semantics(
-              label: l10n.welcomePage(_page + 1, _count),
-              excludeSemantics: true,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < _count; i++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.xs,
-                      ),
-                      width: i == _page ? 24 : 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: i == _page
-                            ? AppColors.primary
-                            : AppColors.control,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
+    return AnimatedBuilder(
+      animation: _pages,
+      builder: (context, _) {
+        final position = _position;
+        return Scaffold(
+          backgroundColor: _wash(position),
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            title: const BrandMark(),
+            centerTitle: false,
+            automaticallyImplyLeading: false,
+            actions: [
+              if (!last)
+                // At 2x a long word for Skip would run off a small phone.
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.3,
+                  child: TextButton(
+                    key: const Key('welcome-skip'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.primaryDark,
+                      minimumSize: const Size(
+                        AppSizes.tapTarget,
+                        AppSizes.tapTarget,
                       ),
                     ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  key: const Key('welcome-next'),
-                  onPressed: _next,
-                  child: Text(last ? l10n.welcomeStart : l10n.welcomeNext),
+                    onPressed: _finish,
+                    child: Text(l10n.welcomeSkip),
+                  ),
+                ),
+              const SizedBox(width: AppSpacing.sm),
+            ],
+          ),
+          body: Column(
+            children: [
+              Expanded(
+                child: PageView(
+                  controller: _pages,
+                  onPageChanged: (page) => setState(() => _page = page),
+                  children: [
+                    for (final (i, (scene, title, body)) in pages.indexed)
+                      _WelcomePage(
+                        scene: scene,
+                        delta: (i - position).clamp(-1.0, 1.0),
+                        title: title,
+                        body: body,
+                      ),
+                  ],
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
+              ColoredBox(
+                color: AppColors.surface,
+                child: SafeArea(
+                  top: false,
+                  child: Column(
+                    children: [
+                      Semantics(
+                        label: l10n.welcomePage(_page + 1, _count),
+                        excludeSemantics: true,
+                        child: _Dots(position: position, count: _count),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Pressable(
+                            child: FilledButton(
+                              key: const Key('welcome-next'),
+                              onPressed: _next,
+                              child: Text(
+                                last ? l10n.welcomeStart : l10n.welcomeNext,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
 
+/// Dots that stretch towards the next page as the finger moves.
+class _Dots extends StatelessWidget {
+  const _Dots({required this.position, required this.count});
+
+  final double position;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      for (var i = 0; i < count; i++)
+        Builder(
+          builder: (context) {
+            final near = (1 - (position - i).abs()).clamp(0.0, 1.0);
+            return Container(
+              margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+              width: 10 + 26 * near,
+              height: 10,
+              decoration: BoxDecoration(
+                color: Color.lerp(AppColors.control, AppColors.primary, near),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+              ),
+            );
+          },
+        ),
+    ],
+  );
+}
+
+/// The moving scene above a white sheet with the words. At large text the
+/// sheet grows and the page scrolls.
 class _WelcomePage extends StatelessWidget {
   const _WelcomePage({
-    required this.index,
-    required this.icon,
+    required this.scene,
+    required this.delta,
     required this.title,
     required this.body,
   });
 
-  final int index;
-  final Widget icon;
+  final WelcomeScene scene;
+  final double delta;
   final String title;
   final String body;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        children: [
-          Container(
-            width: 200,
-            height: 200,
-            decoration: const BoxDecoration(
-              color: AppColors.sageSoft,
-              shape: BoxShape.circle,
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned(
-                  bottom: 24,
-                  child: index == 2
-                      ? const VillageArt(width: 150)
-                      : const PaddyArt(size: 110),
+    final width = MediaQuery.sizeOf(context).width;
+    final words = (1 - delta.abs() * 1.6).clamp(0.0, 1.0);
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SizedBox(
+                // Leaves room for the words; 0.62 keeps them above the fold.
+                height: box.maxHeight * 0.62,
+                width: double.infinity,
+                child: ClipRect(
+                  child: WelcomeSceneView(scene: scene, delta: delta),
                 ),
-                Positioned(
-                  top: 24,
-                  child: Container(
-                    width: 56,
-                    height: 56,
-                    decoration: const BoxDecoration(
-                      color: AppColors.surface,
-                      shape: BoxShape.circle,
+              ),
+              // The ground shows behind the sheet's round corners.
+              ColoredBox(
+                color: scene == WelcomeScene.pool
+                    ? AppColors.soil
+                    : AppArtColors.fieldNear,
+                child: Container(
+                  width: double.infinity,
+                  constraints: BoxConstraints(minHeight: box.maxHeight * 0.38),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  decoration: const BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(AppRadius.pill),
                     ),
-                    child: IconTheme(
-                      data: const IconThemeData(
-                        color: AppColors.primary,
-                        size: 32,
-                      ),
-                      child: icon,
+                  ),
+                  child: Opacity(
+                    opacity: words,
+                    alwaysIncludeSemantics: true,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Transform.translate(
+                          offset: Offset(delta * width * 0.3, 0),
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              title,
+                              style: text.displaySmall?.copyWith(
+                                color: AppColors.primaryDark,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Transform.translate(
+                          offset: Offset(delta * width * 0.6, 0),
+                          child: Text(
+                            body,
+                            style: text.bodyLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(height: AppSpacing.lg),
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: text.headlineSmall,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(body, style: text.bodyLarge, textAlign: TextAlign.center),
-        ],
+        ),
       ),
     );
   }

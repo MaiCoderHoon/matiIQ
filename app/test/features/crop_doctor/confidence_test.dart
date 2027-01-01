@@ -56,7 +56,7 @@ Future<(FakeDiagnosisRepository, FakePhoneLauncher)> _open(
       ),
     ),
   );
-  await tester.pump();
+  await tester.pumpAndSettle();
   await tapVisible(
     tester,
     find.text(lookupAppLocalizations(language.locale).cropDoctorTakePhoto),
@@ -103,26 +103,29 @@ void main() {
         expect(find.text(l10n.cropDoctorSprayTiming), findsOneWidget);
       });
 
-      testWidgets('a low result says so, hides the spray and offers two ways on', (
+      testWidgets(
+        'a low result says so, hides the spray and offers two ways on',
+        (tester) async {
+          await _open(tester, _result(0.45), language: language);
+
+          expect(
+            find.text(
+              '${l10n.cropDoctorConfLow} · ${l10n.cropDoctorConfidence(45)}',
+            ),
+            findsOneWidget,
+          );
+          expect(find.text(l10n.cropDoctorLowTitle), findsOneWidget);
+          expect(find.text(l10n.cropDoctorLowBody), findsOneWidget);
+          expect(find.byKey(cropDoctorRetakeKey), findsOneWidget);
+          expect(find.byKey(cropDoctorAskKvkKey), findsOneWidget);
+          expect(find.text(l10n.cropDoctorSprayTiming), findsNothing);
+          expect(find.text(l10n.cropDoctorRetakeStep), findsOneWidget);
+        },
+      );
+
+      testWidgets('retake photo goes back to the framing guide', (
         tester,
       ) async {
-        await _open(tester, _result(0.45), language: language);
-
-        expect(
-          find.text(
-            '${l10n.cropDoctorConfLow} · ${l10n.cropDoctorConfidence(45)}',
-          ),
-          findsOneWidget,
-        );
-        expect(find.text(l10n.cropDoctorLowTitle), findsOneWidget);
-        expect(find.text(l10n.cropDoctorLowBody), findsOneWidget);
-        expect(find.byKey(cropDoctorRetakeKey), findsOneWidget);
-        expect(find.byKey(cropDoctorAskKvkKey), findsOneWidget);
-        expect(find.text(l10n.cropDoctorSprayTiming), findsNothing);
-        expect(find.text(l10n.cropDoctorRetakeStep), findsOneWidget);
-      });
-
-      testWidgets('retake photo goes back to the framing guide', (tester) async {
         await _open(tester, _result(0.45), language: language);
 
         await tapVisible(tester, find.byKey(cropDoctorRetakeKey));
@@ -154,7 +157,9 @@ void main() {
         expect(find.text(l10n.cropDoctorLowTitle), findsNothing);
       });
 
-      testWidgets('the warning fits a small phone at 200% text', (tester) async {
+      testWidgets('the warning fits a small phone at 200% text', (
+        tester,
+      ) async {
         await _open(tester, _result(0.45), language: language, textScale: 2);
         expect(tester.takeException(), isNull);
       });
@@ -167,7 +172,9 @@ void main() {
     expect(find.byKey(cropDoctorAskKvkKey), findsOneWidget);
   });
 
-  testWidgets('a low "healthy" result is not trusted as healthy', (tester) async {
+  testWidgets('a low "healthy" result is not trusted as healthy', (
+    tester,
+  ) async {
     final l10n = lookupAppLocalizations(AppLanguage.english.locale);
     await _open(tester, _result(0.5, disease: Disease.healthy));
     expect(find.byKey(cropDoctorNotSureKey), findsOneWidget);

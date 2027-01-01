@@ -13,6 +13,7 @@ import '../../core/router/app_router.dart';
 import '../../core/places.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/motion/motion.dart';
 import '../../shared/widgets/verdict_card.dart';
 import '../calendar/calendar_controller.dart' show calendarTodayProvider;
 import 'mandi_repository.dart';
@@ -250,9 +251,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
           ),
           if (advice.forecast case final forecast?) ...[
             const SizedBox(height: AppSpacing.md),
-            _ForecastCard(
-              forecast: forecast,
-            ),
+            _ForecastCard(forecast: forecast),
           ],
           if (Crop.fieldCrops.contains(market.crop)) ...[
             const SizedBox(height: AppSpacing.md),
@@ -291,10 +290,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
               const SizedBox(height: AppSpacing.md),
               _PriceChange(prices: _window(market.history, _days)),
               const SizedBox(height: AppSpacing.md),
-              _PriceChart(
-                prices: _window(market.history, _days),
-                lastDay: day,
-              ),
+              _PriceChart(prices: _window(market.history, _days), lastDay: day),
               const SizedBox(height: AppSpacing.xs),
               Text(l10n.chartCaption(mandiName), style: text.bodySmall),
             ],
@@ -310,8 +306,7 @@ class _SellSmartScreenState extends ConsumerState<SellSmartScreen> {
           const SizedBox(height: AppSpacing.xs),
           Text(l10n.mandiListHint, style: text.bodySmall),
           // The server's distances and rates per kilometre are not surveyed.
-          if (ref.watch(apiClientProvider) != null &&
-              market.quotes.isNotEmpty)
+          if (ref.watch(apiClientProvider) != null && market.quotes.isNotEmpty)
             Text(l10n.transportEstimateNote, style: text.bodySmall),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < advice.options.length; i++)
@@ -464,13 +459,15 @@ class _ForecastCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Semantics(
       container: true,
-      label: l10n.forecastSemantics(
-        forecast.horizonDays,
-        formatRupees(l10n, forecast.expected, symbol: false),
-        formatRupees(l10n, forecast.low, symbol: false),
-        formatRupees(l10n, forecast.high, symbol: false),
-        '',
-      ).trim(),
+      label: l10n
+          .forecastSemantics(
+            forecast.horizonDays,
+            formatRupees(l10n, forecast.expected, symbol: false),
+            formatRupees(l10n, forecast.low, symbol: false),
+            formatRupees(l10n, forecast.high, symbol: false),
+            '',
+          )
+          .trim(),
       child: ExcludeSemantics(
         child: _ChartCard(
           children: [
@@ -683,9 +680,19 @@ class _PriceChart extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
-                    child: CustomPaint(
-                      size: Size.infinite,
-                      painter: _ChartPainter(prices),
+                    child: TweenAnimationBuilder<double>(
+                      // A new range or crop draws its line again.
+                      key: ValueKey(Object.hashAll(prices)),
+                      tween: Tween(
+                        begin: Motion.reduced(context) ? 1 : 0,
+                        end: 1,
+                      ),
+                      duration: const Duration(milliseconds: 1200),
+                      curve: Curves.easeInOutCubic,
+                      builder: (context, drawn, _) => CustomPaint(
+                        size: Size.infinite,
+                        painter: _ChartPainter(prices, drawn),
+                      ),
                     ),
                   ),
                 ],
@@ -716,9 +723,12 @@ class _PriceChart extends StatelessWidget {
 }
 
 class _ChartPainter extends CustomPainter {
-  const _ChartPainter(this.prices);
+  const _ChartPainter(this.prices, this.drawn);
 
   final List<int> prices;
+
+  /// How much of the line is drawn so far, from the left, 0 to 1.
+  final double drawn;
 
   static const _inset = 8.0;
 
@@ -750,6 +760,8 @@ class _ChartPainter extends CustomPainter {
       return Offset(x, y);
     }
 
+    canvas.save();
+    canvas.clipRect(Rect.fromLTWH(0, 0, size.width * drawn, size.height));
     final path = Path()..moveTo(point(0).dx, point(0).dy);
     for (var i = 1; i < prices.length; i++) {
       final p = point(i);
@@ -782,14 +794,18 @@ class _ChartPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // Today: a dot with a ring so it stands out from the line.
+    canvas.restore();
+
+    // Today: a dot with a ring so it stands out from the line. It lands last.
+    final land = ((drawn - 0.85) / 0.15).clamp(0.0, 1.0);
     final today = point(prices.length - 1);
-    canvas.drawCircle(today, 8, Paint()..color = AppColors.surface);
-    canvas.drawCircle(today, 5, Paint()..color = AppColors.primary);
+    canvas.drawCircle(today, 8 * land, Paint()..color = AppColors.surface);
+    canvas.drawCircle(today, 5 * land, Paint()..color = AppColors.primary);
   }
 
   @override
-  bool shouldRepaint(_ChartPainter old) => !listEquals(old.prices, prices);
+  bool shouldRepaint(_ChartPainter old) =>
+      old.drawn != drawn || !listEquals(old.prices, prices);
 }
 
 /// Shows a spinner only if loading takes longer than 300 ms (design decision

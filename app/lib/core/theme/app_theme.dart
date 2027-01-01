@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../shared/motion/page_transitions.dart';
 import 'tokens.dart';
 
 /// The BhoomiIQ theme. Light only (eng review D3 A); every value comes from
@@ -110,6 +111,15 @@ class AppTheme {
   static ThemeData get light => ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: RisePageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.windows: RisePageTransitionsBuilder(),
+        TargetPlatform.linux: RisePageTransitionsBuilder(),
+        TargetPlatform.macOS: RisePageTransitionsBuilder(),
+      },
+    ),
     colorScheme: lightColorScheme,
     scaffoldBackgroundColor: AppColors.background,
     canvasColor: AppColors.background,

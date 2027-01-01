@@ -7,10 +7,11 @@ import '../../core/app_language.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/motion/pressable.dart';
 import '../../shared/widgets/app_icon.dart';
-import '../../shared/widgets/brand_app_bar.dart' show BrandMark;
 import '../../shared/widgets/language_option.dart';
 import '../../shared/widgets/title_band.dart';
+import 'language_hero.dart';
 
 /// First screen of every launch. Hindi is preselected (design decision 11A)
 /// and picking a language re-renders this screen at once. It also carries the
@@ -42,23 +43,13 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
           final l10n = AppLocalizations.of(context);
           return Scaffold(
             body: SafeArea(
+              // The sky runs up behind the status bar.
+              top: false,
               child: Column(
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.md,
-                      AppSpacing.md,
-                      AppSpacing.sm,
-                    ),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: BrandMark(),
-                    ),
-                  ),
                   Expanded(
                     child: BandedList(
-                      band: TitleBand(
+                      band: LanguageHero(
                         title: l10n.languageTitle,
                         subtitle: l10n.languageSubtitle,
                       ),
@@ -74,10 +65,10 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
                         ],
                         const SizedBox(height: AppSpacing.md),
                         if (switch (ref.watch(dataSourceProvider).valueOrNull) {
-                          DataSource.scripted => l10n.demoNotice,
-                          DataSource.sampleServer => l10n.serverSampleNote,
-                          _ => null,
-                        }
+                              DataSource.scripted => l10n.demoNotice,
+                              DataSource.sampleServer => l10n.serverSampleNote,
+                              _ => null,
+                            }
                             case final notice?)
                           _DemoNotice(text: notice),
                       ],
@@ -87,11 +78,13 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     child: SizedBox(
                       width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: _continue,
-                        icon: const AppIcon(AppIcons.forward),
-                        iconAlignment: IconAlignment.end,
-                        label: Text(l10n.languageContinue),
+                      child: Pressable(
+                        child: FilledButton.icon(
+                          onPressed: _continue,
+                          icon: const AppIcon(AppIcons.forward),
+                          iconAlignment: IconAlignment.end,
+                          label: Text(l10n.languageContinue),
+                        ),
                       ),
                     ),
                   ),
