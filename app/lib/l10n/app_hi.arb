@@ -331,7 +331,6 @@
   "schemesLandNotSure": "पता नहीं",
   "schemesLandSmall": "{hectares} हेक्टेयर तक (लगभग {acres} एकड़)",
   "schemesLandLarge": "{hectares} हेक्टेयर से ज़्यादा",
-  "languageDraftLabel": "मसौदा अनुवाद, अभी जाँचा नहीं गया",
   "cropDoctorDiseaseBrownSpot": "भूरा धब्बा रोग",
   "cropDoctorDiseaseLeafBlight": "जीवाणु झुलसा रोग",
   "cropDoctorHealthy": "पत्ता स्वस्थ दिखता है",

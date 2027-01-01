@@ -1141,9 +1141,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get languageDraftLabel => 'मसौदा अनुवाद, अभी जाँचा नहीं गया';
-
-  @override
   String get cropDoctorDiseaseBrownSpot => 'भूरा धब्बा रोग';
 
   @override

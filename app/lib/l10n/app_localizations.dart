@@ -1923,12 +1923,6 @@ abstract class AppLocalizations {
   /// **'More than {hectares} hectares'**
   String schemesLandLarge(String hectares);
 
-  /// Small label on a language that a native speaker has not reviewed yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Draft translation, not yet reviewed'**
-  String get languageDraftLabel;
-
   /// Disease name: brown spot of paddy.
   ///
   /// In en, this message translates to:

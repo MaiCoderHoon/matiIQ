@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Languages the app can speak and show. Hindi and English are the only
 /// reviewed languages. The four draft languages have strings for the demo
-/// screens only, translated without a native speaker, so they are marked as
-/// drafts. Anything without a string, or without a scripted answer or audio
+/// screens only, translated without a native speaker. Anything without a string, or without a scripted answer or audio
 /// clip, shows in English.
 enum AppLanguage {
   hindi('hi', 'हिन्दी', 'Hindi'),
