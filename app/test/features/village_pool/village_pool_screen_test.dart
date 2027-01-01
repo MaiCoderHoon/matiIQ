@@ -6,6 +6,7 @@ import 'package:bhoomiiq/features/sell_smart/sell_smart_screen.dart'
     show sellPoolCropKey;
 import 'package:bhoomiiq/features/village_pool/pool_repository.dart';
 import 'package:bhoomiiq/features/village_pool/village_pool_screen.dart';
+import 'package:bhoomiiq/features/welcome/welcome_scenes.dart';
 import 'package:bhoomiiq/l10n/app_localizations.dart';
 import 'package:bhoomiiq/shared/widgets/verdict_card.dart';
 import 'package:bhoomiiq/shared/widgets/home_screen.dart';
@@ -302,6 +303,7 @@ void main() {
 
         expect(find.text(l10n.poolsEmptyTitle), findsOneWidget);
         expect(find.text(l10n.poolsEmptyHint), findsOneWidget);
+        expect(find.byType(WelcomeSceneView), findsOneWidget);
         expect(find.byType(Card), findsNothing);
       });
 
